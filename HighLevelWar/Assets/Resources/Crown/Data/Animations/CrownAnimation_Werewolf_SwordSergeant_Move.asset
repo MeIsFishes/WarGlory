@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_SwordSergeant_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_SwordSergeant_Move
+  Script: "\u56DB\u5F20\u79FB\u52A8\u59FF\u6001\u4F9D\u6B21\u5FAA\u73AF\u3002\u79FB\u52A8\u7ED3\u675F\u6062\u590D\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: sword-sergeant-human-move-a
+      Offset: {x: 0, y: -0.6782571}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.020408
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.522, y: 0.847, z: 0.083}
+      Foot: {x: 0.4629187, y: 0.0502392, z: 0.2065391, w: 0.7192982}
+      FootEdgeYOffsets: {x: 0.0063796, y: 0}
+    - SpriteKey: Crown_Werewolf_SwordSergeant_Move_F2
+      Offset: {x: 0.4462151, y: -0.6090767}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.004167
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5069659, y: 0.8561521, z: 0.0894374}
+      Foot: {x: 0.5039872, y: 0.0414673, z: 0.423445, w: 0.5845295}
+      FootEdgeYOffsets: {x: 0.0127592, y: 0.0087719}
+    - SpriteKey: sword-sergeant-human-move-b
+      Offset: {x: 0.22204, y: -1.0528274}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.997
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5000082, y: 0.8577247, z: 0.0893989}
+      Foot: {x: 0.4772727, y: 0.0478469, z: 0.222488, w: 0.7320574}
+      FootEdgeYOffsets: {x: 0.0007974, y: 0}
+    - SpriteKey: Crown_Werewolf_SwordSergeant_Move_F4
+      Offset: {x: 0.6341114, y: -0.8120176}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9980169
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5037594, y: 0.8721805, z: 0.0789474}
+      Foot: {x: 0.4358054, y: 0.0430622, z: 0.3532695, w: 0.5183413}
+      FootEdgeYOffsets: {x: 0.0079745, y: 0.007177}
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_SwordSergeant_Move
+  VisualId: Werewolf_SwordSergeant
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

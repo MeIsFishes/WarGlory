@@ -97,7 +97,6 @@ class CellTokenTest(unittest.TestCase):
         ]
         self.initial = dict(
             size=20,
-            fog=False,
             roleIds=[None, None],
             catalog=self.catalog,
             prices={"scout": 20, "beast": 30},

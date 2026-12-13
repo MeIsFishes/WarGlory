@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.36520657, y: 0.91944945, z: 0.062445804}
+      Head: {x: 0.3633767, y: 0.905923, z: 0.0485841}
+      Foot: {x: 0.4019851, y: 0.03970228, z: 0.12903227, w: 0.66501236}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -54,6 +55,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -65,6 +67,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

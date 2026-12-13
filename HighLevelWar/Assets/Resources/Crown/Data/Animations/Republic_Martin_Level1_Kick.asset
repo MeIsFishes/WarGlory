@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 10.057416, y: 1.4385663}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9399443
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.3098039, y: 0.8989547, z: 0.1030426}
+      Foot: {x: 0.17670684, y: 0, z: 0.09236948, w: 0.28444445}
     - SpriteKey: Crown_REP_MARTIN_L1_KickB
       Offset: {x: 9.231679, y: 1.3868133}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9392517
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -40,6 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.2707561, y: 0.8919861, z: 0.0917271}
+      Foot: {x: 0.2241993, y: 0, z: 0.14234875, w: 0.9263539}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -59,6 +65,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -66,6 +73,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -77,6 +85,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

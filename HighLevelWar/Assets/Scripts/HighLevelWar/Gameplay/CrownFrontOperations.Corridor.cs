@@ -12,7 +12,7 @@ namespace HighLevelWar
         {
             var q=CrownAiSquads.Find(s,unit);if(q==null || q.OperationId<=0)return null;
             var batch=s.Armies[unit.Owner].Ai.AiCampaign?.Operations.Find(b=>b.Id==q.OperationId);
-            if(batch==null || batch.Phase!=ECrownOperationPhase.Attacking && !unit.Strategy.Reconnaissance)return null;
+            if(batch==null || batch.Phase!=ECrownOperationPhase.Attacking)return null;
             var route=batch.Routes[q.OperationRoute];var policy=Policy(s,unit.Owner);var map=CrownBoardRules.Map(s);var data=CrownBoardRules.UnitData(unit);
             var allowed=SimplePool<HashSet<CrownCell>>.Alloc();allowed.Clear();
             var reserved=SimplePool<HashSet<CrownCell>>.Alloc();reserved.Clear();

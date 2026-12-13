@@ -8,5 +8,5 @@ TaskOnceCrownFrontScore；HighLevelWar.TaskOnceCrownFrontScore。
 
 ## 3. 字段列表
 
-- Metric，ECrownFrontMetric；不可空，默认Food。Food/Gold为据点收入价值，Headquarters为主城标志，Distance为地形移动路程，EnemyPower/FriendlyPower为观察敌军与己方支援生命护盾量，Defense为林地或丘陵支点，NarrowPassage为通路狭窄程度，Unknown为未确认归属，Contested为双方均可影响目标。
+- Metric，ECrownFrontMetric；不可空，默认Food。Food/Gold为据点收入价值，Headquarters为主城标志，Distance为地形移动路程，EnemyPower/FriendlyPower为观察敌军与己方支援生命护盾量，Defense为林地或丘陵支点，NarrowPassage为通路狭窄程度，Contested为双方均可影响目标。
 - Weight，double；不可空，默认0；正值偏好，负值惩罚，0不改变评分。

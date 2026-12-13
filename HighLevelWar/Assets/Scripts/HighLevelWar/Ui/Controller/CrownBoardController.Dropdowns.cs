@@ -67,14 +67,14 @@ namespace HighLevelWar
             if(home==null || !CrownObserver.CanOrderFromPanel(state) || home.Id!=villageActionId)return;
             SubmitVillageConstruction(home.Order==CrownOrderKind.Upgrade?CrownActionKind.CancelOrder:CrownActionKind.Upgrade,null);
         }
-        private string MythicRitualDescription()
+        private string RitualDescription()
         {
             var state=component?.State;
             if(state==null)return "";
             int player=CrownObserver.PanelPlayer(state);
-            if(state.Armies[player].Info.Faction!=CrownFaction.Northern)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
-            if(CrownTechnologyRules.Headquarters(state,player)==null)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
-            return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_RULES");
+            if(state.Armies[player].Info.Faction!=CrownFaction.Northern)return LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
+            if(CrownTechnologyRules.Headquarters(state,player)==null)return LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
+            return LocApi.GetLocText("CROWN_RITUAL_RULES");
         }
         private void OpenMythicRitual()
         {

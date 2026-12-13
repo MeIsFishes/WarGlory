@@ -1,0 +1,38 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownFactionCells",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Cells"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Cells",
+      "Type": "HighLevelWar.TaskOnceCrownFactionCells",
+      "Fields": {
+        "TargetType": {
+          "Source": "Blackboard",
+          "Value": "TargetType"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

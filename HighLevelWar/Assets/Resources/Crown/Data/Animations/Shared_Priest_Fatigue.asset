@@ -22,7 +22,7 @@ MonoBehaviour:
       Offset: {x: -2.08, y: 0.21}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.8912063
-      RasterPadding: 0
+      RasterPadding: 0.027924784
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -30,12 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.633, y: 0.742, z: 0.07}
+      Head: {x: 0.63002086, y: 0.7701591, z: 0.07027516}
+      Foot: {x: 0.5473684, y: 0.042105254, z: 0.32105264, w: 0.743434}
     - SpriteKey: Crown_IMP_PRI_Fatigue_02
       Offset: {x: -2.26, y: 0.08}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.8912063
-      RasterPadding: 0
+      RasterPadding: 0.03283251
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.638, y: 0.771, z: 0.07}
+      Head: {x: 0.6335495, y: 0.79681575, z: 0.06962788}
+      Foot: {x: 0.55598956, y: 0.04166666, z: 0.328125, w: 0.7465803}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

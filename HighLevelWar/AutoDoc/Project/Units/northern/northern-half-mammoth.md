@@ -14,13 +14,13 @@
 
 ## 4. 攻击与特殊行为
 
-`Northern_HalfMammoth_Spear`为基础伤害18～26的长矛近战攻击，使用完整占地距离和独立的 `CrownAttackMammothSweep` 构建图；仪式出生满生命/SP并沿普通招募当回合行动规则。
+`Northern_HalfMammoth_Spear`为基础伤害18～26的长矛近战攻击，按完整占地计算距离，与持剑军士共用 `CrownAttackMammothSweep` 构建图，横扫覆盖正对自身的两格和两端各一格；仪式出生满生命/SP并沿普通招募当回合行动规则。
 
 ## 5. 天生技能
 
 天生主动技能为巨角抛物（`northern-horn-toss`）。消耗 SP 和攻击行动，选定一侧后在原地抬角，同时抛起该侧抓取区内所有可抛单位。友军、飞行和多格目标均可抛投。每个目标保持朝向，完整占地沿中轴线镜像至对侧，落地各自受到一次物理伤害。首次点击目标侧时检查整批落点。任一落点不合法时整次施放取消，可见单位占据落点时，屏幕上方显示占位提示。
 
-横扫（`mammoth-splash`）由普攻与长矛反击逐击触发。从半猛犸攻击侧的相邻一排取四格，正对自身占地两格，两端各延伸一格。主目标按普通近战规则选择，悬停预览高亮四格中的地图有效格。副目标各自计算护甲与防御，用该击全额税前伤害结算。多格敌军每击结算一次。技能栏使用 `Crown_Skill_MammothSweep` 图标。
+横扫（`mammoth-splash`）由普攻与长矛反击逐击触发。从半猛犸攻击侧的相邻一排取四格，正对自身占地两格，两端各延伸一格。主目标按普通近战规则选择，悬停预览高亮四格中的地图有效格。主目标与副目标同时受击。副目标各自计算护甲与防御，用该击全额税前伤害结算。多格敌军每击结算一次。技能栏使用 `Crown_Skill_MammothSweep` 图标。
 
 防守不周（`goblin-poor-defense`）：天生负面被动，降低自身发起反击时的伤害，沿用食人魔的同名能力；不改变主动攻击或反击资格。
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 待机 | Northern_HalfMammoth_Idle | NotMoving，双帧2～3秒交替 |
 | 疲劳 | Northern_HalfMammoth_Fatigue | NotMoving，独立双帧各0.8秒 |
-| 移动 | Northern_HalfMammoth_Movement | Moving，双帧各0.6秒 |
+| 移动 | Northern_HalfMammoth_Movement | Moving，四帧各0.3秒 |
 | 长矛横扫 | Northern_HalfMammoth_SweepUp_A、Northern_HalfMammoth_SweepDown_A、Northern_HalfMammoth_PrimaryAttack_A | 上、下、右各用一张单帧，左镜像右帧，每帧1.2秒 |
 | 巨角抛物 | Northern_HalfMammoth_HornToss | 原地抬角，首帧播放「厚重挥动」，与该侧全部目标的飞行同刻开始 |
 | 受击 | Northern_HalfMammoth_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |

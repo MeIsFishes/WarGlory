@@ -86,7 +86,7 @@ namespace HighLevelWar
             int player=state.CurrentPlayer;
             if(hero==null || RosterOwner(hero)!=player || !state.FallenHeroes.Contains(hero) ||
                 state.Armies[player].Economy.Gold<RevivalCost(state,hero) || building?.Owner!=player ||
-                CrownEconomyRules.Blocked(state,building,false,true))return false;
+                CrownEconomyRules.Blocked(state,building))return false;
             return CrownEconomyRules.CollectRecruitPlacements(state,building,definition,CrownAttributeRules.ForPlayer(state,player,hero.UnitId),anchors);
         }
         public static bool CanChooseRevival(CrownBattleState state,CrownUnitState hero)
@@ -112,7 +112,6 @@ namespace HighLevelWar
             unit.TemporaryArmor=unit.TemporaryMove=unit.FormationShieldRemaining=unit.FormationShieldGrantedTurn=0;
             CrownTemporaryShieldRules.Clear(unit);
             CrownBuffRules.ClearBattlefieldEffects(unit);
-            foreach(var intel in state.Intel)intel?.RevealedUnits.Remove(unit.Id);
             unit.AttributesReady=false;
             state.FallenHeroes.Add(unit);
         }
@@ -121,7 +120,7 @@ namespace HighLevelWar
             var hero=state.FallenHeroes.Find(u=>u.Id==unitId && RosterOwner(u)==state.CurrentPlayer);
             if(hero==null || !destination.HasValue)return LocApi.GetLocText("CROWN_TEXT_0006");
             if(building==null || !state.Buildings.Contains(building))return LocApi.GetLocText("CROWN_TEXT_0197");
-            string error=CrownEconomyRules.BuildingError(state,building,false,true);
+            string error=CrownEconomyRules.BuildingError(state,building,false);
             if(error!=null)return error;
             var army=state.Armies[state.CurrentPlayer];
             int cost=RevivalCost(state,hero);

@@ -15,7 +15,7 @@ namespace HighLevelWar
         private Color m_TitleColor;
         private CrownMapPreview m_Preview;
         private CrownBuildingDefinition m_Definition;
-        private CrownSettlementKnowledge m_Known;
+        private CrownBuildingState m_Known;
         private CrownSettlementRouteDefinition m_Route;
         private bool m_Locked;
         public CrownSettlementRouteDefinition PreviewRoute {get;private set;}
@@ -31,7 +31,7 @@ namespace HighLevelWar
         public void SetLockPreview(CrownSettlementRouteDefinition proposed)
         {
             bool locked=m_Locked || proposed!=null && m_Route!=null && m_Known!=null &&
-                CrownSettlementConstructionRules.RouteConflict(m_Definition,m_Known.Completed,m_Route,proposed)!=null;
+                CrownSettlementConstructionRules.RouteConflict(m_Definition,m_Known.CompletedConstruction,m_Route,proposed)!=null;
             m_View.LockMask.enabled=m_View.LockIcon.enabled=locked;
         }
         protected override void OnCrownInit()
@@ -41,15 +41,15 @@ namespace HighLevelWar
             m_View.Hover.AddCallback(BbxCommon.Ui.EUiEvent.Hover,_=>m_Hover?.Invoke(this));
         }
         public float BindConstruction(CrownBattleState state,CrownBuildingDefinition definition,
-            CrownSettlementRouteDefinition route,CrownSettlementKnowledge known,bool control,bool queued,
+            CrownSettlementRouteDefinition route,CrownBuildingState known,bool control,bool queued,
             float top,Action<CrownActionKind,string> submit)
         {
-            var built=known?.Completed.Find(x=>x.RouteId==route.Id);
+            var built=known?.CompletedConstruction.Find(x=>x.RouteId==route.Id);
             var current=route.Stages.Find(x=>x.Id==built?.StageId);
             var pending=route.Stages.Find(x=>x.Id==known?.ConstructionStageId);
             var next=pending??(current==null?route.Stages[0]:route.Stages.Find(x=>x.Id==current.NextStageId));
             m_Definition=definition;m_Known=known;m_Route=route;
-            m_Locked=known!=null && CrownSettlementConstructionRules.RouteConflict(definition,known.Completed,route)!=null;
+            m_Locked=known!=null && CrownSettlementConstructionRules.RouteConflict(definition,known.CompletedConstruction,route)!=null;
             FoodIncome=GoldIncome=0;
             m_Stage=next?.Id;m_Kind=pending==null?CrownActionKind.Construction:CrownActionKind.CancelOrder;m_Submit=submit;
             var model=current??next;
@@ -91,7 +91,7 @@ namespace HighLevelWar
             SetLockPreview(null);
             FoodIncome=GoldIncome=0;
             int index=CrownBoardRules.Map(state).Buildings.FindIndex(x=>x.Id==definition.Id);
-            int owner=state.Intel[observer].BuildingOwners[index],tier=Mathf.Clamp(state.Intel[observer].HeadquartersTiers[index],1,3);
+            var site=state.Buildings[index];int owner=site.Owner,tier=Mathf.Clamp(site.Tier,1,3);
             var live=control?CrownBoardRules.Building(state,definition.Id):null;
             bool pending=live?.Order==CrownOrderKind.Upgrade;
             m_Kind=pending?CrownActionKind.CancelOrder:CrownActionKind.Upgrade;m_Stage=null;m_Submit=submit;
@@ -126,7 +126,7 @@ namespace HighLevelWar
             var template=owner<0?null:DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(state.Armies[owner].Info.Faction,next?tier+1:tier);
             m_View.Model.material=null;
             m_View.Model.sprite=template==null?null:(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(CrownBoardRules.Map(state).Id,
-                template,state.Armies[owner].Info.Faction,CrownPlayerColors.ForPlayer(state,owner),true,null,next?tier+1:tier);
+                template,state.Armies[owner].Info.Faction,CrownPlayerColors.ForPlayer(state,owner),true,null,next?tier+1:tier,CrownFactionAbilityRules.TerrainState(state.Armies[owner]));
             m_View.Model.enabled=m_View.Model.sprite!=null;
             m_View.Status.text=next && !pending && control && string.IsNullOrEmpty(problem)?string.Empty:
                 LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":!next?"CROWN_BUILD_OPTION_Completed":"CROWN_BUILD_OPTION_Unavailable");
@@ -156,7 +156,7 @@ namespace HighLevelWar
             foodRow.anchoredPosition=new Vector2(foodRow.anchoredPosition.x,gold>0?16:0);
             goldRow.anchoredPosition=new Vector2(goldRow.anchoredPosition.x,food>0?-16:0);
         }
-        private void SetModel(CrownBattleState battle,CrownBuildingDefinition definition,CrownSettlementKnowledge known,CrownSettlementStageDefinition next)
+        private void SetModel(CrownBattleState battle,CrownBuildingDefinition definition,CrownBuildingState known,CrownSettlementStageDefinition next)
         {
             var map=CrownBoardRules.Map(battle);
             if(CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId)!=null)
@@ -170,7 +170,7 @@ namespace HighLevelWar
                         try
                         {
                             selection.CompletedConstruction.Clear();selection.UsedBuilds=known?.UsedBuilds??0;
-                            if(known?.Completed!=null)selection.CompletedConstruction.AddRange(known.Completed);
+                            if(known?.CompletedConstruction!=null)selection.CompletedConstruction.AddRange(known.CompletedConstruction);
                             CrownSettlementConstructionRules.Stage(definition,next.Id,out var route);
                             if(CrownSettlementConstructionRules.Eligibility(definition,selection,next,route)!=null)next=null;
                         }
@@ -178,23 +178,23 @@ namespace HighLevelWar
                     }
                     CrownSettlementRouteDefinition nextRoute=null;
                     if(next!=null)CrownSettlementConstructionRules.Stage(definition,next.Id,out nextRoute);
-                    if(known?.Completed!=null)foreach(var built in known.Completed)
+                    if(known?.CompletedConstruction!=null)foreach(var built in known.CompletedConstruction)
                     {
                         var stage=CrownSettlementConstructionRules.Stage(definition,built.StageId,out var route);
                         if(stage!=null&&(next==null||route.Id!=nextRoute?.Id))visuals.Add(stage.VisualId);
                     }
                     if(next!=null)visuals.Add(next.VisualId);
                     int index=map.Buildings.FindIndex(x=>x.Id==definition.Id),observer=CrownObserver.Player(battle);
-                    int owner=battle.Intel[observer].BuildingOwners[index];
+                    int owner=battle.Buildings[index].Owner;
                     m_View.Model.material=null;
                     m_View.Model.sprite=(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(map.Id,
                         DataApi.GetData<CrownMapCatalogData>().Template(definition.TemplateId),owner>=0?battle.Armies[owner].Info.Faction:CrownFaction.Empire,
-                        CrownPlayerColors.ForPlayer(battle,owner),owner>=0,visuals);
+                        CrownPlayerColors.ForPlayer(battle,owner),owner>=0,visuals,terrainState:owner>=0?CrownFactionAbilityRules.TerrainState(battle.Armies[owner]):null);
                     m_View.Model.enabled=true;return;
                 }
                 finally{visuals.CollectToPool();}
             }
-            var completed=known?.Completed;
+            var completed=known?.CompletedConstruction;
             var whole=CrownSettlementModels.Known(definition,completed!=null?completed:Array.Empty<CrownSettlementBuiltStage>());
             if(next!=null)
             {

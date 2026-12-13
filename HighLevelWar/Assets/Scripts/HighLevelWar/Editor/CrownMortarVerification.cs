@@ -47,9 +47,8 @@ namespace HighLevelWar.Editor
                     try
                     {
                         var map=new CrownMapDefinition{Id="mortar-verification",Width=16,Height=16};
-                        var state=fixture.State=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready,RandomState=unchecked(seed*2654435761u),
-                            Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}},new CrownArmyState{Info={Team=0,OwnTurn=1}}},
-                            Intel=new[]{new CrownIntel(),new CrownIntel(),new CrownIntel()}};
+                        var state=fixture.State=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,RandomState=unchecked(seed*2654435761u),
+                            Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}},new CrownArmyState{Info={Team=0,OwnTurn=1}}}};
                         var actor=CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2,6),false);
                         if(unitId==definition.Id && seed==1)
                         {
@@ -113,7 +112,8 @@ namespace HighLevelWar.Editor
             }
             Check(true,"square geometry, range, read-only RNG, legacy square, empty misses and cooldown regression");
             var movement=CrownAnimationRules.Movement(new CrownUnitState{UnitId=definition.Id});
-            Check(movement.Frames.Length==2 && movement.Frames.Select(f=>f.SpriteKey).Distinct().Count()==2 && movement.Frames.All(f=>Mathf.Approximately(f.Seconds,.6f)),"two distinct movement frames at 0.6 seconds");
+            Check(movement.Frames.Length==4 && movement.Frames.Select(f=>f.SpriteKey).Distinct().Count()==4 &&
+                movement.Frames.All(f=>Mathf.Approximately(f.Seconds,.3f)),"four distinct movement frames at 0.3 seconds");
             var layout=DataApi.GetData<CrownPresentationData>().Find(definition.Id);
             var authored=DataApi.GetEnumerator<CrownAnimationData>().Where(a=>a.VisualId==definition.Id).ToArray();
             var poseKeys=new HashSet<string>();
@@ -125,7 +125,7 @@ namespace HighLevelWar.Editor
                 Check(Math.Max(source.x,source.y)>=required && Math.Max(runtime.width,runtime.height)>=required,frame.SpriteKey+" source and imported frame cover maximum zoom");
                 poseKeys.Add(frame.SpriteKey);
             }
-            Check(poseKeys.Count==7,"seven independent full-canvas pose resources");
+            Check(poseKeys.Count==9,"nine independent full-canvas pose resources");
             CrownUnitModelRules.ValidateCatalog();
             Check(true,"full unit model catalog validation");
             string result=string.Join("\n",checks);

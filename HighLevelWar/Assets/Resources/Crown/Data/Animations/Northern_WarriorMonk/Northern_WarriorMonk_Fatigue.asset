@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -0.17325109, y: -1.3354456}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.45564517, y: 0.042338718, z: 0.12298387, w: 0.7177419}
     - SpriteKey: Crown_NOR_WMK_Fatigue_02
       Offset: {x: -0.17325109, y: -1.3354456}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -40,6 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.45731708, y: 0.042682935, z: 0.12601629, w: 0.7154471}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -47,17 +53,39 @@ MonoBehaviour:
   VisualId: Northern_WarriorMonk
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

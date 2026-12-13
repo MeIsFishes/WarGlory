@@ -16,11 +16,13 @@
 
 轻装骑手身穿砖红短披风和分襟骑装，暖象牙边收束在肩、袖口和衣摆。棕马的鬃尾、马具缝线和坐骑明暗分层绘制。骑手单手持直剑，另一手控缰。
 
+骑手与坐骑的十二张姿态沿各自支撑蹄底等比重采样。普通待机的头顶至蹄底略低于骑士。[同尺度待机对照](../../../media/art/scout-cavalry-size/idle-comparison.png)
+
 ### 模型选择
 
 | 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
 | --- | --- | --- | --- |
-| `Empire_ScoutCavalry` | `Empire_ScoutCavalry` | 默认；Priority=0 | [Crown_IMP_SCT_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_SCT_Preview.png) |
+| `Empire_ScoutCavalry` | `Empire_ScoutCavalry` | 默认，Priority=0 | [Crown_IdlePreview_Empire_ScoutCavalry](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IdlePreview_Empire_ScoutCavalry.png) |
 
 ## 4. 攻击与特殊行为
 

@@ -160,7 +160,9 @@ namespace HighLevelWar
                 if(target.Hp<=0)
                 {
                     if(target.Owner>=0)state.Armies[target.Owner].Info.Lost++;
-                    state.PendingAttackDeaths.Add(new CrownAttackDeath{ActorId=creatorId,ActorOwner=owner,TargetId=target.Id,TargetOwner=target.Owner,Tags=CrownBoardRules.UnitData(target).Tags});
+                    state.PendingAttackDeaths.Add(new CrownAttackDeath{ActorId=creatorId,ActorOwner=owner,TargetId=target.Id,
+                        TargetOwner=target.Owner,Tags=CrownBoardRules.UnitData(target).Tags,TargetCell=target.Cell,
+                        TargetMaxHp=CrownBoardRules.UnitData(target).Hp});
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=creatorId,Target=target.Id,Cell=target.Cell});
                     CrownFormationRules.Refresh(state);
                 }

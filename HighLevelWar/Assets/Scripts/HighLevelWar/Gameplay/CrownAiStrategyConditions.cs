@@ -50,11 +50,9 @@ namespace HighLevelWar
                 case ECrownStrategyCondition.HasBuildingTarget:return !string.IsNullOrEmpty(t.TargetBuilding);
                 case ECrownStrategyCondition.BuildingExists:return Definition(s,t.TargetBuilding)!=null;
                 case ECrownStrategyCondition.BuildingFriendly:
-                    var friendlyTarget=Definition(s,t.TargetBuilding);return friendlyTarget!=null && CrownTeamRules.SameTeam(s,KnownOwner(s,friendlyTarget,u.Owner),u.Owner);
+                    var friendlyTarget=Definition(s,t.TargetBuilding);return friendlyTarget!=null && CrownTeamRules.SameTeam(s,Owner(s,friendlyTarget),u.Owner);
                 case ECrownStrategyCondition.BuildingOwned:
-                    var ownTarget=Definition(s,t.TargetBuilding);return ownTarget!=null && KnownOwner(s,ownTarget,u.Owner)==u.Owner;
-                case ECrownStrategyCondition.BuildingKnown:
-                    var knownTarget=Definition(s,t.TargetBuilding);return knownTarget!=null && KnownOwner(s,knownTarget,u.Owner)!=-2;
+                    var ownTarget=Definition(s,t.TargetBuilding);return ownTarget!=null && Owner(s,ownTarget)==u.Owner;
                 case ECrownStrategyCondition.HasPartner:return t.PartnerId>0;
                 case ECrownStrategyCondition.PartnerAlive:return c.Friendly.Exists(x=>x.Id==t.PartnerId && x.Hp>0);
                 case ECrownStrategyCondition.ReciprocalPartner:return c.Friendly.Exists(x=>x.Id==t.PartnerId && x.Hp>0 && x.Strategy!=null && x.Strategy.PartnerId==u.Id);
@@ -87,7 +85,7 @@ namespace HighLevelWar
                 case ECrownStrategyCondition.CaptureInProgress:return u.CaptureProgress>0 && !string.IsNullOrEmpty(u.CaptureBuilding);
                 case ECrownStrategyCondition.CaptureTargetHostile:
                     var capture=Definition(s,u.CaptureBuilding);
-                    return capture!=null && !CrownTeamRules.SameTeam(s,KnownOwner(s,capture,u.Owner),u.Owner);
+                    return capture!=null && !CrownTeamRules.SameTeam(s,Owner(s,capture),u.Owner);
                 case ECrownStrategyCondition.ReplanReady:return turn>=t.ReplanAfterTurn;
                 case ECrownStrategyCondition.EnemyInMoveAttackReach:return c.Enemies.Exists(e=>e.Footprint.DistanceTo(u.Cell)<=(long)d.Move+d.MaxRange+threshold);
                 case ECrownStrategyCondition.HomeExists:return c.StrategyHome!=null;

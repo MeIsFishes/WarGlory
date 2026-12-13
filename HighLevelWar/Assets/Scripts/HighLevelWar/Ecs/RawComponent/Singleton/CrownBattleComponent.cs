@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
     public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4, Ritual=5 }
-    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, BeginRitual=18, ReviveHero, Defer, AttackSettlementDefense }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, BeginRitual=18, ReviveHero, Defer, AttackSettlementDefense, FactionAbility }
 
     [Serializable] public struct CrownResearchState
     {
@@ -92,13 +92,6 @@ namespace HighLevelWar
         public CrownSettlementBuiltStage Copy()=>new(){RouteId=RouteId,StageId=StageId,SlotIndex=SlotIndex};
     }
     public enum ECrownSettlementClearReason { Captured, Destroyed, ProsperityLost, Neutralized }
-    [Serializable] public sealed class CrownSettlementKnowledge
-    {
-        public int UsedBuilds;
-        public int Defense,MaxDefense;
-        public string ConstructionStageId;
-        public List<CrownSettlementBuiltStage> Completed=new();
-    }
     [Serializable] public sealed class CrownSettlementPartSnapshot
     {
         public string VisualId;
@@ -135,14 +128,6 @@ namespace HighLevelWar
         public string AiObjective;
         public ECrownStrategicTask AiObjectiveKind;
     }
-    [Serializable] public sealed class CrownIntel
-    {
-        public int OwnershipRevision;
-        public List<int> VisibleCells=new(),RevealedUnits=new();
-        public List<int> BuildingOwners=new(),HeadquartersTiers=new(),CaptureProgress=new(),Prosperity=new();
-        public List<int> ExploredCells=new(),BuildingObservedRevision=new(),CapturePlayers=new();
-        public List<CrownSettlementKnowledge> Settlements=new();
-    }
     [Serializable] public sealed class CrownBattleState
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -172,7 +157,7 @@ namespace HighLevelWar
         public uint RandomState;
         // Combat advances RandomState; restarting uses the recorded InitialSeed.
         public uint InitialSeed;
-        public bool Fog,LocalMultiplayer,AiEnabled;
+        public bool LocalMultiplayer,AiEnabled;
         public bool SpawnMapUnits=true;
         // Immutable entry provenance used only when restarting the battle.
         [NonSerialized] public CrownPlayerSetup[] InitialPlayers;
@@ -182,7 +167,6 @@ namespace HighLevelWar
         public string VictoryReason,LastMessage;
         public string HeroFeedbackMessage;
         public CrownArmyState[] Armies={new(),new()};
-        public CrownIntel[] Intel={new(),new()};
         public List<CrownUnitState> Units=new();
         // A fallen hero and a field unit are mutually exclusive owners of the same pooled instance.
         [UnityEngine.SerializeField] private List<CrownUnitState> fallenHeroes=new();
@@ -194,7 +178,7 @@ namespace HighLevelWar
         [NonSerialized] public CrownBattleLog.Pending PendingLog;
         [NonSerialized] public int PresentationPlayer;
         [NonSerialized] public CrownPhase PhaseAfterPresentation=CrownPhase.Ready;
-        [NonSerialized] public List<CrownPresentation.KnowledgeFrame> PresentationFrames;
+        [NonSerialized] public List<CrownPresentation.BattleFrame> PresentationFrames;
     }
     [Serializable] public sealed class CrownActionLog
     {
@@ -220,7 +204,7 @@ namespace HighLevelWar
     [Serializable] public struct CrownPropagationCell
     {
         public CrownCell Cell;
-        public int Depth,VisibilityMask;
+        public int Depth;
     }
     [Serializable] public struct CrownBattleEvent
     {
@@ -235,6 +219,7 @@ namespace HighLevelWar
         public float WardContact;
         public int FrostWidth, FrostHeight, FrostAngle, FrostVariation;
         public ECrownSpellEffect SpellEffect;
+        public CrownDelivery Delivery;
         public CrownUnitBuff SpellStatus;
         public bool ChainBlast;
         public CrownCell ChainBlastCenter;
@@ -274,6 +259,8 @@ namespace HighLevelWar
         public string SpFeedbackLocKey;
         public bool HasDisplacement;
         public CrownCell DisplacementOrigin;
+        // Visual travel in board cells during the fatal reaction. Never changes occupancy.
+        public CrownCell FatalTravel;
         // Optional immutable scalar copied from the submitting Task, without retaining its Context.
         public bool HasPresentationValue;
         public double PresentationValue;
@@ -286,9 +273,8 @@ namespace HighLevelWar
         public long AdvantageLayers,DisadvantageLayers;
         public bool HasDamageRoll;
         public bool HeavyAttack=>HasDamageRoll && CrownAttackTimeline.HighRoll(DamageRoll,DamageMinimum,DamageMaximum);
-        public bool KnowledgeCaptured;
+        public bool PresentationCaptured;
         public bool ActorFacingLeft,TargetFacingLeft;
-        public int ObserverMask,ActorMask,TargetMask,CellMask;
         public CrownCell Cell;
     }
     public struct CrownAction
@@ -325,6 +311,7 @@ namespace HighLevelWar
     public sealed class CrownBattleComponent : EcsSingletonRawComponent
     {
         public CrownTerrainLayout Terrain;
+        public bool UnitOrdersLocked=>Terrain?.Factions?.UnitOrdersLocked==true;
         public CrownBattleState State;
         public readonly Dictionary<int,Unity.Entities.Entity> Players=new();
         public readonly Queue<CrownAction> Commands=new();
@@ -398,13 +385,12 @@ namespace HighLevelWar
         public bool PresentationBlocked => PresentationModalBlocked || TurnBannerPending;
         public float AiThinkSeconds;
         public readonly List<CrownUnitState> VisualUnits=new();
-        public HashSet<int>[] VisualVisible={new(),new()};
-        public List<CrownPresentation.KnowledgeFrame> KnowledgeFrames=>Playback.KnowledgeFrames;
-        public CrownPresentation.KnowledgeFrame VisualKnowledge;
-        internal readonly List<CrownPresentation.KnowledgeFrame> RetainedKnowledge=new();
+        public List<CrownPresentation.BattleFrame> Frames=>Playback.Frames;
+        public CrownPresentation.BattleFrame VisualFrame;
+        internal readonly List<CrownPresentation.BattleFrame> RetainedFrames=new();
         public bool VisualSnapshot;
         public bool ImpactShown {get=>Playback.ImpactShown;set=>Playback.ImpactShown=value;}
-        public int ScatterKnowledgeIndex {get=>Playback.ScatterKnowledgeIndex;set=>Playback.ScatterKnowledgeIndex=value;}
+        public int ScatterFrameIndex {get=>Playback.ScatterFrameIndex;set=>Playback.ScatterFrameIndex=value;}
         public int MovingActor {get=>Playback.MovingActor;set=>Playback.MovingActor=value;}
         public int MovementEvent {get=>Playback.MovementEvent;set=>Playback.MovementEvent=value;}
         public float CompletedMoveSeconds {get=>Playback.CompletedMoveSeconds;set=>Playback.CompletedMoveSeconds=value;}

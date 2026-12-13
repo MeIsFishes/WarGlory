@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.452, y: 0.695, z: 0.061}
+      Foot: {x: 0.466, y: 0.076, z: 0.28, w: 0.645}
+      FootEdgeYOffsets: {x: 0.014, y: 0.017}
     - SpriteKey: Crown_IMP_KNT_Breath04
       Offset: {x: 2.2108908, y: -0.8700894}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.453, y: 0.746, z: 0.06}
+      Foot: {x: 0.466, y: 0.123, z: 0.282, w: 0.652}
+      FootEdgeYOffsets: {x: 0.016999997, y: 0.022999994}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

@@ -1,0 +1,198 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FacingSelection"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FacingSelection",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ExplicitPose",
+          "Up",
+          "Down",
+          "Horizontal"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExplicitPose",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFrame",
+      "Fields": {
+        "Frame": {
+          "Source": "Context",
+          "Value": "FirstCandidateFrame"
+        },
+        "HoldSeconds": {
+          "Source": "Context",
+          "Value": "AttackHoldSeconds"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ExplicitPoseCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExplicitPoseCondition",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.HasExplicitPose"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Up",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFrame",
+      "Fields": {
+        "Frame": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "HoldSeconds": {
+          "Source": "Context",
+          "Value": "AttackHoldSeconds"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "UpCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "UpCondition",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.AimVertical"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": -1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Down",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFrame",
+      "Fields": {
+        "Frame": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HoldSeconds": {
+          "Source": "Context",
+          "Value": "AttackHoldSeconds"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "DownCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "DownCondition",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.AimVertical"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Horizontal",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFrame",
+      "Fields": {
+        "Frame": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "HoldSeconds": {
+          "Source": "Context",
+          "Value": "AttackHoldSeconds"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

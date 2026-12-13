@@ -26,7 +26,7 @@ namespace HighLevelWar
             m_View.DeathOverlay.gameObject.SetActive(fallen);m_View.RevivalCost.gameObject.SetActive(fallen);
             m_View.Portrait.gameObject.SetActive(occupied);m_View.RecruitmentPrompt.SetActive(!occupied&&!locked);m_View.SlotLock.gameObject.SetActive(locked);
             m_View.Select.interactable=owned!=null && (fallen?CrownObserver.CanOrderFromPanel(state) && CrownHeroRules.CanChooseRevival(state,owned):
-                owned.Hp>0 && CrownBoardRules.UnitVisible(state,player,owned));
+                owned.Hp>0);
             if(occupied)
             {
                 m_View.Name.text=hero.Name;

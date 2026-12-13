@@ -135,9 +135,9 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="grizzik-verification",Width=18,Height=18};
-                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
                     Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Goblin,Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},
-                    new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(s);CrownEconomyRules.AddUnit(s,"Shared_Priest",1,new CrownCell(17,17),false);return s;
             }
             CrownUnitState Hero(CrownBattleState s)=>CrownEconomyRules.AddUnit(s,"Goblin_Grizzik",0,new CrownCell(5,5),false);

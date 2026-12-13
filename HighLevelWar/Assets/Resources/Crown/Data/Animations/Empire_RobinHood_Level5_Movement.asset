@@ -15,32 +15,70 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_RobinHood_Level5_Movement
-  Script: "\u4F4E\u8FC8\u6B65\u53CC\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u66FF\u627F\u91CD\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u6A2A\u6301\u957F\u5F13\uFF0C\u4F69\u5251\u5165\u9798\uFF0C\u6309\u6B63\u5F0F\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u5FAA\u73AF\u3002"
+  Script: "\u4F4E\u8FC8\u6B65\u56DB\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u66FF\u627F\u91CD\uFF0C\u6BCF\u5E270.3\u79D2\uFF1B\u6A2A\u6301\u957F\u5F13\uFF0C\u4F69\u5251\u5165\u9798\uFF0C\u6309\u6B63\u5F0F\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_ROBINHOOD_L5_MoveA
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.51, y: 0.84, z: 0.079}
+      Foot: {x: 0.47916666, y: 0, z: 0.049404766, w: 0.74404764}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Empire_RobinHood_Level5_Movement_F2
+      Offset: {x: 0.0097307, y: -0.3801912}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.018
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5096154, y: 0.8210526, z: 0.074}
+      Foot: {x: 0.5114329, y: 0.0316931, z: 0.4519817, w: 0.5708841}
+      FootEdgeYOffsets: {x: 0.0033361, y: 0.0033361}
     - SpriteKey: Crown_IMP_ROBINHOOD_L5_MoveB
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0.0176923, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5096154, y: 0.8210526, z: 0.074}
+      Foot: {x: 0.6192835, y: 0.0141785, z: 0.5990854, w: 0.6394817}
+      FootEdgeYOffsets: {x: 0.0033361, y: 0.0033361}
+    - SpriteKey: Crown_Empire_RobinHood_Level5_Movement_F4
+      Offset: {x: 0.0423359, y: -0.1504406}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9571574
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5096154, y: 0.8263158, z: 0.074}
+      Foot: {x: 0.4257624, y: 0.0395883, z: 0.358748, w: 0.4927769}
+      FootEdgeYOffsets: {x: 0.0031671, y: 0.0031671}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -53,7 +91,7 @@ MonoBehaviour:
         - footstep_grass_002
         - footstep_grass_003
         - footstep_grass_004
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings:
@@ -69,26 +107,39 @@ MonoBehaviour:
   VisualId: Empire_RobinHood_Level5
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

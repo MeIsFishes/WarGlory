@@ -23,7 +23,7 @@ namespace HighLevelWar.Editor
                 for(int m=0;m<definition.Members.Count;m++)definition.Members[m]=new CrownCell(definition.Members[m].X-anchor.X+definition.Anchor.X,definition.Members[m].Y-anchor.Y+definition.Anchor.Y);
                 map.Buildings.Add(definition);
             }
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,Fog=false};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready};
             for(int p=0;p<state.Armies.Length;p++)
             {
                 var army=state.Armies[p];army.Info.Control=CrownPlayerControl.Local;army.Info.Team=p;
@@ -31,7 +31,7 @@ namespace HighLevelWar.Editor
             }
             foreach(var definition in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=definition.Id,Owner=definition.Headquarters?definition.Owner:0,Tier=definition.Headquarters?3:1,Prosperity=1});
             for(int player=0;player<2;player++)state.Units.Add(new CrownUnitState{Id=player+1,Owner=player,UnitId="Empire_Spearman",Hp=20,Cell=new CrownCell(player==0?3:20,3)});
-            CrownBoardRules.UpdateVisibility(state);return state;
+            return state;
         }
         public static string RunRules()
         {

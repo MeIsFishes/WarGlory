@@ -10,7 +10,7 @@
 
 ## 3. 外观与武装
 
-画风参照帝国剑士与威尔：保留清楚的深色外轮廓和内部结构线，以大块手绘明暗表现体积，衣袍只保留主要褶皱，不绘织物颗粒、细碎纹样或密集金属高光。配色参照北境边防军与战僧，采用低饱和灰蓝布、奶油白披带、少量旧黄铜与棕皮革。全部动作及独立头像沿用同一体型、装备和色板；全身Preview从正式待机原图生成。人物体型以剑士与威尔为参照，当前展示比例由正式布局统一维护；主体高度量测取头顶到支撑脚，武器和透明留白不参与身高比较，左右朝向共用脚底基线。
+低饱和灰蓝长袍保留大块衣褶，两条奶油色披带以窄边和钝金十字区分。高冠、旧黄铜直杖和棕皮靴以各自的哑光材质表现。十二张人物姿态使用同一套造型与色板，地图全身预览随正式待机画稿生成。
 
 高冠、灰蓝长袍、奶油白窄黄铜边披带、三横十字直杖与棕靴；布料、旧黄铜和皮革独立分色。
 
@@ -36,7 +36,7 @@
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机，2～3秒随机停留 |
 | Fatigue | CrownAnimationNotMoving；独立疲劳双帧，各0.8秒 |
-| Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
+| Movement | CrownAnimationMoving；四张不同的完整帧各0.3秒，连续移动保持相位 |
 | PrimaryAttack_Release；MeleeAttack_A（内含两张候选）；PrayerChannel | 普通攻击CrownAnimationNotMoving；近战两候选、远程单发射姿态；PrayerChannel为CrownAnimationAlways、SkillAction单帧 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
 
@@ -58,4 +58,4 @@
 
 运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_OrthodoxPriest/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；旧姿态表仅保留为制作历史。独立头像`Crown_NOR_OPR_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_OrthodoxPriest`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 
-[当前全姿态双向与染色对照](../../../media/art/northern-scale-20261110/Northern_OrthodoxPriest-native-poses.png)来自正式生产Controller的固定镜头Edit Mode采样，非游戏截图。整套地图模型已放大10%，围绕脚底基线同步校正布局；十二张运行帧从完整Originals重新导出并导入，全身预览同步重建。全姿态列序为疲劳双帧、普通双待机、移动双帧、近战两候选、远程发射、祷告、重受击、轻受击；行序为蓝右、蓝左、红右、红左。[此前剑士、威尔同尺度画风对照](../../../media/art/orthodox-priest-2026-11-09/style-comparison.png)保留为画风参考。完整新画稿已作为正式Originals原图导入，[提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/orthodox-priest-2026-11-09/prompts.json)仅作追溯，实际动画参数以正式资产为准。
+[十二张动作的固定镜头与双色对照](../../../media/art/unit-redraw-20261211/north-orthodox-priest.png)由正式动画控制器在编辑模式采样，覆盖疲劳、待机、移动、两种近身杖击、远程出手、祷告与轻重受击。人物画稿只绘制手势和武器，圣光弹、命中和治疗沿各自的着色器播放。[逐帧画稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Northern_OrthodoxPriest/generation-index.json)

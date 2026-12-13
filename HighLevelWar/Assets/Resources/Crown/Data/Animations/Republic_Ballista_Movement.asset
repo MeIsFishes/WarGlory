@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.58, y: 0.58, z: 0.07}
+      Foot: {x: 0.600939, y: 0.078247, z: 0.124, w: 0.892}
+      FootEdgeYOffsets: {x: 0.166325, y: 0.21293598}
     - SpriteKey: Crown_REP_BAL_Movement_PassingA
       Offset: {x: -0.04970844, y: -0.9214947}
       GroundMotion: {x: 0, y: 0}
@@ -44,10 +46,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.59, y: 0.55, z: 0.073}
-    - SpriteKey: Crown_REP_BAL_Movement_B
-      Offset: {x: -0.02579121, y: -0.5590092}
+      Foot: {x: 0.578064, y: 0.090554, z: 0.116, w: 0.872}
+      FootEdgeYOffsets: {x: 0.16254699, y: 0.200683}
+    - SpriteKey: Crown_Republic_Ballista_Movement_F3
+      Offset: {x: -0.049708, y: -0.903428}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9058027
+      Scale: 0.922373
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -57,10 +61,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.59, y: 0.55, z: 0.073}
+      Foot: {x: 0.578, y: 0.0901, z: 0.138, w: 0.865}
+      FootEdgeYOffsets: {x: 0.157, y: 0.2}
     - SpriteKey: Crown_REP_BAL_Movement_PassingB
-      Offset: {x: -0.04970844, y: -0.9214947}
+      Offset: {x: -0.049708, y: -0.899435}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9223733
+      Scale: 0.922373
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -70,6 +76,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.6, y: 0.55, z: 0.073}
+      Foot: {x: 0.583, y: 0.0845, z: 0.143, w: 0.87}
+      FootEdgeYOffsets: {x: 0.162, y: 0.203}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

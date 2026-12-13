@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace HighLevelWar
 {
-    public enum ECrownScanStop { Range,Boundary,Visibility,BlockedTerrain,Terrain,Unit,Impassable,InvalidOrigin }
+    public enum ECrownScanStop { Range,Boundary,BlockedTerrain,Terrain,Unit,Impassable,InvalidOrigin }
     public enum ECrownScanRelation { Any,Enemy,Friendly }
     public enum ECrownSkillDamageMode { Validate,Impact,Roll,Fixed }
 
@@ -36,7 +36,7 @@ namespace HighLevelWar
             if(unit.Cell.Equals(cell))return;
             unit.Cell=cell;unit.Moved=true;unit.CaptureBuilding=null;unit.CaptureProgress=0;
             CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,unit);
-            CrownFormationRules.Refresh(state);CrownBoardRules.UpdateVisibility(state);
+            CrownFormationRules.Refresh(state);
         }
         internal static void RequireEffect(TaskContextCrownSkill c)
         {if(c.ScanPreview)throw new InvalidOperationException("A preview graph cannot submit effects");}
@@ -98,7 +98,6 @@ namespace HighLevelWar
             {
                 var cell=new CrownCell(origin.X+dx*n,origin.Y+dy*n);
                 if(!map.InBounds(cell)){reason=ECrownScanStop.Boundary;break;}
-                if(c.ScanPreview && !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell)){reason=ECrownScanStop.Visibility;break;}
                 terrain=map.BaseTerrain(cell);hitCell=cell;
                 if(StopTerrains?.Contains(terrain)==true){distance=n;reason=ECrownScanStop.Terrain;break;}
                 if(AllowedTerrains!=null && AllowedTerrains.Count>0 && !AllowedTerrains.Contains(terrain))
@@ -108,7 +107,6 @@ namespace HighLevelWar
                 {reason=ECrownScanStop.Impassable;break;}
                 var other=RespectPassability?CrownBoardRules.Occupant(c.State,subject,cell):CrownBoardRules.UnitAt(c.State,cell);
                 // Unseen units cannot alter preview outputs or disclose an identity.
-                if(c.ScanPreview && other!=null && !CrownBoardRules.UnitVisible(c.State,c.Unit.Owner,other))other=null;
                 if(StopOnUnits && other!=null && other!=subject && other.Hp>0 &&
                     (StopUnitTags==ECrownUnitTag.None || CrownScanRules.Tags(other,StopUnitTags,TagMatch)) &&
                     (UnitRelation==ECrownScanRelation.Any || (UnitRelation==ECrownScanRelation.Enemy
@@ -166,7 +164,7 @@ namespace HighLevelWar
                 foreach(var d in CrownScanRules.Directions)
                 {
                     c.Cell=new CrownCell(c.Unit.Cell.X+d.X,c.Unit.Cell.Y+d.Y);
-                    if(!CrownBoardRules.Map(c.State).InBounds(c.Cell) || !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,c.Cell))continue;
+                    if(!CrownBoardRules.Map(c.State).InBounds(c.Cell))continue;
                     if(TaskApi.RunImmediate(ScanTaskKey,c)!=ETaskRunState.Succeeded)throw new InvalidOperationException("Scan query failed: "+ScanTaskKey);
                     double distance=CrownScanRules.Number(c,OutputPrefix,"Distance");
                     if(CrownScanRules.Number(c,OutputPrefix,"Valid")==0 || distance<MinDistance)continue;

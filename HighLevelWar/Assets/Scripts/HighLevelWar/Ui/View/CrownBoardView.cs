@@ -12,7 +12,7 @@ namespace HighLevelWar
         public Canvas PlayerNoticeCanvas;
         public CanvasGroup[] PlayerNotices;
         public TextMeshProUGUI[] PlayerNoticeLabels;
-        public CrownSpriteVisual MapTerrain,MapForest,MapFog;
+        public CrownSpriteVisual MapTerrain,MapForest;
         public CrownSpriteVisual MapImpact;
         public TextMeshProUGUI MapFeedback;
         public CrownSpriteVisual[] ScatterImpacts;
@@ -104,7 +104,7 @@ namespace HighLevelWar
         public UiEventListener HeroExperienceHover;
         public Image HeroExperienceFill;
         public float PanelVisibleBottomPadding;
-        public UiList Skills;
+        public UiList Skills,GlobalSkills;
         public RectTransform SkillViewport;
         public Image SkillDivider;
         public ScrollRect CombatScroll;

@@ -20,6 +20,7 @@ Shader "Crown/VillageForeground"
         _RoadGround5 ("Ground region 5", Vector) = (0,0,0,0)
         _RoadGround6 ("Ground region 6", Vector) = (0,0,0,0)
         _RoadGround7 ("Ground region 7", Vector) = (0,0,0,0)
+        [HideInInspector] _ReceiveGroundShadow ("Ground regions receive board shadows", Float) = 0
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _SettlementTarget ("Complete settlement target model", 2D) = "white" {}
         _SettlementBase ("Complete settlement without the changing facility", 2D) = "white" {}
@@ -83,10 +84,11 @@ Shader "Crown/VillageForeground"
             #pragma fragment frag
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #include "UnityCG.cginc"
+            #include "Crown_BoardShadow.cginc"
             float4 _CrownUvRect;
             #include "UnityUI.cginc"
             struct appdata { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-            struct v2f { float4 vertex:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float4 local:TEXCOORD1; };
+            struct v2f { float4 vertex:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float4 local:TEXCOORD1; float4 shadowScreen:TEXCOORD2; };
             sampler2D _MainTex;
             sampler2D _SettlementTarget;
             sampler2D _SettlementBase;
@@ -103,7 +105,7 @@ Shader "Crown/VillageForeground"
             sampler2D _BuildingRoads;
             sampler2D _WetCells,_RoadDirtTex,_RoadGravelTex,_RoadCobbleTex;
             float4 _MapSize,_VillageMapRect;
-            float _AdaptRoad;
+            float _AdaptRoad,_ReceiveGroundShadow;
             #include "Crown_BuildingGround.cginc"
             float4 _RoadGround0,_RoadGround1,_RoadGround2,_RoadGround3,_RoadGround4,_RoadGround5,_RoadGround6,_RoadGround7;
             #include "Crown_RoadField.cginc"
@@ -132,7 +134,7 @@ Shader "Crown/VillageForeground"
             float4 _MatteFeatherUv;
             float4 _ArchitectureUv;
             float _ArchitectureMirrorX;
-            v2f vert(appdata v) { v2f o;o.local=v.vertex;o.vertex=UnityObjectToClipPos(v.vertex);o.uv=v.uv*_CrownUvRect.zw+_CrownUvRect.xy;o.color=v.color;return o; }
+            v2f vert(appdata v) { v2f o;o.local=v.vertex;o.vertex=UnityObjectToClipPos(v.vertex);o.shadowScreen=ComputeScreenPos(o.vertex);o.uv=v.uv*_CrownUvRect.zw+_CrownUvRect.xy;o.color=v.color;return o; }
             float inside(float2 p,float4 r)
             { return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.z)*step(p.y,r.w)*step(.0001,r.z-r.x)*step(.0001,r.w-r.y); }
             float4 premultiply(float4 c){return float4(c.rgb*c.a,c.a);}
@@ -244,14 +246,9 @@ Shader "Crown/VillageForeground"
                 // Grass fringe alpha is baked from the full source during the existing offline export.
                 return dyeSample(c,roofRegion(uv),0);
             }
-            fixed4 completeModel(float2 uv)
+            fixed4 constructionModel(float2 uv,fixed4 source,fixed4 target)
             {
-                if(_ArchitectureMirrorX>.5)uv.x=1-uv.x;
-                fixed4 source=tex2D(_MainTex,_ArchitectureUv.xy+uv*_ArchitectureUv.zw);
-                if(_SettlementTransition<.5 || _SettlementProgress<=0)return architecture(source,uv);
-                fixed4 target=tex2D(_SettlementTarget,uv);
-                if(_SettlementProgress>=1)return architecture(target,uv);
-                float4 result;
+                float4 result=0;
                 if(_SettlementUpgrade>.5)
                 {
                     // The building is painted in independent upright construction frames.
@@ -314,6 +311,22 @@ Shader "Crown/VillageForeground"
                 }
                 return fixed4(result.rgb/max(.00001,result.a),result.a);
             }
+            fixed4 completeModel(float2 uv)
+            {
+                if(_ArchitectureMirrorX>.5)uv.x=1-uv.x;
+                float2 atlas=_ArchitectureUv.xy+uv*_ArchitectureUv.zw;
+                fixed4 source=tex2D(_MainTex,atlas);
+                fixed4 model=source;
+                // Day/night artwork shares registration, mirror and dye masks.
+                if(_SettlementTransition>1.5)
+                    model=lerp(source,tex2D(_SettlementTarget,atlas),_SettlementProgress);
+                else if(_SettlementTransition>.5 && _SettlementProgress>=1)
+                    model=tex2D(_SettlementTarget,uv);
+                fixed4 result=architecture(model,uv);
+                if(_SettlementTransition==1 && _SettlementProgress>0 && _SettlementProgress<1)
+                    result=constructionModel(uv,source,tex2D(_SettlementTarget,uv));
+                return result;
+            }
             float coverage(float2 uv)
             {
                 fixed4 sample=completeModel(uv);
@@ -324,24 +337,21 @@ Shader "Crown/VillageForeground"
                 fixed4 c=completeModel(i.uv);
                 // Authored matte was removed in each sample before ownership dye.
                 c.a*=1-groundCut(i.uv);
-                if(_AdaptRoad>.5)
-                {
-                    float mask=max(max(max(groundRegion(i.uv,_RoadGround0),groundRegion(i.uv,_RoadGround1)),
+                bool receiveShadow=_ReceiveGroundShadow>.5 && _CrownBoardShadowActive>.5;
+                float mask=0;
+                if(_AdaptRoad>.5 || receiveShadow)
+                    mask=max(max(max(groundRegion(i.uv,_RoadGround0),groundRegion(i.uv,_RoadGround1)),
                         max(groundRegion(i.uv,_RoadGround2),groundRegion(i.uv,_RoadGround3))),
                         max(max(groundRegion(i.uv,_RoadGround4),groundRegion(i.uv,_RoadGround5)),
                         max(groundRegion(i.uv,_RoadGround6),groundRegion(i.uv,_RoadGround7))));
+                if(_AdaptRoad>.5)
+                {
                     float2 q=_VillageMapRect.xy+i.uv*_VillageMapRect.zw;
                     float4 tag=tex2D(_WetCells,(floor(q)+.5)/_MapSize.xy);
-                    if(mask>0 && tag.b>.02 && tag.b<.55 && tag.g<.21)
-                    {
-                        float3 weights;
-                        float density=roadDensity(q,weights);
-                        float road=roadCoverage(q,density);
-                        float3 surface=roadSurface(q,q-_MapSize.xy*.5,weights);
-                        // Ground-only authored regions preserve architecture, alpha, shadows
-                        // and occlusion. Outside an actual road cell the artwork is untouched.
-                        c.rgb=lerp(c.rgb,surface,mask*road);
-                    }
+                    float4 path=tex2D(_BuildingRoads,q/_MapSize.xy);
+                    float mapRoad=(tag.b>.02 && tag.b<.55)?1-path.g:0;
+                    // Reveal the terrain pass, including its faction transition and shoulders.
+                    c.a*=1-mask*max(mapRoad,smoothstep(.02,.21,path.b));
                 }
                 // Only the ground pass receives contact shade. Foreground coverage
                 // and stencil remain the authored building silhouette, so shade
@@ -359,6 +369,7 @@ Shader "Crown/VillageForeground"
                     c.a=alpha;
                 }
                 c*=i.color;
+                if(receiveShadow)c.rgb=applyBoardShadow(c.rgb,i.shadowScreen,mask);
                 #ifdef UNITY_UI_CLIP_RECT
                 c.a*=UnityGet2DClipping(i.local.xy,_ClipRect);
                 #endif

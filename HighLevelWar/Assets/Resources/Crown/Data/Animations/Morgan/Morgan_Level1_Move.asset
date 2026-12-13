@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Morgan_Level1_Move
-  Script: "\u9A91\u624B\u4FEF\u8EAB\u987A\u52BF\uFF0C\u98DE\u9F99\u4EA4\u66FF\u4E0A\u6536\u53CC\u7FFC\u4E0E\u5411\u4E0B\u63A8\u7FFC\u3002"
+  Script: "\u98DE\u884C\u79FB\u52A8\u590D\u7528\u672C\u5916\u89C2\u7684\u4E24\u5F20\u5F85\u673A\u7FFC\u59FF\u548C\u5E27\u914D\u51C6\uFF0C\u6309\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u6BCF0.6\u79D2\u5207\u6362\uFF0C\u4FDD\u7559\u79FB\u52A8\u97F3\u6548\u65F6\u70B9\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_Morgan_L1_Move_A
-      Offset: {x: 1.04408, y: 1.7117101}
+    - SpriteKey: Crown_Morgan_L1_Idle_A
+      Offset: {x: -0.27, y: 2.42}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.68254274
+      Scale: 0.75340486
       RasterPadding: 0
       Seconds: 0.6
       SourceUv:
@@ -30,11 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.59794, y: 0.60035, z: 0.03848}
-    - SpriteKey: Crown_Morgan_L1_Move_B
-      Offset: {x: 0.23768452, y: -4.8236156}
+      Head: {x: 0.55021, y: 0.61093, z: 0.03335}
+      Foot: {x: 0.4173387, y: 0.118279584, z: 0.025537642, w: 0.8528375}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Morgan_L1_Idle_B
+      Offset: {x: -0.2093517, y: -4.728313}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7317539
+      Scale: 0.7685355
       RasterPadding: 0
       Seconds: 0.6
       SourceUv:
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.60042, y: 0.7925, z: 0.03335}
+      Head: {x: 0.54896, y: 0.79986, z: 0.03336}
+      Foot: {x: 0.51644737, y: 0.03947368, z: 0.0368421, w: 0.97763157}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events: []
     Dependencies: []
@@ -63,6 +67,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +79,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

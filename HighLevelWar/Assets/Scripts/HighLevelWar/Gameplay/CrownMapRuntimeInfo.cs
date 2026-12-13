@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    // Static derived data. Occupancy, fog and ownership remain in the battle state.
+    // Static derived data. Occupancy and ownership remain in the battle state.
     public struct CrownCellRuntimeInfo
     {
         public CrownCell Position;

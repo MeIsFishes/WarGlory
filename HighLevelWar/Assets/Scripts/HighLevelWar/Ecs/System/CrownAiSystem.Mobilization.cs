@@ -67,7 +67,7 @@ namespace HighLevelWar
         {
             ClearMobilizationFacts(c);
             var s=c.State;var map=CrownBoardRules.Map(s);var target=map.Buildings.Find(b=>b.Id==front.TargetBuilding);int index=map.Buildings.IndexOf(target);
-            int owner=s.Intel[s.CurrentPlayer].BuildingOwners[index];
+            int owner=s.Buildings[index].Owner;
             Fact(c,"Distance",front.Distance);var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
             var homeDef=home==null?null:map.Buildings.Find(b=>b.Id==home.Id);
             var goals=SimplePool<List<CrownCell>>.Alloc();goals.Clear();goals.Add(target.Anchor);goals.AddRange(target.Members);
@@ -79,14 +79,14 @@ namespace HighLevelWar
             int ownDistance=int.MaxValue,enemyHomeDistance=int.MaxValue;
             foreach(var building in map.Buildings)
             {
-                int known=s.Intel[s.CurrentPlayer].BuildingOwners[map.Buildings.IndexOf(building)];
+                int known=CrownBoardRules.Building(s,building.Id).Owner;
                 if(CrownBoardRules.Building(s,building.Id).Owner==s.CurrentPlayer)ownDistance=Math.Min(ownDistance,CrownAiExpansion.Distance(target,building));
                 if(building.Headquarters && known>=0 && CrownTeamRules.IsEnemy(s,known,s.CurrentPlayer))enemyHomeDistance=Math.Min(enemyHomeDistance,CrownAiExpansion.Distance(target,building));
             }
             Fact(c,"EnemyVillage",owner>=0 && CrownTeamRules.IsEnemy(s,owner,s.CurrentPlayer) && !target.Headquarters?1:0);
             Fact(c,"FriendlyBaseProximity",ownDistance==int.MaxValue?0:1d/(1+ownDistance));
             Fact(c,"EnemyHomeSeparation",enemyHomeDistance==int.MaxValue?0:enemyHomeDistance/(1d+enemyHomeDistance));
-            var income=CrownEconomyRules.KnownBuildingIncome(s,s.CurrentPlayer,target);
+            var income=CrownEconomyRules.DisplayedBuildingIncome(s,s.CurrentPlayer,target);
             Fact(c,"FoodIncome",income.Food);Fact(c,"GoldIncome",income.Gold);Fact(c,"IncomeValue",CrownEconomyRules.BuildingIncomeValue(s,s.CurrentPlayer,target));
             Fact(c,"Busy",CrownAiMobilization.Busy(s,source)?1:0);
             double assignedPower=0,guardPower=0;int assignedSquads=0;

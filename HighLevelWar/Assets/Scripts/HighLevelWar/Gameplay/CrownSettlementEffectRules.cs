@@ -11,11 +11,11 @@ namespace HighLevelWar
         {
             int owner = state.CurrentPlayer;
             var army = state.Armies[owner];
-            string settlementAttack = CrownTechnologyRules.Capability(state, owner, null, "SettlementAttack")?.AttackId;
             foreach (var site in CrownBoardRules.Map(state).Buildings)
             {
-                if (CrownBoardRules.Building(state, site.Id)?.Owner != owner) continue;
-                string attackId = site.Headquarters ? AttackId(state, site, owner, false) : settlementAttack;
+                var building=CrownBoardRules.Building(state,site.Id);
+                if (building?.Owner != owner) continue;
+                string attackId=AttackId(state,site,owner,true,building.CompletedConstruction);
                 if (string.IsNullOrEmpty(attackId)) continue;
                 var attack = new CrownAttackProfile(army, attackId);
                 int minRange = attack.MinRange, maxRange = attack.MaxRange;
@@ -34,11 +34,20 @@ namespace HighLevelWar
             }
         }
 
-        internal static string AttackId(CrownBattleState state, CrownBuildingDefinition site, int owner, bool includeTechnology)
+        internal static string AttackId(CrownBattleState state, CrownBuildingDefinition site, int owner, bool includeTechnology,
+            IReadOnlyList<CrownSettlementBuiltStage> completed=null)
         {
-            if (owner < 0 || owner >= state.Armies.Length) return null;
-            if (site.Headquarters) return CrownHeadquartersCsvData.Get(state.Armies[owner].Info.Faction).AttackId;
-            return includeTechnology ? CrownTechnologyRules.Capability(state, owner, null, "SettlementAttack")?.AttackId : null;
+            if (owner < -1 || owner >= state.Armies.Length) return null;
+            if (site.Headquarters) return owner<0?null:CrownHeadquartersCsvData.Get(state.Armies[owner].Info.Faction).AttackId;
+            if(completed!=null)
+                foreach(var built in completed)
+                {
+                    string attack=CrownSettlementConstructionRules.CompletedVisual(site,built)?.SettlementAttackId;
+                    if(!string.IsNullOrEmpty(attack))return attack;
+                }
+            string baseAttack=CrownSettlementConstructionRules.Template(site)?.SettlementAttackId;
+            if(!string.IsNullOrEmpty(baseAttack))return baseAttack;
+            return owner>=0 && includeTechnology ? CrownTechnologyRules.Capability(state, owner, null, "SettlementAttack")?.AttackId : null;
         }
 
         private static readonly ECrownUnitTag m_KnownTags = BuildKnownTags();

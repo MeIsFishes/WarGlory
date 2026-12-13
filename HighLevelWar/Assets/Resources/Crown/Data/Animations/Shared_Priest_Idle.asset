@@ -22,7 +22,7 @@ MonoBehaviour:
       Offset: {x: -2.195719, y: 0.2012532}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.8912063
-      RasterPadding: 0
+      RasterPadding: 0.03189624
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -30,12 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.586, y: 0.795, z: 0.075}
+      Head: {x: 0.5820584, y: 0.8210329, z: 0.07473262}
+      Foot: {x: 0.5548303, y: 0.044386413, z: 0.3394256, w: 0.7390224}
     - SpriteKey: Crown_IMP_PRI_Breath04
       Offset: {x: -2.355858, y: -0.3592324}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.8912063
-      RasterPadding: 0
+      RasterPadding: 0.040317602
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.562, y: 0.795, z: 0.075}
+      Head: {x: 0.55702084, y: 0.8158219, z: 0.07356784}
+      Foot: {x: 0.5411311, y: 0.056555305, z: 0.32647815, w: 0.7390996}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

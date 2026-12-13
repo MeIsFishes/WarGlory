@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.519, y: 0.662, z: 0.034}
+      Head: {x: 0.52024186, y: 0.681834, z: 0.03604}
+      Foot: {x: 0.51152915, y: 0.33009708, z: 0.40898058, w: 0.6480891}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

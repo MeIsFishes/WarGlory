@@ -77,8 +77,7 @@ namespace HighLevelWar
         }
         public static string Problem(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill,CrownCell cell)
         {
-            if(skill?.DelayedArea==null || caster==null || state.Winner!=-2 || !CrownBoardRules.Map(state).InBounds(cell) ||
-                !CrownBoardRules.CellVisible(state,caster.Owner,cell))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
+            if(skill?.DelayedArea==null || caster==null || state.Winner!=-2 || !CrownBoardRules.Map(state).InBounds(cell))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
             var existing=At(state,cell);if(existing==null)return null;
             if(existing.Owner!=caster.Owner || existing.SkillId!=skill.Id)return LocApi.GetLocText("CROWN_AREA_FOREIGN");
             if(existing.CreatorId==caster.Id)return LocApi.GetLocText("CROWN_AREA_CREATOR");
@@ -94,7 +93,7 @@ namespace HighLevelWar
         {
             if(Problem(state,caster,skill,cell)!=null)return false;
             var area=At(state,cell);bool created=area==null;
-            // Capture the casting pose before the area changes, so its knowledge frame retains
+            // Capture the casting pose before the area changes, so its battle frame retains
             // the previous orb (or no orb when creating). The following area event owns the change.
             if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             if(created)

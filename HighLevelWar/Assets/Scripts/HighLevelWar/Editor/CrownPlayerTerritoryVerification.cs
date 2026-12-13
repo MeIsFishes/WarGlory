@@ -21,14 +21,13 @@ namespace HighLevelWar.Editor
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);records.Add("PASS "+label);}
             var map=new CrownMapDefinition{Id="hazard-proof",Width=12,Height=12};
             map.Buildings.Add(new CrownBuildingDefinition{Id="winter",Anchor=new CrownCell(4,4),Headquarters=true});
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,CurrentPlayer=1,Armies=new CrownArmyState[4],Intel=new CrownIntel[4]};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,CurrentPlayer=1,Armies=new CrownArmyState[4]};
             var battle=new CrownBattleComponent{State=state};
             try
             {
                 for(int p=0;p<4;p++)
                 {
                     state.Armies[p]=new CrownArmyState{Info={Control=CrownPlayerControl.Local,Faction=p==0||p==3?CrownFaction.Northern:CrownFaction.Empire,Team=p==0||p==2?0:1}};
-                    state.Intel[p]=new CrownIntel{BuildingOwners=new(){0},Prosperity=new(){0},HeadquartersTiers=new(){1},CaptureProgress=new(){0}};
                 }
                 state.Buildings.Add(new CrownBuildingState{Id="winter",Owner=0});
                 for(int p=0;p<6;p++)
@@ -82,13 +81,11 @@ namespace HighLevelWar.Editor
             try
             {
                 host=EcsApi.CreateEntity("CrownTerritoryVerification");var battle=host.AddRawComponent<CrownBattleComponent>();
-                var state=new CrownBattleState{MapId="player-territory-proof",RandomState=123,Fog=false,Armies=new CrownArmyState[6],Intel=new CrownIntel[6]};battle.State=state;
+                var state=new CrownBattleState{MapId="player-territory-proof",RandomState=123,Armies=new CrownArmyState[6]};battle.State=state;
                 var map=new CrownMapDefinition{Id=state.MapId,Width=18,Height=8};state.ActiveMap=map;
                 for(int p=0;p<state.Armies.Length;p++)
                 {
                     state.Armies[p]=new CrownArmyState{Info={Control=p==2?CrownPlayerControl.Closed:CrownPlayerControl.Local,Team=p,Faction=CrownFaction.Empire}};
-                    state.Intel[p]=new CrownIntel{BuildingOwners=new List<int>{0,4,-1},Prosperity=new List<int>{0,0,0},
-                        HeadquartersTiers=new List<int>{1,1,1},CaptureProgress=new List<int>{0,0,0}};
                 }
                 map.Buildings.Add(new CrownBuildingDefinition{Id="left",Anchor=new CrownCell(0,2),Owner=0});
                 map.Buildings.Add(new CrownBuildingDefinition{Id="right",Anchor=new CrownCell(8,2),Owner=4});
@@ -101,8 +98,7 @@ namespace HighLevelWar.Editor
                 Check(ReferenceEquals(owner.GetRawComponent<CrownPlayerInfoComponent>().Data,army.Info) &&
                     ReferenceEquals(owner.GetRawComponent<CrownPlayerEconomyComponent>().Data,army.Economy) &&
                     ReferenceEquals(owner.GetRawComponent<CrownPlayerProgressionComponent>().Data,army.Progression) &&
-                    ReferenceEquals(owner.GetRawComponent<CrownPlayerAiComponent>().Data,army.Ai) &&
-                    ReferenceEquals(owner.GetRawComponent<CrownPlayerIntelComponent>().Data,state.Intel[4]),"player components and rule records share authority without copying");
+                    ReferenceEquals(owner.GetRawComponent<CrownPlayerAiComponent>().Data,army.Ai),"player components and rule records share authority without copying");
                 owner.GetRawComponent<CrownPlayerEconomyComponent>().Data.Gold=321;
                 Check(army.Economy.Gold==321,"writes through a component are visible to existing rules");
                 Check(state.Territory.OwnerAt(new CrownCell(0,2))==0 && state.Territory.OwnerAt(new CrownCell(8,2))==4,
@@ -120,7 +116,7 @@ namespace HighLevelWar.Editor
                 Check(state.Territory.OwnerAt(new CrownCell(8,2))==0 && owner.GetRawComponent<CrownPlayerTerritoryComponent>().Cells.Count==0,
                     "capture removes former owner cells and assigns the new player even within one faction");
                 AssertProjection(battle,Check);
-                var snapshot=ObjectPool<CrownPresentation.KnowledgeFrame>.Alloc();
+                var snapshot=ObjectPool<CrownPresentation.BattleFrame>.Alloc();
                 try
                 {
                     snapshot.Read(state,0);int captured=snapshot.State.Territory.OwnerAt(new CrownCell(8,2));
@@ -129,13 +125,6 @@ namespace HighLevelWar.Editor
                         "presentation snapshots retain their own territory after live ownership changes");
                 }
                 finally{snapshot.CollectToPool();}
-                state.Fog=true;state.Intel[0].BuildingOwners[1]=-2;CrownUnitChanges.Notify(state,CrownUnitChangeKind.Visibility);
-                int knownRevision=state.Territory.InfluenceFor(0,true).Revision;
-                CrownSettlementChanges.Set(state,state.Buildings[1],1,3);Flush();
-                Check(state.Territory.InfluenceFor(0,true).Revision==knownRevision,"hidden ownership and prosperity do not update observed terrain");
-                state.Intel[0].BuildingOwners[1]=1;state.Intel[0].Prosperity[1]=3;CrownUnitChanges.Notify(state,CrownUnitChangeKind.Visibility);
-                Check(state.Territory.InfluenceFor(0,true).Revision>knownRevision,"new settlement intelligence updates its observer projection by event");
-                state.Fog=false;
                 var unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",4,new CrownCell(10,5),false);
                 var units=owner.GetRawComponent<CrownPlayerUnitsComponent>();
                 Check(units.Units.Count==1 && ReferenceEquals(units.Units[0],unit),"ordinary unit spawn updates the owning entity roster");
@@ -208,11 +197,10 @@ namespace HighLevelWar.Editor
                 map.Buildings.Add(new CrownBuildingDefinition{Id="a",Anchor=new CrownCell(1,1),Members=new(){new(2,1),new(2,2)}});
                 map.Buildings.Add(new CrownBuildingDefinition{Id="b",Anchor=new CrownCell(10,6)});
                 map.Buildings.Add(new CrownBuildingDefinition{Id="c",Anchor=new CrownCell(33,19),Headquarters=true});
-                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,Armies=new CrownArmyState[3],Intel=new CrownIntel[3]};
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Armies=new CrownArmyState[3]};
                 for(int p=0;p<3;p++)
                 {
                     state.Armies[p]=new CrownArmyState{Info={Faction=(CrownFaction)p,Control=CrownPlayerControl.Local}};
-                    state.Intel[p]=new CrownIntel{BuildingOwners=new(){0,1,2},Prosperity=new(){0,0,0}};
                     state.Buildings.Add(new CrownBuildingState{Id=map.Buildings[p].Id,Owner=p});
                 }
                 host=EcsApi.CreateEntity("IncrementalTerritoryProof");var battle=host.AddRawComponent<CrownBattleComponent>();battle.State=state;
@@ -224,7 +212,7 @@ namespace HighLevelWar.Editor
                     var expected=new int[map.Width*map.Height];CrownTerritoryRules.Fill(map,owners,prosperity,3,expected);
                     if(!expected.SequenceEqual(state.Territory.CellOwners))throw new InvalidOperationException("incremental/full owner mismatch");
                     for(int i=0;i<expected.Length;i++)expected[i]=expected[i]<0?-1:(int)state.Armies[expected[i]].Info.Faction;
-                    if(!expected.SequenceEqual(state.Territory.InfluenceFor(-1,false).Cells))throw new InvalidOperationException("incremental/full influence mismatch");
+                    if(!expected.SequenceEqual(state.Territory.FactionInfluence.Cells))throw new InvalidOperationException("incremental/full influence mismatch");
                 }
                 int revision=state.Territory.Revision;
                 CrownSettlementChanges.Set(state,state.Buildings[0],1,3);
@@ -252,14 +240,14 @@ namespace HighLevelWar.Editor
                 CrownPresentation.Capture(battle);
                 CrownSettlementChanges.Set(state,state.Buildings[0],1,0);
                 var entry=new CrownBattleEvent{Kind="占领完成",SubjectId="a",Player=1,Cell=map.Buildings[0].Anchor};
-                state.Events.Add(entry);CrownPresentation.RecordKnowledge(state,entry);
+                state.Events.Add(entry);CrownPresentation.RecordFrame(state,entry);
                 state.Phase=CrownPhase.Presenting;state.PhaseAfterPresentation=CrownPhase.Ready;state.Winner=-2;
                 revision=state.Territory.Revision;
                 CrownPresentation.Tick(battle,CrownPresentation.CaptureFlagDropSeconds*.5f,false);
                 Check(state.Territory.Revision==revision,"capture does not convert territory before the flag lands");
                 CrownPresentation.Tick(battle,CrownPresentation.CaptureFlagDropSeconds*.6f,false);
                 Check(state.Territory.Revision==revision+1 && state.Territory.DirtyCells.Count==0,"landing immediately commits and clears the settlement region");
-                Check(state.Territory.OwnerAt(map.Buildings[0].Anchor)==1 && battle.VisualKnowledge.State.Territory.OwnerAt(map.Buildings[0].Anchor)==1,"landing synchronizes authoritative and visual knowledge territory");
+                Check(state.Territory.OwnerAt(map.Buildings[0].Anchor)==1 && battle.VisualFrame.State.Territory.OwnerAt(map.Buildings[0].Anchor)==1,"landing synchronizes authoritative and presentation territory");
                 revision=state.Territory.Revision;
                 CrownPresentation.Tick(battle,10,false);
                 Check(state.Phase==CrownPhase.Ready && state.Territory.Revision==revision && battle.PresentationCompleted.Value>0,"actual playlist completion publishes the flush boundary without duplicate capture calculation");
@@ -267,7 +255,7 @@ namespace HighLevelWar.Editor
                 state.Events.Clear();CrownPresentation.Capture(battle);
                 CrownSettlementChanges.Set(state,state.Buildings[0],2,0);
                 entry=new CrownBattleEvent{Kind="占领完成",SubjectId="a",Player=2,Cell=map.Buildings[0].Anchor};
-                state.Events.Add(entry);CrownPresentation.RecordKnowledge(state,entry);
+                state.Events.Add(entry);CrownPresentation.RecordFrame(state,entry);
                 state.Phase=CrownPhase.Presenting;state.PhaseAfterPresentation=CrownPhase.Ready;battle.ImpactShown=true;
                 CrownPresentation.Tick(battle,0,true);
                 Check(state.Phase==CrownPhase.Ready && state.Territory.OwnerAt(map.Buildings[0].Anchor)==2 && state.Territory.DirtyCells.Count==0 && battle.CaptureFlagLanded.Value.Player==1,

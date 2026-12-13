@@ -30,7 +30,8 @@ namespace HighLevelWar
     public static class CrownChannelRules
     {
         internal static bool BlocksActions(CrownUnitState unit)
-            =>unit.Channel!=null && unit.Channel.Kind!=ECrownChannelKind.LifeDrain;
+            =>unit.Channel!=null && unit.Channel.Kind!=ECrownChannelKind.LifeDrain ||
+                unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.PendingAttributeSource);
 
         public static int PrayerRange(CrownUnitState caster,string attackId)
             =>new CrownAttackProfile(CrownBoardRules.UnitData(caster),attackId).MaxRange;

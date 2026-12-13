@@ -10,7 +10,7 @@ ID：`Goblin_Bat`；阵营：哥布林；一本普通兵种。无骑手的飞行
 
 ## 3. 外观与武装
 
-无骑手、褐色毛躯干、大尖耳、两只完整皮膜翼、固定翼指/翼骨比例、两只后爪。尺度独立于哥布林。所有非死亡状态保持离地，阴影与高度由现有飞行单位表现处理，不生成地面底板。 全套采用明显深色描边与简洁绘画明暗块，减少皮肤和材质的细碎写实纹理，保留本物种体量与结构。 毛发以整簇色块表现，翼骨、翼指和皮膜保持清楚。
+褐色毛躯干、大尖耳、两只完整皮膜翼和一对后爪。八张独立姿态采用成簇毛发、暗棕翼膜与沿翼指展开的暖褐褶面。飞行高度和地面阴影由飞行单位表现控制。
 
 地图主体保持蝙蝠自身的翼展与悬空高度；整套动作沿同一模型布局登记，运行帧按最高三倍地图缩放导入。
 
@@ -58,8 +58,8 @@ ID：`Goblin_Bat`；阵营：哥布林；一本普通兵种。无骑手的飞行
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_Bat_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_Bat_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-疲劳正式资产：[Goblin_Bat_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Goblin_Bat_Fatigue.asset)；[疲劳A/B双向](../../../media/art/fatigue/goblin-bat-fatigue-native-frames.png)、[普通/疲劳及全动作红蓝双向](../../../media/art/fatigue/goblin-bat-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。完整原图与运行图分别位于本外观FlatFrames的Fatigue子目录，选稿和提示词见[制作记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-specialists-prompts.json)。
+疲劳姿态使用[正式动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_Bat_Fatigue.asset)。固定镜头的[全动作双向对照](../../../media/art/unit-redraw-20261211/goblin-bat-native.png)取自编辑器中的正式控制器，涵盖飞行复用的上下翼姿态。[逐帧原稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_Bat/generation-index.json)。
 
 单位、攻击和模型分别位于`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`、`CrownAttackCsvData.csv`、`CrownUnitModelCsvData.csv`；模型ID=`Goblin_Bat`，攻击ID=`Goblin_Bat_PrimaryAttack`。双语文本位于`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`与`Loc_en_US.csv`。
 
-正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_Bat_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_Bat`，预览键`Crown_GOB_BAT_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Bat/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-BAT/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Bat/`。精度映射：`ArtSources/Animations/manifest.json`。
+正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_Bat_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_Bat`，预览键`Crown_IdlePreview_Goblin_Bat`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Bat/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-BAT/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Bat/`。精度映射：`ArtSources/Animations/manifest.json`。

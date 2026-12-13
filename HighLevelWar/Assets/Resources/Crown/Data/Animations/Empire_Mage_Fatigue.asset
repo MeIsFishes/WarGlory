@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.576, y: 0.645, z: 0.06}
+      Foot: {x: 0.48991936, y: 0.13911292, z: 0.31653225, w: 0.6633065}
     - SpriteKey: Crown_IMP_MAG_Fatigue_02
       Offset: {x: 1.6, y: 1.03}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.568, y: 0.646, z: 0.06}
+      Foot: {x: 0.48689517, y: 0.1451613, z: 0.30645162, w: 0.65927416}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

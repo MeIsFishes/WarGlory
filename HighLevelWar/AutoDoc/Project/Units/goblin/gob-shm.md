@@ -46,6 +46,8 @@ ID：`Goblin_GoblinShaman`；哥布林二本普通兵种，大王寨保留招募
 | 技能姿态 | `Goblin_GoblinShaman_ChainLightning` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
 | 技能姿态 | `Goblin_GoblinShaman_HealingWave` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
 
+[十四张正式姿态双向采样](../../../media/art/unit-redraw-20261211/goblin-shaman-native.png) · [逐帧原稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GoblinShaman/generation-index.json)
+
 ## 8. 动画剧本
 
 移动落脚时，从草地脚步声中随机取样。

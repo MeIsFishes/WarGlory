@@ -16,9 +16,8 @@ namespace HighLevelWar.Editor
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
             var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
-            var state=new CrownBattleState{ActiveMap=new CrownMapDefinition{Width=20,Height=20},Fog=false,RandomState=12345,
-                Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1}}},
-                Intel=new[]{new CrownIntel(),new CrownIntel()}};
+            var state=new CrownBattleState{ActiveMap=new CrownMapDefinition{Width=20,Height=20},RandomState=12345,
+                Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1}}}};
             var caster=CrownEconomyRules.AddUnit(state,"Empire_Knight",0,new CrownCell(5,5),false);
             var friend=CrownEconomyRules.AddUnit(state,"Empire_Archer",0,new CrownCell(6,5),false);
             var enemy=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(8,5),false);enemy.Hp=1000;
@@ -62,9 +61,6 @@ namespace HighLevelWar.Editor
                 Run(Graph());Check(Fact("HitId")==friend.Id,"default scan stops on unit before later terrain");
                 var noUnits=Graph();Set(noUnits,"StopOnUnits","False");Run(noUnits);
                 Check(Fact("Distance")==1 && Fact("TerrainHit")==0 && Fact("StopReason")== (int)ECrownScanStop.BlockedTerrain,"non-traversable terrain does not count as an impact");
-                Context("ScanPreview",true);state.Fog=true;state.Intel[0].VisibleCells.Add(5*20+5);state.Intel[0].VisibleCells.Add(5*20+6);
-                Run(terrain);Check(Fact("Distance")==1 && Fact("HitId")==-1 && Fact("TerrainHit")==0 && Fact("StopReason")== (int)ECrownScanStop.Visibility,"preview cannot reveal hidden terrain or unit identities");
-                Context("ScanPreview",false);state.Fog=false;
                 Context("Cell",new CrownCell(6,6));Run(Graph());Check(Fact("Valid")==0 && Fact("Distance")==0 && Fact("HitId")==-1,"invalid direction clears prior results");
                 Context("Cell",new CrownCell(6,5));var zero=Graph();Set(zero,"Range","0");Run(zero);
                 Check(Fact("Valid")==1 && Fact("Distance")==0 && Fact("EndX")==5,"zero-range scan preserves origin without stale collision");
@@ -189,9 +185,9 @@ namespace HighLevelWar.Editor
                 var map=new CrownMapDefinition{Id="charge-verification",Width=20,Height=20};
                 map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(18,18)});
                 map.Buildings.Add(new CrownBuildingDefinition{Id="enemy-home",Headquarters=true,Anchor=new CrownCell(1,18)});
-                var s=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                var s=new CrownBattleState{ActiveMap=map,MapId=map.Id,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
                     Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},
-                        new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 s.Buildings.Add(new CrownBuildingState{Id="home",Owner=0,Tier=3});
                 s.Buildings.Add(new CrownBuildingState{Id="enemy-home",Owner=1,Tier=3});
                 states.Add(s);return s;
@@ -282,7 +278,7 @@ namespace HighLevelWar.Editor
                         Check(CrownActionRules.Execute(s,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Revision=s.Revision,
                             Unit=u.Id,SkillId=skill.Id,Destination=new CrownCell(8,7)})==null,"official action accepts charge, skip="+skip);
                         CrownActionScheduling.Seal(battle);
-                        CrownPresentation.RevealParticipants(battle);
+                        CrownPresentation.BeginEvent(battle);
                         var charge=battle.PresentationEvents[0];
                         float travelSeconds=CrownPresentation.Duration(battle,charge);
                         Check(Mathf.Abs(travelSeconds-1.2f)<.0001f,"charge clock ends at accelerated arrival");
@@ -325,7 +321,7 @@ namespace HighLevelWar.Editor
                         CrownPresentation.SetResourcesEnabled(battle,false);CrownPresentation.Capture(battle);
                         Check(CrownActionRules.Execute(s,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Revision=s.Revision,
                             Unit=u.Id,SkillId=skill.Id,Destination=new CrownCell(8,7)})==null,"blocked push charge accepted, fatal="+fatal);
-                        CrownActionScheduling.Seal(battle);CrownPresentation.RevealParticipants(battle);
+                        CrownActionScheduling.Seal(battle);CrownPresentation.BeginEvent(battle);
                         float arrival=CrownPresentation.Duration(battle,battle.PresentationEvents[0]);
                         CrownPresentation.Tick(battle,arrival+.001f,false);
                         var push=battle.PresentationEvents[battle.PresentationIndex];

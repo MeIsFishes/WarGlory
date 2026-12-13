@@ -51,7 +51,7 @@ namespace HighLevelWar
             }
         }
 
-        public static string Problem(CrownBattleState state,CrownBuildingState building,string unitId,bool reveal=false)
+        public static string Problem(CrownBattleState state,CrownBuildingState building,string unitId)
         {
             if(state==null || building==null || !state.Buildings.Contains(building) || building.Owner!=state.CurrentPlayer ||
                 building.Owner<0 || building.Owner>=state.Armies.Length)return LocApi.GetLocText("CROWN_TEXT_0197");
@@ -63,7 +63,7 @@ namespace HighLevelWar
             var home=CrownBoardRules.Map(state).Buildings[state.Buildings.IndexOf(building)];
             foreach(var unit in state.Units)
                 if(unit.Hp>0 && CrownBoardRules.Footprint(unit).Intersects(home))return LocApi.GetLocText(ClearHeadquartersKey);
-            string error=CrownEconomyRules.BuildingError(state,building,true,reveal,!reveal);if(error!=null)return error;
+            string error=CrownEconomyRules.BuildingError(state,building,true);if(error!=null)return error;
             if(building.Tier<definition.Tier)return LocApi.GetLocText("CROWN_TEXT_0198");
             var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);
             if(CrownEconomyRules.SupplyUsed(state,building.Owner)+stats.Supply>CrownEconomyRules.SupplyCapacity(state,building.Owner))return LocApi.GetLocText("CROWN_SUPPLY_INSUFFICIENT");
@@ -74,7 +74,7 @@ namespace HighLevelWar
         public static string Start(CrownBattleState state,CrownBuildingState building,string unitId)
         {
             using var resources=CrownResourceRules.Batch(state);
-            string error=Problem(state,building,unitId,true);if(error!=null)return error;
+            string error=Problem(state,building,unitId);if(error!=null)return error;
             var row=Candidate(unitId);var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);
             int cost=CrownEconomyRules.RecruitmentCost(state,building,stats).Food;
             state.Armies[building.Owner].Economy.Food-=cost;

@@ -10,10 +10,10 @@ namespace HighLevelWar
     {
         public static string State(IEnumerable<string> visuals)
             =>CrownSettlementModelCsvData.Key("whole",visuals??Array.Empty<string>()).Substring(6);
-        public static CrownWholeSettlementAppearance Find(string mapId,CrownBuildingTemplate model,CrownFaction faction,IEnumerable<string> visuals=null,int tier=1,bool occupied=true)
+        public static CrownWholeSettlementAppearance Find(string mapId,CrownBuildingTemplate model,CrownFaction faction,IEnumerable<string> visuals=null,int tier=1,bool occupied=true,string terrainState=null)
         {
             var layout=CrownSettlementLayoutCsvData.Find(mapId,model.Id);
-            return layout?.Document.Find(faction,model.Headquarters?"tier-"+Mathf.Clamp(tier,1,3):State(visuals),occupied,model.Id);
+            return layout?.Document.Find(faction,model.Headquarters?"tier-"+Mathf.Clamp(tier,1,3):State(visuals),occupied,model.Id,terrainState);
         }
         public static void AddClips(HashSet<CrownAnimationData> clips)
         {
@@ -23,6 +23,7 @@ namespace HighLevelWar
         }
         public static CrownAnimationData TransitionClip(CrownSettlementLayoutCsvData layout,CrownFaction faction,CrownSettlementTransitionCsvData transition)
         {
+            if(transition.SwapOnly)return null;
             if(layout==null||layout.Placeholder||layout.Document.UseSharedTransitions||layout.Document.Models.Length==0)return transition.BodyAnimation;
             string id=transition.Kind==ECrownSettlementTransitionKind.Build?transition.ToModelId:transition.FromModelId;
             string state=id.Substring(id.IndexOf(':')+1);
@@ -42,14 +43,16 @@ namespace HighLevelWar
         {
             var map=CrownBoardRules.Map(state);var definition=map.Buildings.Find(x=>x.Headquarters&&x.Anchor.Equals(entry.Cell));
             if(definition==null)return null;
-            var faction=CrownPresentation.UpgradeConfiguration(state,entry).Faction;
-            var appearance=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId)?.Document.Find(faction,"tier-"+entry.HpAfter);
+            var army=state.Armies[CrownBoardRules.Building(state,definition.Id).Owner];
+            var appearance=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId)?.Document.Find(army.Info.Faction,"tier-"+entry.HpAfter,
+                terrainState:CrownFactionAbilityRules.TerrainState(army));
             return string.IsNullOrWhiteSpace(appearance?.ConstructionAnimationId)?null:CrownAnimationRules.Presentation(appearance.ConstructionAnimationId);
         }
         public static void ValidateLayout(CrownSettlementLayoutCsvData layout,CrownBuildingTemplate model)
         {
             if(model==null)throw new ArgumentException("Missing settlement model: "+layout.TemplateId);
             layout.RoadModel(model);
+            foreach(var variant in layout.Document.FactionRoads)layout.RoadModel(model,variant.Faction);
             foreach(var appearance in layout.Document.Models)
             {
                 if(ResourceApi.LoadSprite(appearance.ModelSpriteKey)==null)throw new ArgumentException("Missing whole settlement sprite: "+appearance.ModelSpriteKey);
@@ -74,7 +77,8 @@ namespace HighLevelWar
         public static void Configure(Material material,CrownWholeSettlementAppearance appearance)
         {
             material.SetFloat("_ArchitectureMirrorX",appearance?.MirrorX==true?1:0);
-            material.SetVector("_ArchitectureUv",new Vector4(0,0,1,1));material.SetFloat("_BannerProfile",0);material.SetFloat("_WholeTint",appearance!=null?1:0);
+            Rect uv=appearance?.EffectiveModelUv??new Rect(0,0,1,1);
+            material.SetVector("_ArchitectureUv",new Vector4(uv.x,uv.y,uv.width,uv.height));material.SetFloat("_BannerProfile",0);material.SetFloat("_WholeTint",appearance!=null?1:0);
             material.SetFloat("_WholeAccentSolid",appearance?.SolidAccents==true?1:0);
             material.SetFloat("_WholeAccentPalette",appearance!=null&&appearance.TintPalette>0?appearance.TintPalette:2);
             for(int i=0;i<8;i++)

@@ -3,7 +3,7 @@
  "SpriteKey": "Crown_Settlement_WholeBuild_Farm_Post_Empire",
  "Width": 5016,
  "Height": 2508,
- "SourceHash": "cc27450e49b1806552107794c2e684c5a12b9dee99becab5a9a4fa0dc04c4b8d",
+ "SourceHash": "0eb141b1742e1f95be9add4b1be6e547bf78c007c416d5d952be45cd2707f893",
  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
  "LayoutHash": "28af0f6f15f450c00e5d1aec9bb4843ae30ced9e1f948ab843654485943b96be",
  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Post_Empire.png",

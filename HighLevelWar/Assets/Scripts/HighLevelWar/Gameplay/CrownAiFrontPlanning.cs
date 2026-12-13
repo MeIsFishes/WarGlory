@@ -11,13 +11,13 @@ namespace HighLevelWar
         public CrownCell Objective,SupportPoint,Strongpoint;
         public int Distance,Food,Gold,Defense,PassageWidth;
         public long EnemyPower,FriendlyPower;
-        public bool Headquarters,Unknown,Contested;
+        public bool Headquarters,Contested;
         public double Score;
         public List<CrownCell> Path=new List<CrownCell>();
         public CrownAiFront() { }
     }
 
-    public enum ECrownFrontMetric { Food,Gold,Headquarters,Distance,EnemyPower,FriendlyPower,Defense,NarrowPassage,Unknown,Contested }
+    public enum ECrownFrontMetric { Food,Gold,Headquarters,Distance,EnemyPower,FriendlyPower,Defense,NarrowPassage,Contested=9 }
 
     internal static class CrownAiFrontPlanning
     {
@@ -73,7 +73,7 @@ namespace HighLevelWar
             {
                 for(int index=0;index<map.Buildings.Count;index++)
                 {
-                    var target=map.Buildings[index];int owner=s.Intel[player].BuildingOwners[index];
+                    var target=map.Buildings[index];int owner=s.Buildings[index].Owner;
                     if(!includeFriendly && CrownTeamRules.SameTeam(s,owner,player))continue;
                     goals.Clear();goals.Add(target.Anchor);goals.AddRange(target.Members);
                     var distances=CrownAiPlanner.Distances(s,goals);
@@ -89,7 +89,7 @@ namespace HighLevelWar
                     front.TargetBuilding=target.Id;front.SupportBuilding=support.Id;
                     front.Objective=target.Anchor;front.SupportPoint=support.Anchor;front.Distance=best;
                     front.Food=target.Food;front.Gold=target.Gold;front.Headquarters=target.Headquarters;
-                    front.Unknown=owner==-2;front.Score=0;front.EnemyPower=front.FriendlyPower=front.Defense=0;
+                    front.Score=0;front.EnemyPower=front.FriendlyPower=front.Defense=0;
                     front.PassageWidth=4;front.Contested=false;
                     var cell=support.Anchor;front.Path.Add(cell);
                     for(int step=0;step<map.Width*map.Height && distances[cell.Y*map.Width+cell.X]>0;step++)
@@ -142,7 +142,7 @@ namespace HighLevelWar
                     ECrownFrontMetric.Headquarters=>front.Headquarters?1:0,ECrownFrontMetric.Distance=>front.Distance,
                     ECrownFrontMetric.EnemyPower=>front.EnemyPower,ECrownFrontMetric.FriendlyPower=>front.FriendlyPower,
                     ECrownFrontMetric.Defense=>front.Defense,ECrownFrontMetric.NarrowPassage=>4-front.PassageWidth,
-                    ECrownFrontMetric.Unknown=>front.Unknown?1:0,ECrownFrontMetric.Contested=>front.Contested?1:0,_=>0
+                    ECrownFrontMetric.Contested=>front.Contested?1:0,_=>0
                 };
                 front.Score+=value*weight;
             }
@@ -178,7 +178,7 @@ namespace HighLevelWar
                     var result=selected[written++];result.TargetBuilding=best.TargetBuilding;result.SupportBuilding=best.SupportBuilding;
                     result.Objective=best.Objective;result.SupportPoint=best.SupportPoint;result.Strongpoint=best.Strongpoint;
                     result.Distance=best.Distance;result.Food=best.Food;result.Gold=best.Gold;result.EnemyPower=best.EnemyPower;result.FriendlyPower=best.FriendlyPower;
-                    result.Defense=best.Defense;result.PassageWidth=best.PassageWidth;result.Headquarters=best.Headquarters;result.Unknown=best.Unknown;result.Contested=best.Contested;
+                    result.Defense=best.Defense;result.PassageWidth=best.PassageWidth;result.Headquarters=best.Headquarters;result.Contested=best.Contested;
                     result.Score=score;result.Path.Clear();result.Path.AddRange(best.Path);
                 }
                 if(selected.Count>written)selected.RemoveRange(written,selected.Count-written);

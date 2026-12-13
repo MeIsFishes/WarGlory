@@ -229,19 +229,6 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
-                    "FieldName": "DirectionalWidth",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "4"
-                },
-                "7": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
                     "FieldName": "DirectionalDepth",
                     "ValueSource": {
                         "Default.TypeInfo": {
@@ -251,7 +238,7 @@
                     },
                     "Value": "1"
                 },
-                "8": {
+                "7": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
@@ -264,7 +251,7 @@
                     },
                     "Value": "SweepUp"
                 },
-                "9": {
+                "8": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
@@ -277,7 +264,7 @@
                     },
                     "Value": "SweepDown"
                 },
-                "10": {
+                "9": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
@@ -290,7 +277,7 @@
                     },
                     "Value": "Primary"
                 },
-                "11": {
+                "10": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },

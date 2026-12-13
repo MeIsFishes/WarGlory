@@ -7,6 +7,7 @@ namespace HighLevelWar
     public sealed class CrownProductionController : CrownUiControllerBase<CrownProductionView>
     {
         private CrownBattleComponent component;private string buildingId,unitId;private ListenableItemListener changed;
+        private readonly CrownUnitPortrait.Detail detailPortrait=new();
         private bool awaitingRecruit;
         private enum EProductionMode { Normal,Hero,Mythic }
         private EProductionMode m_Mode;
@@ -26,7 +27,7 @@ namespace HighLevelWar
             string id=home.Order==CrownOrderKind.Ritual?home.UnitId:hoveredUnit??unitId;
             if(CrownMythicRitualRules.Candidate(id)==null)return false;
             var data=CrownAttributeRules.ForPlayer(state,home.Owner,id);
-            if(!CrownEconomyRules.LocalDeploymentCell(state,home,data,out var cell,true))return false;
+            if(!CrownEconomyRules.LocalDeploymentCell(state,home,data,out var cell))return false;
             footprint=new CrownUnitFootprint(cell,data);return true;
         }
         protected override void OnTypographyChanged(){if(component?.State!=null)Refresh();}
@@ -283,7 +284,7 @@ namespace HighLevelWar
             if(d==null)
             {
                 m_View.PortraitBackdrop.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.BackdropKey(s,b.Owner));
-                m_View.Portrait.enabled=false;m_View.UnitName.text=LocApi.GetLocText("CROWN_HERO_EMPTY");
+                detailPortrait.Clear(m_View.Portrait);m_View.UnitName.text=LocApi.GetLocText("CROWN_HERO_EMPTY");
                 m_View.Metadata.text=string.Empty;m_View.Description.text=string.Empty;
                 foreach(var value in m_View.AttributeValues)value.text=string.Empty;
                 foreach(var value in m_View.ResourceAmounts)value.text="0";
@@ -291,7 +292,6 @@ namespace HighLevelWar
                 m_View.Start.gameObject.SetActive(true);m_View.Start.interactable=false;m_View.CancelOrder.gameObject.SetActive(false);
                 LayoutDetails();RefreshBoardAndResourcePreview();return;
             }
-            m_View.Portrait.enabled=true;
             var catalog=DataApi.GetData<CrownMapCatalogData>();
             var template=def.Headquarters?catalog.HeadquartersTemplate(army.Info.Faction,b.Tier):catalog.Template(def.TemplateId);
             // Legacy authored maps may legally have no building model template.
@@ -305,9 +305,7 @@ namespace HighLevelWar
                 m_View.BuildingPortrait.material=buildingDye;
             }
             m_View.PortraitBackdrop.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.BackdropKey(s,b.Owner));
-            m_View.Portrait.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.Key(d));CrownPlayerColors.Apply(m_View.Portrait,CrownPlayerColors.ForPlayer(s,b.Owner));
-            // Current previews already fit their complete visible body and weapon.
-            m_View.Portrait.rectTransform.localScale=Vector3.one;
+            detailPortrait.Bind(m_View.Portrait,d.VisualId,CrownPlayerColors.ForPlayer(s,b.Owner));
             m_View.UnitName.text=d.DisplayName;
             int turns=CrownEconomyRules.RecruitTurns(d);
             if(mythicMode)turns=CrownMythicRitualRules.Candidate(unitId).Turns;
@@ -369,6 +367,7 @@ namespace HighLevelWar
         protected override void OnUiHide()
         {
             if(component!=null && ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);
+            detailPortrait.Clear(m_View.Portrait);
             hoveredUnit=null;
             foreach(var hover in m_View.AttributeLabels)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(hover.rectTransform);
             awaitingRecruit=true;m_View.Units.ClearItems();awaitingRecruit=false;

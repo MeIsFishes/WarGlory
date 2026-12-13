@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.281, y: 0.881, z: 0.115}
+      Head: {x: 0.4416667, y: 0.8690476, z: 0.1011905}
+      Foot: {x: 0.38988096, y: 0.029761912, z: 0.023809537, w: 0.75595236}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_HammerPolish_Idle_Flat_05
       Offset: {x: 4.8307996, y: 1.0303472}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.433, y: 0.895, z: 0.103}
+      Foot: {x: 0.4404762, y: 0, z: 0.13988097, w: 0.74107146}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

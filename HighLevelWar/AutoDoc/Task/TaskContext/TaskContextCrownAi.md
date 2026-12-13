@@ -14,7 +14,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 业务入口调用Initialize(state)，绑定当前战局后将角色 JSON 的 Blackboard通过ApplyBlackBoardInjection一次注入；重复Initialize报错。Planner.Next、战术诊断均使用此入口，独立测试子图也须显式初始化或注入。Personality.*为静态个性参数，Ai.*为图内运行评分；同步子图共用同一Context，不重新覆盖参数。Context归池由框架清理各类型黑板，每次决策从当前角色配置重建参数。
 - Ai.Fact.CompletedTechnologies/CompletedCurrentTierTechnologies/RequiredCurrentTierTechnologies，double；升本候选评分前覆盖；分别为本方有效已完成科技总数、当前主城时代完成数和角色该时代目标数。
 - Ai.Fact.Affordable/IncomeGold/OwnTurn/Emergency，double；升本候选评分前覆盖；分别为正式升级费用是否可支付、黄金净收入、己方回合和可见主城附近敌军威胁；无费用时仍允许选择升本并开始储备。
-- Ai.Fact.NeutralCaptureShortage，double；升本候选评分前覆盖，默认零；附近已知中立据点的派遣 Capture 战力相对可见守军优势需求的最大不足比例，裁剪至零到一；不可达、未知或无可见守军不贡献，升本图按此扣分。
+- Ai.Fact.NeutralCaptureShortage，double；升本候选评分前覆盖，默认零；附近中立据点的派遣 Capture 战力相对守军优势需求的最大不足比例，裁剪至零到一；不可达或无守军不贡献，升本图按此扣分。
 - TargetCandidate，CrownAiTargetCandidate；条件可空，默认无效，仅军事目标子图查询期间有效；Unit/Building互斥标识当前候选，Reference为显式选择的评分参考格，Score为本候选累计分数。StrategyUnit仍是发起者，候选退出/异常恢复原值，回池清空；不注册配置字段、不持久化。
 - RecruitCandidateTask/RecruitCandidateId，string/string；条件可空，默认null；前者为当前生产叶选择的资格图，后者仅在逐候选资格查询期间有效。均为内部借用状态，不注册配置字段、不保存；嵌套调用和异常退出恢复外层值，回收清空。
 - StrategyDestinations，Dictionary<int,CrownCell>；可空集合，默认空；本次军事规划已提交的单位目的格，用于医疗成员位置避让；每次军事更新和回收时清空，目标搜索失败不写入。
@@ -31,11 +31,11 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - OperationProposal，CrownOperationProposal；可空，默认 null；本次候选产生、尚未提交的军事提案；包含版本、规划随机快照、各批次来源/目标、ProductionBuildings/ProductionAssigned 及槽位；TargetCount 只表示新旧活动目标的去重统计。提交后或回池时清空，长期批次不保存在 Context。
 - Front.Fact.*，double 黑板事实；条件可空，默认零；当前候选的产出、升级潜力、来源距离、已投入人口、数量和编制事实，或集结人口、职责及已观察守军战力；只在对应评分作用域有效。
 - Front.Fact.NeutralDistanceReward，double；目标评分时不可空，默认零；中立目标按可行来源最小步兵通行距离折算格数获得的非负线性接近奖励，计算关系为 max(0,NeutralDistanceBonus-NeutralDistanceDecay×距离格数)；非中立目标为零，不依赖最近中立目标身份或开局回合。
-- Front.Fact.NeutralCommittedPower/NeutralGuardPower/NeutralGuardKnown，double；目标评分时不可空，默认零；分别表示同一中立目标已出征部队的当前存活战力、最近已知守军战力及情报是否已知。筹备与订单不计已出征兵力，非中立目标三项为零；未知守军与已知无守军以知识标记区分。
+- Front.Fact.NeutralCommittedPower/NeutralGuardPower，double；目标评分时不可空，默认零；分别表示同一中立目标已出征部队的当前存活战力、当前守军战力。筹备与订单不计已出征兵力，非中立目标两项为零。
 - Front.NeutralRequiredPower，double；中立目标饱和因素内不可空，默认零；已知守军战力乘派遣饱和倍率得到的当前阈值；每次进入该因素重写，仅供同次有兵力条件比较，不跨候选沿用。
 - Front.Fact.TemplateExisting/TemplateReadyRatio/TemplateAssemblyTurns，double；模板作用域有效，分别为最低必需槽位可匹配的现有成员数、其中已到来源集结范围的人口比例、已存在必需成员的最长静态集结时间估算；提案此前最低名额不重复计入，缺员不冒充就位。
 - Front.Fact.TemplateScoreBias，double；模板评分时不可空，默认零表示不额外偏好；当前模板的有限静态评分增量，可正可负，逐候选有效，与兵种征募偏好分开。
-- Front.Fact.IsNeutral/TemplateNeutralOnly，double；条件可空，模板评分时不可空，默认零；前者表示当前目标已知归属为中立，后者表示当前模板为中立占领专用编制，分别以零和一表达否与是；非中立和未知归属均不满足中立标记，非专用模板不参与中立适配因素。
+- Front.Fact.IsNeutral/TemplateNeutralOnly，double；条件可空，模板评分时不可空，默认零；前者表示当前目标归属为中立，后者表示当前模板为中立占领专用编制，分别以零和一表达否与是；非中立目标不满足中立标记，非专用模板不参与中立适配因素。
 - Front.Fact.SourceG/SourceAssemblyTravel，double；来源作用域覆盖，分别为预计算的来源到所选目标 G 值、可借用单位位置到来源的最小通行行程，均使用单格步兵模板，不受具体单位兵种及科技影响；没有可借用兵员时后者为零。来源在目标选定后独立比较。
 - Front.Fact.SourceNearestG，double；来源作用域覆盖，为本次合法空闲来源到当前目标的最小步兵 G；新提案与筹备迁移均先完整收集候选，再逐项发布。来源图先计算 Front.SourceDistanceLimit=SourceNearestG×Front.Config.SourceFarDistanceRatio、Front.SourceMinimumDistance=Front.Config.SourceFarMinimumG×Front.Fact.InfantryPlainG，然后在 SourceG 同时严格超过两个阈值时用 Front.Config.SourceFarScore 覆盖 Front.Score。两个阈值每次评分重写，不跨候选保留。
 - Front.Fact.InfantryPlainG，double；Initialize 从正式 Plain/Foot 通行成本发布，初始化后不可空。SourceFarMinimumG 配置表示平地步兵 G 的份数，图内乘本事实换算为绝对累计 G 下限。
@@ -50,9 +50,9 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - Tactics.Fact.TargetLeavesCaptureSite，double；攻击候选逐次覆盖，默认零；当前处于中立 Capture 目标内，且该目标没有保留据点驻留的合法攻击落点时为真。位置及赶路后阶段按实际候选格覆盖；治疗和非中立占领职责为零，通用方向子图消费。
 - Tactics.Fact.TargetGoalProgress，double；目标及赶路后攻击评分前由TargetFacts逐候选覆盖；目标相对行动单位在职责导航距离场中的前进量，按行动单位有效移动力归一，裁剪至零到一。治疗、无职责或行动单位到职责目标不可达时为零；目标格不可达时取合法攻击落点的距离。由正式目标及赶路后评分图调用通用方向子图消费，方向权重来自兵种战术黑板；权重关闭时保留原有评分。
 - Tactics.Fact.OperationAdvancing/AssemblyHolding/FreeAttack/AdvantageAttack，double；条件可空，默认零；当前单位未完成职责且不处于来源集结区的赶路状态、集结保持状态，或当前合法攻击的无反击与优势交换事实。已到目标、集结到位或有攻击/治疗目标时不计指数赶路奖励。Front.Config.BStarApproachBonus/BStarApproachDecay 经角色战线 JSON 注入，分别为有限正奖励和严格介于零与一之间的衰减率。
-- Tactics.Fact.AssemblyDisruption，double；条件可空，默认零；未出发且非侦察的成员，其目标没有任何保持集结推进的合法攻击落点时为一；落点评分逐格检查。来源集结区内或不劣于当回合可达最佳集结目标距离的格子视为保持推进。治疗、已出发单位为零；用作配置的有限代价，不替代B*排名或路径。
+- Tactics.Fact.AssemblyDisruption，double；条件可空，默认零；未出发的成员，其目标没有任何保持集结推进的合法攻击落点时为一；落点评分逐格检查。来源集结区内或不劣于当回合可达最佳集结目标距离的格子视为保持推进。治疗、已出发单位为零；用作配置的有限代价，不替代B*排名或路径。
 - State，CrownBattleState；不可空，默认null；本次正式规则查询状态。
-- Enemies，List<CrownAiUnitInfo>；可空集合，默认空；仅可见敌军数值、能力、实例标识及占地，Label可为null且不参与决策，不包含兵种配置键。
+- Enemies，List<CrownAiUnitInfo>；可空集合，默认空；敌军数值、能力、实例标识及占地，Label可为null且不参与决策，不包含兵种配置键。
 - Friendly，List<CrownUnitState>；可空集合，默认空；当前己方部队。
 - WaitingDeployments，List<CrownBuildingDefinition>；可空集合，默认空；尚不能合法部署的已完成订单建筑。
 - Candidate，CrownAction；条件可空，CandidatesReady为false时无效；最佳单位行动。
@@ -100,16 +100,16 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - RecruitGroup，ECrownRecruitGroup；可空，默认Any；候选扫描期间的兵种类别限制，扫描结束恢复。
 - RecruitScore，double；可空，默认0；当前建设位最佳经济候选分数，无有效候选时不可采用。
 - Mobilization.Fact.* / Mobilization.Score / Mobilization.Scratch，double 黑板；仅动员逐候选评分作用域使用，规划结束清零，不保存。
-- Mobilization.Fact.NeutralVillage，double 黑板；系统逐点评分前发布，已知中立且非大本营为真值，未知、己方、敌方和大本营为假值；模板评分延用当前点事实。
+- Mobilization.Fact.NeutralVillage，double 黑板；系统逐点评分前发布，中立且非大本营为真值，己方、敌方和大本营为假值；模板评分延用当前点事实。
 - Personality.Point* / Personality.NeutralVillageFormationBonus，double 黑板；角色 CSV 初始化注入，分别控制战略点评分系数及阈值、独立占村编队偏好；PointBase/Distance/HomeDistance/FoodIncome/GoldIncome/Friendly/Enemy/Neutral/Balanced/Disadvantage/Advantage/Busy/Secured/FriendlyPressure 是数值加减乘系数，PointBalanceLower/Upper、PointPressureEnemyPower 是条件阈值。所有键必须存在且类型匹配。
 - ProductionRole 的 ResourceTask/DevelopmentTask 指定发展支付和目标规划图；固定编成评分键来自小队模板表 DecisionTask，已提交目标保存在小队状态。
 
 
-- Mobilization.Fact.AssignedPower/AssignedSquads/GuardPower：double 黑板事实，默认0；逐战略点发布实际已派军力、有效队数和可见驻村军力。前两项来自本方持久小队，驻军仅来自 Enemies 观察列表。每点和规划结束重置。
+- Mobilization.Fact.AssignedPower/AssignedSquads/GuardPower：double 黑板事实，默认0；逐战略点发布实际已派军力、有效队数和驻村敌军战力。前两项来自本方持久小队，驻军仅来自 Enemies 观察列表。每点和规划结束重置。
 - Mobilization.RequiredPower/CaptureNeeded：double，默认0；AiSharedCommonNeutralCaptureDemand 每次同步执行覆盖写入，分别为守军乘配置倍率及0/1增援需求，不跨规划保留。Personality.CapturePowerRatio/CaptureShortageBonus/CaptureSufficientPenalty 从角色CSV注入；前者大于0时启用战略点增援评分。
 
 
-- Tactics.Fact.*，double黑板；仅姿态、目标、站位评分临时Context使用。System发布当前命令、集结、中心附近可见敌我军力、目标距离与方向，或单位职责/成员角色/姿态、主攻击标记、预计伤害与反击、击杀、剩余生命、有效军力、护甲、标签和站位进展/盟友/射程事实。目标与站位切换时覆盖对应事实；不暴露隐藏单位。
+- Tactics.Fact.*，double黑板；仅姿态、目标、站位评分临时Context使用。System发布当前命令、集结、中心附近敌我军力、目标距离与方向，或单位职责/成员角色/姿态、主攻击标记、预计伤害与反击、击杀、剩余生命、有效军力、护甲、标签和站位进展/盟友/射程事实。目标与站位切换时覆盖对应事实。
 - Tactics.Config.* / Tactics.Unit.*，double黑板；分别从命令表/单位战术表的TaskBlackboardInjection注入，包含评分系数和softmax温度。每次评分使用独立池化Context，回池清理。
 - Tactics.Score.Engage/Avoid/PassiveAvoid，double黑板；命令树输出三项姿态分数。System按本己方回合一次抽选并保存到小队Tactics/TacticsTurn；同回合改令不重抽。
 - Tactics.Score / Tactics.KeepCurrent / Tactics.Allowed / Tactics.Scratch，double黑板；每次候选运行前重置。目标Score须为正才入池；站位Allowed非正排除，其余Score参与softmax，当前格KeepCurrent为正时保持。Scratch为图中乘加临时数。候选循环和抽样由System负责，图只处理事实与评分。
@@ -129,8 +129,8 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - `ScoreEvaluation`，`int`，本次候选评分的序号；可空，默认 0，未评分的固定候选使用 0，其余使用递增正数。
 
 - `Ai.Fact.HalberdCount/PriestCount/MeleeCount`，double 黑板事实，不可空；当前焦点附近、在途及剩余生产订单中的友方戟兵、牧师和近战数量，空集合为零，不重复计数。近战不含飞行、远程或治疗者。
-- `Ai.Fact.Neutral/EnemyVillage`，double 黑板事实，不可空；已知中立或敌方非大本营归属标记，假为零、真为一，未知与盟友不满足。
-- `Ai.Fact.AssignedCount/AssignedPower/NeutralGuardPower/AssignedGuardRatio`，double 黑板事实，不可空；分别为已明确派往焦点的存活部队与剩余订单人数、合计战力、占据该点的可见中立守军战力及两者比值。订单战力按生产中口径折算，无守军时比值不用于增援奖励。
+- `Ai.Fact.Neutral/EnemyVillage`，double 黑板事实，不可空；中立或敌方非大本营归属标记，假为零、真为一，盟友不满足。
+- `Ai.Fact.AssignedCount/AssignedPower/NeutralGuardPower/AssignedGuardRatio`，double 黑板事实，不可空；分别为已明确派往焦点的存活部队与剩余订单人数、合计战力、占据该点的中立守军战力及两者比值。订单战力按生产中口径折算，无守军时比值不用于增援奖励。
 - `Personality.PointDistance/PointNeutral/PointEnemy/NeutralReinforcementBonus`，double 黑板参数，不可空；分别为寻路距离系数、中立据点和敌方普通据点基础偏好，以及已派中立攻占部队战力不足时的增援偏好，零表示该项无偏好。
 - `Tactics.Fact.TargetShieldBroken`，double 黑板事实，条件可空；目标评分时不可空，真为一、假为零；仅有效护盾上限为正且当前盾耗尽时成立，默认无盾单位不满足。
 - `Tactics.Fact.TargetValue`，double 黑板事实，条件可空；目标或攻击位置评分时不可空，完整单位战斗价值，非负；无目标时清零。
@@ -146,7 +146,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 
 - `Tactics.Fact.CaptureObjectiveCell`：double 黑板事实，落点评分时不可空；占领任务的候选占地与目标村庄相交时为一，否则为零；大本营不适用。
 
-- `Tactics.Fact.AssaultingSettlement`：double 黑板事实，每次目标及赶路后攻击评分前由 TargetFacts 写入；非治疗目标占地与已知敌方或中立据点（含大本营）相交时为一，否则为零。归属仅取行动方 Intel；未知、自有及盟友据点不适用。
+- `Tactics.Fact.AssaultingSettlement`：double 黑板事实，每次目标及赶路后攻击评分前由 TargetFacts 写入；非治疗目标占地与敌方或中立据点（含大本营）相交时为一，否则为零。据点归属取自战局当前状态。
 - `Tactics.Fact.FatalCounterPenalty`：double 黑板事实，同一入口按 AssaultingSettlement 选择当前兵种注入的 `Tactics.Unit.SettlementFatalCounterPenalty` 或 `Tactics.Unit.FatalCounterPenalty`；来源为共享战术 JSON 的 Units[].Parameters.Double。当前目标与赶路后评分图在 Survives 为零时通过 Add 累加该值，保留普通伤害、反击及其他因素。
 
 
@@ -154,7 +154,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - `Ai.Fact.Beneficiaries/BenefitScale/CostEfficiency`：double，科技评分时非空；受益对象数、覆盖饱和比例和费用效率，来源于当前匹配单位、村庄、军队收入效果与净收入。
 - `Ai.Fact.NextTier/CompletedTechnologies/NearNeutral`：double，升本评分时非空；目标本级、已研发科技数、任意己方据点六格内存在已知中立村庄的标记。
 - `Recruit.Fact.BaseScore/GoldBonus/GoldAffordable`：double，兵种候选作用域覆盖，普通补员、可选扩编及应急征兵共用。前两者来自当前角色名册条目 RecruitBias、GoldBonus；GoldAffordable 为候选金币费用为正且扣除预留后黄金足额的标记。共用 ScoreCandidate 写入后运行条目的 RecruitScoreTask，不给候选自身战斗力、每人口战力或成本效率评分。资格与真实支付继续在正式生产入口校验。
-- `Recruit.Fact.EnemyPower/EnemyInfantryPower/EnemyInfantryShare`：double，同一候选作用域覆盖；来源为当前 Enemies 观察快照中敌方玩家存活且具有有限正 CombatPower 的记录，前两者分别为总战力、Infantry 标签部分，第三项为二者之比，无有效敌军时为零。排除中立、友军、死亡和无效战力记录，不直接读取不可见战场单位。
+- `Recruit.Fact.EnemyPower/EnemyInfantryPower/EnemyInfantryShare`：double，同一候选作用域覆盖；来源为当前 Enemies 观察快照中敌方玩家存活且具有有限正 CombatPower 的记录，前两者分别为总战力、Infantry 标签部分，第三项为二者之比，无有效敌军时为零。排除中立、友军、死亡和无效战力记录。
 - `Recruit.Fact.EnemyInfantryBonus/EnemyInfantryThreshold`：double，同一候选作用域覆盖，来自角色名册条目；执政官图在奖励为正、敌军战力为正、步兵战力占比达到阈值时叠加。当前仅执政官持剑民兵配置奖励，镇长图不读取此偏好。
 - `Ai.Fact.CostBurden`：double，科技候选作用域覆盖，使用预计净产出衡量费用；当前征兵不发布此因素。旧 Ai.Fact.AvailableFood/AvailableGold/StockFit/StockSpend/RecruitAffordable 和 Formation.Fact.* 不再由当前征兵入口发布。
 

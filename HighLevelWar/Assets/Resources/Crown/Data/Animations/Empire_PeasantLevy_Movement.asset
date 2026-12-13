@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_MIL_Movement_A
-      Offset: {x: 0.41782188, y: -2.099495}
+      Offset: {x: 0.3860541, y: -2.1766284}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.3742261
+      Scale: 1.3489175
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5075188, y: 0.6278195, z: 0.0526316}
+      Foot: {x: 0.462406, y: 0.2142857, z: 0.2744361, w: 0.6503759}
+      FootEdgeYOffsets: {x: 0, y: 0.018797}
     - SpriteKey: Crown_IMP_MIL_Movement_PassingA
-      Offset: {x: 2.2298265, y: -4.509452}
+      Offset: {x: 2.1589973, y: -3.7568963}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9490916
+      Scale: 0.986947
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4699248, y: 0.7556391, z: 0.0714286}
+      Foot: {x: 0.4043062, y: 0.1443381, z: 0.3341308, w: 0.4744817}
+      FootEdgeYOffsets: {x: 0.007177, y: 0.007177}
     - SpriteKey: Crown_IMP_MIL_Movement_B
       Offset: {x: 0.41782188, y: -2.099495}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3742261
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.515, y: 0.635, z: 0.05}
+      Foot: {x: 0.48913044, y: 0.21739131, z: 0.3167702, w: 0.6335404}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_MIL_Movement_PassingB
-      Offset: {x: 2.2298265, y: -4.509452}
+      Offset: {x: 2.2814844, y: -3.5134296}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9490916
+      Scale: 1.0103858
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4699248, y: 0.7481203, z: 0.0714286}
+      Foot: {x: 0.4090909, y: 0.1475279, z: 0.3429027, w: 0.4752791}
+      FootEdgeYOffsets: {x: 0.007177, y: 0.007177}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -91,26 +107,39 @@ MonoBehaviour:
   VisualId: Empire_PeasantLevy
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

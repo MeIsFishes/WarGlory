@@ -62,7 +62,7 @@ namespace HighLevelWar
                 if(!Resolve)
                 {
                     foreach(var entry in reached)
-                        if(CrownBoardRules.CellVisible(context.State,context.Unit.Owner,entry.Cell))context.HintCells.Add(entry.Cell);
+                        context.HintCells.Add(entry.Cell);
                     return EOnceState.Succeeded;
                 }
                 if(reached.Count==0)return EOnceState.Failed;
@@ -83,10 +83,7 @@ namespace HighLevelWar
             for(int i=0;i<cells.Length;i++)
             {
                 var entry=reached[i];
-                int mask=0;
-                for(int player=0;player<context.State.Armies.Length;player++)
-                    if(CrownBoardRules.CellVisible(context.State,player,entry.Cell))mask|=1<<player;
-                cells[i]=new CrownPropagationCell{Cell=entry.Cell,Depth=entry.Depth,VisibilityMask=mask};
+                cells[i]=new CrownPropagationCell{Cell=entry.Cell,Depth=entry.Depth};
             }
             CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="技能动画",Actor=context.Unit.Id,
                 Target=context.Target?.Id??context.Unit.Id,Cell=context.Cell,SubjectId=context.Skill.AnimationGroup});

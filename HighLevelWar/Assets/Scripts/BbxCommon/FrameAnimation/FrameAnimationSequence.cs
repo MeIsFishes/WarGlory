@@ -52,6 +52,16 @@ namespace BbxCommon
                 if (!head.Equals(Vector3.zero) && (!Finite((Vector2)head) || !Positive(head.z) ||
                     head.x < 0 || head.x > 1 || head.y < 0 || head.y > 1 || head.z > .5f))
                     throw new ArgumentException(id + ": invalid animation head circle for " + frame.SpriteKey);
+                var foot = frame.Foot;
+                if (!foot.Equals(Vector4.zero) && !(foot.z >= 0 && foot.z <= foot.x && foot.x <= foot.w &&
+                    foot.z < foot.w && foot.w <= 1 && foot.y >= 0 && foot.y <= 1))
+                    throw new ArgumentException(id + ": invalid animation foot annotation for " + frame.SpriteKey);
+                if (!frame.FootEdgeYOffsets.Equals(Vector2.zero))
+                {
+                    frame.GetFootSpan(false, out var left, out var right);
+                    if (foot.Equals(Vector4.zero) || !(left.y >= 0 && left.y <= 1 && right.y >= 0 && right.y <= 1))
+                        throw new ArgumentException(id + ": invalid animation foot endpoints for " + frame.SpriteKey);
+                }
             }
             foreach (var entry in Events)
                 if (entry == null) throw new ArgumentException(id + ": null animation event");

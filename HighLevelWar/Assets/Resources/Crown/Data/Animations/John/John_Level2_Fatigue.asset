@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.59, y: 0.85, z: 0.07}
+      Foot: {x: 0.49305555, y: 0.049999986, z: 0.21944444, w: 0.76666665}
     - SpriteKey: Crown_John_L2_Fatigue_B
       Offset: {x: 4.715, y: -1.57735}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.6, y: 0.82, z: 0.07}
+      Foot: {x: 0.49722221, y: 0.052777763, z: 0.22222221, w: 0.7722222}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

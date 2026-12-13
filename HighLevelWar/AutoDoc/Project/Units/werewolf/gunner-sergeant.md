@@ -1,0 +1,46 @@
+# 火枪军士
+
+## 1. 基本信息与一句话描述
+
+ID 为 Werewolf_GunnerSergeant。狼人阵营兵种。用火枪射击，狼形态使用粗管猎枪。
+
+## 2. 单位定位
+
+普通人形在中距离用火枪牵制，换装人形和狼形以近战和近距离扩散攻击为主。
+
+## 3. 外观与武装
+
+常态带火枪与剑，狼形用爪和粗管霰弹枪。
+
+换装人形保留羽帽和腰间佩剑，改持短身、宽口的粗管猎枪。
+
+## 4. 攻击与特殊行为
+
+普通人形射击进入装填，近身用剑。换装人形改用近战普攻，另可主动施放霰弹射击。狼形爪击与霰弹分别走普通攻击和主动技能。
+
+## 5. 天生技能
+
+- 霰弹射击（werewolf-shotgun）。射击相邻目标。弹丸向其身后 3 格扩散，扩散伤害为 50%。
+- 霰弹扩散（werewolf-shotgun-spread）。霰弹射击向后方三个单元格扩散。
+
+## 6. 可获得技能
+
+铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用霰弹射击（werewolf-shotgun）和霰弹扩散（werewolf-shotgun-spread）。与狼形共用技能状态，月落后仍保留换装。
+
+## 7. 动画清单
+
+- Werewolf_GunnerSergeant · Werewolf_GunnerSergeant_Idle（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Move（CrownAnimationMoving）、Werewolf_GunnerSergeant_Hit_Light（CrownAnimationLightHit）、Werewolf_GunnerSergeant_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_GunnerSergeant_Primary（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Melee（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Fatigue（CrownAnimationNotMoving）。
+- Werewolf_GunnerSergeant_Wolf · Werewolf_GunnerSergeant_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Wolf_Move（CrownAnimationMoving）、Werewolf_GunnerSergeant_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_GunnerSergeant_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_GunnerSergeant_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Wolf_Fatigue（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Wolf_Shotgun（CrownAnimationNotMoving）。
+- Werewolf_GunnerSergeant_Forged · Werewolf_GunnerSergeant_Forged_Idle（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Forged_Move（CrownAnimationMoving）、Werewolf_GunnerSergeant_Forged_Hit_Light（CrownAnimationLightHit）、Werewolf_GunnerSergeant_Forged_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_GunnerSergeant_Forged_Primary（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Forged_Fatigue（CrownAnimationNotMoving）、Werewolf_GunnerSergeant_Forged_Shotgun（CrownAnimationNotMoving）。
+
+## 8. 动画剧本
+
+待机的两张姿态按配置间隔交替。移动使用四张姿态，每帧 0.3 秒。 轻伤与重伤使用各自姿态，致死沿用重受击姿态。行动选择当前外观的姿态，近战按接触时间结算，使用投射物的动作在发射后由投射流程处理命中。
+
+换装外观另有两张疲劳姿态。近战普攻在前压和挥拳之间选择，霰弹射击单独使用平举姿态，弹丸按投射物时序抵达。 受击位移、虚影和音效沿用原动作组规则，动作结束后回到当前形态的待机。
+
+## 9. 配置与资源索引
+
+单位、攻击、模型及技能表位于 Assets/Resources/Crown/Data/。显示名称及描述键为 CROWN_WEREWOLF_GUNNERSERGEANT_NAME 与 CROWN_WEREWOLF_GUNNERSERGEANT_DESC。征募头像键为 Crown_Avatar_Werewolf_GunnerSergeant_Transparent。动作使用 CrownAnimationData 资产，地图与全身预览共用 CrownPresentationData 中的外观布局。
+
+换装模型 Werewolf_GunnerSergeant_Forged 使用 [完整动作帧](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_GunnerSergeant_Forged/) 和 [待机预览](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IdlePreview_Werewolf_GunnerSergeant_Forged.png)。动作配置位于 Assets/Resources/Crown/Data/Animations/，名称前缀为 CrownAnimation_Werewolf_GunnerSergeant_Forged。 [动画剧本](#8-动画剧本)

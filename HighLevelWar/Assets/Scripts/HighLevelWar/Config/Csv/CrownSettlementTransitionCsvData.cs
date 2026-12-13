@@ -11,7 +11,8 @@ namespace HighLevelWar
     {
         public string Id, FromModelId, ToModelId, ActionVisualId,BodyAnimationId;
         public static string BodyKey(string id)=>"SettlementWhole-"+id.Replace(':','_').Replace('|','_').Replace('+','_');
-        public CrownAnimationData BodyAnimation=>Kind==ECrownSettlementTransitionKind.Build?null:CrownAnimationRules.Presentation(BodyAnimationId);
+        public bool SwapOnly;
+        public CrownAnimationData BodyAnimation=>Kind==ECrownSettlementTransitionKind.Build||SwapOnly?null:CrownAnimationRules.Presentation(BodyAnimationId);
         public CrownSettlementModelCsvData BodyBaseModel
         {
             get
@@ -47,6 +48,8 @@ namespace HighLevelWar
             string animationIds = GetStringFromKey(nameof(AnimationIds));
             AnimationIds = string.IsNullOrEmpty(animationIds) ? Array.Empty<string>() : animationIds.Split(';');
             BodyAnimationId=GetStringFromKey(nameof(BodyAnimationId));
+            string swap=GetStringFromKey(nameof(SwapOnly),"");
+            SwapOnly=!string.IsNullOrEmpty(swap)&&bool.Parse(swap);
             EffectPoint = ParseVector2FromKey(nameof(EffectPoint)); EffectSize = ParseVector2FromKey(nameof(EffectSize));
             ValidateFields();
             DataApi.SetData(Id, this);
@@ -58,7 +61,7 @@ namespace HighLevelWar
                 !float.IsFinite(EffectPoint.x) || !float.IsFinite(EffectPoint.y) || EffectPoint.x < 0 || EffectPoint.x > 1 ||
                 EffectPoint.y < 0 || EffectPoint.y > 1 || !float.IsFinite(EffectSize.x) || !float.IsFinite(EffectSize.y) ||
                 EffectSize.x <= 0 || EffectSize.y <= 0 || AnimationIds == null ||
-                (Kind==ECrownSettlementTransitionKind.Build
+                (Kind==ECrownSettlementTransitionKind.Build||SwapOnly
                     ? !string.IsNullOrEmpty(BodyAnimationId) || AnimationIds.Length!=0
                     : string.IsNullOrWhiteSpace(BodyAnimationId) || AnimationIds.Length==0 || Array.Exists(AnimationIds,string.IsNullOrWhiteSpace)))
                 throw new ArgumentException("Invalid whole settlement transition: " + Id);
@@ -112,7 +115,7 @@ namespace HighLevelWar
                 }
                 finally{ids.CollectToPool();}
             }
-            if(Kind==ECrownSettlementTransitionKind.Build)return;
+            if(Kind==ECrownSettlementTransitionKind.Build||SwapOnly)return;
             var unique=SimplePool<System.Collections.Generic.HashSet<string>>.Alloc();
             try
             {

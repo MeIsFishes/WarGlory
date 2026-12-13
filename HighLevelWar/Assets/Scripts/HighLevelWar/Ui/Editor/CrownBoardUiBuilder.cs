@@ -61,6 +61,32 @@ namespace HighLevelWar
             var effects=CrownUiEditor.Rect("CombatEffects",view.Board,0,0,0,0);
             view.CombatEffects=effects.gameObject.AddComponent<UiList>();view.CombatEffects.ArragementType=UiList.EArrangement.Manual;
         }
+        private static void AddGlobalSkills(CrownBoardView view)
+        {
+            if(view.GlobalSkills==null)
+                view.GlobalSkills=CrownUiEditor.Rect("GlobalSkills",view.ResourcePanel,0,0,0,106).gameObject.AddComponent<UiList>();
+            var rect=(RectTransform)view.GlobalSkills.transform;
+            rect.anchorMin=rect.anchorMax=new Vector2(.5f,0);
+            rect.pivot=new Vector2(.5f,1);
+            rect.sizeDelta=new Vector2(0,106);
+            rect.anchoredPosition=Vector2.zero;
+            view.GlobalSkills.ArragementType=UiList.EArrangement.Manual;
+        }
+
+        public static void UpdateGlobalSkills()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                AddGlobalSkills(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+
         public static void UpdateCombatPreview()
         {
             const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
@@ -353,7 +379,6 @@ namespace HighLevelWar
             v.SettlementParts=CrownUiEditor.Rect("SettlementParts",v.Board,0,0,1152,864).gameObject.AddComponent<UiList>();
             v.SettlementParts.ArragementType=UiList.EArrangement.Manual;
             v.OccludedUnits=CrownUiEditor.Rect("OccludedUnits",v.Board,0,0,1152,864);
-            v.MapFog=CrownUiEditor.Rect("FogSurface",v.Board,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();v.MapFog.enabled=false;
             v.OverlayLayer=CrownUiEditor.Rect("GridAndStatus",v.Board,0,0,1152,864);
             var hints=CrownUiEditor.Rect("CellHints",v.OverlayLayer,0,0,1152,864);v.CellHints=hints.gameObject.AddComponent<UiList>();v.CellHints.ArragementType=UiList.EArrangement.Manual;
             v.AreaEffects=CrownUiEditor.Rect("AreaEffects",v.OverlayLayer,0,0,1152,864).gameObject.AddComponent<UiList>();
@@ -410,6 +435,7 @@ namespace HighLevelWar
             v.HeadquartersHover=v.Headquarters.gameObject.AddComponent<UiEventListener>();
             v.UnitOverviewHover=v.UnitOverview.gameObject.AddComponent<UiEventListener>();
             DrawToolbarIcon(v.Headquarters.transform,false);DrawToolbarIcon(v.Technology.transform,true);
+            AddGlobalSkills(v);
             AddUnitInfo(v,root);
             v.EndTurn=CrownUiEditor.Button("EndTurn",root,"CROWN_TEXT_0618",0,0,160);Pin(v.EndTurn.transform,new Vector2(1,0),new Vector2(-104,96));((RectTransform)v.EndTurn.transform).sizeDelta=new Vector2(160,144);
             v.EndLabel=v.EndTurn.GetComponentInChildren<TMPro.TextMeshProUGUI>();v.EndLabel.fontSize=32;v.EndLabel.rectTransform.sizeDelta=new Vector2(136,144);

@@ -23,9 +23,9 @@ namespace HighLevelWar.Editor
             var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
             var map=new CrownMapDefinition{Id="chaos-burst-timeline",Width=12,Height=12};
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,HumanPlayer=0,Phase=CrownPhase.Ready,
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,HumanPlayer=0,Phase=CrownPhase.Ready,
                 Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,Faction=CrownFaction.Goblin,OwnTurn=1}},
-                    new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,Faction=CrownFaction.Goblin,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,Faction=CrownFaction.Goblin,OwnTurn=1}}}};
             var battle=new CrownBattleComponent{State=state,EventCameraPanSeconds=.3f,AnnouncedTurnPlayer=0,AnnouncedOwnTurn=0};
             var scene=EditorSceneManager.NewPreviewScene();GameObject root=null,boardCanvas=null;CrownBoardController board=null;
             try
@@ -38,9 +38,9 @@ namespace HighLevelWar.Editor
                 var spec=DataApi.GetData<CrownSkillCsvData>("goblin-chaos-orb").DelayedArea;
                 for(int id=2;id>=1;id--)state.DelayedAreas.Add(new CrownDelayedAreaState{Id=id,Owner=0,CreatorId=creator.Id,SkillId="goblin-chaos-orb",
                     Cell=new CrownCell(id==1?5:6,5),ReadyOwnTurn=1,Spec=spec.Copy()});
-                CrownBoardRules.UpdateVisibility(state);CrownTerritoryRules.Refresh(state);
+                CrownTerritoryRules.Refresh(state);
                 int initialFriend=friend.Hp,initialEnemy=enemy.Hp;
-                CrownPresentation.Capture(battle);CrownDelayedAreaRules.OwnTurnStarted(state);CrownPresentation.RecordKnowledge(state,default);
+                CrownPresentation.Capture(battle);CrownDelayedAreaRules.OwnTurnStarted(state);CrownPresentation.RecordFrame(state,default);
                 var headers=state.Events.Select((e,i)=>(e,i)).Where(x=>x.e.Kind=="区域爆炸").ToArray();
                 Check(headers.Length==2 && headers[0].e.Area.Id==1 && headers[1].e.Area.Id==2,"registered bursts preserve stable ball order");
                 Check(headers[0].e.AreaResultCount==headers[1].i-headers[0].i-1 && headers[1].e.AreaResultCount==state.Events.Count-headers[1].i-1,"each burst owns exactly its committed result entries");
@@ -61,7 +61,7 @@ namespace HighLevelWar.Editor
                 var firstResults=state.Events.Skip(1).Take(headers[0].e.AreaResultCount).ToArray();
                 Check(visualFriend.Hp==firstResults.Last(e=>e.Kind=="区域治疗" && e.Target==friend.Id).HpAfter &&
                     visualEnemy.Hp==firstResults.Last(e=>e.Kind=="区域伤害" && e.Target==enemy.Id).HpAfter,"all damage and healing appear together when the rain reaches the ground");
-                Check(battle.VisualUnits.Any(u=>u.Id==dyingId && u.Hp==0) && battle.VisualVisible[0].Contains(dyingId),"lethal victims remain visible for the shared death reaction");
+                Check(battle.VisualUnits.Any(u=>u.Id==dyingId && u.Hp==0),"lethal victims remain visible for the shared death reaction");
                 CrownPresentation.Tick(battle,span-battle.PresentationTime+.001f,false);
                 Check(battle.PresentationIndex==headers[1].i && !battle.ImpactShown && battle.PresentationTime<.01f,"next ball begins only after the prior explosion and feedback finish");
                 Check(!battle.VisualUnits.Any(u=>u.Id==dyingId),"finished burst releases dead visual units");
@@ -154,7 +154,6 @@ namespace HighLevelWar.Editor
                 Check(Enumerable.Range(0,boardView.AreaEffects.ItemWrapper.Count)
                     .Count(i=>boardView.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==6,
                     "maximum-stage rain clips to the six valid cells at a map corner");
-                onlyBurst.CellMask=0;state.Events[0]=onlyBurst;Call("RenderDelayedAreas");Check(owned.Count==0,"invisible explosion releases its voice scope");
                 string output="AutoDoc/Temp/2026-11-10-ChaosBurst-Verification.txt";File.WriteAllLines(output,checks);
                 return checks.Count+" burst timeline checks passed; "+output;
             }
@@ -225,9 +224,9 @@ namespace HighLevelWar.Editor
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
             var checks=new List<string>();var controllers=new List<UiControllerBase>();
             var map=new CrownMapDefinition{Id="goblin-presentation-check",Width=12,Height=12};
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,HumanPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,HumanPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
                 Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,Faction=CrownFaction.Goblin,OwnTurn=1}},
-                    new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=2,Faction=CrownFaction.Northern,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=2,Faction=CrownFaction.Northern,OwnTurn=1}}}};
             var battle=new CrownBattleComponent{State=state};var previous=RenderTexture.active;
             Camera camera=null;RenderTexture target=null;Texture2D image=null,contact=null;
             void Check(bool value,string label){if(!value)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
@@ -239,7 +238,7 @@ namespace HighLevelWar.Editor
             try
             {
                 SceneManager.SetActiveScene(scene);CrownNavigationCache.For(state);CrownResourceRules.Initialize(state);
-                CrownBoardRules.UpdateVisibility(state);CrownTerritoryRules.Refresh(state);
+                CrownTerritoryRules.Refresh(state);
                 battle.Terrain=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
                 var root=new GameObject("Goblin skill validation",typeof(RectTransform),typeof(Canvas));((RectTransform)root.transform).sizeDelta=new Vector2(1920,1080);
                 Open<CrownProductionController,CrownProductionView>("CrownProduction",root.transform);
@@ -276,12 +275,12 @@ namespace HighLevelWar.Editor
                     int castIndex=state.Events.FindIndex(e=>e.Kind=="技能动画");
                     int areaIndex=state.Events.FindIndex(e=>e.Area!=null);
                     Check(castIndex>=0 && areaIndex>castIndex,"cast precedes area change: "+level);
-                    var castFrame=battle.KnowledgeFrames[castIndex+1];
+                    var castFrame=battle.Frames[castIndex+1];
                     Check(level==0?castFrame.State.DelayedAreas.Count==0:castFrame.State.DelayedAreas.Single().Injections==level-1,
-                        "casting knowledge retains previous orb, never the committed new level: "+level);
-                    Check(battle.KnowledgeFrames[areaIndex+1].State.DelayedAreas.Single().Injections==level,
+                        "the cast frame retains the previous orb level: "+level);
+                    Check(battle.Frames[areaIndex+1].State.DelayedAreas.Single().Injections==level,
                         "area event captures the new level: "+level);
-                    state.Phase=CrownPhase.Presenting;battle.PresentationIndex=castIndex;battle.VisualKnowledge=castFrame;
+                    state.Phase=CrownPhase.Presenting;battle.PresentationIndex=castIndex;battle.VisualFrame=castFrame;
                     foreach(float fraction in new[]{0f,.45f,.8f,.99f})
                     {
                         battle.PresentationTime=(level==0?CrownPresentation.Duration(battle,state.Events[castIndex]):CrownDelayedAreaPresentation.Injection(state.Events[areaIndex].Area).Duration)*fraction;Call("RenderDelayedAreas");
@@ -309,13 +308,13 @@ namespace HighLevelWar.Editor
                         var tokenField=typeof(CrownAnimationCompanion).GetField("interactionToken",flags);
                         long token=(long)tokenField.GetValue(companion);
                         Check(token==(((long)battle.PresentationRevision<<32)|(uint)castIndex),"injection audio starts in the casting event: "+level);
-                        battle.PresentationIndex=areaIndex;battle.PresentationTime=0;battle.VisualKnowledge=battle.KnowledgeFrames[areaIndex+1];Call("RenderDelayedAreas");
+                        battle.PresentationIndex=areaIndex;battle.PresentationTime=0;battle.VisualFrame=battle.Frames[areaIndex+1];Call("RenderDelayedAreas");
                         var result=view.AreaEffects.GetItem<CrownAreaEffectController>(0).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
                         Check(result.sprite.name.StartsWith("Crown_ChaosOrb_L"+(level+1)+"_") && !view.AreaEffects.GetItem<CrownAreaEffectController>(1).IsShown(),
                             "paired area event keeps new orb and never restarts the beam: "+level);
                         Check((long)tokenField.GetValue(companion)==token,"paired area event never repeats injection audio: "+level);
                         battle.PresentationIndex=castIndex;battle.PresentationTime=CrownPresentation.Duration(battle,state.Events[castIndex])-.001f;
-                        battle.VisualKnowledge=castFrame;battle.ImpactShown=false;
+                        battle.VisualFrame=castFrame;battle.ImpactShown=false;
                         float pausedTime=battle.PresentationTime;battle.UiBlockers++;
                         try{CrownPresentation.Tick(battle,1,false);Check(battle.PresentationIndex==castIndex && battle.PresentationTime==pausedTime,"modal pause holds the shared cast/injection clock: "+level);}
                         finally{battle.UiBlockers--;}

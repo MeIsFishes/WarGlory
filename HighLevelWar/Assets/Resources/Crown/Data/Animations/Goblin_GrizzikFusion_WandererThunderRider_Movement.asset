@@ -15,38 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_WandererThunderRider_Movement
-  Script: "\u9739\u96F3\u5F39\u5947\u5175\u6CBF\u8DEF\u5F84\u4EE5\u53CC\u811A\u6216\u53CC\u7EC4\u8E44\u4EA4\u66FF\u524D\u8FDB\u3002"
+  Script: "\u9739\u96F3\u5F39\u5947\u5175\u6CBF\u8DEF\u5F84\u4EA4\u66FF\u627F\u91CD\uFF0C\u4EE5\u56DB\u4E2A\u6B65\u76F8\u524D\u8FDB\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererThunderRider_Move_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: -0.022193, y: -0.3090316}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 0.9871819
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4774436, y: 0.6353383, z: 0.0714286}
+      Foot: {x: 0.4756778, y: 0.0645933, z: 0.1818182, w: 0.7695375}
+      FootEdgeYOffsets: {x: 0.0063796, y: 0.0055821}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererThunderRider_Movement_F2
+      Offset: {x: 0.062063, y: -0.5849471}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9814057
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.465, y: 0.655, z: 0.0525}
+      Foot: {x: 0.369617, y: 0.066188, z: 0.143541, w: 0.595694}
+      FootEdgeYOffsets: {x: 0.010367, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererThunderRider_Move_B
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0.0935546, y: 1.2570063}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.0620508
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.4672237, y: 0.6027875, z: 0.0480363}
+      Foot: {x: 0.47596154, y: 0.059615377, z: 0.12884615, w: 0.85384613}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererThunderRider_Movement_F4
+      Offset: {x: 0.0742049, y: -0.5432853}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9889474
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.465, y: 0.655, z: 0.0525}
+      Foot: {x: 0.426635, y: 0.068581, z: 0.239234, w: 0.614035}
+      FootEdgeYOffsets: {x: 0, y: 0.013557}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
@@ -59,6 +97,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -66,6 +105,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -77,6 +117,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

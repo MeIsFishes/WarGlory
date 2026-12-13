@@ -16,7 +16,7 @@ MonoBehaviour:
   GroupName: Crown
   Id: Northern_BorderGuard_Movement
   Script: Northern_BorderGuard Movement; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+    at 0.3 seconds.
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_BDG_Move_A
@@ -24,34 +24,68 @@ MonoBehaviour:
       GroundMotion: {x: 0, y: 0}
       Scale: 0.7550661
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4876772, y: 0.8854682, z: 0.08364546}
-    - SpriteKey: Crown_NOR_BDG_Move_B
-      Offset: {x: 0.5236352, y: -0.6271272}
+      Head: {x: 0.5493918, y: 0.8501742, z: 0.0416285}
+      Foot: {x: 0.455556, y: 0.04898, z: 0.225926, w: 0.677778}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_BorderGuard_Movement_F2
+      Offset: {x: -4.0302725, y: 0.1643922}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7649953
+      Scale: 0.7528188
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.356728, y: 0.828505, z: 0.08335947}
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5633735, y: 0.8482311, z: 0.0617022}
+      Foot: {x: 0.5279107, y: 0.023126, z: 0.4641148, w: 0.5917065}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: Crown_NOR_BDG_Move_B
+      Offset: {x: -4.1505957, y: -0.4199143}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.7513096
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5669824, y: 0.8446481, z: 0.0603}
+      Foot: {x: 0.4565391, y: 0.039075, z: 0.2137161, w: 0.699362}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0047847}
+    - SpriteKey: Crown_Northern_BorderGuard_Movement_F4
+      Offset: {x: -3.5037174, y: -0.3534699}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.7763538
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5700603, y: 0.8426755, z: 0.08595}
+      Foot: {x: 0.3168945, y: 0.0520833, z: 0.2216797, w: 0.4121094}
+      FootEdgeYOffsets: {x: 0.0032552, y: 0.0032552}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -84,6 +118,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Innkeeper_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Innkeeper_Move
+  Script: "\u56DB\u5F20\u79FB\u52A8\u59FF\u6001\u4F9D\u6B21\u5FAA\u73AF\u3002\u79FB\u52A8\u7ED3\u675F\u6062\u590D\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: innkeeper-human-move-a
+      Offset: {x: 0, y: -1.5124211}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.043
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.576, y: 0.816, z: 0.08}
+      Foot: {x: 0.5136139, y: 0.0569307, z: 0.17821783, w: 0.7871287}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_Innkeeper_Move_F2
+      Offset: {x: -0.174064, y: -2.13946}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.043
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.588, y: 0.817, z: 0.069}
+      Foot: {x: 0.543, y: 0.07, z: 0.462, w: 0.624}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: innkeeper-human-move-b
+      Offset: {x: -0.2363922, y: -1.2401508}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0116808
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5825047, y: 0.8024166, z: 0.0827294}
+      Foot: {x: 0.6479266, y: 0.0446571, z: 0.5470494, w: 0.7488038}
+      FootEdgeYOffsets: {x: 0.0095694, y: 0.0103668}
+    - SpriteKey: Crown_Werewolf_Innkeeper_Move_F4
+      Offset: {x: -0.174064, y: -1.803614}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.043
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.588, y: 0.818, z: 0.07}
+      Foot: {x: 0.419, y: 0.063, z: 0.337, w: 0.501}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_Innkeeper_Move
+  VisualId: Werewolf_Innkeeper
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

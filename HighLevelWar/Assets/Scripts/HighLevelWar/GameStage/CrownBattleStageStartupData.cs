@@ -71,7 +71,7 @@ namespace HighLevelWar
         public CrownFaction LeftFaction=CrownFaction.Empire;
         public int LeftColorRgb,RightColorRgb;
         public int FirstPlayer,HumanPlayer;
-        public bool Fog,LocalMultiplayer,AiEnabled;
+        public bool LocalMultiplayer,AiEnabled;
         [UnityEngine.Tooltip("Include the map default units and building guards in addition to Players.Units.")]
         public bool SpawnMapUnits=true;
         [UnityEngine.HideInInspector] public bool FullTechnology;
@@ -92,7 +92,7 @@ namespace HighLevelWar
             Players=CrownSetupRules.PlayersFromState(state),
             MapId=state.MapId,LeftFaction=state.Armies[0].Info.Faction,FirstPlayer=state.FirstPlayer,HumanPlayer=state.HumanPlayer,
             LeftColorRgb=state.Armies[0].Info.ColorRgb,RightColorRgb=state.Armies[1].Info.ColorRgb,
-            Fog=state.Fog,LocalMultiplayer=state.LocalMultiplayer,AiEnabled=state.AiEnabled,
+            LocalMultiplayer=state.LocalMultiplayer,AiEnabled=state.AiEnabled,
             SpawnMapUnits=state.SpawnMapUnits,
             FullTechnology=state.FullTechnology,
             Seed=state.InitialSeed

@@ -16,7 +16,7 @@ namespace HighLevelWar
         {
             if(range<=0)return false;var map=CrownBoardRules.Map(s);
             int index=map.Buildings.FindIndex(b=>b.Id==target);
-            if(index<0 || map.Buildings[index].Headquarters || s.Intel[s.CurrentPlayer].BuildingOwners[index]!=-1)return false;
+            if(index<0 || map.Buildings[index].Headquarters || s.Buildings[index].Owner!=-1)return false;
             foreach(var source in map.Buildings)
                 if(CrownBoardRules.Building(s,source.Id).Owner==s.CurrentPlayer && Distance(source,map.Buildings[index])<=range)return true;
             return false;

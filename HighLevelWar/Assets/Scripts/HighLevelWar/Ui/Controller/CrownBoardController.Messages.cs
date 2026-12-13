@@ -13,7 +13,7 @@ namespace HighLevelWar
             (VisibleBattleMessages-1)*BattleMessageSpacing+2*BattleMessageDropdownGap;
         private ListenableItemListener skillFailure;
         private float battleMessageClock;
-        private Vector2 battleMessageHome;
+        private Vector2 battleMessageHome,playerNoticeHome;
         private Vector2 battleMessageVelocity;
         private const float PlayerNoticeEnterTime=.3f, PlayerNoticeHoldTime=1f, PlayerNoticeExitTime=.16f;
         private const float PlayerNoticeEnterOffset=-36f, PlayerNoticeExitOffset=28f;
@@ -172,6 +172,7 @@ namespace HighLevelWar
                 target=new Vector2(lowerLeft.x-parent.rect.xMin,lowerLeft.y-parent.rect.yMax-BattleMessageDropdownGap);
             }
 
+            target.y=Mathf.Min(target.y,GlobalSkillClearance(target.x,CrownBattleMessageView.CardWidth));
             var position=Vector2.SmoothDamp(root.anchoredPosition,target,ref battleMessageVelocity,.10f,Mathf.Infinity,seconds);
             if((position-target).sqrMagnitude<.01f && battleMessageVelocity.sqrMagnitude<1f)
             {
@@ -195,10 +196,20 @@ namespace HighLevelWar
             BattleMessageRoot.anchoredPosition=battleMessageHome;
         }
 
+        private float GlobalSkillClearance(float left,float width)
+        {
+            var row=(RectTransform)m_View.GlobalSkills.transform;
+            if(!row.gameObject.activeSelf)return float.PositiveInfinity;
+            float center=m_View.ResourcePanel.rect.width*.5f;
+            float half=row.rect.width*row.localScale.x*.5f;
+            if(left+width<center-half || left>center+half)return float.PositiveInfinity;
+            return -ResourceBarHeight-row.rect.height*row.localScale.y-BattleMessageDropdownGap;
+        }
+
         private void PositionCellInfo()
         {
             var panel=m_View.CellInfo;
-            float top=-ResourceBarHeight-20;
+            float top=Mathf.Min(-ResourceBarHeight-20,GlobalSkillClearance(24,456));
             var root=BattleMessageRoot;
             var messages=m_View.BattleMessages.ItemWrapper;
             if(messages.Count>0 && root.anchoredPosition.x<480)
@@ -236,7 +247,6 @@ namespace HighLevelWar
         {
             var state=projectileEventSource?.State;
             if(state==null || entry.Spawn==null || string.IsNullOrEmpty(entry.RecruitmentSiteName))return;
-            if(entry.KnowledgeCaptured && (entry.ObserverMask&(1<<CrownObserver.Player(state)))==0)return;
             var unit=DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId);
             if(unit==null)return;
             int color=CrownPlayerColors.ForPlayer(state,entry.Player);
@@ -247,7 +257,7 @@ namespace HighLevelWar
         private void PostTurnCompletionMessage(CrownBattleState state,CrownBattleEvent entry)
         {
             int observer=CrownObserver.Player(state);
-            if(!entry.KnowledgeCaptured || (entry.ObserverMask&(1<<observer))!=0)
+            if(CrownBattleLog.CanRead(entry,observer))
             {
                 if(entry.Kind==CrownMythicRitualRules.StartedKind)
                     PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",OwnerName(state,entry.Player)));
@@ -277,7 +287,6 @@ namespace HighLevelWar
         {
             if(entry.IsSettlementDefenseAttack)
             {
-                if((entry.ObserverMask&(1<<CrownObserver.Player(source.State)))!=0)
                     PostBattleMessage(LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_HIT",entry.HpLoss,entry.HpAfter),true);
                 return;
             }
@@ -285,11 +294,6 @@ namespace HighLevelWar
             if(!healing && !CrownPresentation.IsDamage(entry))return;
             long amount=healing?-(long)entry.HpLoss:(long)entry.HpLoss+entry.ShieldLoss+entry.TemporaryShieldLoss;
             if(amount<=0)return;
-            int observer=CrownObserver.Player(source.State);
-            int viewer=1<<observer;
-            if(entry.KnowledgeCaptured
-                ? (entry.ObserverMask&entry.TargetMask&viewer)==0
-                : !source.VisualVisible[observer].Contains(entry.Target))return;
             var target=source.VisualUnits.Find(unit=>unit.Id==entry.Target);
             if(target==null)return;
             string name=CrownBoardRules.UnitData(target).DisplayName;

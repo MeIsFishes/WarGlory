@@ -31,10 +31,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.481, y: 0.6, z: 0.051}
+      Foot: {x: 0.455556, y: 0.130612, z: 0.259259, w: 0.662963}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_SWD_Movement_PassingA
-      Offset: {x: 0.76914144, y: -0.5921669}
+      Offset: {x: 0.6753757, y: 0.2169824}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1175354
+      Scale: 1.1711771
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -44,10 +46,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.538, y: 0.705, z: 0.071}
+      Foot: {x: 0.514815, y: 0.102041, z: 0.37037, w: 0.648148}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_SWD_Movement_B
-      Offset: {x: 3.9657626, y: 4.561296}
+      Offset: {x: 3.9746375, y: 5.1918015}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.6923778
+      Scale: 1.702532
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -57,10 +61,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.481, y: 0.59, z: 0.052}
+      Foot: {x: 0.5, y: 0.118367, z: 0.333333, w: 0.651852}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_SWD_Movement_PassingB
-      Offset: {x: 0.76914144, y: -0.5921669}
+      Offset: {x: 0.6605706, y: 0.4272822}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1175354
+      Scale: 1.1890577
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -70,6 +76,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.533, y: 0.719, z: 0.071}
+      Foot: {x: 0.433333, y: 0.102041, z: 0.366667, w: 0.503704}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

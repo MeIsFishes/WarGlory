@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4809453, y: 0.6585366, z: 0.0522736}
+      Foot: {x: 0.47788462, y: 0.06153845, z: 0.17692308, w: 0.8230769}
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererThunderRider_Idle_B
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -40,6 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4735011, y: 0.6655052, z: 0.0522752}
+      Foot: {x: 0.47403845, y: 0.06153845, z: 0.17884615, w: 0.82884616}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []
@@ -51,6 +57,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -58,19 +65,24 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
   GroundTetherSpriteKey: 
   GroundTetherAttachment: {x: 0, y: 0}
   GroundTetherLinkSize: {x: 8, y: 5}

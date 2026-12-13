@@ -39,6 +39,8 @@ ID：`Goblin_GrizzikFusion_OgreSwordsman`；所属哥布林军阀召唤部队，
 
 包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
+上挑保留冷白宽弧，下劈使用象牙白细弧。上挑风痕保留本色，围巾与腰布随队伍染色。[正式控制器双向采样](../../../media/art/unit-redraw-20261211/goblin-grizzik-summon-ogre-swordsman.png)
+
 ## 8. 动画剧本
 
 移动落脚时，从草地脚步声中随机取样。

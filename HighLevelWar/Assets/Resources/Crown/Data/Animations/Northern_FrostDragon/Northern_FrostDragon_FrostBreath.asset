@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_FDR_Pose_08
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0.42, y: 0.68}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.218
       RasterPadding: 0
       Seconds: 1.8
       SourceUv:
@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0, y: 0, z: 0}
+      Head: {x: 0.78, y: 0.53, z: 0.06}
+      Foot: {x: 0.487288, y: 0.297458, z: 0.423729, w: 0.555085}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.8
     Events: []
     Dependencies: []
@@ -62,6 +64,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

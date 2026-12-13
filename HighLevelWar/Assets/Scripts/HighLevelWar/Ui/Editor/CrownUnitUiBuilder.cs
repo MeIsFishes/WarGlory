@@ -3,6 +3,11 @@ namespace HighLevelWar
 {
     public static class CrownUnitUiBuilder
     {
+        public static void ConfigureGroundShadow(CrownUnitView view)
+        {
+            if(view.GroundShadow==null)
+                view.GroundShadow=CrownSpriteEditor.GroundShadow(view.UnitLayer,"Crown_Shadow_UnitContact",CrownSpriteOrder.UnitShadow);
+        }
         public static void Build()
         {
             if(UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Edit Mode only");
@@ -21,6 +26,7 @@ namespace HighLevelWar
         // Only visible Canvas text needs to follow its unit across cameras. Keep every sprite under the fixed overlay.
         public static void ConfigureStatusText(CrownUnitView view)
         {
+            view.Feedback.spriteAsset=UnityEditor.AssetDatabase.LoadAssetAtPath<TMPro.TMP_SpriteAsset>(CrownAttributeTooltipUiBuilder.MapIconsPath);
             if(view.StatusTextLayer!=null)return;
             view.StatusTextLayer=CopyRect("StatusTextLayer",view.OverlayLayer,view.OverlayLayer);
             view.StatusTextLayer.anchoredPosition3D=Vector3.zero;
@@ -94,6 +100,7 @@ namespace HighLevelWar
             view.PoseEcho=CrownSpriteEditor.Image("PoseEcho",view.UnitLayer,0,3,46,46,Color.white);view.PoseEcho.preserveAspect=true;view.PoseEcho.enabled=false;
             view.Unit=CrownSpriteEditor.Image("Unit",view.UnitLayer,0,3,46,46,Color.white);view.Unit.preserveAspect=true;
             view.GroundLayer.SetParent(view.UnitLayer,false);
+            ConfigureGroundShadow(view);
             view.HitFlash=CrownSpriteEditor.Image("HitFlash",view.UnitLayer,0,3,46,46,Color.white);view.HitFlash.preserveAspect=true;view.HitFlash.enabled=false;
             view.Effect=CrownSpriteEditor.Image("Effect",view.OverlayLayer,0,3,46,46,Color.white);view.Effect.preserveAspect=true;view.Effect.enabled=false;
             view.StatusBacking=CrownSpriteEditor.StatusImage("UnitStatusBacking",root,16,-14,14,11,new Color(.025f,.045f,.06f,.88f));

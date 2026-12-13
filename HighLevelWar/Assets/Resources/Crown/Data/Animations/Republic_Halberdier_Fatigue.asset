@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.524, y: 0.638, z: 0.046}
+      Foot: {x: 0.4560811, y: 0.1435811, z: 0.32432434, w: 0.5878378}
     - SpriteKey: Crown_REP_HAL_Fatigue_02
       Offset: {x: 2.86, y: 3.1344323}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.533, y: 0.648, z: 0.046}
+      Foot: {x: 0.4569257, y: 0.14020273, z: 0.32432434, w: 0.589527}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

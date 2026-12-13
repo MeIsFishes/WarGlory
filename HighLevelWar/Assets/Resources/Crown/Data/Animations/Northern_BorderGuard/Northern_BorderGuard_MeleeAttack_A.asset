@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.508301, y: 0.7292476, z: 0.05381424}
+      Head: {x: 0.5272045, y: 0.6968641, z: 0.0412271}
+      Foot: {x: 0.37187502, y: 0.19375002, z: 0.0666667, w: 0.6770833}
     - SpriteKey: Crown_NOR_BDG_MeleeAttack_02
       Offset: {x: -0.36965507, y: -1.0343082}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4261506, y: 0.7022446, z: 0.05199023}
+      Head: {x: 0.4512711, y: 0.6864112, z: 0.030422}
+      Foot: {x: 0.4322917, y: 0.1147541, z: 0.20833334, w: 0.65625}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -83,6 +85,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

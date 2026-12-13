@@ -115,8 +115,10 @@ namespace HighLevelWar
             var action=CrownAnimationRules.Action(battle,entry,actor);
             var target=battle.VisualUnits.Find(u=>u.Id==entry.Target);
             var style=Style(battle,action,entry,actor,target);
-            int frame=style.HasFrame?style.Frame:0;
-            float hold=style.HoldSeconds>0?style.HoldSeconds:Math.Max(action.PoseSeconds(frame),style.Duration);
+            bool sequence=action.ActionSettings.PlaySkillFrameSequence;
+            int frame=sequence?action.FrameAt(seconds):style.HasFrame?style.Frame:0;
+            float hold=sequence?Math.Max(action.Duration,style.Duration):
+                style.HoldSeconds>0?style.HoldSeconds:Math.Max(action.PoseSeconds(frame),style.Duration);
             if(action.ActionSettings.ConcurrentPoseSeconds>0)hold=action.ActionSettings.ConcurrentPoseSeconds;
             var flight=FlightForStrike(battle,entry);
             if(flight.ReturnsToCaster)hold=Math.Max(hold,2*flight.FlightSeconds);

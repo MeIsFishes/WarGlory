@@ -30,6 +30,7 @@
 | CrownAttackGroup | BehaviorTree | TaskContextCrownAttack | 同步结算普通、反击、散射及技能攻击载荷，复用正式伤害与科技回调。 |
 | `CrownKillRecovery` | BehaviorTree | `TaskContextCrownBuff` | 整体真实击杀后按参数回复存活主体。 |
 | `CrownKillAura` | BehaviorTree | `TaskContextCrownBuff` | 捕获队友并发放即时治疗及下一本人回合基础伤害。 |
+| CrownFactionCastCells | BehaviorTree | TaskContextCrownFactionCells | 无施法单位的全局技能查询，可直接施放、选敌军、友军或地格。 |
 | CrownSkillCastCells | BehaviorTree | TaskContextCrownSkill | 由独立黑板参数生成范围、目标模式、区域和颜色。 |
 | CrownSkillRequireWounded、CrownSkillRequireSpentAction | BehaviorTree | TaskContextCrownSkill | 检查施法者是否受伤或已经用过行动。 |
 | CrownSkillFindUnits | BehaviorTree | TaskContextCrownSkill | 按中心、欧氏半径与单位过滤条件查询。 |
@@ -39,6 +40,7 @@
 | CrownSkillChainTargets | BehaviorTree | TaskContextCrownSkill | 只读查询按最低生命比例或最近距离排序的确定性链，按单位Id去重并保留足迹值。 |
 | CrownSkillCatapult | BehaviorTree | TaskContextCrownSkill | 保留原 key 的公共技能攻击与治疗效果桥接，不重新抽样。 |
 | CrownAttackRangedPhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
+| CrownAttackMammothSweep | BehaviorTree | TaskContextCrownAttackBuild | 按攻击者占地确定横扫范围，两端各延伸一格，共用方向动作键和物理攻击构建流程。 |
 | CrownAttackMeleePhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
 | CrownAttackMagical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
 | CrownAttackHealing | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
@@ -53,6 +55,7 @@
 | CrownAnimationHitPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为受击主体解析推远与虚影，致死筛选由图条件控制。 |
 | CrownChannelAnimation | BehaviorTree | TaskContextCrownChannelAnimation | 持续施法期间按配置间隔轮换模型双姿态，不触发音效或特效。 |
 | CrownPassiveMovementModel | BehaviorTree | TaskContextCrownPassive | 监听自身移动表现起止，启用既有模型表配置的移动外观。 |
+| CrownAnimationPairedOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 播放主体特效、互动方前景与底层，分别配置位置、时序和渐隐，底层支持等比例缩放。 |
 | CrownAnimationOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为角色动作声明独立特效叠层、延迟、速度和透明度。 |
 | CrownAnimationAimedOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 完整七字段参数的定向叠层，复用既有特效节点和时钟。 |
 | CrownAnimationImpactFootprint | BehaviorTree | TaskContextCrownAnimationEvent | 目标 Impact 取占地宽高的较小值作为倍率，并启用脚底对齐。 |

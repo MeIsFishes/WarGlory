@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_Will_Watchtower_GreekFire06_TowerShot
-  Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
+  Script: "\u53D1\u5C04\u6CBF\u7528\u5F85\u673A\u5854\u8EAB\u3002\u6B66\u5668\u53D1\u5C04\u3001\u98DE\u884C\u548C\u547D\u4E2D\u4F7F\u7528\u72EC\u7ACB\u8868\u73B0\u914D\u7F6E\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_REP_WILL_TOWER_GREEK_FIRE_06_TowerShot_01
-      Offset: {x: 10.970647, y: 17.517754}
+    - SpriteKey: Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_01
+      Offset: {x: 0.026468277, y: 17.517754}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.8695652
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.44622093, y: 0.03779073, z: 0.22674419, w: 0.7790698}
     DefaultFrameSeconds: 1.2
     Events: []
     Dependencies: []
@@ -36,17 +39,40 @@ MonoBehaviour:
   VisualId: Republic_Will_Watchtower_GreekFire06
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: Projectile_Tower_GreekFire_Projectile_0
-    LaunchOffset: {x: 23.371853, y: 22.530659}
+    ProjectileId: Projectile_Will_Watchtower_GreekFire
+    LaunchOffset: {x: 23.01988, y: 25.87441}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins:
+    - {x: 23.01988, y: 25.87441}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
-  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: '{"material":"Crown/Art/Effects/Crown_WatchtowerWeaponSurface","width":0.29,"height":0.24,"properties":[{"name":"_Mode","values":[1.0]},{"name":"_MuzzleAngle","values":[-30.2564]},{"name":"_Aspect","values":[1.20833337]}]}'
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

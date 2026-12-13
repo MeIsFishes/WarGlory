@@ -28,9 +28,8 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="hero-growth-passives",Width=12,Height=12};
-                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(state);return state;
             }
             void Verify(CrownUnitState unit,int level)
@@ -156,9 +155,8 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="passive-verification",Width=12,Height=12};
-                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(state);return state;
             }
             void Kill(CrownBattleState state,CrownUnitState actor)

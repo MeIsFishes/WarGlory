@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Blacksmith_FineWeapons
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Blacksmith_FineWeapons
+  Script: "\u94C1\u5320\u4F4E\u5934\u770B\u7740\u94C1\u7827\u4E3E\u9524\u3002\u7B2C\u4E8C\u5E27\u9524\u9762\u6572\u4E0B\uFF0C\u519B\u58EB\u8EAB\u524D\u7684\u91D1\u9524\u540C\u6B65\u6572\u51FB\uFF0C\u4E24\u5904\u706B\u661F\u8FF8\u5F00\uFF0C\u519B\u58EB\u5728\u767D\u5149\u4E2D\u6362\u88C5\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: blacksmith-human-fine-weapons
+      Offset: {x: 6.0858, y: -0.7271}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.98
+      RasterPadding: 0
+      Seconds: 0.4
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.627, y: 0.817, z: 0.09}
+      Foot: {x: 0.3775, y: 0.044, z: 0.125, w: 0.63}
+      FootEdgeYOffsets: {x: 0, y: 0.019}
+    - SpriteKey: Crown_Werewolf_Blacksmith_ForgeStrike
+      Offset: {x: 6.0858, y: -0.7271}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.98
+      RasterPadding: 0
+      Seconds: 0.64
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.642, y: 0.811, z: 0.09}
+      Foot: {x: 0.3775, y: 0.044, z: 0.125, w: 0.63}
+      FootEdgeYOffsets: {x: 0, y: 0.019}
+    DefaultFrameSeconds: 0.1
+    Events:
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_ForgeAnvil;Audio.Volume,float,0.88
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Werewolf_Blacksmith_FineWeapons
+  VisualId: Werewolf_Blacksmith
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 1
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationPairedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Forge_AnvilSparks;Overlay.Delay,float,0.4;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.FadeOutSeconds,float,0;Overlay.OriginOffsetX,float,21.4;Overlay.OriginOffsetY,float,5;TargetOverlay.AnimationKey,string,Forge_HammerMark;TargetOverlay.Delay,float,0.1;TargetOverlay.PlaybackRate,float,1;TargetOverlay.Opacity,float,1;TargetOverlay.FadeOutSeconds,float,0.3;TargetOverlay.OriginOffsetX,float,0;TargetOverlay.OriginOffsetY,float,30;TargetBackdrop.AnimationKey,string,Forge_WhiteColumn;TargetBackdrop.Delay,float,0.4;TargetBackdrop.PlaybackRate,float,1.5625;TargetBackdrop.Opacity,float,0.86;TargetBackdrop.FadeOutSeconds,float,0;TargetBackdrop.OriginOffsetX,float,0;TargetBackdrop.OriginOffsetY,float,0;TargetBackdrop.UniformScale,float,2
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

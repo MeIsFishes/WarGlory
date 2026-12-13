@@ -15,42 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Streltsy_Movement
-  Script: "\u4E24\u5F20\u81EA\u7136\u6362\u811A\u7684\u4F4E\u6B65\u59FF\u6001\uFF0C\u65A7\u6746\u4ECE\u5DE6\u4E0B\u81F3\u53F3\u4E0A\u3001\u53CC\u624B\u63E1\u8DDD\u4E0E\u666E\u901A\u5F85\u673A\u4E00\u81F4\uFF0C\u659C\u80CC\u706B\u67AA\u968F\u8EAB\uFF0C\u6CBF\u539F\u884C\u8D70\u65F6\u949F\u4E0E\u811A\u6B65\u4E8B\u4EF6\u3002"
+  Script: "\u56DB\u5F20\u81EA\u7136\u6362\u811A\u7684\u4F4E\u6B65\u59FF\u6001\uFF0C\u65A7\u6746\u4ECE\u5DE6\u4E0B\u81F3\u53F3\u4E0A\u3001\u53CC\u624B\u63E1\u8DDD\u4E0E\u666E\u901A\u5F85\u673A\u4E00\u81F4\uFF0C\u659C\u80CC\u706B\u67AA\u968F\u8EAB\uFF0C\u6CBF\u539F\u884C\u8D70\u65F6\u949F\u4E0E\u811A\u6B65\u4E8B\u4EF6\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_STR_Move_01
-      Offset: {x: -0.7771821, y: -0.816458}
+      Offset: {x: -0.7637902, y: -0.9235211}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.98916966
+      Scale: 0.9822455
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5151576, y: 0.7885988, z: 0.07025799}
+      Head: {x: 0.5420452, y: 0.7665505, z: 0.0315455}
+      Foot: {x: 0.5126051, y: 0.16386558, z: 0.2794118, w: 0.7331933}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_Streltsy_Movement_F2
+      Offset: {x: -0.8435153, y: -0.439161}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9718832
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5442768, y: 0.7668171, z: 0.0324919}
+      Foot: {x: 0.5637959, y: 0.15311, z: 0.5087719, w: 0.6188198}
+      FootEdgeYOffsets: {x: 0.0023923, y: 0.0031898}
     - SpriteKey: Crown_NOR_STR_Move_02
-      Offset: {x: -4.9045997, y: 1.9615669}
+      Offset: {x: -0.8689433, y: -1.4676564}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8314066
+      Scale: 0.9843679
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5278357, y: 0.7711402, z: 0.09096557}
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5442768, y: 0.7668171, z: 0.0324919}
+      Foot: {x: 0.484051, y: 0.1802233, z: 0.2974482, w: 0.6706539}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: Crown_Northern_Streltsy_Movement_F4
+      Offset: {x: -0.8689433, y: -1.395438}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9843679
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5442768, y: 0.7668171, z: 0.0324919}
+      Foot: {x: 0.4401914, y: 0.1786284, z: 0.3835726, w: 0.4968102}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []

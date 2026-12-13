@@ -49,7 +49,7 @@ namespace HighLevelWar
             for(int i=0;i<footprint.Width*footprint.Height;i++)
             {
                 var cell=footprint.CellAt(i);
-                if(!CrownBoardRules.CellVisible(state,viewer,cell) || CrownBoardRules.BuildingAt(state,cell)!=null ||
+                if(CrownBoardRules.BuildingAt(state,cell)!=null ||
                     allowedTerrains is { Length: >0 } && Array.IndexOf(allowedTerrains,map.BaseTerrain(cell))<0)
                     return false;
             }
@@ -87,7 +87,7 @@ namespace HighLevelWar
             unit.Moved=true;
             RecordSpawn(state,unit);
             if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
-            CrownBoardRules.UpdateVisibility(state);return true;
+            return true;
         }
         public static void ValidateCatalog()
         {
@@ -253,7 +253,7 @@ namespace HighLevelWar
                     }
                     if(runtime.LastActedOwnTurn==turn)continue;
                     runtime.LastActedOwnTurn=turn;unit.Acted=true;
-                    CrownBoardRules.UpdateVisibility(state);
+
                     var context=TaskApi.CreateContext<TaskContextCrownSummon>();
                     try
                     {
@@ -280,7 +280,7 @@ namespace HighLevelWar
         protected override void RegisterFields() { }
         protected override void OnContextCollect(){State=null;Unit=Target=null;AttackId=null;}
     }
-    [TaskComment("从当前可见合法射程内敌人等概率选一个；无候选安全完成")]
+    [TaskComment("从当前合法射程内敌人等概率选一个；无候选安全完成")]
     public sealed class TaskOnceCrownSummonTarget : TaskOnceBase
     {
         public string ExpectedAttackId;
@@ -296,7 +296,7 @@ namespace HighLevelWar
             if(attack==null)return EOnceState.Failed;
             foreach(var target in c.State.Units)
             {
-                if(target.Hp<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner) || !CrownBoardRules.UnitVisible(c.State,c.Unit.Owner,target))continue;
+                if(target.Hp<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
                 string error=attack.Scatter?CrownCombatRules.ScatterError(c.State,c.Unit,c.Unit.Cell,target.Cell,c.AttackId,true):
                     CrownCombatRules.AttackError(c.State,c.Unit,c.Unit.Cell,target,c.AttackId,true);
                 if(error==null && CrownCombatRules.NextRandom(c.State,(uint)++count)==0)c.Target=target;

@@ -172,7 +172,8 @@ namespace HighLevelWar.Editor
                             GroupName = model.Headquarters ? "大本营（全部等级）\nHeadquarters" :
                                 (family == null ? name : Bilingual(family.DisplayName)) + (layout.MapId == "*" ? "" : " · " + layout.MapId),
                             FactionName = unoccupied ? "中立 / Unoccupied" : factionNames[appearance.Faction],
-                            Name = name + "\n" + (unoccupied ? "未占领 / Neutral" : StateName(appearance.State)),
+                            Name = name + "\n" + (unoccupied ? "未占领 / Neutral" : StateName(appearance.State)) +
+                                (string.IsNullOrEmpty(appearance.TerrainState) ? "" : " · " + appearance.TerrainState),
                             DirectionName = name, HasDirections = family != null, Unoccupied = unoccupied,
                             Sprite = ResourceApi.LoadSprite(appearance.ModelSpriteKey)
                         };
@@ -199,10 +200,10 @@ namespace HighLevelWar.Editor
             var result = new List<BuildEntry>();
             var templates = DataApi.GetEnumerator<CrownSettlementTemplateCsvData>().Where(t => t.AllowsModel(entry.Model.Id)).ToArray();
             Sprite Artwork(CrownSettlementModelCsvData model) => ResourceApi.LoadSprite(
-                entry.Layout.Document.Find(entry.Appearance.Faction, CrownWholeSettlementRules.State(model.StageVisualIds))?.ModelSpriteKey ?? model.ModelSpriteKey);
+                entry.Layout.Document.Find(entry.Appearance.Faction, CrownWholeSettlementRules.State(model.StageVisualIds), terrainState: entry.Appearance.TerrainState)?.ModelSpriteKey ?? model.ModelSpriteKey);
             if (entry.Model.Headquarters)
             {
-                foreach (var appearance in entry.Layout.Document.Models.Where(a => a.Faction == entry.Appearance.Faction))
+                foreach (var appearance in entry.Layout.Document.Models.Where(a => a.Faction == entry.Appearance.Faction && a.TerrainState == entry.Appearance.TerrainState))
                 {
                     string id = appearance.ConstructionAnimationId;
                     if (!string.IsNullOrEmpty(id))
@@ -225,8 +226,8 @@ namespace HighLevelWar.Editor
                     transition.Kind == ECrownSettlementTransitionKind.Cancel ? "取消建造" : "拆除";
                 result.Add(new BuildEntry { Name = action + " · " + StateName(sourceState) + " → " + StateName(targetState),
                     Transition = transition, Source = Artwork(from), Target = Artwork(to),
-                    SourceAppearance = entry.Layout.Document.Find(entry.Appearance.Faction, sourceState),
-                    Appearance = entry.Layout.Document.Find(entry.Appearance.Faction, targetState) });
+                    SourceAppearance = entry.Layout.Document.Find(entry.Appearance.Faction, sourceState, terrainState: entry.Appearance.TerrainState),
+                    Appearance = entry.Layout.Document.Find(entry.Appearance.Faction, targetState, terrainState: entry.Appearance.TerrainState) });
             }
             return result.ToArray();
         }
@@ -271,7 +272,7 @@ namespace HighLevelWar.Editor
             if (model != null && model.HasDirections)
             {
                 page.Directions = entries.Where(e => e.Group == model.Group && e.Appearance.Faction == model.Appearance.Faction &&
-                    e.Unoccupied == model.Unoccupied && e.Appearance.State == model.Appearance.State).ToArray();
+                    e.Unoccupied == model.Unoccupied && e.Appearance.State == model.Appearance.State && e.Appearance.TerrainState == model.Appearance.TerrainState).ToArray();
                 page.DirectionLabels = page.Directions.Select(e => new GUIContent(e.DirectionName, e.Model.Id)).ToArray();
             }
             ReleasePlayback(); buildIndex = 0; error = null; Filter(); Repaint();

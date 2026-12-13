@@ -15,6 +15,54 @@ namespace HighLevelWar
             var visual=CrownUiEditor.Rect(name,parent,x,y,width,height).gameObject.AddComponent<CrownSpriteVisual>();
             Initialize(visual,false);visual.color=color;return visual;
         }
+        public const string GroundShadowFolder="Assets/Resources/Crown/Art/Effects/Shadows/";
+        public static bool ConfigureGroundShadowSampling(TextureImporter importer)
+        {
+            if(!importer.assetPath.StartsWith(GroundShadowFolder,System.StringComparison.Ordinal))return false;
+            importer.textureType=TextureImporterType.Sprite;
+            importer.spriteImportMode=SpriteImportMode.Single;
+            importer.alphaIsTransparency=true;
+            importer.npotScale=TextureImporterNPOTScale.None;
+            importer.mipmapEnabled=true;
+            importer.mipmapFilter=TextureImporterMipFilter.KaiserFilter;
+            importer.filterMode=FilterMode.Trilinear;
+            importer.wrapMode=TextureWrapMode.Clamp;
+            importer.mipMapBias=0;
+            importer.maxTextureSize=2048;
+            importer.textureCompression=TextureImporterCompression.CompressedHQ;
+            importer.isReadable=false;
+            var settings=new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType=SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
+            return true;
+        }
+        public static CrownSpriteVisual GroundShadow(Transform parent,string spriteKey,int order)
+        {
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(GroundShadowFolder+spriteKey+".png");
+            if(sprite==null)throw new System.InvalidOperationException("Missing board shadow sprite: "+spriteKey);
+            var shadow=Image("GroundShadow",parent,0,0,1,1,Color.white);
+            shadow.DefaultMaterial=GroundShadowMaterial();
+            shadow.Renderer.gameObject.layer=CrownBattleSpriteViewport.ShadowLayer;
+            shadow.FixedArtwork=true;
+            shadow.sprite=sprite;
+            shadow.enabled=false;
+            var group=Group(shadow.rectTransform);
+            group.sortAtRoot=true;
+            group.sortingOrder=order;
+            return shadow;
+        }
+        public static Material GroundShadowMaterial()
+        {
+            const string path=GroundShadowFolder+"Crown_SettlementFoundationShadow";
+            var material=AssetDatabase.LoadAssetAtPath<Material>(path+"Surface.mat");
+            if(material!=null)return material;
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>(path+".shader");
+            if(shader==null)throw new System.InvalidOperationException("Missing board shadow shader");
+            material=new Material(shader);
+            AssetDatabase.CreateAsset(material,path+"Surface.mat");
+            return material;
+        }
         public static CrownSpriteVisual StatusImage(string name,Transform parent,float x,float y,float width,float height,Color color)
         {
             var visual=Image(name,parent,x,y,width,height,color);
@@ -98,8 +146,8 @@ namespace HighLevelWar
                 v.MapForest=CrownUiEditor.Rect("ForestSurface",v.Board,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();
                 v.MapForest.PremultipliedTexture=true;
             }
-            foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.MapTerrain || visual==v.MapGrid || visual==v.MapFog || visual==v.HeadquartersUpgrade || visual==v.UpgradeSmoke || visual==v.UpgradeMallet || visual==v.UpgradeFireworks);
-            v.MapTerrain.Renderer.sortingOrder=CrownSpriteOrder.Terrain;v.MapGrid.Renderer.sortingOrder=CrownSpriteOrder.Grid;v.MapFog.Renderer.sortingOrder=CrownSpriteOrder.Fog;
+            foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.MapTerrain || visual==v.MapGrid || visual==v.HeadquartersUpgrade || visual==v.UpgradeSmoke || visual==v.UpgradeMallet || visual==v.UpgradeFireworks);
+            v.MapTerrain.Renderer.sortingOrder=CrownSpriteOrder.Terrain;v.MapGrid.Renderer.sortingOrder=CrownSpriteOrder.Grid;
             Initialize(v.MapForest,true);v.MapForest.Renderer.sortingOrder=CrownSpriteOrder.Forest;
             v.Projectile.Renderer.sortingOrder=CrownSpriteOrder.Projectile;v.MapImpact.Renderer.sortingOrder=CrownSpriteOrder.Effects;
             foreach(var visual in v.ScatterProjectiles)visual.Renderer.sortingOrder=CrownSpriteOrder.Projectile;

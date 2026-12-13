@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 5.056169e-10, y: 0.17242247}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5432372, y: 0.8327526, z: 0.0380108}
+      Foot: {x: 0.52734375, y: 0.115234375, z: 0.18945312, w: 0.8652344}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_Anna_L3_MeleeB
       Offset: {x: 5.056169e-10, y: 0.017366292}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -40,6 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.611786, y: 0.8292683, z: 0.0381677}
+      Foot: {x: 0.52246094, y: 0.12695312, z: 0.16015625, w: 0.8847656}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -59,6 +67,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -66,6 +75,9 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins:
+    - {x: 23.976562, y: 25.087084}
+    - {x: 27.246094, y: 21.729656}
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -77,11 +89,12 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
-  SpellFocusPoint: {x: 0.40364867, y: 0.34580162}
+  SpellFocusPoint: {x: 0.3867188, y: 0.3476562}
   GroundTetherSpriteKey: 
   GroundTetherAttachment: {x: 0, y: 0}
   GroundTetherLinkSize: {x: 8, y: 5}

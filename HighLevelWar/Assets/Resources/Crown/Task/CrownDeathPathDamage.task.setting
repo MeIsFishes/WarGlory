@@ -1,0 +1,33 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "PathDamage"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "PathDamage",
+      "Type": "HighLevelWar.TaskOnceCrownDeathPathDamage",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

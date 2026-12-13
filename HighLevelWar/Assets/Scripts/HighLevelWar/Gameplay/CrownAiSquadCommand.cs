@@ -27,7 +27,7 @@ namespace HighLevelWar
                 case ECrownSquadSituation.Mission:return CrownAiSquads.Template(q).Mission==mission;
                 case ECrownSquadSituation.AssignedObjectiveOwned:
                     int ownedIndex=CrownBoardRules.Map(c.State).Buildings.FindIndex(b=>b.Id==(q.FrontId??q.TargetBuilding));
-                    return ownedIndex>=0 && CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Intel[c.State.CurrentPlayer].BuildingOwners[ownedIndex]);
+                    return ownedIndex>=0 && CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Buildings[ownedIndex].Owner);
                 case ECrownSquadSituation.Order:return q.Order==order;
                 case ECrownSquadSituation.ReplenishmentClosed:return q.ReplenishmentClosed;
                 case ECrownSquadSituation.ScreenSlotsBelow:return c.ScreenSquads<threshold;
@@ -50,7 +50,7 @@ namespace HighLevelWar
                     if(range<0)throw new ArgumentOutOfRangeException(nameof(range));
                     if(!c.SquadAssignments.TryGetValue(q,out var assignment))return false;
                     var map=CrownBoardRules.Map(c.State);int index=map.Buildings.FindIndex(b=>b.Id==assignment.TargetBuilding);
-                    if(index<0 || !CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Intel[c.State.CurrentPlayer].BuildingOwners[index]))return false;
+                    if(index<0 || !CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Buildings[index].Owner))return false;
                     var building=map.Buildings[index];
                     foreach(var enemy in c.Enemies)
                     {
@@ -86,7 +86,7 @@ namespace HighLevelWar
                     case ECrownSquadFrontMetric.Threat:value=f.EnemyPower;break;
                     case ECrownSquadFrontMetric.FriendlyOwned:
                         int index=CrownBoardRules.Map(c.State).Buildings.FindIndex(b=>b.Id==f.TargetBuilding);
-                        value=index>=0 && CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Intel[c.State.CurrentPlayer].BuildingOwners[index])?1:0;break;
+                        value=index>=0 && CrownTeamRules.SameTeam(c.State,c.State.CurrentPlayer,c.State.Buildings[index].Owner)?1:0;break;
                     case ECrownSquadFrontMetric.AssignedSquads:
                         foreach(var other in c.State.Armies[c.State.CurrentPlayer].Ai.Squads)
                             if(other!=q && other.Members.Count>0 && other.FrontId==f.TargetBuilding)value++;
@@ -127,13 +127,13 @@ namespace HighLevelWar
             {
                 if(!CrownAiMobilization.Assembling(q) || q.Members.Count==0)return true;
                 var map=CrownBoardRules.Map(c.State);int old=map.Buildings.FindIndex(b=>b.Id==q.AssemblyObjective);
-                if(old>=0 && c.State.Intel[c.State.CurrentPlayer].BuildingOwners[old]==-1)return true;
+                if(old>=0 && c.State.Buildings[old].Owner==-1)return true;
                 if(q.AssemblyObjective!=null){q.AssemblyObjective=null;return true;}
                 var center=Center(c);int best=range+1;
                 foreach(var f in c.State.Armies[c.State.CurrentPlayer].Ai.AiCampaign.Fronts)
                 {
                     int index=map.Buildings.FindIndex(b=>b.Id==f.TargetBuilding);var b=map.Buildings[index];
-                    if(b.Headquarters || c.State.Intel[c.State.CurrentPlayer].BuildingOwners[index]!=-1)continue;
+                    if(b.Headquarters || c.State.Buildings[index].Owner!=-1)continue;
                     int distance=center.Distance(b.Anchor);foreach(var cell in b.Members)distance=Math.Min(distance,center.Distance(cell));
                     if(distance<best){best=distance;q.AssemblyObjective=b.Id;}
                 }

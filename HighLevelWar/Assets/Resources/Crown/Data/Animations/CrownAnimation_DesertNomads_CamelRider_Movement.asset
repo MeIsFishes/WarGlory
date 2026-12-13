@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.47326297, y: 0.83429515, z: 0.05526068}
+      Head: {x: 0.4797834, y: 0.850174, z: 0.0454887}
+      Foot: {x: 0.468, y: 0.05, z: 0.185, w: 0.759}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_CMR_Move_AB
       Offset: {x: 0.4650536, y: 0.9834285}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.47216073, y: 0.83464503, z: 0.055214003}
+      Head: {x: 0.4779304, y: 0.850174, z: 0.0451032}
+      Foot: {x: 0.397, y: 0.063, z: 0.151, w: 0.642}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_CMR_Move_B
       Offset: {x: 0.41487908, y: 0.9063586}
       GroundMotion: {x: 0, y: 0}
@@ -56,11 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.47328255, y: 0.8337342, z: 0.05482868}
+      Head: {x: 0.4922784, y: 0.850174, z: 0.045104}
+      Foot: {x: 0.553, y: 0.066, z: 0.343, w: 0.757}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_CMR_Move_BA
-      Offset: {x: 0.469614, y: 0.9358701}
+      Offset: {x: 0.4735983, y: 0.6093328}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.069824
+      Scale: 1.0661945
       RasterPadding: 0.0473
       Seconds: 0.3
       SourceUv:
@@ -69,7 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.47215354, y: 0.8345965, z: 0.055060346}
+      Head: {x: 0.4768867, y: 0.8537545, z: 0.0504871}
+      Foot: {x: 0.4480369, y: 0.0675986, z: 0.2785446, w: 0.6175293}
+      FootEdgeYOffsets: {x: 0, y: 0.0180311}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -97,6 +105,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -108,6 +117,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

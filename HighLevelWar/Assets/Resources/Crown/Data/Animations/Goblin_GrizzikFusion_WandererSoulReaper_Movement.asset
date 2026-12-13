@@ -15,38 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_WandererSoulReaper_Movement
-  Script: "\u7D22\u9B42\u4EBA\u6CBF\u8DEF\u5F84\u4EE5\u53CC\u811A\u6216\u53CC\u7EC4\u8E44\u4EA4\u66FF\u524D\u8FDB\u3002"
+  Script: "\u7D22\u9B42\u4EBA\u6CBF\u8DEF\u5F84\u4EA4\u66FF\u627F\u91CD\uFF0C\u4EE5\u56DB\u4E2A\u6B65\u76F8\u524D\u8FDB\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererSoulReaper_Move_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0.0428348, y: 0.114051}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.0024309
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4097744, y: 0.6541353, z: 0.0639098}
+      Foot: {x: 0.5031898, y: 0.062201, z: 0.2535885, w: 0.7527911}
+      FootEdgeYOffsets: {x: 0.007177, y: 0.0063796}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererSoulReaper_Movement_F2
+      Offset: {x: 0.2002488, y: -0.1320723}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9950249
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.3738812, y: 0.6406331, z: 0.0611691}
+      Foot: {x: 0.3199761, y: 0.062201, z: 0.1020734, w: 0.5438596}
+      FootEdgeYOffsets: {x: 0.0151515, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererSoulReaper_Move_B
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.3759395, y: 0.641115, z: 0.0607375}
+      Foot: {x: 0.41269842, y: 0.061507925, z: 0.08531748, w: 0.7896825}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererSoulReaper_Movement_F4
+      Offset: {x: -0.0886816, y: -0.1685724}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9950249
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.3772567, y: 0.6406331, z: 0.0610412}
+      Foot: {x: 0.3652313, y: 0.0629984, z: 0.2424242, w: 0.4872408}
+      FootEdgeYOffsets: {x: 0, y: 0.0079745}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
@@ -59,6 +97,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -66,6 +105,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -77,6 +117,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

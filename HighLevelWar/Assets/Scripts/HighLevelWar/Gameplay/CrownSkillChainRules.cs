@@ -44,8 +44,7 @@ namespace HighLevelWar
             CrownSkillChainSpec spec, bool first = false)
         {
             if (state == null || caster == null || caster.Hp <= 0 || !CrownTeamRules.IsParticipant(state,caster.Owner) || candidate == null || candidate.Hp <= 0 ||
-                candidate.Owner < 0 || !CrownTeamRules.IsParticipant(state, candidate.Owner) ||
-                !CrownBoardRules.UnitVisible(state, caster.Owner, candidate)) return false;
+                candidate.Owner < 0 || !CrownTeamRules.IsParticipant(state, candidate.Owner)) return false;
             if (spec.Policy == ECrownSkillChainPolicy.LowestCurrentHealthOwned)
                 return first ? CrownTeamRules.SameTeam(state,caster.Owner,candidate.Owner) : candidate.Owner == caster.Owner;
             if (spec.Healing)

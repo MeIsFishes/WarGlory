@@ -32,6 +32,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.86, z: 0.07}
+      Foot: {x: 0.49027777, y: 0.019444427, z: 0.18055555, w: 0.71944445}
     - SpriteKey: Crown_John_L4_Idle_B
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
@@ -45,6 +46,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.86, z: 0.07}
+      Foot: {x: 0.48194444, y: 0.01666665, z: 0.1409829, w: 0.71944445}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

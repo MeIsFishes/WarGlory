@@ -355,7 +355,7 @@ namespace HighLevelWar
                     scenario.SetUp(battle,options.ZoneSize,options.ProtectedRounds);
                     var s=battle.State;
                     var committed=Observation(s,policy);
-                    var initial=new{type="initial",size=CrownPointScenario.Size,fog=s.Fog,orientation=scenario.Vertical?"vertical":"horizontal",
+                    var initial=new{type="initial",size=CrownPointScenario.Size,orientation=scenario.Vertical?"vertical":"horizontal",
                         lowSide=scenario.LowSide,first=s.FirstPlayer,combatSeed=s.InitialSeed,center=CrownPointActions.Cell(scenario.Center),
                         zoneSize=scenario.Zone.Width,protectedRounds=scenario.ProtectedRounds,
                         requiredOpponentTurns=CrownPointScenario.RequiredOpponentTurns,
@@ -448,7 +448,7 @@ namespace HighLevelWar
         private static object UnitDefinition(string id)
         {
             var d=DataApi.GetData<CrownUnitCsvData>(id);
-            return new{id,d.Food,d.Gold,d.Hp,d.Shield,d.Armor,d.Move,d.SpMax,d.SpRecovery,d.Vision,d.Supply,
+            return new{id,d.Food,d.Gold,d.Hp,d.Shield,d.Armor,d.Move,d.SpMax,d.SpRecovery,d.Supply,
                 d.FootprintWidth,d.FootprintHeight,tags=d.Tags.ToString(),movement=d.Movement.ToString(),
                 attacks=d.AttackIds.Select(key=>{
                     var a=new CrownAttackProfile(d,key);

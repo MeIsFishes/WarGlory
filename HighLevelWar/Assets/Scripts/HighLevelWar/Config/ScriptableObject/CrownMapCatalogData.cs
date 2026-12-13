@@ -86,6 +86,49 @@ namespace HighLevelWar
             }
         }
     }
+    [Serializable] public sealed class CrownSettlementShadowRegion
+    {
+        public List<Vector2> Points=new();
+        [Range(0,1)] public float Strength=.6f;
+        [Range(.002f,.12f)] public float Feather=.025f;
+    }
+    [Serializable] public sealed class CrownSettlementShadowAnnotation
+    {
+        public const int MaxRegions=20,MaxEdges=96;
+        public string SpriteKey;
+        public bool IncludeProjection;
+        public List<CrownSettlementShadowRegion> Regions=new();
+        public List<CrownSettlementShadowRegion> MirroredRegions=new();
+        public void Validate()
+        {
+            if(string.IsNullOrWhiteSpace(SpriteKey) || SpriteKey.IndexOfAny(new[]{'/', '\\', '.'})>=0)
+                throw new ArgumentException("Invalid settlement shadow annotation: "+SpriteKey);
+            ValidateRegions(Regions);
+            ValidateRegions(MirroredRegions);
+        }
+        private void ValidateRegions(List<CrownSettlementShadowRegion> regions)
+        {
+            if(regions==null || regions.Count>MaxRegions)
+                throw new ArgumentException("Invalid settlement shadow regions: "+SpriteKey);
+            int edgeCount=0;
+            foreach(var region in regions)
+            {
+                if(region?.Points==null || region.Points.Count<3 || !float.IsFinite(region.Strength) ||
+                    region.Strength<0 || region.Strength>1 || !float.IsFinite(region.Feather) ||
+                    region.Feather<.002f || region.Feather>.12f)
+                    throw new ArgumentException("Invalid settlement shadow region: "+SpriteKey);
+                edgeCount+=region.Points.Count;
+                for(int i=0;i<region.Points.Count;i++)
+                {
+                    var p=region.Points[i];
+                    if(!CrownSettlementLayoutDocument.Finite(p) || p.x<-1 || p.x>2 || p.y<-1 || p.y>2 ||
+                        (p-region.Points[(i+1)%region.Points.Count]).sqrMagnitude<.0000001f)
+                        throw new ArgumentException("Invalid settlement shadow vertex: "+SpriteKey);
+                }
+            }
+            if(edgeCount>MaxEdges)throw new ArgumentException("Too many settlement shadow edges: "+SpriteKey);
+        }
+    }
     [Serializable] public sealed class CrownUnitPlacement
     {
         public string UnitId; public int Owner; public CrownCell Cell; public int Hp=-1, Shield=-1;
@@ -191,6 +234,24 @@ namespace HighLevelWar
         }
         public List<CrownTerrainArt> TerrainArt=new();
         public List<CrownBuildingTemplate> BuildingTemplates=new();
+        public List<CrownSettlementShadowAnnotation> SettlementShadows=new();
+        public CrownSettlementShadowAnnotation SettlementShadow(string spriteKey)
+        {
+            if(SettlementShadows!=null)
+                foreach(var entry in SettlementShadows)
+                    if(entry!=null && entry.SpriteKey==spriteKey)return entry;
+            return null;
+        }
+        public void ValidateSettlementShadows()
+        {
+            if(SettlementShadows==null)throw new ArgumentException("Missing settlement shadow annotations.");
+            var keys=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var entry in SettlementShadows)
+            {
+                if(entry==null || !keys.Add(entry.SpriteKey))throw new ArgumentException("Duplicate settlement shadow: "+entry?.SpriteKey);
+                entry.Validate();
+            }
+        }
         public int HeadquartersSchema;
         public int VillageIncomeRevision;
         public CrownBuildingTemplate Template(string id)=>BuildingTemplates.Find(t=>t.Id==id);
@@ -326,6 +387,7 @@ namespace HighLevelWar
         {
             // Invalid individual maps remain visible with a reason in the setup page.
             Validate(false,false);
+            ValidateSettlementShadows();
             DataApi.SetData(this);
         }
         public CrownMapDefinition Find(string id) => Maps.Find(m=>m.Id==id) ?? m_CustomMaps.Find(m=>m.Id==id);

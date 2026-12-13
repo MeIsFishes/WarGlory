@@ -8,9 +8,9 @@ namespace HighLevelWar
     public sealed partial class CrownBoardController
     {
         private CrownMapRuntimeInfo drawingMap;
-        private int terrainTileCount,forestBake=-1;
+        private int terrainTileCount,forestBake=-1,forestTintRevision;
         private readonly List<(CrownForestTemplatePlacement Placement,int Mask)> forestLayers=new();
-        private readonly Dictionary<(CrownCell Cell,string Atlas,Rect Uv,Rect Bounds,float Outline),int> forestGroups=new();
+        private readonly Dictionary<(CrownCell Cell,string Atlas,Rect Uv,Rect Bounds,float Outline,bool NoShadow),int> forestGroups=new();
         private readonly List<(CrownTileController Tile,CrownCell Cell,int Mask)> fadingForests=new();
         private readonly Dictionary<int,RectTransform> forestRows=new();
         private void RefreshForestDrawings(CrownMapDefinition map)
@@ -19,8 +19,19 @@ namespace HighLevelWar
             var factions=component.Terrain.Factions;
             if(forestBake==forests.BakeCount && (factions.IsTransitioning || fadingForests.Count==0))
             {
-                foreach(var layer in fadingForests)
-                    layer.Tile.SetForestOpacity(factions.DrawingWeight(layer.Cell,layer.Mask));
+                if(forestTintRevision!=factions.TintRevision)
+                {
+                    for(int i=0;i<forestLayers.Count;i++)
+                    {
+                        var layer=forestLayers[i];
+                        var cell=layer.Placement.Cell;
+                        m_View.Tiles.GetItem<CrownTileController>(terrainTileCount+i)
+                            .SetForestColor(factions.DrawingTint(cell),factions.DrawingWeight(cell,layer.Mask));
+                    }
+                    forestTintRevision=factions.TintRevision;
+                }
+                else foreach(var layer in fadingForests)
+                    layer.Tile.SetForestColor(factions.DrawingTint(layer.Cell),factions.DrawingWeight(layer.Cell,layer.Mask));
                 return;
             }
 
@@ -74,15 +85,15 @@ namespace HighLevelWar
                 var tile=m_View.Tiles.GetItem<CrownTileController>(count++);
                 tile.BindForest(placement,map,forests.DrawingMaterial(placement),forests.DrawingSprite(placement),rowRoot,orderInRow++);
                 float opacity=factions.DrawingWeight(placement.Cell,layer.Mask);
-                tile.SetForestOpacity(opacity);
+                tile.SetForestColor(factions.DrawingTint(placement.Cell),opacity);
                 int target=1<<(1+factions.FactionAt(placement.Cell));
                 if(factions.IsTransitioning && opacity!=((target&layer.Mask)!=0?1f:0f))
                     fadingForests.Add((tile,placement.Cell,layer.Mask));
             }
-            static (CrownCell,string,Rect,Rect,float) Key(CrownForestTemplatePlacement p)=>
-                (p.Cell,p.AtlasSpriteKey,p.SourceUv,p.DrawRect,p.OutlinePixels);
+            static (CrownCell,string,Rect,Rect,float,bool) Key(CrownForestTemplatePlacement p)=>
+                (p.Cell,p.AtlasSpriteKey,p.SourceUv,p.DrawRect,p.OutlinePixels,p.NoShadow);
             while(m_View.Tiles.ItemWrapper.Count>count)m_View.Tiles.RemoveItem(m_View.Tiles.ItemWrapper.Count-1);
-            forestBake=forests.BakeCount;
+            forestBake=forests.BakeCount;forestTintRevision=factions.TintRevision;
         }
         private RectTransform ForestRow(int row,int width)
         {

@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.83, z: 0.044}
+      Foot: {x: 0.518, y: 0.025, z: 0.302, w: 0.735}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -55,7 +57,7 @@ MonoBehaviour:
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins:
-    - {x: 32.96675, y: 34.99547}
+    - {x: 33.918045, y: 35.370003}
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0

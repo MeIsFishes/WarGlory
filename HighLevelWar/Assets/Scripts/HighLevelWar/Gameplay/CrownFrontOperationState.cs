@@ -12,9 +12,7 @@ namespace HighLevelWar
         public List<CrownOperationRoute> Routes=new();
         public List<string> ProductionBuildings=new();
         public bool ProductionAssigned;
-        public bool SideRaid,GuardKnown;
-        public double ObservedGuardPower;
-        public int GuardObservedRevision;
+        public bool SideRaid;
         public bool Active=>Phase==ECrownOperationPhase.Assembling || Phase==ECrownOperationPhase.Attacking;
     }
     [Serializable] public sealed class CrownOperationRoute
@@ -38,6 +36,6 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownObservedFront
     {
         public string Source,Target;
-        public bool Neutral,Unknown;
+        public bool Neutral;
     }
 }

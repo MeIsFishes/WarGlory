@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.55, y: 0.77, z: 0.07}
+      Foot: {x: 0.46111113, y: 0.06666667, z: 0.044444438, w: 0.91944444}
     - SpriteKey: Crown_John_L4_Attack_Sweep
       Offset: {x: 4.232, y: -1.50399}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.39, y: 0.8, z: 0.07}
+      Foot: {x: 0.39444444, y: 0.05555557, z: 0.01666665, w: 0.7361111}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

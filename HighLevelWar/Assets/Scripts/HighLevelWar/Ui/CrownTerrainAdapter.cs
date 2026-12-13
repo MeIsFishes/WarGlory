@@ -42,6 +42,7 @@ namespace HighLevelWar
             if(Topology==null)throw new ObjectDisposedException(nameof(CrownTerrainLayout));
             CrownTerrainAdapter.ValidateMaterial(material);
             material.SetTexture("_BuildingRoads",BuildingRoads?.Texture??Texture2D.blackTexture);
+            material.SetTexture("_BuildingRoadFrame",BuildingRoads?.FrameTexture??Texture2D.blackTexture);
             material.SetTexture("_WetCells",Topology);material.SetVector("_MapSize",new Vector4(Width,Height,0,0));
             material.SetFloat("_UseBakedSurface",0);
             Factions?.Bind(material);
@@ -61,6 +62,7 @@ namespace HighLevelWar
             if(Topology==null)throw new ObjectDisposedException(nameof(CrownTerrainLayout));
             // Authored per-cell sprites and rotations require the original compositing
             // order. Keep that path rather than baking them as an unrelated white texel.
+            if(Factions!=null)material.SetTexture("_TerrainTint",Factions.TintTexture);
             if(HasAuthoredDecoration){material.SetFloat("_UseBakedSurface",0);material.SetFloat("_UseFactionTransition",0);return;}
             bool transitioning=Factions?.IsTransitioning==true;
             int revision=BuildingRoads?.Revision??0;
@@ -75,6 +77,7 @@ namespace HighLevelWar
                     var capture=new Material(material){hideFlags=HideFlags.DontSave};var prior=RenderTexture.active;bool writeSrgb=GL.sRGBWrite;
                     try
                     {
+                        capture.SetTexture("_TerrainTint",Texture2D.whiteTexture);
                         capture.SetVector("_PreviewCell",new Vector4(0,0,0,2));capture.SetColor("_Color",Color.white);
                         capture.DisableKeyword("UNITY_UI_CLIP_RECT");capture.DisableKeyword("UNITY_UI_ALPHACLIP");
                         capture.SetFloat("_StencilComp",8);capture.SetFloat("_Stencil",0);capture.SetFloat("_ColorMask",15);
@@ -99,6 +102,7 @@ namespace HighLevelWar
                 {
                     Bind(bake);bake.SetFloat("_UseFactionTransition",0);bake.SetTexture("_BakedSurface",Texture2D.blackTexture);
                     if(transitioning && transitionSource!=null)Factions.BindTransitionTarget(bake);
+                    bake.SetTexture("_TerrainTint",Texture2D.whiteTexture);
                     bake.SetVector("_PreviewCell",new Vector4(0,0,0,2));bake.SetColor("_Color",Color.white);
                     bake.DisableKeyword("UNITY_UI_CLIP_RECT");bake.DisableKeyword("UNITY_UI_ALPHACLIP");
                     bake.SetFloat("_StencilComp",8);bake.SetFloat("_Stencil",0);bake.SetFloat("_ColorMask",15);
@@ -152,7 +156,7 @@ namespace HighLevelWar
                     throw new ArgumentException("Invalid terrain placement");
                 types[tile.Cell.Y*map.Width+tile.Cell.X]=tile.Terrain;
             }
-            var decorations=new CrownTerrainArt[count];var yards=new bool[count];
+            var decorations=new CrownTerrainArt[count];var yards=new bool[count];var occupied=new bool[count];
             foreach(var building in map.Buildings)
             {
                 var template=catalog.Template(building.TemplateId);
@@ -171,8 +175,10 @@ namespace HighLevelWar
             {
                 if(!map.InBounds(cell))throw new ArgumentException("Village outside map");
                 int index=cell.Y*map.Width+cell.X;
+                occupied[index]=true;
                 yards[index]=enabled && (types[index]==CrownTerrain.Plain || types[index]==CrownTerrain.Road);
             }
+            var roadShape=RoadShapeTags(types,occupied,map.Width,map.Height,out var extraCurves);
             var drawings=new CrownTerrainDrawing[count];var pixels=new Color32[count];
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
             {
@@ -196,7 +202,14 @@ namespace HighLevelWar
                 }
                 if(type==CrownTerrain.Hill || type==CrownTerrain.Mountain)
                     g=(byte)((type==CrownTerrain.Hill?128:64)+(Hash(x,y,(uint)(map.Width+map.Height*257+809))>.5f?2:1)*8);
-                if(type==CrownTerrain.Road)b=(byte)(8+connections*8);
+                if(type==CrownTerrain.Road)
+                {
+                    b=(byte)(8+connections*8);
+                    // Spurs and paired bends use the unused tags below gravel and cobble.
+                    g=roadShape[index];
+                    // Wetness starts at 128. Dry road cells use the lower range for wider curves.
+                    r=extraCurves[index];
+                }
                 if(type==CrownTerrain.Bridge){b=255;g=(byte)(connections*16);}
                 if(yards[index])a=16;
                 var art=decorations[index];if(art!=null)a=8;
@@ -204,8 +217,149 @@ namespace HighLevelWar
                 pixels[(map.Height-1-y)*map.Width+x]=new Color32(r,g,b,a);
             }
             var layout=new CrownTerrainLayout(map.Width,map.Height,drawings,pixels);
-            try{layout.BuildingRoads=new CrownBuildingRoadLayout(map,catalog);layout.Factions=new CrownFactionTerrainLayout(map,catalog);layout.Forests=new CrownForestLayout(map,layout.Factions);layout.Meadows=new CrownForestLayout(map,layout.Factions,true);return layout;}
+            try{layout.Factions=new CrownFactionTerrainLayout(map,catalog);layout.BuildingRoads=new CrownBuildingRoadLayout(map,catalog,layout.Factions);layout.Forests=new CrownForestLayout(map,layout.Factions);layout.Meadows=new CrownForestLayout(map,layout.Factions,true);return layout;}
             catch{layout.Dispose();throw;}
+        }
+        private static byte[] RoadShapeTags(CrownTerrain[] terrain,bool[] occupied,int width,int height,out byte[] extraCurves)
+        {
+            const int bothTurnSides=4;
+            var tags=new byte[terrain.Length];
+            var curves=new byte[terrain.Length];
+            extraCurves=curves;
+            var degree=new byte[terrain.Length];
+            var anchored=new bool[terrain.Length];
+            var passes=new System.Collections.Generic.List<(int junction,int tip,int length)>();
+            bool InBounds(int x,int y)=>x>=0 && x<width && y>=0 && y<height;
+            bool IsRoad(int index)=>index>=0 && !occupied[index] && terrain[index]==CrownTerrain.Road;
+            int Neighbor(int index,int side)
+            {
+                int x=index%width+(side==0?-1:side==1?1:0);
+                int y=index/width+(side==2?-1:side==3?1:0);
+                return InBounds(x,y)?y*width+x:-1;
+            }
+            bool HasRoad(int x,int y)=>InBounds(x,y) && IsRoad(y*width+x);
+            int Continue(int index,int previous)
+            {
+                for(int side=0;side<4;side++)
+                {
+                    int neighbor=Neighbor(index,side);
+                    if(neighbor!=previous && IsRoad(neighbor))return neighbor;
+                }
+                return -1;
+            }
+            for(int index=0;index<terrain.Length;index++)
+            {
+                if(!IsRoad(index))continue;
+                int x=index%width,y=index/width;
+                for(int side=0;side<4;side++)
+                {
+                    int next=Neighbor(index,side);
+                    if(IsRoad(next))degree[index]++;
+                    if(next<0 || occupied[next] || terrain[next]==CrownTerrain.Bridge)anchored[index]=true;
+                }
+                // A parallel lane remains part of the broad road even if it ends locally.
+                for(int dy=-1;dy<=1;dy+=2)for(int dx=-1;dx<=1;dx+=2)
+                    if(HasRoad(x+dx,y) && HasRoad(x,y+dy) && HasRoad(x+dx,y+dy))anchored[index]=true;
+            }
+            for(int tip=0;tip<degree.Length;tip++)
+            {
+                if(degree[tip]!=1 || anchored[tip])continue;
+                int previous=tip,current=Continue(tip,-1),length=1;
+                while(current>=0 && !anchored[current] && degree[current]==2)
+                {int next=Continue(current,previous);previous=current;current=next;length++;}
+                if(current>=0 && !anchored[current] && degree[current]>2)passes.Add((current,tip,length));
+            }
+            passes.Sort((a,b)=>a.length!=b.length?a.length.CompareTo(b.length):a.tip.CompareTo(b.tip));
+            var remaining=(byte[])degree.Clone();
+            foreach(var pass in passes)
+            {
+                // Preserve two main approaches at each junction.
+                if(remaining[pass.junction]<=2)continue;
+                remaining[pass.junction]--;
+                int previous=-1,current=pass.tip;
+                while(current!=pass.junction)
+                {tags[current]|=1;int next=Continue(current,previous);previous=current;current=next;}
+            }
+            for(int index=0;index<degree.Length;index++)
+            {
+                int pair=PairedSide(index);
+                if(pair>=0)tags[index]|=(byte)((pair+1)*4);
+            }
+            // First reserve the spans between opposed turns. A single broad bend
+            // can extend into the remaining straight approaches.
+            for(int index=0;index<degree.Length;index++)
+            {
+                if(!CanExtend(index))continue;
+                for(int side=1;side<=3;side+=2)
+                {
+                    int current=Neighbor(index,side);
+                    if(!CanExtend(current))continue;
+                    int positivePerpendicular=side==1?2:1;
+                    int incoming=Continue(index,current);
+                    int entrySide=incoming==Neighbor(index,positivePerpendicular)?positivePerpendicular:positivePerpendicular^1;
+                    if(incoming!=Neighbor(index,entrySide))continue;
+                    int previous=index;
+                    for(int span=1;span<=3 && CanExtend(current) && tags[current]==tags[index];span++)
+                    {
+                        int outgoing=Continue(current,previous),straight=Neighbor(current,side);
+                        if(outgoing==straight){previous=current;current=straight;continue;}
+                        if(span>=2 && outgoing==Neighbor(current,entrySide^1))
+                        {
+                            int entryBit=entrySide==positivePerpendicular?4:0;
+                            int stride=side==1?1:width;
+                            for(int step=0;step<=span;step++)
+                                curves[index+step*stride]=(byte)(1+side+entryBit+8*step+32*(span-2));
+                        }
+                        break;
+                    }
+                    if(curves[index]!=0)break;
+                }
+            }
+            for(int index=0;index<degree.Length;index++)
+            {
+                if(!CanExtend(index))continue;
+                int xSide=IsRoad(Neighbor(index,0))?0:1,ySide=IsRoad(Neighbor(index,2))?2:3;
+                int xApproach=Neighbor(index,xSide),yApproach=Neighbor(index,ySide);
+                if(!IsRoad(xApproach) || !IsRoad(yApproach))continue;
+                bool extendX=StraightApproach(index,xApproach,xSide),extendY=StraightApproach(index,yApproach,ySide);
+                int quadrant=(xSide==1?1:0)+(ySide==2?2:0);
+                if(extendX && extendY)
+                {
+                    int corner=65+quadrant;
+                    curves[index]=(byte)corner;
+                    curves[xApproach]=(byte)(corner+4);
+                    curves[yApproach]=(byte)(corner+8);
+                }
+                else if(extendX || extendY)
+                {
+                    // Keep the tangent on the protected side at the corner face.
+                    int corner=77+quadrant+(extendY?8:0);
+                    curves[index]=(byte)corner;
+                    curves[extendX?xApproach:yApproach]=(byte)(corner+4);
+                }
+            }
+            return tags;
+
+            bool CanExtend(int index)=>index>=0 && !anchored[index] && degree[index]==2 && tags[index]<4 && curves[index]==0;
+            bool StraightApproach(int corner,int approach,int side)
+                =>CanExtend(approach) && tags[approach]==tags[corner] && Continue(approach,corner)==Neighbor(approach,side);
+
+            int PairedSide(int index)
+            {
+                if(degree[index]!=2 || anchored[index])return -1;
+                int mate=-1;
+                for(int side=0;side<4;side++)
+                {
+                    int other=Neighbor(index,side);
+                    if(!IsRoad(other) || degree[other]!=2 || anchored[other] || ((tags[index]^tags[other])&1)!=0)continue;
+                    int from=Continue(index,other),to=Continue(other,index);
+                    bool perpendicular=side<2?from%width==index%width:from/width==index/width;
+                    if(!perpendicular || from-index!=other-to)continue;
+                    if(mate>=0)return bothTurnSides;
+                    mate=side;
+                }
+                return mate;
+            }
         }
         private static bool Wet(CrownTerrain type)=>type==CrownTerrain.Water || type==CrownTerrain.Shoal || type==CrownTerrain.Bridge;
         internal static float Hash(int x,int y,uint salt)

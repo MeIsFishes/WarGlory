@@ -15,38 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Ascetic_Movement
-  Script: "\u4E24\u5F20\u4F4E\u62AC\u819D\u884C\u8D70\u59FF\u6001\uFF0C\u6BCF\u5E270.6\u79D2\uFF1A\u8FDC\u817F\u524D\u4F38\u4E0E\u8FD1\u817F\u8DE8\u524D\u4EA4\u66FF\uFF1B\u817F\u90E8\u524D\u540E\u906E\u6321\u771F\u5B9E\u4E92\u6362\uFF0C\u6B66\u5668\u63E1\u70B9\u548C\u652F\u6491\u8DB3\u5E95\u7EDF\u4E00\u3002"
+  Script: "\u56DB\u5F20\u4F4E\u62AC\u819D\u884C\u8D70\u59FF\u6001\uFF0C\u6BCF\u5E270.3\u79D2\uFF1A\u8FDC\u817F\u524D\u4F38\u4E0E\u8FD1\u817F\u8DE8\u524D\u4EA4\u66FF\uFF1B\u817F\u90E8\u524D\u540E\u906E\u6321\u771F\u5B9E\u4E92\u6362\uFF0C\u6B66\u5668\u63E1\u70B9\u548C\u652F\u6491\u8DB3\u5E95\u7EDF\u4E00\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_ASC_Movement_A
       Offset: {x: 2.2801723, y: -0.32813296}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_NOR_ASC_Movement_B
-      Offset: {x: 0.7201492, y: -1.7283378}
+      Head: {x: 0.5494964, y: 0.81, z: 0.1113669}
+      Foot: {x: 0.397482, y: 0.049418624, z: 0.0791367, w: 0.676259}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_Ascetic_Movement_F2
+      Offset: {x: 2.2314823, y: -0.4737658}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.928
-      Seconds: 0.6
+      Scale: 1.0323532
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5662001, y: 0.8125, z: 0.0657893}
+      Foot: {x: 0.492126, y: 0.072238, z: 0.4216973, w: 0.5625547}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_NOR_ASC_Movement_B
+      Offset: {x: 2.4052253, y: -0.5828381}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.028513
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5619107, y: 0.8159722, z: 0.0633129}
+      Foot: {x: 0.4510061, y: 0.0729462, z: 0.152231, w: 0.7497813}
+      FootEdgeYOffsets: {x: 0.0042493, y: 0}
+    - SpriteKey: Crown_Northern_Ascetic_Movement_F4
+      Offset: {x: 2.2241573, y: -0.5164813}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0353247
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5662001, y: 0.8125, z: 0.0656773}
+      Foot: {x: 0.3792651, y: 0.0743626, z: 0.3053368, w: 0.4531934}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -55,26 +93,39 @@ MonoBehaviour:
   VisualId: Northern_Ascetic
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

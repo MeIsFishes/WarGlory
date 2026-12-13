@@ -1,10 +1,45 @@
 {
     "Version": 1,
     "Faction": "Goblin",
-    "BorderWidth": 0.30000001192092898,
-    "BorderOpacity": 0.8500000238418579,
+    "BorderWidth": 0.24,
+    "BorderOpacity": 0.61,
     "SnowCover": 0.0,
     "BorderSpriteKey": "Crown_Terrain_Border_Goblin",
+    "RoadStyle": {
+        "SurfacePaint": {
+            "RoadRibbonSpriteKey": "Crown_Terrain_Faction_Goblin_RoadDark",
+            "RoadRibbonLength": 5.6,
+            "RoadRibbonStrength": 0.95,
+            "FineGravel": 0.24,
+            "CenterStrength": 0.73,
+            "CenterRelief": 0.69,
+            "CenterTint": {
+                "x": 1.1,
+                "y": 1.2,
+                "z": 1.32
+            },
+            "CenterWidth": 0.17,
+            "CenterAlongScale": 1.22,
+            "CenterAcrossScale": 1.14,
+            "ShoulderScatter": 0.47
+        },
+        "MaxWidth": 0.48,
+        "TransitionLength": 1.9,
+        "GroundCompaction": 0.08,
+        "EdgeWidth": 0.105,
+        "EdgeDepth": 0.011,
+        "EdgeVariation": 0.063,
+        "DirectionalWear": 0.17,
+        "CenterWearStrength": 0.51,
+        "TextureAlignment": 0.29,
+        "TextureHeading": 20,
+        "EdgeFeather": 0.62,
+        "CenterlineStrength": 0.96,
+        "SideTrailWidth": 0.61,
+        "CurveDrift": 0.12,
+        "ShoulderBreakup": 0.71,
+        "SmoothTurnPairs": 0.90
+    },
     "Forest": {
         "Version": 2,
         "AtlasSpriteKey": "Crown_ForestTemplates_Goblin",
@@ -13,7 +48,7 @@
         "Templates": [
             {
                 "Id": "grove-01",
-                "Weight": 1.0,
+                "Weight": 1.15,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -55,7 +90,7 @@
             },
             {
                 "Id": "grove-02",
-                "Weight": 1.0,
+                "Weight": 1.22,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -111,7 +146,7 @@
             },
             {
                 "Id": "grove-03",
-                "Weight": 1.0,
+                "Weight": 1.32,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.5,
@@ -209,7 +244,7 @@
             },
             {
                 "Id": "grove-05",
-                "Weight": 1.0,
+                "Weight": 0.75,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -272,7 +307,7 @@
             },
             {
                 "Id": "grove-06",
-                "Weight": 1.0,
+                "Weight": 1.3,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -370,7 +405,7 @@
             },
             {
                 "Id": "grove-08",
-                "Weight": 1.0,
+                "Weight": 1.2,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.75,
@@ -731,7 +766,7 @@
         "Version": 1,
         "AtlasSpriteKey": "Crown_MeadowTemplates_Goblin",
         "OutlinePixels": 0.0,
-        "EmptyProbability": 0.28,
+        "EmptyProbability": 0.58,
         "Templates": [
             {
                 "Id": "meadow-01",
@@ -1154,12 +1189,12 @@
     "Textures": [
         {
             "Terrain": "Road",
-            "SpriteKey": "Crown_Terrain_Faction_Goblin_RoadDark",
-            "FieldScale": 1.0
+            "SpriteKey": "Crown_Terrain_Faction_Goblin_RoadGravel",
+            "FieldScale": 2.04
         },
         {
             "Terrain": "Plain",
-            "SpriteKey": "Crown_Terrain_Faction_Goblin_Grass",
+            "SpriteKey": "Crown_Terrain_Faction_Goblin_Meadow",
             "FieldScale": 1.0
         }
     ]

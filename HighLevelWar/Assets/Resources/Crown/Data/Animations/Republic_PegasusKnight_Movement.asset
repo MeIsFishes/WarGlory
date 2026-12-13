@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.533, y: 0.6, z: 0.037}
+      Foot: {x: 0.512712, y: 0.238596, z: 0.364407, w: 0.677966}
     - SpriteKey: Crown_FlyingIdle_REP_PEG_Idle_Flat_05
       Offset: {x: 0.17965442, y: -0.9018301}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.533, y: 0.6, z: 0.034}
+      Head: {x: 0.54, y: 0.6, z: 0.035}
+      Foot: {x: 0.542373, y: 0.255546, z: 0.461864, w: 0.648305}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0

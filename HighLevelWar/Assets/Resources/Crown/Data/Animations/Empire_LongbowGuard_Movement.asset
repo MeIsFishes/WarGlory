@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -5.953452, y: -2.9575481}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9146693
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.63, y: 0.87, z: 0.08}
+      Foot: {x: 0.6388889, y: 0.03611111, z: 0.32777777, w: 0.95}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_LBG_Movement_PassingA
-      Offset: {x: -3.5339696, y: -2.9377875}
+      Offset: {x: -3.5425906, y: -2.5669777}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9129151
+      Scale: 0.9294876
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5789474, y: 0.8759398, z: 0.0789474}
+      Foot: {x: 0.5518341, y: 0.0438596, z: 0.4704944, w: 0.6331738}
+      FootEdgeYOffsets: {x: 0.0063796, y: 0.0087719}
     - SpriteKey: Crown_IMP_LBG_Movement_B
       Offset: {x: -6.2554245, y: -3.1924152}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9146693
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.64, y: 0.87, z: 0.08}
+      Foot: {x: 0.6375, y: 0.04166666, z: 0.4027778, w: 0.8722222}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_LBG_Movement_PassingB
-      Offset: {x: -1.8769307, y: -2.9377875}
+      Offset: {x: -3.3635058, y: -3.7954729}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9129151
+      Scale: 0.9261026
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5805, y: 0.846, z: 0.067}
+      Foot: {x: 0.47847, y: 0.0614035, z: 0.4003, w: 0.55662}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -91,26 +107,39 @@ MonoBehaviour:
   VisualId: Empire_LongbowGuard
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

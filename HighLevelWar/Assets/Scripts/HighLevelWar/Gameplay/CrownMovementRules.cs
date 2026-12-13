@@ -33,7 +33,7 @@ namespace HighLevelWar
             if(priorPhase==CrownPhase.Presenting && s.Phase!=CrownPhase.Presenting)s.Phase=CrownPhase.Presenting;
             c.ViewedResourceChange.SetValue(default);c.PresentationIndex=0;c.PresentationTime=0;
             if(error!=null){CrownPresentation.ClearSnapshot(c);move.CollectToPool();return false;}
-            // Hidden blockers can stop the authoritative move short of its intent.
+            // A blocked route can end before its requested destination.
             // Animate only the portion the unit actually completed.
             if(!unit.Cell.Equals(action.Destination))
             {
@@ -51,7 +51,7 @@ namespace HighLevelWar
             }
             catch{CrownMovementPresentation.End(unit,unit.MovementPresentationOperation);move.CollectToPool();throw;}
             if(c.PresentationEvents.Count>0)
-            {if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.RevealParticipants(c);}
+            {if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.BeginEvent(c);}
             else{CrownPresentation.SynchronizeUnit(c,unit.Id);CrownPresentation.ClearSnapshot(c);}
             c.SchedulingVersion++;s.PendingMovements=c.Movements.Count;
             if(move.Path.Count>0)CrownUnitChanges.Notify(s,CrownUnitChangeKind.MovementStarted,unit);

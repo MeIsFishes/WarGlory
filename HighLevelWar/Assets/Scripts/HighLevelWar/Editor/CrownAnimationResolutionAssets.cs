@@ -284,7 +284,18 @@ namespace HighLevelWar.Editor
         private static void Save()
         {
             Directory.CreateDirectory(SourceRoot);
-            File.WriteAllText(ManifestPath,JsonUtility.ToJson(manifest,true));
+            // Readers can memory-map this large manifest on Windows. Publish the complete file in one operation.
+            string temporary=ManifestPath+"."+Guid.NewGuid().ToString("N")+".tmp";
+            try
+            {
+                File.WriteAllText(temporary,JsonUtility.ToJson(manifest,true));
+                if(File.Exists(ManifestPath))File.Replace(temporary,ManifestPath,null);
+                else File.Move(temporary,ManifestPath);
+            }
+            finally
+            {
+                if(File.Exists(temporary))File.Delete(temporary);
+            }
             sourceFiles=null;
         }
         internal static Manifest ReadManifest()
@@ -543,7 +554,8 @@ namespace HighLevelWar.Editor
                 throw new ArgumentException("All requested sprite keys must have a planned export entry");
             var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Scripts/HighLevelWar/Editor/CrownAnimationDownsample.shader");
             if(shader==null || !shader.isSupported)throw new InvalidOperationException("Downsample shader unavailable");
-            grassRegions=SettlementGrassRegions();
+            grassRegions=SettlementGrassRegions(requested);
+            AddForestGroundAnnotations();
             // Formal exports require explicit per-image annotations; never silently regenerate an edited mask.
             foreach(var e in exportEntries)
                 if(grassRegions.TryGetValue(e.Key,out var grass))ReadGroundAnnotation(e,grass,Hash(e.SourcePath),out _);
@@ -596,9 +608,8 @@ namespace HighLevelWar.Editor
             string sourceHash=Hash(e.SourcePath);
             if(!string.IsNullOrEmpty(e.SourceHash) && sourceHash!=e.SourceHash)throw new IOException("Original changed after planning: "+e.SourcePath);
             e.SourceHash=sourceHash;e.SourceBytes=new FileInfo(e.SourcePath).Length;
-            grassRegions.TryGetValue(e.Key,out var grass);
             string grassHash=string.Empty,annotationPath=null;
-            if(grass!=null)annotationPath=ReadGroundAnnotation(e,grass,sourceHash,out grassHash);
+            if(grassRegions.TryGetValue(e.Key,out var grass))annotationPath=ReadGroundAnnotation(e,grass,sourceHash,out grassHash);
             var transform=manifest.CanvasTransforms.Find(t=>t.Guid==e.Guid);
             bool transformCanvas=transform!=null && (transform.Scale!=1 || transform.OffsetUv!=Vector2.zero || transform.Padding!=0);
             var current=ReadSize(e.RuntimePath);
@@ -606,7 +617,8 @@ namespace HighLevelWar.Editor
                 current.x==e.Width && current.y==e.Height && string.Equals(grassHash,e.OutputGrassHash??string.Empty,StringComparison.Ordinal))
             {e.Complete=true;e.OutputBytes=new FileInfo(e.RuntimePath).Length;return;}
             if(runtimeHash!=sourceHash && runtimeHash!=e.OutputHash)throw new IOException("Concurrent runtime edit: "+e.RuntimePath);
-            if(e.Width==e.SourceWidth && e.Height==e.SourceHeight && grass==null && !transformCanvas)
+            bool sameCanvas=e.Width==e.SourceWidth && e.Height==e.SourceHeight && !transformCanvas;
+            if(sameCanvas && annotationPath==null)
             {
                 if(runtimeHash!=sourceHash)File.Copy(e.SourcePath,e.RuntimePath,true);
             }
@@ -617,10 +629,10 @@ namespace HighLevelWar.Editor
                 try
                 {
                     if(!source.LoadImage(File.ReadAllBytes(e.SourcePath)))throw new IOException("Cannot decode "+e.SourcePath);
-                    if(grass!=null)BakeGroundAnnotation(source,annotationPath);
-                    result=BakeCanvas(source,downsample,e.Width,e.Height,transform);
+                    if(annotationPath!=null)BakeGroundAnnotation(source,annotationPath);
+                    if(!sameCanvas || grass!=null)result=BakeCanvas(source,downsample,e.Width,e.Height,transform);
                     // Write only after the complete derivative exists; original bytes are already verified outside Assets.
-                    File.WriteAllBytes(e.RuntimePath,result.EncodeToPNG());
+                    File.WriteAllBytes(e.RuntimePath,(result??source).EncodeToPNG());
                 }
                 finally
                 {
@@ -704,6 +716,26 @@ namespace HighLevelWar.Editor
         /// <summary>The same scoped export includes static models and every referenced construction atlas.</summary>
         public static string[] SettlementGrassSpriteKeys()=>SettlementGrassRegions().Keys.OrderBy(k=>k,StringComparer.Ordinal).ToArray();
 
+        // Use the same mask validation and alpha bake as settlements. Forest masks are optional.
+        private static void AddForestGroundAnnotations()
+        {
+            if(!exportEntries.Any(e=>e.RuntimePath.StartsWith("Assets/Resources/Crown/Art/Terrain/",StringComparison.Ordinal)))return;
+            var forestKeys=new HashSet<string>(StringComparer.Ordinal);
+            foreach(string path in Directory.EnumerateFiles("Assets/Resources/Crown/Data/FactionTerrain","CrownFactionTerrain_*.json"))
+            {
+                var doc=JsonUtility.FromJson<CrownFactionTerrainDocument>(File.ReadAllText(path));
+                var key=doc.ForestTemplates?.AtlasSpriteKey??Array.Find(doc.Textures,t=>t.Type==CrownTerrain.Forest)?.SpriteKey;
+                if(!string.IsNullOrEmpty(key))forestKeys.Add(key);
+            }
+            foreach(var e in exportEntries)
+            {
+                if(!forestKeys.Contains(e.Key))continue;
+                string mask=GroundAnnotationPath(e);
+                // A null recipe creates an all-black template for manual painting, with no grass detection.
+                if(File.Exists(mask)||File.Exists(Path.ChangeExtension(mask,"json")))grassRegions.TryAdd(e.Key,null);
+            }
+        }
+
         private static string GroundAnnotationPath(Entry e)=>SourceRoot+"GroundAnnotations/"+e.RuntimePath.Substring("Assets/Resources/".Length);
         private static string GrassRecipeHash(GrassRegions regions)
         {
@@ -732,7 +764,8 @@ namespace HighLevelWar.Editor
                 throw new ArgumentException("Unique source sprite keys required");
             var data=ReadManifest();var entries=data.Entries.Where(e=>spriteKeys.Contains(e.Key,StringComparer.Ordinal)).ToList();
             if(entries.Count!=spriteKeys.Length)throw new ArgumentException("Plan/capture all source images before generating annotations");
-            var regions=SettlementGrassRegions();int created=0,retained=0;
+            var regions=SettlementGrassRegions(new HashSet<string>(spriteKeys,StringComparer.Ordinal));
+            int created=0,retained=0;
             // Validate the complete selection before writing any annotation.
             foreach(var entry in entries)
             {
@@ -781,7 +814,7 @@ namespace HighLevelWar.Editor
             finally{UnityEngine.Object.DestroyImmediate(mask);}
         }
 
-        private static Dictionary<string,GrassRegions> SettlementGrassRegions()
+        private static Dictionary<string,GrassRegions> SettlementGrassRegions(HashSet<string> spriteKeys=null)
         {
             var result=new Dictionary<string,GrassRegions>(StringComparer.Ordinal);
             var unprocessed=new HashSet<string>(StringComparer.Ordinal);
@@ -809,22 +842,35 @@ namespace HighLevelWar.Editor
                     var text=AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Resources/Crown/Data/SettlementLayouts/"+row.JsonKey+".json");
                     if(text==null)throw new InvalidOperationException("Missing grass layout source: "+row.JsonKey);
                     var document=JsonUtility.FromJson<CrownSettlementLayoutDocument>(text.text);document.Validate(row.JsonKey);
-                    var model=catalog.Template(row.TemplateId);
-                    if(model==null)throw new InvalidOperationException("Missing grass model template: "+row.TemplateId);
+                    CrownBuildingTemplate model=null;
+                    Vector2 Size(CrownWholeSettlementAppearance appearance)
+                    {
+                        model??=catalog.Template(row.TemplateId)
+                            ??throw new InvalidOperationException("Missing grass model template: "+row.TemplateId);
+                        return document.Size(model,appearance);
+                    }
                     foreach(var appearance in document.Models)
                     {
-                        if(!document.SharedGrassEdges){unprocessed.Add(appearance.ModelSpriteKey);continue;}
-                        var size=document.Size(model,appearance);Add(appearance.ModelSpriteKey,new Rect(0,0,1,1),size);
+                        bool bodySelected=spriteKeys==null || spriteKeys.Contains(appearance.ModelSpriteKey);
+                        if(!document.SharedGrassEdges && !appearance.AnnotatedGround)
+                        {
+                            if(bodySelected)unprocessed.Add(appearance.ModelSpriteKey);
+                            continue;
+                        }
+                        if(bodySelected)Add(appearance.ModelSpriteKey,new Rect(0,0,1,1),Size(appearance));
                         if(string.IsNullOrEmpty(appearance.ConstructionAnimationId))continue;
                         var clip=AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetPath(appearance.ConstructionAnimationId));
                         if(clip==null)throw new InvalidOperationException("Missing grass construction source: "+appearance.ConstructionAnimationId);
-                        foreach(var frame in clip.Frames)Add(frame.SpriteKey,frame.SourceUv,size*frame.Scale);
+                        foreach(var frame in clip.Frames)
+                            if(spriteKeys==null || spriteKeys.Contains(frame.SpriteKey))
+                                Add(frame.SpriteKey,frame.SourceUv,Size(appearance)*frame.Scale);
                     }
                     foreach(var appearance in document.UnoccupiedModels)
                     {
                         if(appearance.TemplateId!="*"&&appearance.TemplateId!=row.TemplateId)continue;
                         // Neutral artwork has its own source-sized annotation, including any dry grass/soil contact edge.
-                        Add(appearance.ModelSpriteKey,new Rect(0,0,1,1),document.Size(model,appearance));
+                        if(spriteKeys==null || spriteKeys.Contains(appearance.ModelSpriteKey))
+                            Add(appearance.ModelSpriteKey,new Rect(0,0,1,1),Size(appearance));
                     }
                 }
                 if(result.Keys.Any(unprocessed.Contains))throw new InvalidOperationException("A shared sprite cannot have both baked and unprocessed grass consumers");
@@ -876,6 +922,8 @@ namespace HighLevelWar.Editor
         }
         private static void Stop(string state,string error)
         {
+            // Save can throw during teardown. Release each export's refresh lock only once.
+            if(!running)return;
             EditorApplication.update-=Tick;AssemblyReloadEvents.beforeAssemblyReload-=BeforeReload;running=false;
             try{Save();Progress(state,error);sourceFiles=null;}
             finally

@@ -52,13 +52,13 @@
 | 下刺 | `Republic_PegasusKnight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；第二帧候选，飞马低头俯冲，骑手伏身向前下方刺出，风痕沿斜下方向收在矛尖 |
 | 重受击与致死 | `Republic_PegasusKnight_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Republic_PegasusKnight_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
-| 双待机 | `Republic_PegasusKnight_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
+| 双待机 | `Republic_PegasusKnight_Idle` | `CrownAnimationNotMoving`；上拍和下拍各为一张完整姿态，暖白羽翼采用同样的深棕描边和分层阴影 |
 | 疲劳待机 | `Republic_PegasusKnight_Fatigue` | 疲劳时双帧循环，每帧0.4秒 |
 | 移动 | `Republic_PegasusKnight_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
 
 ## 8. 动画剧本
 
-疲劳时骑手低头伏向马颈，右手仍握矛，左手控缰。白飞马以明显的下拍、上拍交替维持悬空，疲劳待机每帧0.4秒。所属阵营回合开始恢复普通待机，行动和受击结束后按当前疲劳状态恢复。 [疲劳双向对照](../../../media/art/fatigue/republic-pegasus-knight-fatigue-native-frames.png)与[八张独立姿态同尺度对照](../../../media/art/fatigue/republic-pegasus-knight-all-poses.png)按正式布局和帧参数绘制，保留完整翼尖、蹄和武器。
+普通待机和移动共用上拍、下拍两张完整飞行姿态。疲劳时骑手低头伏向马颈，右手仍握矛，左手控缰。白飞马以明显的下拍、上拍交替维持悬空，疲劳待机每帧0.4秒。所属阵营回合开始恢复普通待机，行动和受击结束后按当前疲劳状态恢复。 [疲劳双向对照](../../../media/art/fatigue/republic-pegasus-knight-fatigue-native-frames.png)
 
 移动复用上下翼两张完整姿态，按移动表现时间每0.6秒交替；身体、羽翼或翼膜及骑乘装备保持同一配准。
 
@@ -79,3 +79,5 @@
 
 
 疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/`，运行帧位于对应`Assets/Resources/`目录。
+
+普通待机完整原图见[上拍](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_01.png)与[下拍](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_05.png)。

@@ -107,6 +107,7 @@
   ],
   "RoadPaths": [],
   "Version": 2,
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"n2","Position":{"x":-0.058,"y":0.537}},{"NodeId":"n1","Position":{"x":0.22,"y":0.384}},{"NodeId":"n3","Position":{"x":-0.724,"y":0.638}},{"NodeId":"n6","Position":{"x":0.413,"y":0.82}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -411,7 +412,13 @@
         { "x": 0.306, "y": 0.521, "width": 0.033, "height": 0.034 }
       ],
       "ConstructionRegion": { "x": 0.12, "y": 0.50, "width": 0.28, "height": 0.24 }
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_LongVillage_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}},
+    {"Faction":5,"TemplateId":"*","State":"granary","ModelSpriteKey":"Crown_Werewolf_LongVillage_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}},
+    {"Faction":5,"TemplateId":"*","State":"market","ModelSpriteKey":"Crown_Werewolf_LongVillage_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15},{"x":0.1,"y":0.52,"width":0.32,"height":0.18}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_LongVillage_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}},
+    {"Faction":5,"TemplateId":"*","State":"granary","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_LongVillage_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}},
+    {"Faction":5,"TemplateId":"*","State":"market","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_LongVillage_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.48,"y":0.5,"width":0.24,"height":0.19},{"x":0.17,"y":0.28,"width":0.14,"height":0.16},{"x":0.65,"y":0.09,"width":0.18,"height":0.15},{"x":0.1,"y":0.52,"width":0.32,"height":0.18}],"DrawSize":{"x":2.98,"y":2.98},"DrawOffset":{"x":0,"y":0.35}}
   ],
   "SharedGrassEdges": true,
   "UnoccupiedModels": [

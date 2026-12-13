@@ -875,8 +875,7 @@
       },
       "Conditions": {
         "Enter": [
-          "saturation_is_neutral",
-          "saturation_guard_known"
+          "saturation_is_neutral"
         ],
         "During": [],
         "Exit": []
@@ -889,30 +888,6 @@
         "LeftValue": {
           "Source": "Blackboard",
           "Value": "Front.Fact.IsNeutral"
-        },
-        "CompareType": {
-          "Source": "Value",
-          "Value": "Equal"
-        },
-        "RightValue": {
-          "Source": "Value",
-          "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "saturation_guard_known",
-      "Type": "BbxCommon.TaskConditionCompare",
-      "Fields": {
-        "LeftValue": {
-          "Source": "Blackboard",
-          "Value": "Front.Fact.NeutralGuardKnown"
         },
         "CompareType": {
           "Source": "Value",

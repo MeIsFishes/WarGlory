@@ -39,7 +39,6 @@ namespace HighLevelWar
                         {
                             if(b.Owner!=player || !batch.ProductionBuildings.Contains(b.Id) || CrownEconomyRules.RecruitProblems(s,b,d).Count>0)continue;
                             var definition=Building(s,b.Id);
-                            if(!CrownBoardRules.CellVisible(s,player,definition.Anchor) || definition.Members.Exists(cell=>!CrownBoardRules.CellVisible(s,player,cell)))continue;
                             int gap=GDistance(s,player,b.Id,batch.Source);
                             if(gap<distance || gap==distance && string.CompareOrdinal(b.Id,producer?.Id)<0){producer=b;distance=gap;}
                         }

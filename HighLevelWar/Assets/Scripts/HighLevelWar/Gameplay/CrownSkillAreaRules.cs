@@ -5,6 +5,13 @@ namespace HighLevelWar
     /// <summary>Pure footprint-relative geometry shared by skill queries, previews and AI.</summary>
     public static class CrownSkillAreaRules
     {
+        internal static CrownCell Cardinal(CrownCell origin,CrownCell target)
+        {
+            int horizontal=target.X-origin.X,vertical=target.Y-origin.Y;
+            return Math.Abs(horizontal)>=Math.Abs(vertical)
+                ?new CrownCell(horizontal<0?-1:1,0)
+                :new CrownCell(0,Math.Sign(vertical));
+        }
         /// <summary>Odd dimensions have a centre cell; otherwise persist the lower-left cell (map Y grows down).</summary>
         public static CrownCell RecordedCell(CrownUnitFootprint area)
             =>(area.Width%2==1 && area.Height%2==1)
@@ -47,7 +54,7 @@ namespace HighLevelWar
         internal static void QueryNeighbors(TaskContextCrownSkill context, CrownMapDefinition map, CrownCell center, bool diagonals)
         {
             var target = CrownBoardRules.UnitAt(context.State, center);
-            var origin = target != null && CrownBoardRules.UnitVisible(context.State, context.Unit.Owner, target)
+            var origin = target != null
                 ? CrownBoardRules.Footprint(target)
                 : new CrownUnitFootprint(center, 1, 1);
             for (int y = Math.Max(0, origin.Top - 1); y <= Math.Min(map.Height - 1, origin.Bottom + 1); y++)
@@ -86,7 +93,7 @@ namespace HighLevelWar
                     {
                         var entry=new CrownCell(dx==0?origin.Anchor.X+n:dx>0?origin.Right+1:origin.Anchor.X-1,
                             dy==0?origin.Top+n:dy>0?origin.Bottom+1:origin.Top-1);
-                        if(!map.InBounds(entry) || !CrownBoardRules.CellVisible(context.State,context.Unit.Owner,entry))continue;
+                        if(!map.InBounds(entry))continue;
                         context.Cells.Add(entry);
                         if(!entry.Equals(context.Cell))continue;
                         for(int i=0;i<laneDepth;i++)
@@ -110,7 +117,7 @@ namespace HighLevelWar
                 for(int x=Math.Max(0,area.Anchor.X);x<=Math.Min(map.Width-1,area.Right);x++)
                 {
                     var cell=new CrownCell(x,y);
-                    if(CrownBoardRules.CellVisible(context.State,context.Unit.Owner,cell) && !context.Cells.Contains(cell))context.Cells.Add(cell);
+                    if(!context.Cells.Contains(cell))context.Cells.Add(cell);
                     if(active)context.HintCells.Add(cell);
                 }
             }

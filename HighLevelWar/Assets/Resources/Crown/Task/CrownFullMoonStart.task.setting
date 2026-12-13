@@ -1,0 +1,91 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownFactionAbility",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_1",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownFactionModelState_2",
+                    "TaskOnceCrownFactionSettlementIncome_3",
+                    "TaskOnceCrownFactionTerrain_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionModelState_2",
+            "Type": "HighLevelWar.TaskOnceCrownFactionModelState",
+            "Fields": {
+                "StateKey": {
+                    "Source": "Blackboard",
+                    "Value": "ModelState"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionSettlementIncome_3",
+            "Type": "HighLevelWar.TaskOnceCrownFactionSettlementIncome",
+            "Fields": {
+                "Suppressed": {
+                    "Source": "Value",
+                    "Value": true
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionTerrain_4",
+            "Type": "HighLevelWar.TaskOnceCrownFactionTerrain",
+            "Fields": {
+                "StateKey": {
+                    "Source": "Value",
+                    "Value": "FullMoon"
+                },
+                "LockUnitOrdersDuringTransition": {
+                    "Source": "Value",
+                    "Value": true
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

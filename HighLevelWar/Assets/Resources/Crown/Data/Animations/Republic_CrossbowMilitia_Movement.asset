@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_XMIL_Movement_A
-      Offset: {x: -1.055489, y: -1.0004181}
+      Offset: {x: -1.0352072, y: -1.3723123}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8025001
+      Scale: 0.785542
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -31,10 +31,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.526, y: 0.816, z: 0.11}
+      Foot: {x: 0.54651165, y: 0.023255827, z: 0.25872093, w: 0.78779066}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_XMIL_Movement_PassingA
-      Offset: {x: -1.5527006, y: -1.5263499}
+      Offset: {x: -1.5728655, y: -1.2629524}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.78915477
+      Scale: 0.8013316
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -44,10 +46,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.536, y: 0.827, z: 0.103}
+      Foot: {x: 0.48214287, y: 0.029761912, z: 0.2470238, w: 0.6547619}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_XMIL_Movement_B
-      Offset: {x: -1.055489, y: -1.0298558}
+      Offset: {x: -1.0399657, y: -1.3144943}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8025001
+      Scale: 0.7895208
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -57,10 +61,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.526, y: 0.811, z: 0.11}
+      Foot: {x: 0.56831396, y: 0.023255827, z: 0.2645349, w: 0.7906977}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_XMIL_Movement_PassingB
-      Offset: {x: 0.08432841, y: -1.5263499}
+      Offset: {x: 0.1007387, y: -1.1429551}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.78915477
+      Scale: 0.806992
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -70,6 +76,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.48, y: 0.827, z: 0.105}
+      Foot: {x: 0.48511904, y: 0.0327381, z: 0.29761904, w: 0.73511904}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -111,6 +119,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -122,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

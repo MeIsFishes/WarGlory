@@ -114,12 +114,12 @@ namespace HighLevelWar
             =>placement.Cell.Y+(DataApi.GetData<CrownUnitCsvData>(placement.UnitId).FootprintHeight-1)*.5f;
         /// <summary>One complete faction model, rendered with the same accent shader as the board.</summary>
         public Sprite RenderBuilding(string mapId,CrownBuildingTemplate model,CrownFaction faction,int color,bool owned,
-            ICollection<string> visuals=null,int tier=1)
+            ICollection<string> visuals=null,int tier=1,string terrainState=null)
         {
             var layout=CrownSettlementLayoutCsvData.Find(mapId,model.Id);
-            var appearance=CrownWholeSettlementRules.Find(mapId,model,faction,visuals,tier,owned);
+            var appearance=CrownWholeSettlementRules.Find(mapId,model,faction,visuals,tier,owned,terrainState);
             if(appearance==null){BuildingBounds=new Rect(new Vector2(model.ModelOffset.x,-model.ModelOffset.y)-model.ModelSize*.5f,model.ModelSize);return ResourceApi.LoadSprite(CrownHeadquartersCsvData.ModelSprite(model));}
-            string key=model.Id+":"+appearance.ModelSpriteKey+":"+appearance.MirrorX+":"+color+":"+owned;
+            string key=model.Id+":"+appearance.State+":"+appearance.ModelSpriteKey+":"+appearance.MirrorX+":"+color+":"+owned;
             if(key==portraitKey&&Sprite!=null)return Sprite;
             var size=layout.Document.Size(model,appearance);var offset=layout.Document.Offset(model,appearance);
             BuildingBounds=new Rect(new Vector2(offset.x,-offset.y)-size*.5f,size);
@@ -129,12 +129,20 @@ namespace HighLevelWar
             try
             {
                 RenderTexture.active=target;GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
-                GL.Clear(true,true,Color.clear);GL.LoadPixelMatrix(-.5f,.5f,-.5f,.5f);
+                GL.Clear(true,true,Color.clear);
                 village.SetFloat("_ContactShadow",0);village.SetFloat("_AdaptRoad",0);village.SetFloat("_ChromaMatte",0);
                 village.SetInt("_GroundCutCount",0);village.SetFloat("_SettlementTransition",0);village.SetFloat("_VillageStencilOp",0);
                 village.SetFloat("_ClothBrightness",model.ClothBrightness);
                 CrownWholeSettlementRules.Configure(village,appearance);CrownPlayerColors.ApplyVillage(village,color,owned);
-                Draw(ResourceApi.LoadSprite(appearance.ModelSpriteKey),village,Vector2.zero,Vector2.one);
+                var sprite=ResourceApi.LoadSprite(appearance.ModelSpriteKey);
+                if(sprite==null)throw new InvalidOperationException("Missing settlement portrait: "+appearance.ModelSpriteKey);
+                var rect=sprite.textureRect;
+                var texture=sprite.texture;
+                // The portrait fills its own render target, independent of the current UI camera.
+                village.SetVector("_CrownUvRect",new Vector4(rect.x/texture.width,rect.y/texture.height,rect.width/texture.width,rect.height/texture.height));
+                Graphics.Blit(texture,target,village,0);
+                village.SetVector("_CrownUvRect",new Vector4(0,0,1,1));
+                RenderTexture.active=target;
                 Destroy(Sprite);Destroy(pixels);
                 pixels=new Texture2D(width,height,TextureFormat.RGBA32,false){name="Crown whole settlement portrait",hideFlags=HideFlags.DontSave};
                 pixels.ReadPixels(new Rect(0,0,width,height),0,0);pixels.Apply(false,false);

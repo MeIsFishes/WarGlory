@@ -1,0 +1,175 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Actor",
+          "Target",
+          "Backdrop"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Actor",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
+      "Fields": {
+        "AnimationKey": {
+          "Source": "Blackboard",
+          "Value": "Overlay.AnimationKey"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "Overlay.Delay"
+        },
+        "PlaybackRate": {
+          "Source": "Blackboard",
+          "Value": "Overlay.PlaybackRate"
+        },
+        "Opacity": {
+          "Source": "Blackboard",
+          "Value": "Overlay.Opacity"
+        },
+        "FadeOutSeconds": {
+          "Source": "Blackboard",
+          "Value": "Overlay.FadeOutSeconds"
+        },
+        "OriginOffsetX": {
+          "Source": "Blackboard",
+          "Value": "Overlay.OriginOffsetX"
+        },
+        "OriginOffsetY": {
+          "Source": "Blackboard",
+          "Value": "Overlay.OriginOffsetY"
+        },
+        "Placement": {
+          "Source": "Value",
+          "Value": "ActorOrigin"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Target",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
+      "Fields": {
+        "AnimationKey": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.AnimationKey"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.Delay"
+        },
+        "PlaybackRate": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.PlaybackRate"
+        },
+        "Opacity": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.Opacity"
+        },
+        "FadeOutSeconds": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.FadeOutSeconds"
+        },
+        "OriginOffsetX": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.OriginOffsetX"
+        },
+        "OriginOffsetY": {
+          "Source": "Blackboard",
+          "Value": "TargetOverlay.OriginOffsetY"
+        },
+        "Placement": {
+          "Source": "Value",
+          "Value": "InteractionOrigin"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Backdrop",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
+      "Fields": {
+        "AnimationKey": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.AnimationKey"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.Delay"
+        },
+        "PlaybackRate": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.PlaybackRate"
+        },
+        "Opacity": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.Opacity"
+        },
+        "FadeOutSeconds": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.FadeOutSeconds"
+        },
+        "OriginOffsetX": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.OriginOffsetX"
+        },
+        "OriginOffsetY": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.OriginOffsetY"
+        },
+        "Placement": {
+          "Source": "Value",
+          "Value": "InteractionBackdrop"
+        },
+        "UniformScale": {
+          "Source": "Blackboard",
+          "Value": "TargetBackdrop.UniformScale"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

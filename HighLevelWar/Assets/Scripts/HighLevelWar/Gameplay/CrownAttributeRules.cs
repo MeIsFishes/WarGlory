@@ -68,9 +68,7 @@ namespace HighLevelWar
                 var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
                     ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
                 unit.Attributes ??= new CrownUnitStats();
-                Rebuild(unit.Attributes, data, unit.AttributeArmy, unit.AttributeSources);
-                unit.Attributes.SelectAttack(unit.Summon?.AttackId);
-                unit.Attributes.SetModel(CrownUnitModelRules.Select(unit.UnitId,unit.AttributeArmy,unit));
+                Rebuild(unit.Attributes,data,unit.AttributeArmy,unit.AttributeSources,subject:unit);
                 unit.AttributesReady = true;
                 CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
                 CrownBuffRules.ReconcileFatigue(unit);
@@ -99,9 +97,7 @@ namespace HighLevelWar
             var projection = SimplePool<CrownUnitStats>.Alloc();
             try
             {
-                Rebuild(projection, data, army, unit.AttributeSources);
-                projection.SelectAttack(unit.Summon?.AttackId);
-                projection.SetModel(CrownUnitModelRules.Select(unit.UnitId,army,unit));
+                Rebuild(projection,data,army,unit.AttributeSources,subject:unit);
                 ValidateSettlementRanges(projection);
                 unit.ResourceState=state;unit.AttributeArmy = army;
                 unit.Attributes ??= new CrownUnitStats();
@@ -115,9 +111,16 @@ namespace HighLevelWar
         }
 
         private static void Rebuild(CrownUnitStats stats, ICrownUnitStats data,
-            CrownArmyState army, List<CrownAttributeSource> temporary, List<CrownAttributeSource> permanentOverride = null)
+            CrownArmyState army,List<CrownAttributeSource> temporary,List<CrownAttributeSource> permanentOverride=null,
+            CrownUnitState subject=null)
         {
             stats.Reset(data);
+            stats.SetModel(CrownUnitModelRules.Select(data.Id,army,subject));
+            if(temporary!=null)
+                foreach(var source in temporary)
+                    if(source.AttackIdsOverride!=null && source.AppliesToModel(stats.Model) && source.Applies(stats))
+                        stats.SetAttackOverrides(source.AttackIdsOverride);
+            stats.SelectAttack(subject?.Summon?.AttackId);
             var permanent=permanentOverride ?? army?.Progression.AttributeSources;
             if (permanent != null) foreach (var source in permanent) stats.AddTags(source);
             if (temporary != null) foreach (var source in temporary) stats.AddTags(source);
@@ -125,7 +128,6 @@ namespace HighLevelWar
             if (permanent != null) foreach (var source in permanent) stats.Add(source);
             if (temporary != null) foreach (var source in temporary) stats.Add(source);
             stats.IncomingDamageListeners=CrownIncomingDamageListeners.Create(army,stats);
-            stats.SetModel(CrownUnitModelRules.Select(data.Id,army));
         }
 
         public static void SetPermanent(CrownBattleState state, int player, CrownAttributeSource source)
@@ -292,7 +294,7 @@ namespace HighLevelWar
             ECrownAttribute.DamageMin=>s.DamageMin, ECrownAttribute.DamageMax=>s.DamageMax,
             ECrownAttribute.Strikes=>s.Strikes, ECrownAttribute.Armor=>s.Armor,
             ECrownAttribute.Move=>s.Move, ECrownAttribute.MinRange=>s.MinRange, ECrownAttribute.MaxRange=>s.MaxRange,
-            ECrownAttribute.Vision=>s.Vision, ECrownAttribute.Food=>s.Food, ECrownAttribute.Gold=>s.Gold,
+            ECrownAttribute.Food=>s.Food, ECrownAttribute.Gold=>s.Gold,
             ECrownAttribute.Supply=>s.Supply,
             ECrownAttribute.CounterDamageReduction=>s.CounterDamageReduction,
             ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
@@ -313,7 +315,7 @@ namespace HighLevelWar
             6=>FinalNumber(s.MinRange==s.MaxRange?s.MinRange.ToString():s.MinRange+"~"+s.MaxRange)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0074")+Describe(s,ECrownAttribute.MinRange,showFinal:false)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0075")+Describe(s,ECrownAttribute.MaxRange,showFinal:false),
             _=>Tags(s)
         };
-        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091",null,"CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION","CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT","CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE","CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS","CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE","CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE","CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE"};
+        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083",null,"CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091",null,"CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION","CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT","CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE","CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS","CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE","CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE","CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE"};
         public static string AttributeName(ECrownAttribute key)
         {
             if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)

@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Trebuchet_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Trebuchet_Move
+  Script: "\u56DB\u5F20\u79FB\u52A8\u59FF\u6001\u4F9D\u6B21\u5FAA\u73AF\u3002\u79FB\u52A8\u7ED3\u675F\u6062\u590D\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: traction-trebuchet-disassembled-move-a
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.497, y: 0.356, z: 0.075}
+      Foot: {x: 0.77808, y: 0.041667, z: 0.088, w: 0.94}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_Trebuchet_Move_F2
+      Offset: {x: 0, y: -0.005058}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.996
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.505, y: 0.351, z: 0.074}
+      Foot: {x: 0.451, y: 0.0399, z: 0.091, w: 0.799}
+      FootEdgeYOffsets: {x: 0.055, y: 0}
+    - SpriteKey: traction-trebuchet-disassembled-move-b
+      Offset: {x: -0.5, y: -0.79}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.497, y: 0.348, z: 0.075}
+      Foot: {x: 0.774457, y: 0.057971, z: 0.104, w: 0.928}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_Trebuchet_Move_F4
+      Offset: {x: 0, y: -0.020583}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.997
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.505, y: 0.351, z: 0.074}
+      Foot: {x: 0.451, y: 0.0407, z: 0.091, w: 0.799}
+      FootEdgeYOffsets: {x: 0.055, y: 0}
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_Trebuchet_Move
+  VisualId: Werewolf_Trebuchet
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

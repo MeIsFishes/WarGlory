@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -10.477972, y: 2.876423}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.837398
+      RasterPadding: 0
       Seconds: 0.85
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.3748834, y: 0.7108014, z: 0.0834167}
+      Foot: {x: 0.42548075, y: 0.06730769, z: 0.17307691, w: 0.67788464}
     DefaultFrameSeconds: 0.85
     Events:
     - Frame: 0
@@ -46,6 +49,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -53,6 +57,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -64,10 +69,12 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
   GroundTetherSpriteKey: 
   GroundTetherAttachment: {x: 0, y: 0}
   GroundTetherLinkSize: {x: 8, y: 5}

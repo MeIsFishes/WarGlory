@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.58392334, y: 0.6602173, z: 0.05849202}
+      Head: {x: 0.5966495, y: 0.672474, z: 0.0346401}
+      Foot: {x: 0.470339, y: 0.159558, z: 0.419492, w: 0.516949}
     - SpriteKey: Crown_DNM_VUL_Idle_B
       Offset: {x: -0.38, y: -0.35}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6015625, y: 0.74609375, z: 0.059895832}
+      Head: {x: 0.6175209, y: 0.756098, z: 0.0346483}
+      Foot: {x: 0.45339, y: 0.235904, z: 0.415254, w: 0.495763}
     DefaultFrameSeconds: 0.42
     Events: []
     Dependencies: []
@@ -54,7 +56,7 @@ MonoBehaviour:
   CompanionTaskKey: 
   InteractionTaskKey: 
   InteractionAnimationKey: 
-  IdleFrameInterval: {x: 0.42, y: 0.42}
+  IdleFrameInterval: {x: 2, y: 3}
   EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2

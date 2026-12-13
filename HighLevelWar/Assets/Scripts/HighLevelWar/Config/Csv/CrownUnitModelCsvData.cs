@@ -12,6 +12,9 @@ namespace HighLevelWar
         public string[] DeathSoundKeys=Array.Empty<string>();
         public int Priority;
         public string MovementOverride;
+        public int HpOverride=-1,ArmorOverride=-1,MoveOverride=-1;
+        public string[] AttackIdsOverride;
+        public ECrownUnitTag AddedTags;
         public TaskBlackboardInjection Blackboard;
         public readonly Dictionary<string, string> ActionGroups = new(StringComparer.Ordinal);
         public override string GetDataGroup() => "Crown";
@@ -25,6 +28,19 @@ namespace HighLevelWar
             Blackboard=ParseTaskBlackboardInjectionFromKey(nameof(Blackboard));
             MoveVisualId=GetStringFromKey(nameof(MoveVisualId));
             MovementOverride=GetStringFromKey(nameof(MovementOverride));
+            HpOverride=ReadOverride(nameof(HpOverride));
+            ArmorOverride=ReadOverride(nameof(ArmorOverride));
+            MoveOverride=ReadOverride(nameof(MoveOverride));
+            AddedTags=CrownTaskInputs.Tags(GetStringFromKey(nameof(AddedTags),""));
+            string attacks=GetStringFromKey(nameof(AttackIdsOverride),null);
+            if(!string.IsNullOrWhiteSpace(attacks))
+            {
+                AttackIdsOverride=attacks.Split(';');
+                var ids=new HashSet<string>(StringComparer.Ordinal);
+                foreach(string id in AttackIdsOverride)
+                    if(string.IsNullOrWhiteSpace(id) || !ids.Add(id))
+                        throw new ArgumentException("Invalid model attack override: "+Id);
+            }
             if(!string.IsNullOrEmpty(MovementOverride) && !Enum.TryParse<CrownMovement>(MovementOverride,out _))
                 throw new ArgumentException("Invalid model movement override: "+Id);
             IdleGroup=GetStringFromKey(nameof(IdleGroup)); MoveGroup=GetStringFromKey(nameof(MoveGroup));
@@ -54,9 +70,16 @@ namespace HighLevelWar
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) || string.IsNullOrWhiteSpace(VisualId) ||
                 string.IsNullOrWhiteSpace(PortraitKey) || Priority<0 || string.IsNullOrWhiteSpace(IdleGroup) ||
                 !string.IsNullOrEmpty(MoveVisualId) && string.IsNullOrWhiteSpace(MoveGroup) ||
-                Priority==0 && !string.IsNullOrEmpty(ConditionTask))
+                Priority==0 && !string.IsNullOrEmpty(ConditionTask) || HpOverride< -1 || HpOverride==0 ||
+                ArmorOverride< -1 || MoveOverride< -1)
                 throw new ArgumentException("Invalid unit model rule: "+Id);
             DataApi.SetData(Id,this);
+        }
+
+        private int ReadOverride(string key)
+        {
+            string value=GetStringFromKey(key,null);
+            return string.IsNullOrWhiteSpace(value)?-1:int.Parse(value,System.Globalization.CultureInfo.InvariantCulture);
         }
 
         public string Group(string requested,bool allowMissing=false)

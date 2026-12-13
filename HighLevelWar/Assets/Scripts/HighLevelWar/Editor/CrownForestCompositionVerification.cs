@@ -32,13 +32,12 @@ namespace HighLevelWar.Editor
                     Check(ResourceApi.LoadSprite(doc.ForestTemplates.AtlasSpriteKey)!=null,"atlas loads through ResourceApi: "+faction);
                     Check(!doc.Textures.Any(t=>t.Type==CrownTerrain.Forest),"no individual-tree terrain override: "+faction);
                 }
-                Check(documents.Values.All(d=>d.HasIndividualModels && d.Templates.Length==8),"eight fixed placement templates for each palette");
+                Check(documents.Values.All(d=>d.HasIndividualModels && d.Templates.Length>=8),"at least eight fixed placement templates for each palette");
                 foreach(var document in documents.Values)
                 {
-                    int shrubs=document.AtlasSpriteKey.EndsWith("_Goblin",StringComparison.Ordinal)?2:0;
-                    Check(document.Models.Length==16+shrubs &&
-                        document.Models.Count(m=>m.Id.EndsWith("-shrub",StringComparison.Ordinal))==shrubs,
-                        "sixteen trees and authored shrubs per palette: "+document.AtlasSpriteKey);
+                    Check(document.Models.Any(m=>!m.NoShadow),"ordinary trees remain available: "+document.AtlasSpriteKey);
+                    if(document.AtlasSpriteKey.EndsWith("_Goblin",StringComparison.Ordinal))
+                        Check(document.Models.Count(m=>m.Id.EndsWith("-shrub",StringComparison.Ordinal))==2,"goblin shrubs retained");
                     Check(document.Templates.SelectMany(t=>t.Plants).Select(p=>p.Model).Distinct().Count()==document.Models.Length,
                         "every model appears in a fixed template: "+document.AtlasSpriteKey);
                 }
@@ -54,7 +53,7 @@ namespace HighLevelWar.Editor
                 for(int y=1;y<12;y+=4)for(int x=1;x<14;x+=4)
                     map.Buildings.Add(new CrownBuildingDefinition{Id="proof-"+x+"-"+y,TemplateId="village-spawn-4",Anchor=new CrownCell(x,y),Owner=0,Headquarters=true});
                 int forestCount=map.Terrain.Count(t=>t.Terrain==CrownTerrain.Forest);
-                for(int faction=-1;faction<4;faction++)
+                foreach(int faction in new[]{-1}.Concat(Enum.GetValues(typeof(CrownFaction)).Cast<CrownFaction>().Select(f=>(int)f)))
                 {
                     var state=State(map,faction);string snapshot;
                     using(var layout=CrownTerrainAdapter.Build(map,catalog))
@@ -64,6 +63,25 @@ namespace HighLevelWar.Editor
                         ValidatePlacements(layout,map);
                         Check(true,"shared-edge uniqueness, boundary and terrain requirements: "+faction);
                         ValidateModelDrawings(layout.Forests,documents,map);
+                        if(faction==(int)CrownFaction.DesertNomads)
+                        {
+                            var palette=CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument.ForestTemplates;
+                            var water=palette.Models.Where(m=>m.Id.StartsWith("oasis",StringComparison.Ordinal)).ToArray();
+                            Check(water.Length>1 && water.All(m=>m.NoShadow),"multiple shadow-free oasis models");
+                            var pools=layout.Forests.Drawings.Where(p=>p.AtlasSpriteKey==palette.AtlasSpriteKey &&
+                                water.Any(m=>(Rect)m.SourceUv==p.SourceUv)).ToArray();
+                            Check(pools.Length>0 && pools.Length<forestCount,"weighted oasis selection leaves ordinary groves");
+                            foreach(var pool in pools)
+                            {
+                                for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++)
+                                {
+                                    var cell=new CrownCell(pool.Cell.X+dx,pool.Cell.Y+dy);
+                                    if(!map.InBounds(cell) || map.BaseTerrain(cell)!=CrownTerrain.Forest)
+                                        throw new InvalidOperationException("Oasis on an exposed forest edge");
+                                }
+                            }
+                            Check(true,"oases are surrounded by forest on all eight sides");
+                        }
                         Check(true,"fixed model size, roots, depth and all four map edges: "+faction);
                         if(faction==1)Check(layout.Forests.Placements.Any(p=>p.Template.Id=="grove-08"),"interior oak grove is represented");
                         snapshot=Snapshot(layout.Forests.Placements);
@@ -113,8 +131,8 @@ namespace HighLevelWar.Editor
                 catch(InvalidOperationException error){impossibleRejected=error.Message.Contains("shared-edge uniqueness");}
                 Check(impossibleRejected,"unsatisfiable palette reports an error instead of repeating a shared-edge template");
                 republic.Forest=authored;
-                Check(CrownSpriteOrder.BuildingBase+127*129<CrownSpriteOrder.Forest && CrownSpriteOrder.Forest<1 && 16511<CrownSpriteOrder.Fog,
-                    "building, forest, unit and fog sorting ranges do not overlap on the maximum map");
+                Check(CrownSpriteOrder.BuildingBase+127*129<CrownSpriteOrder.Forest && CrownSpriteOrder.Forest<1 && 16511<CrownSpriteOrder.Ghost,
+                    "building, forest, unit and ghost sorting ranges do not overlap on the maximum map");
                 Check(Enumerable.Range(0,128).All(y=>
                 {
                     int row=CrownSpriteOrder.ForestCell(0,y,128);
@@ -286,7 +304,7 @@ namespace HighLevelWar.Editor
                     Vector2 rootOffset=Vector2.Scale(model.Root,model.Size);
                     Vector2 authoredPosition=foot-rootOffset;
                     Vector2 expectedPosition=Vector2.Max(Vector2.zero,Vector2.Min(authoredPosition,mapSize-model.Size));
-                    if(!drawings.Any(d=>d.DrawRect.size==model.Size && d.SourceUv==(Rect)model.SourceUv &&
+                    if(!drawings.Any(d=>d.NoShadow==model.NoShadow && d.DrawRect.size==model.Size && d.SourceUv==(Rect)model.SourceUv &&
                         (d.DrawRect.position-expectedPosition).sqrMagnitude<1e-9f &&
                         (d.Foot-expectedPosition-rootOffset).sqrMagnitude<1e-9f))
                         throw new InvalidOperationException("Plant changed size or moved farther than the map edge required");

@@ -1,0 +1,4 @@
+Id,NameKey,DescriptionKey,IconKey,CastCellTask,CastCellBlackboard,EffectTask,EffectBlackboard,EndTask,EndBlackboard,Duration,Cooldown,CastSoundTask
+// Stable global skill ID,Localized title key,Localized rules key with duration and cooldown,Square ability sprite,Read only targeting graph,Target parameters,On cast graph,Cast parameters,Expiration graph for timed skills,Expiration parameters,Active owner turns,Owner turns from casting to reuse,Optional sound graph on successful cast
+// Associated: CrownFactionCsvData
+full-moon,CROWN_WEREWOLF_FULL_MOON,CROWN_WEREWOLF_FULL_MOON_DESC,Crown_Skill_FullMoon,CrownFactionCastCells,"TargetType,int,0",CrownFullMoonStart,"ModelState,string,Wolf",CrownFullMoonEnd,"BypassFatigueImmunity,bool,true;CleanupSourceIds,string,werewolf.vendor.stall|skill-status:werewolf-stall:Timed",3,10,CrownSoundFullMoon

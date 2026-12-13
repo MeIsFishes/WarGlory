@@ -19,8 +19,8 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="robinhood-verification",Width=16,Height=16};
-                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(s);CrownEconomyRules.AddUnit(s,"Shared_Priest",1,new CrownCell(15,15),false);return s;
             }
             CrownUnitState Hero(CrownBattleState s,int x=2,int y=2)=>CrownEconomyRules.AddUnit(s,"Empire_RobinHood",0,new CrownCell(x,y),false);

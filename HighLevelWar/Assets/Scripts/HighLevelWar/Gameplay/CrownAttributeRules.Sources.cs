@@ -45,7 +45,7 @@ namespace HighLevelWar
                     if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
                     var projection = SimplePool<CrownUnitStats>.Alloc();
                     projections.Add(projection); // Retain ownership even if rebuilding or validation throws.
-                    Rebuild(projection, data, army, unit.AttributeSources, replacement);
+                    Rebuild(projection,data,army,unit.AttributeSources,replacement,unit);
                     ValidateSettlementRanges(projection);
                     affected.Add(unit);
                 }
@@ -68,7 +68,6 @@ namespace HighLevelWar
                     var unit = affected[i];
                     unit.Attributes ??= new CrownUnitStats();
                     unit.Attributes.CopyFrom(projections[i]);
-                    unit.Attributes.SetModel(CrownUnitModelRules.Select(unit.UnitId,army,unit));
                     unit.AttributeArmy = army;
                     unit.AttributesReady = true;
                     ClampCurrent(unit);

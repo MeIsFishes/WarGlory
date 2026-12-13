@@ -15,14 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_FrostWyvern_Movement
-  Script: Northern_FrostWyvern Movement; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+  Script: "\u98DE\u884C\u79FB\u52A8\u590D\u7528\u672C\u5916\u89C2\u7684\u4E24\u5F20\u5F85\u673A\u7FFC\u59FF\u548C\u5E27\u914D\u51C6\uFF0C\u6309\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u6BCF0.6\u79D2\u5207\u6362\uFF0C\u4FDD\u7559\u79FB\u52A8\u97F3\u6548\u65F6\u70B9\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_FWY_Move_A
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_NOR_FWY_Idle_A
+      Offset: {x: 0, y: -2}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.04
+      RasterPadding: 0
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -30,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_NOR_FWY_Move_B
-      Offset: {x: 0, y: -3.5}
+      Head: {x: 0.8815331, y: 0.4151753, z: 0.0282166}
+      Foot: {x: 0.491525, y: 0.238753, z: 0.440678, w: 0.550847}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_NOR_FWY_Idle_B
+      Offset: {x: 0, y: -2}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.04
+      RasterPadding: 0
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -41,6 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.8675958, y: 0.4209693, z: 0.0413895}
+      Foot: {x: 0.521186, y: 0.247227, z: 0.466102, w: 0.576271}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0
@@ -56,6 +63,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -63,6 +71,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +83,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

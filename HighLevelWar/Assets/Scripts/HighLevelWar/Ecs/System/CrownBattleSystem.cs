@@ -93,16 +93,18 @@ namespace HighLevelWar
                 CrownPresentation.ClearSnapshot(c);
                 if(error==null)c.NotifyPresentationCompleted();
             }
-            else if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.RevealParticipants(c);
+            else if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.BeginEvent(c);
             if(error!=null)
             {
-                if(action.Kind==CrownActionKind.Skill && action.QueuedIntent && CrownObserver.CanControl(s))
+                if((action.Kind==CrownActionKind.FactionAbility || action.Kind==CrownActionKind.Skill && action.QueuedIntent) && CrownObserver.CanControl(s))
                 {
                     if(c.SkillFailure.Value==error)c.SkillFailure.SetDirty();
                     else c.SkillFailure.SetValue(error);
                 }
                 CrownAudio.Play("Invalid");
             }
+            else if(action.Kind==CrownActionKind.FactionAbility)
+                CrownAudio.PlayTask(DataApi.GetData<CrownFactionSkillCsvData>(action.SkillId).CastSoundTask);
             else if(action.Kind==CrownActionKind.EndTurn)CrownAudio.Play("Turn");
             c.Changed.SetValue(c.Changed.Value+1);
             if(action.Kind==CrownActionKind.EndTurn || s.Winner!=-2)c.Commands.Clear();

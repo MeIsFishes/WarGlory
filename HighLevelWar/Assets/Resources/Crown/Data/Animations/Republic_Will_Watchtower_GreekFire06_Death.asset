@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.5243055, y: 0.11979167, z: 0.2638889, w: 0.7847222}
     - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire06_Death_02
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -40,10 +44,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.49913195, y: 0.11458334, z: 0.22222225, w: 0.7690972}
     - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire06_Death_03
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -51,10 +58,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.5008681, y: 0.09548614, z: 0.11805556, w: 0.85590273}
     - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire06_Death_04
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -62,10 +72,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.49913195, y: 0.1076389, z: 0.11111113, w: 0.9131944}
     - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire06_Death_05
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -73,10 +86,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.5243055, y: 0.11284723, z: 0.06076391, w: 0.98090273}
     - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire06_Death_06
       Offset: {x: -2.3311782, y: 16.57144}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.2205036
+      RasterPadding: 0
       Seconds: 0.2
       SourceUv:
         serializedVersion: 2
@@ -84,6 +100,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.5043403, y: 0.11111113, z: 0.10069447, w: 0.8958333}
     DefaultFrameSeconds: 0.2
     Events: []
     Dependencies: []
@@ -95,17 +113,35 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

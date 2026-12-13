@@ -17,6 +17,10 @@ namespace HighLevelWar
                 foreach(string key in row.DeathSoundKeys)
                     if(ResourceApi.GetAllFile(key)?.Count is not >0)
                         throw new InvalidOperationException("Missing model death audio: "+row.Id+" / "+key);
+                if(row.AttackIdsOverride!=null)
+                    foreach(string id in row.AttackIdsOverride)
+                        if(DataApi.GetData<CrownAttackCsvData>(id)==null)
+                            throw new InvalidOperationException("Missing model attack: "+row.Id+" / "+id);
                 if(!string.IsNullOrEmpty(row.ConditionTask))
                 {
                     string error=TaskApi.ValidateImmediateDefinition(row.ConditionTask,typeof(TaskContextCrownUnitModel));
@@ -30,7 +34,7 @@ namespace HighLevelWar
                 if(!string.IsNullOrEmpty(row.MoveGroup))RequireGroup(row,row.MoveGroup,true);
                 else if(!string.IsNullOrEmpty(row.MoveVisualId))
                     throw new InvalidOperationException("Movement model requires a movement group: "+row.Id);
-                else if(unit.Move>0)
+                else if((row.MoveOverride>=0?row.MoveOverride:unit.Move)>0)
                     throw new InvalidOperationException("Mobile model requires a movement group: "+row.Id);
                 foreach(var mapping in row.ActionGroups)RequireGroup(row,mapping.Value,fatigue:mapping.Key=="Fatigue");
             }
@@ -130,6 +134,8 @@ namespace HighLevelWar
             if(source.Length>0 && c.Unit?.AttributeSources.Exists(entry=>entry.Id==source)!=true)matches=false;
             string state=CrownTaskInputs.Text(c,"State");
             if(state=="Completed" && c.Unit?.Summon?.Completed!=true || state=="Constructing" && c.Unit?.Summon?.Completed!=false)matches=false;
+            string ownerState=CrownTaskInputs.Text(c,"OwnerAbilityState");
+            if(ownerState.Length>0 && c.Army?.Progression.AbilityModelState!=ownerState)matches=false;
             c.SetBlackBoardDoubleValue("Crown.Model.HasUpgrade",matches?1:0);
             return EOnceState.Succeeded;
         }

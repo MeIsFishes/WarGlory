@@ -94,7 +94,7 @@ namespace HighLevelWar
                 m_View.TierLabels[i].text=CrownUiText.BaseName(a.Info.Faction,i+1);
                 var model=DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(a.Info.Faction,i+1);
                 m_View.Tiers[i].sprite=(architecture[i]??=CrownMapPreview.ForSettlement()).RenderBuilding(CrownBoardRules.Map(s).Id,
-                    model,a.Info.Faction,CrownPlayerColors.ForPlayer(s,b.Owner),true,null,i+1);
+                    model,a.Info.Faction,CrownPlayerColors.ForPlayer(s,b.Owner),true,null,i+1,CrownFactionAbilityRules.TerrainState(a));
                 bool current=i+1==b.Tier,next=i==b.Tier;
                 m_View.Tiers[i].material=null;
                 m_View.Tiers[i].color=i+1<=b.Tier || next?Color.white:new Color(.55f,.58f,.62f);
@@ -112,7 +112,7 @@ namespace HighLevelWar
             }
             var errors=new List<string>();if(!def.Headquarters)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0201"));if(b.Tier>=3)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0202"));
             if(b.Order!=CrownOrderKind.None && b.Order!=CrownOrderKind.Upgrade)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0185"));
-            if(s.Units.Exists(u=>u.Owner!=b.Owner && def.Contains(u.Cell) && CrownBoardRules.UnitVisible(s,b.Owner,u)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
+            if(s.Units.Exists(u=>u.Owner!=b.Owner && def.Contains(u.Cell)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
             if(b.Tier<3)
             {
                 int i=b.Tier-1;m_View.Cost.text=BbxCommon.LocApi.GetLocText(b.Order==CrownOrderKind.Upgrade?"CROWN_TEXT_0847":"CROWN_BUILD_OPTION_UpgradeTarget",CrownUiText.BaseName(a.Info.Faction,b.Tier+1));

@@ -1,7 +1,9 @@
 // Port the current Unity material, including silhouette searches in the vertex stage.
-export function convertElementalShader(source, { slowFrost = false } = {}) {
+export function convertElementalShader(source, { slowFrost = false, configurable = false } = {}) {
   let shader = source.slice(source.indexOf('            float Inside'), source.indexOf('            ENDCG'));
-  shader = shader.replace(/            Varyings vert[\s\S]*?(?=            void Over)/, '')
+  shader = shader.replace(/            bool IsSettlementFire[\s\S]*?(?=            Varyings vert)/, '')
+    .replace(/            void SettlementFireCluster[\s\S]*?(?=            void Icicle)/, '')
+    .replace(/            Varyings vert[\s\S]*?(?=            void Over)/, '')
     // These Unity-only paths are composed separately by the web workbenches.
     .replace(/            float WaveGlow\(float2[\s\S]*?(?=            float4 frag)/, '')
     .replace(/^[ \t]*\/\/ Begin Unity spell surfaces\r?\n[\s\S]*?^[ \t]*\/\/ End Unity spell surfaces\r?\n/m, '')
@@ -35,6 +37,11 @@ export function convertElementalShader(source, { slowFrost = false } = {}) {
     .replace('return layer*_Reaction.w;', 'outColor=layer*_Reaction.w;')
     // Cg accepts implicit integer literals in float expressions, GLSL ES does not.
     .replace(/for\([^)]*\)|(?<![\w.])\d+(?![\w.])/g, token => token.startsWith('for') ? token : token + '.0');
+  const uniforms = Object.fromEntries(['_FleckShape','_FleckFade','_FleckOuter','_FleckInner','_HolyMix','_HealingMix'].map(name => {
+    const match = source.match(new RegExp(name + ' \\(.*\\)\\s*=\\s*\\(([^)]+)\\)'));
+    if (!match) throw new Error('Missing elemental shader default for ' + name);
+    return [name, match[1].split(',').map(Number)];
+  }));
   const prelude = `#version 300 es
   precision highp float;
   uniform sampler2D _ReactionTex, _FlameAtlas, _Icicle;
@@ -44,14 +51,8 @@ export function convertElementalShader(source, { slowFrost = false } = {}) {
   uniform float uCoat;
   uniform float uMargin, uSpread;
   uniform bool uDetails, uSparks;
-  ${['_FleckShape','_FleckFade','_FleckOuter','_FleckInner','_HolyMix','_HealingMix'].map(name => {
-    const match = source.match(new RegExp(name + ' \\(.*\\)\\s*=\\s*\\(([^)]+)\\)'));
-    if (!match) throw new Error('Missing elemental shader default for ' + name);
-    return 'const vec4 ' + name + '=vec4(' + match[1].split(',').map(value => {
-      const number = Number(value);
-      return Number.isInteger(number) ? number + '.0' : String(number);
-    }).join(',') + ');';
-  }).join('\n')}
+  ${Object.entries(uniforms).map(([name, values]) => configurable ? 'uniform vec4 ' + name + ';' :
+    'const vec4 ' + name + '=vec4(' + values.map(n => Number.isInteger(n) ? n + '.0' : String(n)).join(',') + ');').join('\n')}
   float saturate(float x){return clamp(x,0.,1.);}
   vec2 saturate(vec2 x){return clamp(x,0.,1.);}
   `;
@@ -78,6 +79,6 @@ export function convertElementalShader(source, { slowFrost = false } = {}) {
     }
   }
   `;
-  return { shader: fragment, vertex };
+  return { shader: fragment, vertex, uniforms };
 }
 

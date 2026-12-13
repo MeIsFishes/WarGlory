@@ -30,7 +30,7 @@ namespace HighLevelWar.Editor
                     if(!seen.Add(model.Id+":"+appearance.ModelSpriteKey+":"+owned))return;
                     var visuals=appearance.State=="empty"||model.Headquarters?Array.Empty<string>():appearance.State.Split('+');
                     int tier=model.Headquarters?model.Tier:1;
-                    var image=preview.RenderBuilding(row.MapId,model,appearance.Faction,0x497DCD,owned,visuals,tier).texture;
+                    var image=preview.RenderBuilding(row.MapId,model,appearance.Faction,0x497DCD,owned,visuals,tier,appearance.TerrainState).texture;
                     int w=image.width,h=image.height,minX=w,minY=h,maxX=-1,maxY=-1;var pixels=image.GetPixels32();
                     for(int y=0;y<h;y++)for(int x=0;x<w;x++)if(pixels[y*w+x].a>=128){minX=Math.Min(minX,x);maxX=Math.Max(maxX,x);minY=Math.Min(minY,y);maxY=Math.Max(maxY,y);}
                     if(maxX<0)throw new InvalidOperationException("Invisible settlement geometry: "+appearance.ModelSpriteKey);
@@ -64,8 +64,13 @@ namespace HighLevelWar.Editor
                         float x=cell.X,y=cell.Y;Line(new Vector2(x-.5f,y-.5f),new Vector2(x+.5f,y-.5f),green);Line(new Vector2(x+.5f,y-.5f),new Vector2(x+.5f,y+.5f),green);
                         Line(new Vector2(x+.5f,y+.5f),new Vector2(x-.5f,y+.5f),green);Line(new Vector2(x-.5f,y+.5f),new Vector2(x-.5f,y-.5f),green);
                     }
-                    foreach(var link in document.RoadLinks)
-                    {var a=Array.Find(document.RoadNodes,n=>n.NodeId==link.FromNodeId);var b=Array.Find(document.RoadNodes,n=>n.NodeId==link.ToNodeId);Line(a.Position,b.Position,blue);}
+                    var roads=row.RoadModel(model,owned?appearance.Faction:null).Roads;
+                    Vector2 RoadPoint(int index)
+                    {
+                        var uv=roads.Points[index];
+                        return model.ModelOffset+Vector2.Scale(new Vector2(uv.x-.5f,.5f-uv.y),model.ModelSize);
+                    }
+                    foreach(var link in roads.Links)Line(RoadPoint(link.From),RoadPoint(link.To),blue);
                     foreach(var path in document.RoadPaths){var points=path.Sample();for(int i=1;i<points.Count;i++)Line(points[i-1],points[i],blue);}
                     var overlay=new Texture2D(dw,dh,TextureFormat.RGBA32,false);
                     try{overlay.SetPixels32(drawing);overlay.Apply();File.WriteAllBytes(output+model.Id+"-"+appearance.ModelSpriteKey+".png",overlay.EncodeToPNG());}
@@ -106,9 +111,9 @@ namespace HighLevelWar.Editor
                         if(!seen.Add(appearance.ModelSpriteKey))continue;
                         var visuals=appearance.State=="empty"||model.Headquarters?Array.Empty<string>():appearance.State.Split('+');
                         int tier=appearance.State.StartsWith("tier-",StringComparison.Ordinal)?int.Parse(appearance.State.Substring(5)):1;
-                        var blue=preview.RenderBuilding(row.MapId,model,appearance.Faction,0x497DCD,true,visuals,tier);
+                        var blue=preview.RenderBuilding(row.MapId,model,appearance.Faction,0x497DCD,true,visuals,tier,appearance.TerrainState);
                         var bluePixels=blue.texture.GetPixels32();File.WriteAllBytes(output+appearance.ModelSpriteKey+"-blue.png",blue.texture.EncodeToPNG());
-                        var red=preview.RenderBuilding(row.MapId,model,appearance.Faction,0xA83248,true,visuals,tier);var redPixels=red.texture.GetPixels32();
+                        var red=preview.RenderBuilding(row.MapId,model,appearance.Faction,0xA83248,true,visuals,tier,appearance.TerrainState);var redPixels=red.texture.GetPixels32();
                         int changed=0,opaque=0;
                         for(int i=0;i<bluePixels.Length;i++)
                         {
@@ -222,10 +227,15 @@ namespace HighLevelWar.Editor
                     if(name!=null)File.WriteAllBytes(output+name+".png",capture.EncodeToPNG());return capture.GetPixels32();
                 }
                 int Differences(Color32[] a,Color32[] b){int count=0;for(int i=0;i<a.Length;i++)if(Math.Abs(a[i].r-b[i].r)+Math.Abs(a[i].g-b[i].g)+Math.Abs(a[i].b-b[i].b)>24)count++;return count;}
-                void Paint(int index,CrownFaction faction,string state,bool markers)
+                void Paint(int index,CrownFaction faction,string state,bool markers,string terrainStateKey=null)
                 {
-                    terrainState.Armies[0].Info.Faction=faction;CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
-                    var b=map.Buildings[index];var model=catalog.Template(b.TemplateId);var layout=CrownSettlementLayoutCsvData.Find(map.Id,b.TemplateId);var appearance=layout.Document.Find(faction,state);var v=views[index];
+                    var army=terrainState.Armies[0];
+                    army.Info.Faction=faction;
+                    army.Progression.GlobalSkills.Clear();
+                    if(!string.IsNullOrEmpty(terrainStateKey))army.Progression.GlobalSkills.Add(new CrownFactionSkillState{TerrainState=terrainStateKey});
+                    CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
+                    ground.BuildingRoads.UpdateOwners(terrainState);ground.BuildingRoads.Apply();
+                    var b=map.Buildings[index];var model=catalog.Template(b.TemplateId);var layout=CrownSettlementLayoutCsvData.Find(map.Id,b.TemplateId);var appearance=layout.Document.Find(faction,state,terrainState:terrainStateKey);var v=views[index];
                     v.WholeModel(ResourceApi.LoadSprite(appearance.ModelSpriteKey));v.AdaptRoad(model,terrain,b.Anchor,map);v.WholeAppearance(layout,model,appearance,Point(b));v.ShowOwnership(null,0x497DCD,true);
                     v.ShowCapture(0x497DCD,0,2,true,markers);
                 }
@@ -248,14 +258,16 @@ namespace HighLevelWar.Editor
                     foreach(var appearance in layout.Document.Models)
                     {
                         if(!seen.Add(appearance.ModelSpriteKey))continue;
-                        Paint(index,appearance.Faction,appearance.State,false);var center=Point(b)+new Vector2(model.ModelOffset.x,-model.ModelOffset.y)*48;
+                        Paint(index,appearance.Faction,appearance.State,false,appearance.TerrainState);
+                        var offset=layout.Document.Offset(model,appearance);
+                        var center=Point(b)+new Vector2(offset.x,-offset.y)*48;
                         var blue=Capture("model-"+appearance.ModelSpriteKey,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0xA83248,true);var red=Capture(null,center,100,detailPixels,detailPixels);
                         Check(Differences(blue,red)>4,"visible small player colour on whole model "+appearance.ModelSpriteKey);
                         v.ShowOwnership(null,0x497DCD,true);
                         if(string.IsNullOrWhiteSpace(appearance.ConstructionAnimationId))continue;
                         var clip=CrownAnimationRules.Presentation(appearance.ConstructionAnimationId);Check(clip.Frames.Length==9&&Mathf.Abs(clip.Duration-3)<.001f,"preserved authored frame count and duration "+clip.Id);
                         Check(clip.Frames[8].SpriteKey==appearance.ModelSpriteKey&&clip.Frames[8].SourceUv==new Rect(0,0,1,1),"exact static endpoint "+clip.Id);
-                        var source=ResourceApi.LoadSprite(layout.Document.Find(appearance.Faction,"empty").ModelSpriteKey);var targetSprite=ResourceApi.LoadSprite(appearance.ModelSpriteKey);
+                        var source=ResourceApi.LoadSprite(layout.Document.Find(appearance.Faction,"empty",terrainState:appearance.TerrainState).ModelSpriteKey);var targetSprite=ResourceApi.LoadSprite(appearance.ModelSpriteKey);
                         var baseline=Capture(null,center,100,detailPixels,detailPixels);
                         for(int frame=0;frame<clip.Frames.Length;frame++)
                         {
@@ -286,6 +298,7 @@ namespace HighLevelWar.Editor
                     Capture("model-"+appearance.ModelSpriteKey,center,100,detailPixels,detailPixels);
                     Check(true,"neutral model on shared terrain "+appearance.ModelSpriteKey);
                 }
+                terrainState.Armies[0].Progression.GlobalSkills.Clear();
                 foreach(var building in terrainState.Buildings)building.Owner=0;
                 CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))for(int tier=1;tier<=3;tier++)

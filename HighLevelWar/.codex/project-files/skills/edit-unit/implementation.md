@@ -1,4 +1,4 @@
-﻿# 单位配置入口
+# 单位配置入口
 
 ## 配置源
 
@@ -17,7 +17,7 @@ AttackIds顺序保留，攻击Id、组Id与VisualId不混用；IMP-BOW可参照�
 - VisualId须有CrownPresentationData布局；IdleGroup、MoveGroup、HitGroup及ActionGroups均有真实动画。致死直接选择HitGroup的重受击候选。
 - ActionGroups用分号分隔`请求组=实际组`，覆盖所有攻击/技能请求；MoveGroup必须解析为Move类型的两不同图片，每帧及默认时长均为0.6秒，不允许指向Idle。移动展示速度统一取InfantryMoveSpeed。
 - 英雄等级条件的额外输入见[英雄外形](../edit-hero/appearances.md)。
-- 移动专属外观由自身被动Task监听移动表现起止启用，模型表MoveVisualId与MoveGroup保持唯一外观配置；运行时读取CrownAnimationRules.Movement/CrownUnitModelRules.MovementPoses，不在Controller检测升级。结束撤回当前操作输出并恢复当前等级身体；MovePresentation与战斗结算消息分离。大篷车使用完整车体双帧，车轮相位交替，车架/轮缘/轮心保持。
+- 移动专属外观由自身被动Task监听移动表现起止启用，模型表MoveVisualId与MoveGroup保持唯一外观配置；运行时读取CrownAnimationRules.Movement/CrownUnitModelRules.MovementPoses，不在Controller检测升级。结束撤回当前操作输出并恢复当前等级身体；MovePresentation与战斗结算消息分离。大篷车使用四张完整车体姿态，车轮相位连续推进，车架/轮缘/轮心保持。
 - 持续施法读取技能的ChannelTask和ChannelAnimationGroup，后者通过ActionGroups映射到该级SkillAction双姿态；Task维护切帧时钟，模型不再单设持续施法组字段。施工使用Construction请求组，各级只保留举锤、落锤两张完整图。
 
 链路：攻击配置经当前模型动作映射选择符合条件的动画。
@@ -32,7 +32,7 @@ AttackIds顺序保留，攻击Id、组Id与VisualId不混用；IMP-BOW可参照�
 
 动画事实源是`Assets/Scripts/HighLevelWar/Config/ScriptableObject/CrownAnimationData.cs`，资产在`Assets/Resources/Crown/Data/Animations/`；Id、GroupId、VisualId、ConditionTask、Kind、Script、Sequence和ActionSettings按当前Validate核对，Script对应文档演出摘要。姿态、时钟与验收规则只维护在[单位动画规范](animation-quality.md)。
 
-配置Idle双帧；Move固定两不同图片且各0.6秒，沿既有表现时钟采样，不配置距离模式或程序摇晃；每个攻击候选单帧、零时刻命中或释放，通过同一模式组内的ConditionTask筛选；Hit分别配置轻重条件，致死输入直接视为重受击并复用同一配置、图片及声音事件。双待机、移动和致死渐隐沿共用控制器生命周期。攻击与Hit的视觉位移和虚影必须由正式资产PresentationTaskKey及PresentationTaskParameters配置，复用TaskOnceCrownAnimationMotion/Echo，控制器只采样；不在各单位脚本复制规则或自动补默认效果。
+配置Idle双帧；Move使用四张不同图片且各0.3秒；飞行外观可按顺序复用本外观的两张待机姿态且各0.6秒，沿既有表现时钟采样，不配置距离模式或程序摇晃；每个攻击候选单帧、零时刻命中或释放，通过同一模式组内的ConditionTask筛选；Hit分别配置轻重条件，致死输入直接视为重受击并复用同一配置、图片及声音事件。双待机、移动和致死渐隐沿共用控制器生命周期。攻击与Hit的视觉位移和虚影必须由正式资产PresentationTaskKey及PresentationTaskParameters配置，复用TaskOnceCrownAnimationMotion/Echo，控制器只采样；不在各单位脚本复制规则或自动补默认效果。
 
 链路：完整 PNG 经通用精度/导入工具进入 Resources，正式动画参数直接维护在 `.asset`，再沿原资源与 FrameAnimation 流程加载。
 

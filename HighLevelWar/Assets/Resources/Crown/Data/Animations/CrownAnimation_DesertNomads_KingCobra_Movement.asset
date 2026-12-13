@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5824461, y: 0.94001615, z: 0.05873587}
+      Head: {x: 0.598892, y: 0.9404432, z: 0.052265}
+      Foot: {x: 0.4265928, y: 0.20498616, z: 0.1135734, w: 0.7700831}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_KCB_Move_AB
       Offset: {x: -0.7213811, y: -0.6920348}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.7237882, y: 0.9263633, z: 0.06458786}
+      Head: {x: 0.7385802, y: 0.9234568, z: 0.0520253}
+      Foot: {x: 0.49228397, y: 0.1851852, z: 0.08641978, w: 0.9074074}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_KCB_Move_B
       Offset: {x: -0.59171283, y: 0.033101916}
       GroundMotion: {x: 0, y: 0}
@@ -56,7 +60,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.57909834, y: 0.94015217, z: 0.05897331}
+      Head: {x: 0.6053371, y: 0.9384831, z: 0.052265}
+      Foot: {x: 0.45926967, y: 0.2022472, z: 0.14044943, w: 0.76404494}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_KCB_Move_BA
       Offset: {x: -0.7213811, y: -0.3556315}
       GroundMotion: {x: 0, y: 0}
@@ -69,7 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.62414926, y: 0.9374825, z: 0.05836979}
+      Head: {x: 0.6438547, y: 0.9463687, z: 0.052265}
+      Foot: {x: 0.45251396, y: 0.20949721, z: 0.13687152, w: 0.7793296}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
@@ -101,6 +109,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

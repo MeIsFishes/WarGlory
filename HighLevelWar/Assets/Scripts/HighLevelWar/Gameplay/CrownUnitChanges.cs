@@ -4,7 +4,7 @@ namespace HighLevelWar
 {
     [Flags] public enum CrownUnitChangeKind
     {
-        Spawned=1, Removed=2, Died=4, Position=8, MovementStarted=16, MovementEnded=32, Visibility=64, Ownership=128,
+        Spawned=1, Removed=2, Died=4, Position=8, MovementStarted=16, MovementEnded=32, Ownership=128,
         Stats=256, AttackProfile=512, SkillSet=1024, SkillCooldown=2048
     }
     public readonly struct CrownUnitChange
@@ -24,13 +24,15 @@ namespace HighLevelWar
                 owner>=0 && !CrownTeamRules.IsParticipant(state,owner))throw new ArgumentException("Invalid runtime unit ownership change");
             if(unit.Owner==owner)return;
             using var resources=CrownResourceRules.Batch(state);
+            CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if(unit.Channel!=null)CrownChannelRules.Cancel(state,unit,"control-changed");
             if(unit.HeroLevel>0 && unit.HeroRecruiter==0)unit.HeroRecruiter=unit.Owner+1;
             unit.Owner=owner;unit.SpRecoveryBlockedOwnTurn=owner>=0?state.Armies[owner].Info.OwnTurn:0;
             CrownBuffRules.RebaseFrozen(state,unit);
             unit.Strategy.Clear();CrownAttributeRules.Bind(state,unit);
+            CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyJoined,unit);
             CrownChannelRules.Validate(state);
-            CrownFormationRules.Refresh(state);CrownBoardRules.UpdateVisibility(state);
+            CrownFormationRules.Refresh(state);
             Notify(state,CrownUnitChangeKind.Ownership,unit);CrownResourceRules.Changed(state);
         }
         // Detailed observers subscribe during a live policy episode. Preview copies have no observer.
@@ -43,6 +45,8 @@ namespace HighLevelWar
         public static void Notify(CrownBattleState state,CrownUnitChangeKind kind,CrownUnitState unit=null,int unitId=-1,string skillId=null)
         {
             if(state==null)return;
+            if((kind&CrownUnitChangeKind.Removed)!=0 && unit?.ResourceState==state)
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if((kind&CrownUnitChangeKind.Position)!=0 && unit!=null && state.Units.Contains(unit))CrownChannelRules.Validate(state);
             var change=new CrownUnitChange(kind,unit,unitId,skillId);
             if(state.UnitChanges.Value.Equals(change))state.UnitChanges.SetDirty();

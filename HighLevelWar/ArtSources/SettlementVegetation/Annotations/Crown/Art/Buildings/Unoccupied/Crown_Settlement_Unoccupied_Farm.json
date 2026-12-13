@@ -2,7 +2,7 @@
  "Version":1,
  "SpriteKey":"Crown_Settlement_Unoccupied_Farm",
  "Width":1254, "Height":1254,
- "SourceHash":"ddfd9169b2cd2c05869702c3d2ef4a2843b3567e46929c15888ba7c94f653e3c",
+ "SourceHash":"10b13e4f6ef516bb35155dad0bdadfe7dfc89e57cb3e9bd52501c0da2ce0654a",
  "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
  "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
  "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/Unoccupied/Crown_Settlement_Unoccupied_Farm.png",

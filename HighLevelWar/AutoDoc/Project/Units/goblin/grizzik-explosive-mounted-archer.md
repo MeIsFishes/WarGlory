@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_ExplosiveMountedArcher`；所属哥布林军阀召唤
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧已在透明底上逐帧重绘。近战保留箭尖短风痕和原有的斜向短痕，橙焰贴于箭尖。出场帧保留举手姿势。见[正式动作采样](../../../media/art/unit-redraw-20261211/grizzik-explosive-mounted-archer.png)和[逐帧原稿索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_ExplosiveMountedArcher/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

@@ -9,11 +9,12 @@ namespace HighLevelWar
     /// <summary>Gameplay template. Spatial and rendering metadata remain in the referenced model.</summary>
     public sealed class CrownSettlementTemplateCsvData : CsvDataBase<CrownSettlementTemplateCsvData>
     {
-        public string Id, DisplayName, ModelId, ShapeTag;
+        public string Id, DisplayName, ModelId, ShapeTag, SettlementAttackId, TypeLabel;
         public int DefaultFood, DefaultGold, BuildLimit, ConstructionRouteLimit;
         public int MaxDefense;
         public bool Placeable;
         public bool RecruitmentEnabled=true;
+        public bool UpgradeWithoutProsperity;
         public string[] ConstructionVisualIds = Array.Empty<string>();
         public string[] VariantModelIds = Array.Empty<string>();
         public IEnumerable<string> ModelIds
@@ -43,6 +44,10 @@ namespace HighLevelWar
             ConstructionRouteLimit = ParseIntFromKey(nameof(ConstructionRouteLimit));
             if(!string.IsNullOrWhiteSpace(GetStringFromKey(nameof(MaxDefense),"")))
                 MaxDefense = ParseIntFromKey(nameof(MaxDefense));
+            SettlementAttackId=GetStringFromKey(nameof(SettlementAttackId),"");
+            TypeLabel=GetStringFromKey(nameof(TypeLabel),"");
+            string directUpgrade=GetStringFromKey(nameof(UpgradeWithoutProsperity),"");
+            UpgradeWithoutProsperity=!string.IsNullOrEmpty(directUpgrade) && bool.Parse(directUpgrade);
             string recruitment=GetStringFromKey(nameof(RecruitmentEnabled));
             RecruitmentEnabled=string.IsNullOrWhiteSpace(recruitment) || bool.Parse(recruitment);
             string visuals = GetStringFromKey(nameof(ConstructionVisualIds));
@@ -68,6 +73,8 @@ namespace HighLevelWar
 
         public string Problem(CrownMapCatalogData catalog)
         {
+            if(!string.IsNullOrEmpty(SettlementAttackId) && DataApi.GetData<CrownAttackCsvData>(SettlementAttackId)==null)
+                return LocApi.GetLocText("CROWN_CONSTRUCTION_AttackMissing",SettlementAttackId);
             var model = Model(catalog);
             if (model == null) return BbxCommon.LocApi.GetLocText("CROWN_SETTLEMENT_MissingModel", ModelId);
             foreach(string id in VariantModelIds)

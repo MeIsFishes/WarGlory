@@ -154,7 +154,7 @@ namespace HighLevelWar
                             var area=CrownCombatRules.ScatterArea(state,target);
                             foreach(var victim in state.Units)
                             {
-                                if(victim.Hp<=0 || !CrownBoardRules.UnitVisible(state,unit.Owner,victim))continue;
+                                if(victim.Hp<=0)continue;
                                 var footprint=victim==unit?origin:CrownBoardRules.Footprint(victim);
                                 int occupied=0;
                                 foreach(var square in area)if(footprint.Contains(square))occupied++;
@@ -171,7 +171,7 @@ namespace HighLevelWar
                     {
                         if(direct)
                         {
-                            if(CrownCombatRules.AttackTargetProblem(state,unit,cell,target)!=null ||
+                            if(CrownCombatRules.AttackTargetProblem(state,unit,target)!=null ||
                                 !CrownAttackRules.InRange(CrownBoardRules.Distance(unit,cell,target),minimum,maximum))continue;
                         }
                         else if(CrownHealingRules.HealingProblem(state,unit,cell,target,id,out _)!=null)continue;
@@ -221,7 +221,7 @@ namespace HighLevelWar
             {
                 if(CrownSkillRules.TargetError(query,target)!=null)return;
                 var destinations=relocation>0
-                    ?CrownSkillRelocationRules.Destinations(state,unit,target,relocation).Select(Cell).ToArray():null;
+                    ?CrownSkillRelocationRules.Destinations(state,unit,target,relocation,skill).Select(Cell).ToArray():null;
                 if(destinations!=null && destinations.Length==0)return;
                 skills.Add(new Skill{unit=unit.Id,id=skill.Id,cell=Cell(cell),destinations=destinations,target=target?.Id??-1,
                     cast=paths==null?default:new CrownSkillRules.CastTarget(query,target,true)});

@@ -30,9 +30,11 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6320257, y: 0.7168918, z: 0.0664969}
+      Head: {x: 0.6721749, y: 0.6898955, z: 0.0404537}
+      Foot: {x: 0.4876126, y: 0.07207208, z: 0.2657658, w: 0.6779279}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_NOR_HUN_Fatigue_02
-      Offset: {x: 0.48960617, y: 1.2949909}
+      Offset: {x: 0.99969125, y: 1.8600078}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.89938736
       RasterPadding: 0
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6340911, y: 0.737821, z: 0.06526314}
+      Head: {x: 0.653, y: 0.697, z: 0.067}
+      Foot: {x: 0.486, y: 0.0742, z: 0.301, w: 0.669}
+      FootEdgeYOffsets: {x: 0, y: 0.0055}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -75,6 +79,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

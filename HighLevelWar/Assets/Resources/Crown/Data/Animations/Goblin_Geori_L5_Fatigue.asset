@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 1.6751837, y: 2.3696556}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0262239
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6275255, y: 0.767, z: 0.0676905}
+      Foot: {x: 0.53777474, y: 0.08516485, z: 0.027472567, w: 0.8832417}
     - SpriteKey: Crown_GOB_OGR_Geori_L5_Fatigue_B
       Offset: {x: 1.7617742, y: 1.5100741}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0151286
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -40,6 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6803102, y: 0.697, z: 0.0673575}
+      Foot: {x: 0.5013889, y: 0.062310044, z: 0.015277764, w: 0.9152778}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -51,6 +57,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -58,16 +65,27 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
   ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

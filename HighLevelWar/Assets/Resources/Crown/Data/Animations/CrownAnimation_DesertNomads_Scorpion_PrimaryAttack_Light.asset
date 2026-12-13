@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.51989305, y: 0.33462074, z: 0.05506503}
+      Head: {x: 0.544186, y: 0.3623693, z: 0.027907}
+      Foot: {x: 0.42714724, y: 0.029885085, z: 0.11042945, w: 0.7162577}
     - SpriteKey: Crown_DNM_SCO_Attack_B
       Offset: {x: -0.38413736, y: -0.43125018}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5532964, y: 0.30462635, z: 0.05506503}
+      Head: {x: 0.5767442, y: 0.3031359, z: 0.027907}
+      Foot: {x: 0.5578704, y: 0.025462992, z: 0.10956791, w: 0.8703703}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -83,6 +85,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

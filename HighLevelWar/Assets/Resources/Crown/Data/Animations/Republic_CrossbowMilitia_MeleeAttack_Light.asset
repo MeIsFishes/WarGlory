@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.505, y: 0.674, z: 0.105}
+      Foot: {x: 0.36946902, y: 0.09292037, z: 0.08849557, w: 0.6504425}
     - SpriteKey: Crown_REP_XMIL_Pose_MeleeAttack_02
       Offset: {x: 3.3442497, y: 0.9853701}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.546, y: 0.643, z: 0.102}
+      Foot: {x: 0.42146018, y: 0.09734514, z: 0.16371682, w: 0.86946905}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -71,6 +73,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -82,6 +85,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

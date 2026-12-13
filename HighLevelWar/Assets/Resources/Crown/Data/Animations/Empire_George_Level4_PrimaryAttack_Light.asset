@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.43, y: 0.9, z: 0.055}
+      Foot: {x: 0.4021164, y: 0.15118791, z: 0.027777784, w: 0.76455027}
     - SpriteKey: Empire_George_Level4_Motion_04
       Offset: {x: 3.724913, y: 3.6413589}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.41, y: 0.66, z: 0.055}
+      Foot: {x: 0.41497463, y: 0.014634171, z: 0.17385788, w: 0.6967005}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

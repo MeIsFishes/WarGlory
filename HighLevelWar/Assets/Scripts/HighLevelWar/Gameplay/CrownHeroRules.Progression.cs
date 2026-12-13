@@ -99,7 +99,7 @@ namespace HighLevelWar
             hero.AttributesReady = false;
             hero.HeroExperience = level == data.MaxLevel ? 0 : checked((int)remaining);
             hero.HeroUpgradePoints = points;
-            // Deliberately omit the dead unit's identity, owner and position under fog.
+            // Deliberately omit the dead unit's identity, owner and position.
             Debug.Log("[CrownFlow] hero-progress unit=" + hero.Id + " xp=" + amount + " oldLevel=" + oldLevel +
                 " level=" + level + " progress=" + hero.HeroExperience + " points=" + points);
         }

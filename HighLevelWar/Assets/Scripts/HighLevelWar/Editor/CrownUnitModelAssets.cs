@@ -77,7 +77,7 @@ namespace HighLevelWar.Editor
                     var fixture=ObjectPool<CrownBattleComponent>.Alloc();
                     try{
                         var map=new CrownMapDefinition{Id="karl-four-lifecycle",Width=12,Height=12};
-                        fixture.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        fixture.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                         var state=fixture.State;fixture.AnnouncedTurnPlayer=0;fixture.AnnouncedOwnTurn=1;
                         CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(10,10),false);
                         var owner=CrownEconomyRules.AddUnit(state,"Empire_Karl",0,new CrownCell(2,2),false,startup:new CrownUnitStartupData{HeroLevel=level});
@@ -113,7 +113,7 @@ namespace HighLevelWar.Editor
                         state.Phase=CrownPhase.Ready;state.Events.Clear();CrownPresentation.Capture(fixture);
                         state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(6,2)});
                         state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(7,2)});
-                        state.Phase=CrownPhase.Presenting;fixture.PresentationIndex=0;CrownPresentation.RevealParticipants(fixture);
+                        state.Phase=CrownPhase.Presenting;fixture.PresentationIndex=0;CrownPresentation.BeginEvent(fixture);
                         CrownPresentation.Tick(fixture,.63f,false);
                         var visual=fixture.VisualUnits.Single(u=>u.Id==owner.Id);var journalClip=CrownAnimationRules.Movement(visual);
                         Check(fixture.PresentationIndex==1&&Mathf.Abs(fixture.CompletedMoveSeconds-.4f)<.00001f&&CrownAnimationRules.MovementFrameAt(journalClip,fixture.CompletedMoveSeconds+fixture.PresentationTime)==2,"L"+level+" journal cells accumulate seconds through .6s");
@@ -126,9 +126,8 @@ namespace HighLevelWar.Editor
                 try
                 {
                     var map=new CrownMapDefinition{Id="movement-resource-wait",Width=12,Height=12};
-                    battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                        Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                        Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                        Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                     CrownEconomyRules.AddUnit(battle.State,"Empire_Spearman",1,new CrownCell(10,10),false);
                     var owner=CrownEconomyRules.AddUnit(battle.State,"Republic_Will",0,new CrownCell(2,2),false);
                     var clip=CrownAnimationRules.Movement(owner);
@@ -177,19 +176,26 @@ namespace HighLevelWar.Editor
                 if(string.IsNullOrEmpty(model.MoveGroup))
                 {
                     stationary++;
-                    Check(unit.Move==0 && string.IsNullOrEmpty(model.MoveVisualId),model.Id+" stationary model has no movement route");
+                    int movementBudget=model.MoveOverride>=0 ? model.MoveOverride : unit.Move;
+                    Check(movementBudget==0 && string.IsNullOrEmpty(model.MoveVisualId),model.Id+" stationary model has no movement route");
                     continue;
                 }
                 var move=CrownAnimationRules.Select("Move",model.Id,moving:true);
                 movementVisuals.Add(move.VisualId);
+                int idleProfile=CrownPlayerColors.SourceProfile(idle.Frames[0].SpriteKey);
+                Check(move.Frames.All(f=>CrownPlayerColors.SourceProfile(f.SpriteKey)==idleProfile),
+                    model.Id+" keeps the idle dye profile throughout movement");
                 bool isFlying=(unit.Tags&ECrownUnitTag.Flying)!=0;
                 int frameCount=move.Sequence.Frames.Length;
-                Check(frameCount==2 || frameCount==4,model.Id+" uses an authored two- or four-pose movement cycle");
+                bool pair=frameCount==2;
+                Check(frameCount==4 || (pair && isFlying &&
+                    move.Frames.Select(f=>f.SpriteKey).SequenceEqual(idle.Frames.Select(f=>f.SpriteKey))),
+                    model.Id+" uses four movement poses or the flying model's two idle poses in order");
                 Check(move.Kind==CrownAnimationKind.Move && move.Frames.Length==frameCount &&
                     move.Frames.Select(f=>f.SpriteKey).Distinct().Count()==frameCount &&
+                    move.Frames.All(f=>Mathf.Approximately(f.Seconds,pair?.6f:.3f)) &&
                     Mathf.Abs(move.Duration-1.2f)<.00001f,model.Id+" preserves its cycle with the required distinct movement poses");
                 float first=move.PlaybackSequence.TimeAt(1),second=move.PlaybackSequence.TimeAt(2);
-                bool pair=frameCount==2;
                 float third=pair?move.Duration:move.PlaybackSequence.TimeAt(3);
                 var samples=pair?new[]{0f,.2999f,.3f,first-.0001f,first,.8999f,.9f,move.Duration-.0001f,move.Duration,6.01f}:
                     new[]{0f,first-.0001f,first,second-.0001f,second,third-.0001f,third,move.Duration-.0001f,move.Duration,6.01f};
@@ -203,8 +209,9 @@ namespace HighLevelWar.Editor
                     flying++;
                     foreach(var frame in move.Frames)
                     {
-                        var idleFrame=idle.Frames.FirstOrDefault(candidate=>candidate.SpriteKey==frame.SpriteKey && candidate.SourceUv==frame.SourceUv);
+                        var idleFrame=idle.Frames.FirstOrDefault(candidate=>candidate.SpriteKey==frame.SpriteKey);
                         if(idleFrame!=null)Check(frame.Scale==idleFrame.Scale && frame.Offset==idleFrame.Offset &&
+                            frame.SourceUv==idleFrame.SourceUv && frame.RasterPadding==idleFrame.RasterPadding &&
                             frame.GroundMotion==idleFrame.GroundMotion,model.Id+" preserves shared wing frame registration "+frame.SpriteKey);
                     }
                 }

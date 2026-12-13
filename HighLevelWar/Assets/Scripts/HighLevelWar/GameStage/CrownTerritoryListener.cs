@@ -15,10 +15,6 @@ namespace HighLevelWar
                 if(definition!=null)CrownTerritoryRules.MarkDirty(state,definition);
             });
             AddVariableDirtyListener(battle.PresentationCompleted,_=>Flush(battle));
-            AddVariableDirtyListener(state.UnitChanges,change=>
-            {
-                if(state.TerritoryInitialized.Value!=0 && (change.Kind&CrownUnitChangeKind.Visibility)!=0)CrownTerritoryRules.RefreshObserved(state);
-            });
         }
         private static void Rebuild(CrownBattleComponent battle)
         {

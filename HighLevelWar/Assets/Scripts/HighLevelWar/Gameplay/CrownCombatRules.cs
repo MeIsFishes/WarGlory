@@ -31,8 +31,8 @@ namespace HighLevelWar
         // The least protected occupied cell determines terrain armor, also for preview proxies.
         public static int Armor(CrownBattleState s,CrownUnitState unit)
             =>Armor(s,unit,unit.Cell);
-        public static int Armor(CrownBattleState s,CrownUnitState unit,CrownCell anchor,int? observer=null)
-            =>(int)Math.Min(int.MaxValue,Math.Max(0,(long)CrownBoardRules.UnitData(unit).Armor+unit.TemporaryArmor+CrownBoardRules.TerrainArmor(s,unit,anchor)+CrownBoardRules.BuildingArmor(s,unit,anchor,observer)));
+        public static int Armor(CrownBattleState s,CrownUnitState unit,CrownCell anchor)
+            =>(int)Math.Min(int.MaxValue,Math.Max(0,(long)CrownBoardRules.UnitData(unit).Armor+unit.TemporaryArmor+CrownBoardRules.TerrainArmor(s,unit,anchor)+CrownBoardRules.BuildingArmor(s,unit,anchor)));
 
 
         public static int Damage(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,string attackId=null)
@@ -304,7 +304,7 @@ namespace HighLevelWar
             selected=null;
             var d=CrownBoardRules.UnitData(a);
             if(d.Strikes<=0)return "CROWN_TEXT_0164";
-            var targetProblem=AttackTargetProblem(s,a,origin,target);
+            var targetProblem=AttackTargetProblem(s,a,target);
             if(targetProblem!=null)return targetProblem;
             var fortification=CrownSettlementDefenseRules.ProtectingSite(s,a.Owner,target);
             if(fortification!=null)
@@ -313,11 +313,9 @@ namespace HighLevelWar
             selected=CrownAttackRules.FindAvailable(s,a,distance,false,attackId,false,false,allowSkill,explain,out bool reloading);
             return selected.HasValue?null:reloading?"CROWN_TEXT_0169":"CROWN_TEXT_0168";
         }
-        internal static string AttackTargetProblem(CrownBattleState s,CrownUnitState a,CrownCell origin,CrownUnitState target)
+        internal static string AttackTargetProblem(CrownBattleState s,CrownUnitState a,CrownUnitState target)
         {
             if(target==null || target.Hp<=0 || !CrownTeamRules.IsEnemy(s,target.Owner,a.Owner))return "CROWN_TEXT_0165";
-            if(a.Owner>=0 && !CrownBoardRules.UnitVisibleAfterMove(s,a,origin,target,out bool visibleNow))
-                return visibleNow?"CROWN_TEXT_0167":"CROWN_TEXT_0166";
             return null;
         }
         private sealed class PreviewSnapshot : PooledObject
@@ -326,8 +324,8 @@ namespace HighLevelWar
             internal void Read(CrownBattleState source)
             {
                 
-                State.MapId=source.MapId;State.ActiveMap=source.ActiveMap;State.Armies=source.Armies;State.Intel=source.Intel;State.Buildings=source.Buildings;
-                State.CurrentPlayer=source.CurrentPlayer;State.Round=source.Round;State.Fog=source.Fog;
+                State.MapId=source.MapId;State.ActiveMap=source.ActiveMap;State.Armies=source.Armies;State.Buildings=source.Buildings;
+                State.CurrentPlayer=source.CurrentPlayer;State.Round=source.Round;
                 foreach(var original in source.Units)
                 {
                     var copy=ObjectPool<CrownUnitState>.Alloc();State.Units.Add(copy);
@@ -344,7 +342,7 @@ namespace HighLevelWar
             protected override void OnCollect()
             {
                 foreach(var unit in State.Units)unit.CollectToPool();State.Units.Clear();
-                State.Armies=null;State.Intel=null;State.Buildings=null;State.ActiveMap=null;State.MapId=null;
+                State.Armies=null;State.Buildings=null;State.ActiveMap=null;State.MapId=null;
             }
         }
         /// <summary>AI hypothesis: an unacted friendly blocker first leaves this firing lane.
@@ -656,11 +654,6 @@ namespace HighLevelWar
             int distance=CrownBoardRules.Footprint(u,origin).DistanceTo(center);
             selected=CrownAttackRules.Available(s,u,distance,requestedId:attackId,scatter:true,allowSkill:allowSkill);
             if(!selected.HasValue)return "CROWN_TEXT_0176";
-            if(!s.Fog)return null;
-            foreach(var c in ScatterArea(s,center))
-            {
-                if(!CrownBoardRules.CellVisible(s,u.Owner,c))return "CROWN_TEXT_0177";
-            }
             return null;
         }
         public static bool Resolve(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,CrownCell center,bool scatter,string attackId=null,bool skill=false,IReadOnlyList<CrownCell> selectedCells=null,IReadOnlyList<CrownSkillPoseStep> poseSteps=null,double damageScale=1,CrownHitType hitType=CrownHitType.Inherit)
@@ -829,7 +822,7 @@ namespace HighLevelWar
                             cell=mutable[i];
                         }var victim=CrownBoardRules.UnitAt(s,cell);
                         // Random area fire hits either team; directed pose sequences retain enemy-only targets.
-                        if(victim==null || victim.Hp<=0 || context.PoseSteps!=null && !CrownTeamRules.IsEnemy(s,victim.Owner,attacker.Owner) || !CrownBoardRules.UnitVisible(s,attacker.Owner,victim) || !hitUnits.Add(victim.Id))
+                        if(victim==null || victim.Hp<=0 || context.PoseSteps!=null && !CrownTeamRules.IsEnemy(s,victim.Owner,attacker.Owner) || !hitUnits.Add(victim.Id))
                         {
                             if(context.PoseSteps!=null)continue;
                             CrownBattleLog.Add(s,new CrownBattleEvent{Kind="散射落空",Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval,

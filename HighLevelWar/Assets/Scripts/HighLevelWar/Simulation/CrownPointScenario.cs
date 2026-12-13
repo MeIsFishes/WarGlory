@@ -95,7 +95,7 @@ namespace HighLevelWar
             var state=new CrownBattleState{
                 ActiveMap=map,MapId=map.Id,PointScenario=this,Phase=CrownPhase.Ready,
                 CurrentPlayer=first,FirstPlayer=first,InitialSeed=combatSeed,RandomState=combatSeed,
-                Fog=false,SpawnMapUnits=false
+                SpawnMapUnits=false
             };
             battle.State=state;
             for(int p=0;p<2;p++)
@@ -103,7 +103,6 @@ namespace HighLevelWar
                 var info=state.Armies[p].Info;
                 info.Team=p;info.Control=CrownPlayerControl.Local;info.Faction=CrownFaction.Republic;
             }
-            CrownBoardRules.RebuildVisibility(state);
             CrownResourceRules.Initialize(state);
             var army=DrawArmy(0);
             var firstCells=mirrorOpening?new CrownCell[army.Count]:null;

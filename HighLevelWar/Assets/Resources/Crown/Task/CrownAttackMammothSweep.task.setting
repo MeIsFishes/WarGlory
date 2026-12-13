@@ -62,10 +62,6 @@
           "Source": "Context",
           "Value": "AttackData"
         },
-        "DirectionalWidth": {
-          "Source": "Value",
-          "Value": 4
-        },
         "DirectionalDepth": {
           "Source": "Value",
           "Value": 1

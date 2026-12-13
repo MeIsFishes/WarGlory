@@ -15,32 +15,70 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_Martin_Level3_Movement
-  Script: "\u6301\u6253\u5F00\u7684\u5723\u7ECF\u7F13\u6B65\u524D\u8FDB\uFF0C\u524D\u540E\u817F\u5728\u4E24\u5F20\u4F4E\u6B65\u4E2D\u4EA4\u66FF\u627F\u91CD\u3002\u539F\u65F6\u949F\u8FDE\u7EED\u6362\u6B65\u3002"
+  Script: "\u6301\u6253\u5F00\u7684\u5723\u7ECF\u7F13\u6B65\u524D\u8FDB\uFF0C\u524D\u540E\u817F\u5728\u56DB\u4E2A\u4F4E\u6B65\u59FF\u6001\u4E2D\u4EA4\u66FF\u627F\u91CD\u3002\u539F\u65F6\u949F\u8FDE\u7EED\u6362\u6B65\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L3_MoveA
       Offset: {x: 0.77025586, y: 0.5604703}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9248364
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_REP_MARTIN_L3_MoveB
-      Offset: {x: 0.8012831, y: 0.94726545}
+      Head: {x: 0.4827797, y: 0.8641115, z: 0.1086059}
+      Foot: {x: 0.4844358, y: 0.030219816, z: 0.16731519, w: 0.8015564}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Republic_Martin_Level3_Movement_F2
+      Offset: {x: 0.7262956, y: 0.3509788}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.90132356
-      Seconds: 0.6
+      Scale: 0.9202352
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.484162, y: 0.8634321, z: 0.1091489}
+      Foot: {x: 0.5526565, y: 0.0328198, z: 0.4724858, w: 0.6328273}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_REP_MARTIN_L3_MoveB
+      Offset: {x: 0.7673774, y: -1.0233959}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9309193
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4895741, y: 0.8634321, z: 0.1084837}
+      Foot: {x: 0.4755693, y: 0.070998, z: 0.2182163, w: 0.7789374}
+      FootEdgeYOffsets: {x: 0.0020094, y: 0}
+    - SpriteKey: Crown_Republic_Martin_Level3_Movement_F4
+      Offset: {x: 0.7633191, y: -0.269147}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9202929
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4895897, y: 0.8637404, z: 0.1086394}
+      Foot: {x: 0.413, y: 0.0475553, z: 0.315, w: 0.516}
+      FootEdgeYOffsets: {x: 0.0073677, y: 0.0073677}
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Republic_Martin_Level3_Movement
@@ -51,6 +89,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -58,6 +97,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -69,6 +109,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

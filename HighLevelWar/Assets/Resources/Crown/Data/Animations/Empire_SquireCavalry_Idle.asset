@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.44, y: 0.82, z: 0.07}
+      Foot: {x: 0.4811321, y: 0.042016815, z: 0.04582212, w: 0.78436655}
     - SpriteKey: Empire_SquireCavalry_SquireCavalry_Idle_B
       Offset: {x: 0.5887599, y: -5.301057}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.45, y: 0.82, z: 0.07}
+      Foot: {x: 0.48544976, y: 0.043388437, z: 0.05256994, w: 0.7910053}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

@@ -228,7 +228,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownFrontScore_11",
+                "ToTask": "TaskOnceCrownFrontScore_12",
                 "FieldName": "Tasks",
                 "Index": 9,
                 "TaskType": "null",
@@ -247,7 +247,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownFrontScore_12",
+                "ToTask": "TaskNodeSelector_13",
                 "FieldName": "Tasks",
                 "Index": 10,
                 "TaskType": "null",
@@ -266,28 +266,9 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskNodeSelector_13",
-                "FieldName": "Tasks",
-                "Index": 11,
-                "TaskType": "null",
-                "Fields": {
-                    "Default.TypeInfo": {
-                        "SpecialType": "List",
-                        "GenericType1": {
-                            "FullType": "BbxCommon.TaskEditField"
-                        }
-                    }
-                }
-            },
-            "12": {
-                "Default.TypeInfo": {
-                    "FullType": "BbxCommon.GraphNodeLineEditData"
-                },
-                "FromTask": "TaskNodeSequence_1",
-                "FromPort": 3,
                 "ToTask": "TaskOnceCrownSelectFronts_17",
                 "FieldName": "Tasks",
-                "Index": 12,
+                "Index": 11,
                 "TaskType": "null",
                 "Fields": {
                     "Default.TypeInfo": {
@@ -396,7 +377,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 120,
-                "Y": 1135
+                "Y": 1060
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -459,7 +440,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 495,
-                "Y": 1135
+                "Y": 1060
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1291,90 +1272,8 @@
                 }
             }
         },
-        "11, Key": "TaskOnceCrownFrontScore_11",
+        "11, Key": "TaskOnceCrownFrontScore_12",
         "11, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.GraphNodeEditData"
-            },
-            "Name": "TaskOnceCrownFrontScore_11",
-            "Pos": {
-                "Default.TypeInfo": {
-                    "FullType": "Godot.Vector2"
-                },
-                "X": 870,
-                "Y": 1510
-            },
-            "m_PortIndexToFieldName": {
-                "Default.TypeInfo": {
-                    "SpecialType": "Dictionary",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    },
-                    "GenericType2": {
-                        "SpecialType": "string"
-                    }
-                },
-                "0, Key": 0,
-                "0, Value": "EnterCondition",
-                "1, Key": 1,
-                "1, Value": "Condition",
-                "2, Key": 2,
-                "2, Value": "ExitCondition"
-            },
-            "TaskType": "TaskOnceCrownFrontScore",
-            "Fields": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Metric",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Unknown"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Weight",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "int",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "-15"
-                }
-            }
-        },
-        "12, Key": "TaskOnceCrownFrontScore_12",
-        "12, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1384,7 +1283,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 1660
+                "Y": 1510
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1455,8 +1354,8 @@
                 }
             }
         },
-        "13, Key": "TaskNodeSelector_13",
-        "13, Value": {
+        "12, Key": "TaskNodeSelector_13",
+        "12, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1466,7 +1365,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 1885
+                "Y": 1735
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1518,8 +1417,8 @@
                 }
             }
         },
-        "14, Key": "TaskConditionCompare_14",
-        "14, Value": {
+        "13, Key": "TaskConditionCompare_14",
+        "13, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1529,7 +1428,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1495,
-                "Y": 1810
+                "Y": 1660
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1621,8 +1520,8 @@
                 }
             }
         },
-        "15, Key": "TaskOnceCrownFrontScore_15",
-        "15, Value": {
+        "14, Key": "TaskOnceCrownFrontScore_15",
+        "14, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1632,7 +1531,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1245,
-                "Y": 1810
+                "Y": 1660
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1703,8 +1602,8 @@
                 }
             }
         },
-        "16, Key": "TaskNodeSequence_16",
-        "16, Value": {
+        "15, Key": "TaskNodeSequence_16",
+        "15, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1714,7 +1613,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1245,
-                "Y": 1960
+                "Y": 1810
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1764,8 +1663,8 @@
                 }
             }
         },
-        "17, Key": "TaskOnceCrownSelectFronts_17",
-        "17, Value": {
+        "16, Key": "TaskOnceCrownSelectFronts_17",
+        "16, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1775,7 +1674,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 2110
+                "Y": 1960
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1889,6 +1788,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiSharedCommonStrategicPoints",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiSharedCommonStrategicPoints",
     "m_BindingContextType": "TaskContextCrownAi"
 }

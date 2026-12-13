@@ -34,9 +34,9 @@ namespace HighLevelWar
             {
                 var state=s.Buildings.Find(x=>x.Id==b.Id);
                 if(state.Owner==s.CurrentPlayer && CrownAiThreatPlanning.Threatened(c,b.Id))p.Threatened=true;
-                if(b.Headquarters && CrownBoardRules.CellVisible(s,s.CurrentPlayer,b.Anchor) && b.Members.TrueForAll(cell=>CrownBoardRules.CellVisible(s,s.CurrentPlayer,cell)) && CrownTeamRules.IsEnemy(s,state.Owner,s.CurrentPlayer))headquartersSeen=true;
+                if(b.Headquarters && CrownTeamRules.IsEnemy(s,state.Owner,s.CurrentPlayer))headquartersSeen=true;
                 // A known objective is contested only when both forces can affect it;
-                // an undiscovered village or a remote target alone is not a conflict.
+                // a village or a remote target alone is not a conflict.
                 if(c.Enemies.Exists(e=>e.Footprint.DistanceTo(b.Anchor)<=(long)e.Move+2) &&
                    c.Friendly.Exists(u=>u.Hp>0 && u.Cell.Distance(b.Anchor)<=(long)CrownBoardRules.UnitData(u).Move+2))p.Contested=true;
             }

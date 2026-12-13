@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.7445456, y: 0.5846524, z: 0.06664617}
+      Head: {x: 0.737209, y: 0.560976, z: 0.032558}
+      Foot: {x: 0.724576, y: 0.115273, z: 0.614407, w: 0.830508}
     - SpriteKey: Crown_DNM_VUL_Attack_B
       Offset: {x: -0.6916911, y: 0.99948525}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.7398897, y: 0.5648212, z: 0.0694853}
+      Head: {x: 0.76435, y: 0.672474, z: 0.0345007}
+      Foot: {x: 0.457627, y: 0.343695, z: 0.389831, w: 0.525424}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -71,6 +73,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -82,6 +85,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -33,7 +33,6 @@
           "TaskOnceCrownFrontScore_8",
           "TaskOnceCrownFrontScore_9",
           "TaskOnceCrownFrontScore_10",
-          "TaskOnceCrownFrontScore_11",
           "TaskOnceCrownFrontScore_12",
           "TaskNodeSelector_13",
           "TaskOnceCrownSelectFronts_17"
@@ -224,26 +223,6 @@
         "Weight": {
           "Source": "Value",
           "Value": 12
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownFrontScore_11",
-      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
-      "Fields": {
-        "Metric": {
-          "Source": "Value",
-          "Value": "Unknown"
-        },
-        "Weight": {
-          "Source": "Value",
-          "Value": -15
         }
       },
       "ConnectPoints": {},

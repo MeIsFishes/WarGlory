@@ -12,6 +12,7 @@ namespace HighLevelWar
             foreach(var unit in state.Units)
             {
                 if(unit.Hp<=0 || unit.Owner<0 || !IsHero(CrownBoardRules.UnitData(unit)))continue;
+                CrownLifeDrainRules.SettleKills(state,unit);
                 foreach(var id in unit.HeroUpgrades)
                 {
                     var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>(id);
@@ -132,8 +133,7 @@ namespace HighLevelWar
         private bool MatchesDeath(CrownBattleState state,CrownUnitState recipient,CrownAttackDeath death)
         {
             if(DeathFilter==CrownKillRewardDeathFilter.OwnEnemyKill)
-                return death.ActorId==recipient.Id && death.ActorOwner==recipient.Owner && death.TargetOwner>=0 &&
-                    CrownTeamRules.IsEnemy(state,recipient.Owner,death.TargetOwner);
+                return death.IsEnemyKillBy(state,recipient);
             var defeated=state.Units.Find(unit=>unit.Id==death.TargetId);
             return defeated!=null && CrownBoardRules.Distance(recipient,recipient.Cell,defeated)<=DeathRadius;
         }

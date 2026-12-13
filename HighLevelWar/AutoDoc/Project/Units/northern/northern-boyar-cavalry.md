@@ -12,7 +12,7 @@
 
 ## 3. 外观与武装
 
-银灰铁甲、钢盔、浅色毛领与深蓝披风，骑棕色战马。采用共和国手枪骑兵的清晰深描边、简洁明暗块和克制细节。长斧为直木柄、金属套筒与侧装双尖角月刃；刃面与柄轴正交。弓与箭袋背负，射箭时唯一一把斧头收在鞍侧。
+银灰铁甲、钢盔、浅色毛领与深蓝披风，骑棕色战马。战马以暖棕大色块和深棕鬃毛表现体积，骑手用灰钢甲片、毛领和两道米色边纹保持辨识度。长斧为直木柄、金属套筒与侧装双尖角月刃；刃面与柄轴正交。弓与箭袋背负，射箭时唯一一把斧头收在鞍侧。
 
 横劈时斧柄横持，刃面翻成水平面，以压扁透视表现月刃；淡蓝白风痕从内侧经过，前景双手与斧柄保持清楚。
 
@@ -44,7 +44,7 @@
 | --- | --- | --- | --- |
 | `Idle` | `CrownAnimationNotMoving` | Pose_01/02双待机，间隔切换 | 第8章待机 |
 | Fatigue | CrownAnimationNotMoving | 疲劳双帧各0.8秒 | 第8章疲劳 |
-| `Movement` | `CrownAnimationMoving` | Pose_03/04，固定两帧各0.6秒循环 | 第8章移动 |
+| `Movement` | `CrownAnimationMoving` | 骑乘四相，各0.3秒循环 | 第8章移动 |
 | `CrushingCharge` | `CrownAnimationAlways` | 四帧骑马奔跑循环 | 第8章碾压冲锋 |
 | `MeleeAttack_A` | `CrownAnimationNotMoving` | Pose_05下劈/06横劈，动作选取一张保持 | 第8章近战 |
 | `RangedAttack_Release` | `CrownAnimationNotMoving` | Pose_07，单发射姿态 | 第8章射击 |
@@ -57,12 +57,12 @@
 
 疲劳时保持骑乘，骑手俯身低头，装甲手扶腿，另一手扶直立长斧；背弓箭袋、双奶油横边披风和马具完整。胸肩小幅呼吸，每帧0.8秒；马四蹄支撑稳定。保留普通A的尖顶钢盔，未新增圆顶饰件；正式偏移对齐普通待机蹄底及支撑中心。 所属阵营回合开始清除疲劳并恢复普通待机；行动或受击结束按当前状态恢复，移动及攻击使用各自原动作。
 
-[疲劳双向对照](../../../media/art/fatigue/northern-boyar-cavalry-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-boyar-cavalry-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
+[全套动作的固定镜头与双色对照](../../../media/art/unit-redraw-20261211/north-boyar-cavalry.png)由正式动画控制器在编辑模式采样。两种斧风保留浅蓝原色，披风与鞍毯随阵营切换。[两类骑兵斧风对照](../../../media/art/unit-redraw-20261211/north-cavalry-axe-trails.jpg)
 
 
 待机：无移动时使用双待机，按配置的间隔更换呼吸姿态，保持马体、银甲、背弓及直立月刃身份。
 
-移动：两张马步姿态交换近远侧前后蹄，各保持0.6秒；路线位移由既有移动表现驱动，帧内GroundMotion为零。两帧分别触发`footstep_grass_000`；停止后恢复待机。
+移动：四张马步姿态交换近远侧前后蹄，各保持0.3秒；路线位移由既有移动表现驱动，帧内GroundMotion为零。两次接触分别触发`footstep_grass_000`；停止后恢复待机。
 
 近战：进入Melee动作组后在下劈与横劈之间选取姿态，保持至本次动作结束；不是把两张攻击连播。使用`CrownAnimationActionPresentation`，表现时钟1.2秒，零延迟前向位移至0.4，虚影由原尺寸放大并淡出，持续0.6秒；命中沿现有近战即时事件处理，音效为`knifeSlice2`。下劈风痕自上而下收至刃缘，横劈风痕位于内侧。结束恢复原动作状态。
 
@@ -81,6 +81,5 @@
 - 正式动画：`Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/`；布局：`CrownPresentationData.asset`中的同名单元。
 - 运行姿态：`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01..09.png`；完整原图在`ArtSources/Animations/Originals/`镜像目录。
 - 独立头像：`Crown_NOR_BOY_Portrait`；全身预览：`Crown_IdlePreview_Northern_BoyarCavalry`；技能图标：`Crown_Skill_FineProtection`、`Crown_Skill_Tenacity`。头像与图标完整源在`ArtSources/General/Originals/`镜像目录。
-- [正式姿态双向与染色对照](../../../media/art/fatigue/northern-boyar-cavalry-all-poses.png)，为生产Controller的Edit Mode采样，非游戏截图。
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-flyers-cavalry-prompts.json)，实际动画参数以正式资产为准。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[十五张逐帧画稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Northern_BoyarCavalry/generation-index.json)，实际动画参数以正式资产为准。

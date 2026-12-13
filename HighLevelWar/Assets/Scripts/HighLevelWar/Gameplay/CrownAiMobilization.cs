@@ -90,7 +90,7 @@ namespace HighLevelWar
             =>u.Cell.Distance(q.Rally)<=CrownAiSquads.Template(q).RallyRadius;
         internal static bool CanReachRally(CrownBattleState s,CrownSquadState q,CrownUnitState u)
         {
-            var map=CrownBoardRules.Map(s);var cells=CrownBoardRules.Reachable(s,u,out _,u.Owner,map.Width*map.Height*10);
+            var map=CrownBoardRules.Map(s);var cells=CrownBoardRules.Reachable(s,u,out _,map.Width*map.Height*10);
             foreach(var cell in cells.Keys)if(cell.Distance(q.Rally)<=CrownAiSquads.Template(q).RallyRadius)return true;
             return false;
         }

@@ -14,7 +14,7 @@ ID：`Goblin_GrizzikFusion_OgreHunter`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
-红披肩保留毛边与颜色识别，毛边以大块浅色毛簇分组，皮料和护臂压低反光。 [当前动作图](../../../media/art/grizzik-style-redraw-20261123/OgreHunter.png)
+肩头的猪肉条有浅色脂肪边、可见的肉纹和厚切面，出场时随重力直垂。围巾与腰布承担玩家染色，肉条保持原色。可在[正式待机预览](../../../../Assets/Resources/Crown/Art/Units/Previews/Goblin_GrizzikFusion_OgreHunter_Preview.png)核对轮廓和材质。
 
 ## 4. 攻击与特殊行为
 
@@ -42,6 +42,7 @@ ID：`Goblin_GrizzikFusion_OgreHunter`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_OgreHunter_MeleeAttack`；组 `Goblin_GrizzikFusion_OgreHunter_MeleeAttack`。
 - `Goblin_GrizzikFusion_OgreHunter_Movement`；组 `Goblin_GrizzikFusion_OgreHunter_Movement`。
 - `Goblin_GrizzikFusion_OgreHunter_PrimaryAttack`；组 `Goblin_GrizzikFusion_OgreHunter_PrimaryAttack`。
+- `Goblin_GrizzikFusion_OgreHunter_Spawn`，召唤出场时一手举拳、一手持弓，箭收在背后箭袋。
 - `Goblin_GrizzikFusion_OgreHunter_GroundImpact`；远程命中时播放的插地弹体。
 
 包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。

@@ -14,6 +14,7 @@ namespace HighLevelWar.Editor
         private sealed class UnitRow
         {
             public string Id,Name;
+            public bool Flying;
             public CrownUnitModelCsvData[] Models;
             public string[] ModelNames;
             public GUIContent Label,Header;
@@ -33,6 +34,7 @@ namespace HighLevelWar.Editor
         private const float PreviewSize=210,CardWidth=PreviewSize+10,CardHeight=PreviewSize+124,CardGap=8;
         private const double SearchDelay=.5;
         private static readonly GUIContent SelectAnimationLabel=new("选中动画配置");
+        private static readonly GUIContent FootLabel=new("脚底标注","地面单位的青线和白点表示着地重心基线与支撑中心。黄点标出有高差的原始接地点。飞行单位显示爪或蹄的标注。");
         private static readonly GUIContent ZoomOutLabel=new("缩小","使用游戏内的上一档地图倍率");
         private static readonly GUIContent ZoomInLabel=new("放大","使用游戏内的下一档地图倍率");
         private UnitRow[] units=Array.Empty<UnitRow>();
@@ -114,7 +116,8 @@ namespace HighLevelWar.Editor
                 LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
                 var models=DataApi.GetEnumerator<CrownUnitModelCsvData>().ToArray();
                 units=DataApi.GetEnumerator<CrownUnitCsvData>().Select(u=>new UnitRow
-                {Id=u.Id,Name=u.DisplayName,Models=models.Where(m=>m.UnitId==u.Id).OrderBy(m=>m.Priority).ThenBy(m=>m.Id).ToArray()})
+                {Id=u.Id,Name=u.DisplayName,Flying=(u.Tags&ECrownUnitTag.Flying)!=0,
+                    Models=models.Where(m=>m.UnitId==u.Id).OrderBy(m=>m.Priority).ThenBy(m=>m.Id).ToArray()})
                     .OrderBy(u=>u.Name,StringComparer.Ordinal).ThenBy(u=>u.Id).ToArray();
                 foreach(var unit in units)
                 {
@@ -132,7 +135,7 @@ namespace HighLevelWar.Editor
             Repaint();
         }
 
-        private bool mirror,showHead;
+        private bool mirror,showHead,showFoot;
 
         private void OnGUI()
         {
@@ -143,6 +146,7 @@ namespace HighLevelWar.Editor
                     if(GUILayout.Button("刷新",EditorStyles.toolbarButton,GUILayout.Width(48)))Reload();
                 mirror=GUILayout.Toggle(mirror,"朝左",EditorStyles.toolbarButton,GUILayout.Width(48));
                 showHead=GUILayout.Toggle(showHead,"头部标注",EditorStyles.toolbarButton,GUILayout.Width(70));
+                showFoot=GUILayout.Toggle(showFoot,FootLabel,EditorStyles.toolbarButton,GUILayout.Width(70));
                 GUILayout.FlexibleSpace();
                 using(new EditorGUI.DisabledScope(previewZoom<=CrownMapZoom.Minimum))
                     if(GUILayout.Button(ZoomOutLabel,EditorStyles.toolbarButton,GUILayout.Width(48)))ChangePreviewZoom(false);
@@ -203,7 +207,7 @@ namespace HighLevelWar.Editor
                 var cards=new FrameCard[frames.Length];
                 var clipLabel=new GUIContent(animation.Id);
                 var layout=presentation?.Find(animation.VisualId=="*"?model.VisualId:animation.VisualId);
-                bool idle=animation.Kind==CrownAnimationKind.Idle && animation.GroupId==model.IdleGroup;
+                bool idle=animation.Kind==CrownAnimationKind.Idle;
                 var interval=animation.IdleFrameInterval;
                 for(int i=0;i<frames.Length;i++)
                 {
@@ -264,6 +268,7 @@ namespace HighLevelWar.Editor
                     CrownAnimationKind.Hit=>clip.GroupId==model.HitGroup,
                     CrownAnimationKind.Death=>clip.GroupId==model.DeathGroup,
                     CrownAnimationKind.Action or CrownAnimationKind.SkillAction=>model.ActionGroups.ContainsValue(clip.GroupId),
+                    CrownAnimationKind.Presentation=>clip.VisualId==model.VisualId && model.ActionGroups.ContainsValue(clip.GroupId),
                     _=>false
                 };
                 string visual=clip.Kind==CrownAnimationKind.Move && !string.IsNullOrEmpty(model.MoveVisualId)?model.MoveVisualId:model.VisualId;
@@ -284,6 +289,7 @@ namespace HighLevelWar.Editor
                 {
                     try{sprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey));}
                     catch(FileNotFoundException){sprite=null;}
+                    if(sprite==null)sprite=ResourceApi.LoadSprite(frame.SpriteKey);
                     sprites[frame.SpriteKey]=sprite;
                 }
                 var layout=card.Layout;
@@ -295,7 +301,7 @@ namespace HighLevelWar.Editor
                     bool flip=layout.MirrorForFacing(mirror);
                     if(flip)registration.x=2*layout.FacingCenterX-registration.x;
                     Vector2 size=sprite.rect.size*frame.SourceUv.size;
-                    size*=layout.MapSize*frame.Scale/Mathf.Max(size.x,size.y)*pixels;
+                    size*=layout.MapSize*frame.Scale*frame.RasterExtent/Mathf.Max(size.x,size.y)*pixels;
                     var center=rect.center+new Vector2(registration.x,20-registration.y)*pixels;
                     var uv=new Rect((sprite.rect.x+frame.SourceUv.x*sprite.rect.width)/sprite.texture.width,(sprite.rect.y+frame.SourceUv.y*sprite.rect.height)/sprite.texture.height,frame.SourceUv.width*sprite.rect.width/sprite.texture.width,frame.SourceUv.height*sprite.rect.height/sprite.texture.height);
                     if(flip){uv.x+=uv.width;uv.width=-uv.width;}
@@ -311,6 +317,27 @@ namespace HighLevelWar.Editor
                             var headCenter=center-rect.position+new Vector2((x-.5f)*size.x,(.5f-head.y)*size.y);
                             using(new Handles.DrawingScope(Color.yellow))
                                 Handles.DrawWireDisc(headCenter,Vector3.forward,head.z*size.x);
+                        }
+                        var foot=frame.Foot;
+                        if(showFoot && foot.w>foot.z)
+                        {
+                            var origin=center-size*.5f-rect.position;
+                            float y=origin.y+(1-foot.y)*size.y;
+                            float x=origin.x+(flip?1-foot.x:foot.x)*size.x;
+                            frame.GetFootSpan(flip,out var left,out var right);
+                            var start=origin+new Vector2(left.x*size.x,(1-left.y)*size.y);
+                            var end=origin+new Vector2(right.x*size.x,(1-right.y)*size.y);
+                            if(!selectedUnit.Flying && frame.FootEdgeYOffsets!=Vector2.zero)
+                            {
+                                EditorGUI.DrawRect(new Rect(x-2,y-2,4,4),Color.yellow);
+                                EditorGUI.DrawRect(new Rect(start.x-2,start.y-2,4,4),Color.yellow);
+                                EditorGUI.DrawRect(new Rect(end.x-2,end.y-2,4,4),Color.yellow);
+                                y-=CrownUnitPoses.GroundContactOffset(frame.FootEdgeYOffsets)*size.y;
+                                start.y=end.y=y;
+                            }
+                            using(new Handles.DrawingScope(Color.cyan))
+                                Handles.DrawAAPolyLine(2,start,end);
+                            EditorGUI.DrawRect(new Rect(x-2,y-2,4,4),Color.white);
                         }
                     }
                     finally{GUI.EndClip();}

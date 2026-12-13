@@ -15,15 +15,15 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: John_Level4_Movement
-  Script: "\u53CC\u624B\u7A33\u6301\u65B9\u9524\uFF0C\u4E24\u79CD\u4F4E\u6B65\u59FF\u6001\u4EA4\u66FF\u627F\u91CD\u3002"
+  Script: "\u53CC\u624B\u7A33\u6301\u65B9\u9524\uFF0C\u56DB\u4E2A\u4F4E\u6B65\u59FF\u6001\u4EA4\u66FF\u627F\u91CD\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_John_L4_Movement_A
-      Offset: {x: -0.4218501, y: -0.18339925}
+      Offset: {x: -0.4417806, y: -1.1301003}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.9566728
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -31,20 +31,54 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.86, z: 0.075}
+      Foot: {x: 0.5083333, y: 0.02500001, z: 0.07015874, w: 0.83611107}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_John_L4_Movement_B
-      Offset: {x: -0.46, y: -0.6236}
+      Offset: {x: -0.4586085, y: -1.2750663}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.9936186
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.497, y: 0.864, z: 0.075}
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.4969503, y: 0.8638339, z: 0.0749676}
+      Foot: {x: 0.4397927, y: 0.0518341, z: 0.3628389, w: 0.5167464}
+      FootEdgeYOffsets: {x: 0.0055821, y: 0.007177}
+    - SpriteKey: Crown_John_Level4_Movement_F3
+      Offset: {x: -1.3229121, y: -1.0042373}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9670319
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5037106, y: 0.8760868, z: 0.0655464}
+      Foot: {x: 0.5486443, y: 0.030303, z: 0.2424242, w: 0.8548644}
+      FootEdgeYOffsets: {x: 0.0127592, y: 0.0023923}
+    - SpriteKey: Crown_John_Level4_Movement_F4
+      Offset: {x: 0.2176978, y: -1.4889059}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9749606
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4664378, y: 0.8846387, z: 0.0754392}
+      Foot: {x: 0.5095913, y: 0.0457317, z: 0.4178482, w: 0.6013344}
+      FootEdgeYOffsets: {x: 0.0083841, y: 0.007622}
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: John_Level4_Movement

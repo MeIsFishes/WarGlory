@@ -18,11 +18,11 @@ namespace HighLevelWar
             view.Portrait=CrownUiEditor.Image("Portrait",sky.transform,0,0,232,232,Color.white);view.Portrait.preserveAspect=true;
             view.Title=CrownUiEditor.Text("Title",view.Panel,"",136,282,410,52,30);view.Title.fontStyle=FontStyles.Bold;view.Title.enableAutoSizing=true;view.Title.fontSizeMin=19;view.Title.fontSizeMax=30;
             view.Metadata=CrownUiEditor.Text("Metadata",view.Panel,"",136,236,410,36,20);view.Metadata.enableAutoSizing=true;view.Metadata.fontSizeMin=14;view.Metadata.fontSizeMax=20;
-            view.AttributeLabels=new TextMeshProUGUI[8];view.AttributeValues=new TextMeshProUGUI[8];view.AttributeIcons=new RawImage[8];
-            string[] labels={"CROWN_TEXT_0854","CROWN_TEXT_0855","CROWN_TEXT_0112","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0857","CROWN_HERO_VISION","CROWN_TEXT_0856"};
-            int[] slots={0,1,2,3,4,2,5,2};
+            view.AttributeLabels=new TextMeshProUGUI[7];view.AttributeValues=new TextMeshProUGUI[7];view.AttributeIcons=new RawImage[7];
+            string[] labels={"CROWN_TEXT_0854","CROWN_TEXT_0855","CROWN_TEXT_0112","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0857","CROWN_TEXT_0856"};
+            int[] slots={0,1,2,3,4,2,2};
             var atlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_AttributeIcons.png");
-            for(int i=0;i<8;i++)
+            for(int i=0;i<labels.Length;i++)
             {
                 int column=i%2,row=i/2,slot=slots[i];float y=177-row*38;
                 var icon=CrownUiEditor.Rect("AttributeIcon"+i,view.Panel,-86+column*220,y,28,28).gameObject.AddComponent<RawImage>();

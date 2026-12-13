@@ -19,11 +19,11 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Empire_George_Level2_Motion_01
-      Offset: {x: 0.79003274, y: -0.29282233}
+      Offset: {x: 0.8036353, y: -0.0069459}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0770103
+      Scale: 1.0823954
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -31,12 +31,29 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.43, y: 0.76, z: 0.06}
-    - SpriteKey: Empire_George_Level2_Motion_02
-      Offset: {x: 0.82886547, y: -0.10162874}
+      Foot: {x: 0.4509434, y: 0.13165681, z: 0.009433998, w: 0.8037736}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Empire_George_Level2_Movement_F2
+      Offset: {x: 0.9337898, y: -0.0583426}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9971515
+      Scale: 1.0770103
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4263662, y: 0.7597284, z: 0.0602467}
+      Foot: {x: 0.5441044, y: 0.1342756, z: 0.360036, w: 0.7281728}
+      FootEdgeYOffsets: {x: 0.0091873, y: 0.0028269}
+    - SpriteKey: Empire_George_Level2_Motion_02
+      Offset: {x: 0.9132698, y: 0.4863222}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0230774
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -44,13 +61,30 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.42, y: 0.75, z: 0.06}
-    DefaultFrameSeconds: 0.6
+      Foot: {x: 0.49094203, y: 0.09935896, z: 0.0054347776, w: 0.91847825}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Empire_George_Level2_Movement_F4
+      Offset: {x: 0.9337898, y: -0.1283673}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0770103
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4263662, y: 0.7597284, z: 0.0602467}
+      Foot: {x: 0.4324932, y: 0.135689, z: 0.1755176, w: 0.6894689}
+      FootEdgeYOffsets: {x: 0.0056537, y: 0.0021201}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []

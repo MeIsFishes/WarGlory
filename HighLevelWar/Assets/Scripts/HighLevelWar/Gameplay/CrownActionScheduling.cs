@@ -9,7 +9,7 @@ namespace HighLevelWar
     {
         public readonly List<CrownBattleEvent> Events=new();
         public readonly HashSet<int> Participants=new();
-        public readonly List<CrownPresentation.KnowledgeFrame> KnowledgeFrames=new();
+        public readonly List<CrownPresentation.BattleFrame> Frames=new();
         public readonly CrownAnimationChoices Animations=new();
         public CrownActionPoseSample ContinuingPose;
         internal int ContinuingOverlayFrame;
@@ -32,7 +32,7 @@ namespace HighLevelWar
         public readonly CrownProjectileFlight[] ScatterProjectiles=new CrownProjectileFlight[CrownSettlementAttributeInfo.MaximumAttackCount];
         public CrownPresentationTrack(){for(int i=0;i<ScatterProjectiles.Length;i++)ScatterProjectiles[i]=new CrownProjectileFlight();}
         public readonly List<int> ScatterEventIndices=new();
-        public int Revision=-1,PresentationIndex,ScatterEndIndex,ScatterKnowledgeIndex;
+        public int Revision=-1,PresentationIndex,ScatterEndIndex,ScatterFrameIndex;
         public int MovingActor=-1,MovementEvent=-1;
         public float PresentationTime,CompletedMoveSeconds;
         public bool ImpactShown,Sealed,Exclusive,Started;
@@ -44,9 +44,9 @@ namespace HighLevelWar
         protected override void OnCollect()
         {
             ClearContinuingPose();
-            Events.Clear();Participants.Clear();foreach(var frame in KnowledgeFrames)frame.CollectToPool();KnowledgeFrames.Clear();
+            Events.Clear();Participants.Clear();foreach(var frame in Frames)frame.CollectToPool();Frames.Clear();
             Animations.Clear();Animations.ResourcesEnabled=false;Projectile.Reset();foreach(var stone in ScatterProjectiles)stone.Reset();
-            ScatterEventIndices.Clear();Revision=-1;PresentationIndex=ScatterEndIndex=ScatterKnowledgeIndex=0;
+            ScatterEventIndices.Clear();Revision=-1;PresentationIndex=ScatterEndIndex=ScatterFrameIndex=0;
             MovingActor=MovementEvent=-1;PresentationTime=CompletedMoveSeconds=0;ImpactShown=Sealed=Exclusive=Started=false;
             AreaFollowupShown=false;SpellAppliedEvents=0;BlastPulses.Clear();BlastEvent=-1;BlastAudioMask=0;
         }
@@ -130,7 +130,7 @@ namespace HighLevelWar
         public static bool CanSchedule(CrownBattleComponent c)
         {
             var s=c?.State;
-            return s!=null && s.Winner==-2 && (s.Phase==CrownPhase.Ready ||
+            return s!=null && !c.UnitOrdersLocked && s.Winner==-2 && (s.Phase==CrownPhase.Ready ||
                 s.Phase==CrownPhase.Presenting && s.PresentationPlayer==s.CurrentPlayer && s.PhaseAfterPresentation==CrownPhase.Ready);
         }
         public static bool UnitBusy(CrownBattleComponent c,int id)

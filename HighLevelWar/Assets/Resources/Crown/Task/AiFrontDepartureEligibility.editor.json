@@ -349,7 +349,7 @@
                 },
                 "FromTask": "Neutral",
                 "FromPort": 0,
-                "ToTask": "NeutralCondition1",
+                "ToTask": "NeutralCondition2",
                 "FieldName": "EnterCondition",
                 "Index": 1,
                 "TaskType": "null",
@@ -368,7 +368,7 @@
                 },
                 "FromTask": "Neutral",
                 "FromPort": 0,
-                "ToTask": "NeutralCondition2",
+                "ToTask": "NeutralCondition3",
                 "FieldName": "EnterCondition",
                 "Index": 2,
                 "TaskType": "null",
@@ -387,7 +387,7 @@
                 },
                 "FromTask": "Neutral",
                 "FromPort": 0,
-                "ToTask": "NeutralCondition3",
+                "ToTask": "NeutralCondition4",
                 "FieldName": "EnterCondition",
                 "Index": 3,
                 "TaskType": "null",
@@ -406,28 +406,9 @@
                 },
                 "FromTask": "Neutral",
                 "FromPort": 0,
-                "ToTask": "NeutralCondition4",
-                "FieldName": "EnterCondition",
-                "Index": 4,
-                "TaskType": "null",
-                "Fields": {
-                    "Default.TypeInfo": {
-                        "SpecialType": "List",
-                        "GenericType1": {
-                            "FullType": "BbxCommon.TaskEditField"
-                        }
-                    }
-                }
-            },
-            "5": {
-                "Default.TypeInfo": {
-                    "FullType": "BbxCommon.GraphNodeLineEditData"
-                },
-                "FromTask": "Neutral",
-                "FromPort": 0,
                 "ToTask": "NeutralCondition5",
                 "FieldName": "EnterCondition",
-                "Index": 5,
+                "Index": 4,
                 "TaskType": "null",
                 "Fields": {
                     "Default.TypeInfo": {
@@ -461,7 +442,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 120,
-                "Y": 1210
+                "Y": 1135
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -524,7 +505,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 495,
-                "Y": 1210
+                "Y": 1135
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -778,7 +759,7 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Front.Fact.ObservedGuardPower"
+                    "Value": "Front.Fact.GuardPower"
                 },
                 "3": {
                     "Default.TypeInfo": {
@@ -814,7 +795,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 1360
+                "Y": 1285
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1671,111 +1652,8 @@
                 }
             }
         },
-        "13, Key": "NeutralCondition1",
+        "13, Key": "NeutralCondition2",
         "13, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.GraphNodeEditData"
-            },
-            "Name": "NeutralCondition1",
-            "Pos": {
-                "Default.TypeInfo": {
-                    "FullType": "Godot.Vector2"
-                },
-                "X": 1495,
-                "Y": 1510
-            },
-            "m_PortIndexToFieldName": {
-                "Default.TypeInfo": {
-                    "SpecialType": "Dictionary",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    },
-                    "GenericType2": {
-                        "SpecialType": "string"
-                    }
-                },
-                "0, Key": 0,
-                "0, Value": "EnterCondition",
-                "1, Key": 1,
-                "1, Value": "Condition",
-                "2, Key": 2,
-                "2, Value": "ExitCondition"
-            },
-            "TaskType": "TaskConditionCompare",
-            "Fields": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "LeftValue",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Front.Fact.GuardKnown"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "CompareType",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Equal"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "RightValue",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "int",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "1"
-                }
-            }
-        },
-        "14, Key": "NeutralCondition2",
-        "14, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1785,7 +1663,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1495,
-                "Y": 1660
+                "Y": 1510
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1877,8 +1755,8 @@
                 }
             }
         },
-        "15, Key": "NeutralCondition3",
-        "15, Value": {
+        "14, Key": "NeutralCondition3",
+        "14, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1888,7 +1766,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1495,
-                "Y": 1810
+                "Y": 1660
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1980,8 +1858,8 @@
                 }
             }
         },
-        "16, Key": "NeutralCondition4",
-        "16, Value": {
+        "15, Key": "NeutralCondition4",
+        "15, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -1991,7 +1869,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1495,
-                "Y": 1960
+                "Y": 1810
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2083,8 +1961,8 @@
                 }
             }
         },
-        "17, Key": "NeutralCondition5",
-        "17, Value": {
+        "16, Key": "NeutralCondition5",
+        "16, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -2094,7 +1972,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1495,
-                "Y": 2110
+                "Y": 1960
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2186,8 +2064,8 @@
                 }
             }
         },
-        "18, Key": "Neutral",
-        "18, Value": {
+        "17, Key": "Neutral",
+        "17, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -2197,7 +2075,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1245,
-                "Y": 1810
+                "Y": 1735
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2249,8 +2127,8 @@
                 }
             }
         },
-        "19, Key": "NeutralAllow",
-        "19, Value": {
+        "18, Key": "NeutralAllow",
+        "18, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -2260,7 +2138,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1745,
-                "Y": 2260
+                "Y": 2110
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2353,6 +2231,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiFrontDepartureEligibility",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiFrontDepartureEligibility",
     "m_BindingContextType": "TaskContextCrownAi"
 }

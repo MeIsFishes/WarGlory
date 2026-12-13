@@ -33,19 +33,16 @@ namespace HighLevelWar.Editor
                 var headquarters=new CrownBuildingDefinition{Id="headquarters",Headquarters=true,Anchor=new CrownCell(2,2)};
                 var hospital=new CrownBuildingDefinition{Id="hospital",Name="Hospital",Anchor=new CrownCell(4,4),Food=20,Gold=10};
                 hospital.SettlementMenu.Routes.Add(new CrownSettlementRouteDefinition{Id="infirmary",Stages={
-                    new CrownSettlementStageDefinition{Id="infirmary1",Name="Old infirmary",NextStageId="infirmary2"},
-                    new CrownSettlementStageDefinition{Id="infirmary2",Name="Current infirmary",Level=2,Effects={
+                    new CrownSettlementStageDefinition{Id="infirmary1",Name="Old infirmary",VisualId="anse-hospital-1",NextStageId="infirmary2"},
+                    new CrownSettlementStageDefinition{Id="infirmary2",Name="Current infirmary",VisualId="anse-hospital-2",Level=2,Effects={
                         new CrownSettlementEffectDefinition{Kind=ECrownSettlementEffectKind.Attribute,Attribute=ECrownAttribute.Hp,Amount=5}}}}});
                 var map=new CrownMapDefinition{Id="map-hover-verification",Width=8,Height=8,Buildings={headquarters,hospital}};
-                var intel=new CrownIntel
-                {
-                    BuildingOwners={0,0},HeadquartersTiers={1,1},Prosperity={0,2},CapturePlayers={-1,-1},CaptureProgress={0,0},
-                    Settlements={new CrownSettlementKnowledge{Defense=20,MaxDefense=40},
-                        new CrownSettlementKnowledge{Completed={new CrownSettlementBuiltStage{RouteId="infirmary",StageId="infirmary2"}}}}
-                };
                 var state=new CrownBattleState
                 {
-                    MapId=map.Id,ActiveMap=map,Intel=new[]{intel},
+                    MapId=map.Id,ActiveMap=map,
+                    Buildings={new CrownBuildingState{Id=headquarters.Id,Owner=0,Tier=1,Defense=20,MaxDefense=40},
+                        new CrownBuildingState{Id=hospital.Id,Owner=0,Tier=1,Prosperity=2,
+                            CompletedConstruction={new CrownSettlementBuiltStage{RouteId="infirmary",StageId="infirmary2"}}}},
                     Armies=new[]{new CrownArmyState{Info={Team=0,Faction=CrownFaction.Empire}},
                         new CrownArmyState{Info={Team=1,Faction=CrownFaction.Republic}}}
                 };
@@ -69,12 +66,12 @@ namespace HighLevelWar.Editor
                 Check(cards[1].Body.Contains("Current infirmary") && !cards[1].Body.Contains("Old infirmary") &&
                     cards[1].Body.Contains("+5"),"current building stage only");
                 Check(cards[1].Body.Contains("FlagEmpire") && cards[1].Body.Contains("繁荣点") && !cards[1].Body.Contains("占领点"),"prosperity flag");
-                intel.CapturePlayers[1]=1;
-                intel.CaptureProgress[1]=2;
+                state.Buildings[1].CaptureOwner=1;
+                state.Buildings[1].CapturePoints=2;
                 Check(Read(hospital.Anchor,true)[1].Body.Contains("FlagRepublic") && cards[1].Body.Contains("占领点") &&
                     !cards[1].Body.Contains("繁荣点") && !cards[1].Body.Contains("繁荣加成"),"capture takes precedence, without a breakdown");
-                intel.CapturePlayers[1]=-1;
-                intel.CaptureProgress[1]=0;
+                state.Buildings[1].CaptureOwner=-1;
+                state.Buildings[1].CapturePoints=0;
 
                 var anchor=(RectTransform)new GameObject("Hover anchor",typeof(RectTransform)).transform;
                 anchor.SetParent(area,false);

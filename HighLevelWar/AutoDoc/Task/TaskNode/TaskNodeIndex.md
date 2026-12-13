@@ -6,6 +6,15 @@
 
 | 节点文档 | 节点类全名 | 节点类型 | 用途分类 | 说明 |
 | --- | --- | --- | --- | --- |
+| TaskOnceCrownRecruitmentPriceSource.md | HighLevelWar.TaskOnceCrownRecruitmentPriceSource | TaskOnceBase | 招募 | 入伍时按兵种登记具名招募价格来源，离队时注销该单位登记的来源。 |
+| TaskOnceCrownSkillAreaEffects.md | HighLevelWar.TaskOnceCrownSkillAreaEffects | TaskOnceBase | 主动技能 | 按施法中心或移动落点的曼哈顿距离查询单位，可提交伤害、治疗、疲劳和限时属性。每个单位只提交一次。施法格可作为药瓶落点。 |
+| TaskOnceCrownPassiveRandomAlly.md | HighLevelWar.TaskOnceCrownPassiveRandomAlly | TaskOnceBase | 战斗被动 | 从周围存活友军中随机选择一个单位，可优先伤员，随后给予治疗或限时属性。按实际选中的友军播放可选的投送表现。 |
+| TaskOnceCrownFixedRetaliation.md | HighLevelWar.TaskOnceCrownFixedRetaliation | TaskOnceBase | 战斗响应 | 符合攻击过滤的直接受击可以触发固定反伤，反伤按护甲计算。 |
+| TaskOnceCrownSkillUnitSource.md | HighLevelWar.TaskOnceCrownSkillUnitSource | TaskOnceBase | 主动技能 | 添加、替换或撤销施法者的属性来源，支持延至后续己方回合执行。可随技能动作播放摆摊表现。 |
+| TaskOnceCrownSkillWeaponLoadout.md | HighLevelWar.TaskOnceCrownSkillWeaponLoadout | TaskOnceBase | 主动技能 | 按单位和指定模型的映射，将模型的攻击组设置为目标单位的独立属性来源。可追加目标单位叠层。 |
+| TaskOnceCrownDeathRecovery.md | HighLevelWar.TaskOnceCrownDeathRecovery | TaskOnceBase | 战斗被动 | 从死亡批次筛选范围内死亡或当前监听者的击杀，经技能点通用规则恢复。 |
+| TaskOnceCrownDeathPathDamage.md | HighLevelWar.TaskOnceCrownDeathPathDamage | TaskOnceBase | 战斗被动 | 监听当前单位直接击杀，按受击方向逐格提交效果伤害，对各目标去重。 |
+| TaskOnceCrownDeathNextAttackBonus.md | HighLevelWar.TaskOnceCrownDeathNextAttackBonus | TaskOnceBase | 战斗被动 | 响应范围内友军击杀，为监听者和存活的击杀者登记最多持续一回合、下次攻击时消耗的可叠加伤害来源。 |
 | TaskOnceCrownRollSpellCount.md | HighLevelWar.TaskOnceCrownRollSpellCount | TaskOnceBase | 主动技能 | 按四重、三重、双重依次判定已获得的英雄修正，首个命中即返回并写入 SpellCastCount。 |
 | TaskOnceCrownSelectSpellTarget.md | HighLevelWar.TaskOnceCrownSelectSpellTarget | TaskOnceBase | 主动技能 | 首重取原目标。 |
 | TaskOnceCrownSpellEffect.md | HighLevelWar.TaskOnceCrownSpellEffect | TaskOnceBase | 主动技能 | 读取当前重的目标，提交施法动作，调用一次标准伤害或状态结算。 |
@@ -106,6 +115,12 @@
 | TaskOnceCrownSummonTarget.md | HighLevelWar.TaskOnceCrownSummonTarget | TaskOnceBase | 召唤行为 | 在可见合法敌人中等概率选目标。 |
 | TaskOnceCrownSummonAttack.md | HighLevelWar.TaskOnceCrownSummonAttack | TaskOnceBase | 召唤行为 | 将选定目标交给正式攻击结算。 |
 
+| TaskOnceCrownFactionTerrain.md | HighLevelWar.TaskOnceCrownFactionTerrain | TaskOnceBase | 玩家效果 | 设置或撤销施放玩家的地形外观，可在过渡期间锁定单位操作。 |
+| TaskOnceCrownFactionModelState.md | HighLevelWar.TaskOnceCrownFactionModelState | TaskOnceBase | 玩家效果 | 在阵营能力上下文设置玩家级模型条件，刷新单位模型和属性，切换最大生命时保留已损生命。 |
+| TaskOnceCrownFactionSettlementIncome.md | HighLevelWar.TaskOnceCrownFactionSettlementIncome | TaskOnceBase | 玩家效果 | 设置玩家据点产出抑制状态，供结算和预算共用。 |
+| TaskOnceCrownFactionFatigue.md | HighLevelWar.TaskOnceCrownFactionFatigue | TaskOnceBase | 玩家效果 | 对指定单位、落点占用者或己方全军施加疲劳。 |
+| TaskOnceCrownFactionCleanUnitSources.md | HighLevelWar.TaskOnceCrownFactionCleanUnitSources | TaskOnceBase | 玩家效果 | 撤销当前玩家单位持有的指定属性和状态来源。 |
+| TaskOnceCrownFactionCells.md | HighLevelWar.TaskOnceCrownFactionCells | TaskOnceBase | 技能查询 | 按玩家关系和地格边界生成全局技能候选目标。 |
 | TaskOnceCrownSkillCells.md | HighLevelWar.TaskOnceCrownSkillCells | TaskOnceBase | 技能查询 | 只读查询技能施放范围、方形或正交距离提示区域与颜色。 |
 | TaskOnceCrownSkillTargets.md | HighLevelWar.TaskOnceCrownSkillTargets | TaskOnceBase | 技能选取 | 抽取目标格或构建含可选交替帧的有限姿态声明。 |
 | TaskOnceCrownSkillChainTargets.md | HighLevelWar.TaskOnceCrownSkillChainTargets | TaskOnceBase | 技能选取 | 只读生成确定性单位链规格、Id顺序和命中足迹值。 |
@@ -132,7 +147,7 @@
 | TaskOnceCrownAnimationEcho.md | HighLevelWar.TaskOnceCrownAnimationEcho | TaskOnceBase | 角色程序表现 | 同步提交独立比例、透明度、延迟、时长和缓动的虚影。 |
 | TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 单帧保持、多帧按配置间隔轮换，保持循环相位，无音效或特效。 |
 | TaskCrownMovementModel.md | HighLevelWar.TaskCrownMovementModel | TaskBase | 移动外观表现 | 监听自身移动起止，启用配置移动模型，结束或卸载撤回输出。 |
-| TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交独立特效、延迟、速度、透明度、末帧渐隐和喷口至区域布局。 |
+| TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交主体或互动方特效、位置、延迟、速度、透明度、末帧渐隐和喷口至区域布局。 |
 | TaskOnceCrownImpactFootprintScale.md | HighLevelWar.TaskOnceCrownImpactFootprintScale | TaskOnceBase | 目标命中特效 | 按附着单位占地短边提交等比缩放与脚底定位样式。 |
 | TaskOnceCrownGroundImpactPlacement.md | HighLevelWar.TaskOnceCrownGroundImpactPlacement | TaskOnceBase | 目标命中特效 | 提交命中格内偏移和射击朝向镜像。 |
 | TaskOnceCrownSkillKnighthood.md | HighLevelWar.TaskOnceCrownSkillKnighthood | TaskOnceBase | 授勋 | 为合法友方骑兵登记持续授勋来源。 |

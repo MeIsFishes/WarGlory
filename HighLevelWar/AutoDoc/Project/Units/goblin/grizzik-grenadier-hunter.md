@@ -14,7 +14,7 @@ ID：`Goblin_GrizzikFusion_GrenadierHunter`；所属哥布林军阀召唤部队�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
-红披肩保留毛边与颜色识别，皮包、弹壳和绑带用大块哑光明暗。 [当前动作图](../../../media/art/grizzik-style-redraw-20261123/GrenadierHunter.png)
+厚切肉条的红色肌理和浅色脂肪纹延伸到切面，与领口的浅色毛簇分开。领巾与腰布随队伍换色，肉条保留原色。双手托住的深灰圆球用连续的弧面明暗表现。 [红蓝双向动作](../../../media/art/unit-redraw-20261213/grenadier-hunter.png)
 
 ## 4. 攻击与特殊行为
 
@@ -44,6 +44,8 @@ ID：`Goblin_GrizzikFusion_GrenadierHunter`；所属哥布林军阀召唤部队�
 - `Goblin_GrizzikFusion_GrenadierHunter_PrimaryAttack`；组 `Goblin_GrizzikFusion_GrenadierHunter_PrimaryAttack`。
 
 包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+
+- `Goblin_GrizzikFusion_GrenadierHunter_Spawn`，独立的召唤出场举拳姿态。
 
 ## 8. 动画剧本
 

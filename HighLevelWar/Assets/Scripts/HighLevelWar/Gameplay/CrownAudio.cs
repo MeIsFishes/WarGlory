@@ -36,7 +36,8 @@ namespace HighLevelWar
             }
             finally{context.CollectToPool();}
         }
-        public static void Play(string cue)=>PlayTask("CrownSound"+cue,cues);
+        public static void PlayTask(string task)=>PlayTask(task,cues);
+        public static void Play(string cue)=>PlayTask("CrownSound"+cue);
         public static void PlayModelDeath(CrownUnitModelCsvData model,IFrameAnimationAudioOutput output)
         {
             if(model==null || model.DeathSoundKeys.Length==0)return;

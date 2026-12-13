@@ -335,7 +335,6 @@ MonoBehaviour:
     RightColorRgb: 0
     FirstPlayer: 0
     HumanPlayer: 0
-    Fog: 0
     LocalMultiplayer: 1
     AiEnabled: 0
     SpawnMapUnits: 0

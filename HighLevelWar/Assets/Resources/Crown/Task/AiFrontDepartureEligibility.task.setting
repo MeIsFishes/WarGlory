@@ -73,7 +73,7 @@
         },
         "Value": {
           "Source": "Blackboard",
-          "Value": "Front.Fact.ObservedGuardPower"
+          "Value": "Front.Fact.GuardPower"
         },
         "Scale": {
           "Source": "Blackboard",
@@ -298,30 +298,6 @@
       }
     },
     {
-      "Name": "NeutralCondition1",
-      "Type": "BbxCommon.TaskConditionCompare",
-      "Fields": {
-        "LeftValue": {
-          "Source": "Blackboard",
-          "Value": "Front.Fact.GuardKnown"
-        },
-        "CompareType": {
-          "Source": "Value",
-          "Value": "Equal"
-        },
-        "RightValue": {
-          "Source": "Value",
-          "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "NeutralCondition2",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -429,7 +405,6 @@
       "Conditions": {
         "Enter": [
           "NeutralCondition0",
-          "NeutralCondition1",
           "NeutralCondition2",
           "NeutralCondition3",
           "NeutralCondition4",

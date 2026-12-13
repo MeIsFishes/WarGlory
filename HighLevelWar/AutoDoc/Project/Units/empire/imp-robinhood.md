@@ -51,14 +51,14 @@
 
 ## 7. 动画清单
 
-每级前缀为`Empire_RobinHood_LevelN_`，N取1～5；共40个正式动画资产、65张完整姿态图。
+每级前缀为`Empire_RobinHood_LevelN_`，N取1～5；共40个正式动画资产、75张完整姿态图。
 
 | ID后缀 | 条件 / 用途 | 图片 |
 | --- | --- | --- |
 | Fatigue | CrownAnimationNotMoving；疲劳请求 | 独立Fatigue A/B，各0.8秒 |
 | Idle | CrownAnimationNotMoving；瞄准模型待机 | 原IdleA、IdleB |
 | RelaxedIdle | CrownAnimationNotMoving；普通模型待机 | 独立RelaxedIdleA、RelaxedIdleB |
-| Movement | CrownAnimationMoving | MoveA、MoveB |
+| Movement | CrownAnimationMoving | MoveA、过步 F2、MoveB、过步 F4 |
 | PrimaryAttack_Light | CrownAnimationNotMoving；PrimaryAttack组 | Ranged |
 | MeleeAttack_Slash | CrownAnimationNotMoving；MeleeAttack组，由表现Task选择单姿态 | Thrust、Slash两张候选 |
 | HitReaction_Light | CrownAnimationLightHit | HitLight |
@@ -69,12 +69,12 @@
 - 疲劳：本级瞄准半蹲待机基础上进一步俯身低头喘息，右前臂靠腿仍松握待用箭，箭杆斜向下；左手将单弧长弓放低横持于膝前，弓形、弦及握把保持，佩剑继续入鞘。两帧胸肩和头部小幅呼吸，各0.8秒；服装、体型、颜色、箭袋与本级帽羽/披风/扣饰/腰带沿普通A保持，按棕靴底及支撑中心配准。行动或受击结束后按疲劳状态恢复，所属阵营回合开始清除后恢复普通待机。
 
 - 普通待机：侧身交叉脚站立，前臂搭弓上端、弓下梢接地；胸肩、颈部与衣褶细微变化形成独立双帧。瞄准待机：保留宽站距横弓半蹲双帧。两者沿同一待机时钟交替，不改变其他动作。
-- 移动：两张低迈步姿态交替承重，各0.6秒；两帧起点播放脚步，弓、箭袋与佩剑随完整身体移动。
+- 移动时两脚交替承重，后脚蹬地后屈膝提踵，经过支撑腿再前摆。四帧各 0.3 秒，弓、箭袋与佩剑跟随躯干。每次跨步开始时播放脚步声。
 - 射击：抬弓拉满，弓弦形成V形，拉弦手锚在面颊。首帧通过既有CrownProjectileStyle发出独立箭矢；目标在箭矢抵达后反应。
 - 近战：剑尖向前刺出或沿斜线挥砍，风痕沿剑刃路径；空鞘与背弓保留。位移、攻击虚影与目标受击沿既有表现Task。
 - 受击：轻受击肩背回缩，重受击屈膝后仰；致死复用重受击并渐隐。结束后存活者恢复待机。
 
-五级全姿态及镜像对照：[一级](../../../media/art/robinhood/empire-robinhood-level1-native-poses.png)、[二级](../../../media/art/robinhood/empire-robinhood-level2-native-poses.png)、[三级](../../../media/art/robinhood/empire-robinhood-level3-native-poses.png)、[四级](../../../media/art/robinhood/empire-robinhood-level4-native-poses.png)、[五级](../../../media/art/robinhood/empire-robinhood-level5-native-poses.png)。均为生产Controller同尺度Edit Mode采样，前两列为疲劳双帧，其后为瞄准半蹲双待机、休闲双待机及其余动作；各图行序为蓝色朝右、蓝色镜像、红色朝右、红色镜像，使用正式阵营材质，非游戏截图。
+五级全姿态及镜像对照：[一级](../../../media/art/unit-redraw-20261213/robinhood-1.png)、[二级](../../../media/art/unit-redraw-20261213/robinhood-2.png)、[三级](../../../media/art/unit-redraw-20261213/robinhood-3.png)、[四级](../../../media/art/unit-redraw-20261213/robinhood-4.png)、[五级](../../../media/art/unit-redraw-20261213/robinhood-5.png)。均为生产Controller同尺度Edit Mode采样，前两列为疲劳双帧，其后为瞄准半蹲双待机、休闲双待机及其余动作；各图行序为蓝色朝右、蓝色镜像、红色朝右、红色镜像，使用正式阵营材质，非游戏截图。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
@@ -82,15 +82,15 @@
 
 单位简版头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_RobinHood_Transparent`，以当前5级正常待机帧为参考，采用透明背景、三头身、无五官像素全身像。招募身份头像由英雄表 `PortraitKey` 配置：`Crown_IMP_ROBINHOOD_Portrait`，透明手绘胸像以带白羽的绿帽和叶纹披肩为识别特征。
 
-五级疲劳正式资产与媒体如下；完整源图/运行图分别位于本级FlatFrames/Fatigue镜像目录，[制作提示词、完整选稿与配准](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/robinhood-prompts.json)保留来源。对照为固定镜头Edit Mode生产Controller采样，非游戏截图，普通、疲劳和全动作共用镜头。
+各级疲劳双帧及全动作均由正式控制器在编辑器固定镜头下采样。完整源图和运行图分别位于本级 FlatFrames 下的 Fatigue 目录。[逐帧制作记录](../../../../ArtSources/Animations/FrameBakeSources/UnitFrameRedraw20261213/generation-index.json)
 
 | 等级 | 正式疲劳动画 | 疲劳A/B双向 | 普通/疲劳及全动作红蓝镜像 |
 | --- | --- | --- | --- |
-| 1 | [Level1_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Fatigue.asset) | [双帧](../../../media/art/fatigue/empire-robinhood-level1-fatigue-native-frames.png) | [全动作](../../../media/art/robinhood/empire-robinhood-level1-native-poses.png) |
-| 2 | [Level2_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Fatigue.asset) | [双帧](../../../media/art/fatigue/empire-robinhood-level2-fatigue-native-frames.png) | [全动作](../../../media/art/robinhood/empire-robinhood-level2-native-poses.png) |
-| 3 | [Level3_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Fatigue.asset) | [双帧](../../../media/art/fatigue/empire-robinhood-level3-fatigue-native-frames.png) | [全动作](../../../media/art/robinhood/empire-robinhood-level3-native-poses.png) |
-| 4 | [Level4_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Fatigue.asset) | [双帧](../../../media/art/fatigue/empire-robinhood-level4-fatigue-native-frames.png) | [全动作](../../../media/art/robinhood/empire-robinhood-level4-native-poses.png) |
-| 5 | [Level5_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Fatigue.asset) | [双帧](../../../media/art/fatigue/empire-robinhood-level5-fatigue-native-frames.png) | [全动作](../../../media/art/robinhood/empire-robinhood-level5-native-poses.png) |
+| 1 | [Level1_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Fatigue.asset) | [双帧](../../../media/art/unit-redraw-20261213/robinhood-1-fatigue.png) | [全动作](../../../media/art/unit-redraw-20261213/robinhood-1.png) |
+| 2 | [Level2_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Fatigue.asset) | [双帧](../../../media/art/unit-redraw-20261213/robinhood-2-fatigue.png) | [全动作](../../../media/art/unit-redraw-20261213/robinhood-2.png) |
+| 3 | [Level3_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Fatigue.asset) | [双帧](../../../media/art/unit-redraw-20261213/robinhood-3-fatigue.png) | [全动作](../../../media/art/unit-redraw-20261213/robinhood-3.png) |
+| 4 | [Level4_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Fatigue.asset) | [双帧](../../../media/art/unit-redraw-20261213/robinhood-4-fatigue.png) | [全动作](../../../media/art/unit-redraw-20261213/robinhood-4.png) |
+| 5 | [Level5_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Fatigue.asset) | [双帧](../../../media/art/unit-redraw-20261213/robinhood-5-fatigue.png) | [全动作](../../../media/art/unit-redraw-20261213/robinhood-5.png) |
 
 配置位于`Assets/Resources/Crown/Data/`：CrownHeroCsvData、CrownUnitCsvData、CrownAttackCsvData、CrownFactionCsvData、CrownUnitModelCsvData与CrownPresentationData。
 

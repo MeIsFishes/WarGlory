@@ -5,9 +5,16 @@
     "BorderOpacity": 0.4,
     "SnowCover": 0,
     "BorderSpriteKey": "Crown_Terrain_Border_Neutral",
+    "RoadStyle": {
+        "TransitionLength": 2.0,
+        "GroundCompaction": 0.10,
+        "EdgeWidth": 0.085,
+        "EdgeDepth": 0.018,
+        "EdgeVariation": 0.026
+    },
     "Textures": [
         { "Terrain": "Plain", "SpriteKey": "Crown_Terrain_Neutral_Grass" },
-        { "Terrain": "Road", "SpriteKey": "Crown_Terrain_Road" },
+        { "Terrain": "Road", "SpriteKey": "Crown_Terrain_Faction_Neutral_PackedRoad" },
         { "Terrain": "Forest", "SpriteKey": "Crown_ForestTemplates_Neutral" },
         { "Terrain": "Hill", "SpriteKey": "Crown_Terrain_RockAtlas" },
         { "Terrain": "Mountain", "SpriteKey": "Crown_Terrain_RockAtlas" },

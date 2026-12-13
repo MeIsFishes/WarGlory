@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.55231, y: 0.59099, z: 0.03319}
+      Foot: {x: 0.41483516, y: 0.11950551, z: 0.017857159, w: 0.83573866}
     - SpriteKey: Crown_Morgan_L1_Drain_B
       Offset: {x: 0.6318088, y: -5.1743035}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.55253, y: 0.80093, z: 0.03865}
+      Foot: {x: 0.5171053, y: 0.05526317, z: 0.04605265, w: 0.9723684}
     DefaultFrameSeconds: 0.5
     Events: []
     Dependencies: []
@@ -77,6 +79,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

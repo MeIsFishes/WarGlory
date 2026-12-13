@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownSetupView : UiViewBase
     {
         public Button Start,Back;
-        public UiChoiceButton First,Fog;
+        public UiChoiceButton First;
         public UiChoicePopup Popup;
         public UiList Players,Maps;
         public ScrollRect PlayerScroll,MapScroll,ErrorScroll,DetailScroll;

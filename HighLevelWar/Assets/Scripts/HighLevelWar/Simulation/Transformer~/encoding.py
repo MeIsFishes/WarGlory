@@ -106,7 +106,7 @@ class Episode:
         self.initial, self.vocab = initial, vocab
         self.width = initial.get("width", initial.get("size"))
         self.height = initial.get("height", initial.get("size"))
-        if min(self.width, self.height) < 1 or initial["fog"] or initial["roleIds"] != [None, None]:
+        if min(self.width, self.height) < 1 or initial["roleIds"] != [None, None]:
             raise ValueError("Expected a fully visible point scenario")
         if vocab != vocabulary(initial["catalog"]):
             raise ValueError("Unit or ability vocabulary differs from training")

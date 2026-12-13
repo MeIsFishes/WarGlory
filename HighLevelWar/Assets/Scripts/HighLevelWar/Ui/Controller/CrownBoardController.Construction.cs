@@ -15,15 +15,14 @@ namespace HighLevelWar
         private int villageOptionsRevision;
         private string villageOptionsLanguage;
         private bool villageOptionsQueued;
-        private readonly CrownSettlementKnowledge emptyConstructionKnowledge=new();
         private void RefreshVillageOptions(int index)
         {
             RefreshLocalizedLabels();
             HideConstructionInfo();
             var state=component.State;
-            var shown=state.Phase==CrownPhase.Presenting && component.VisualSnapshot && component.VisualKnowledge!=null?component.VisualKnowledge.State:state;
+            var shown=state.Phase==CrownPhase.Presenting && component.VisualSnapshot && component.VisualFrame!=null?component.VisualFrame.State:state;
             var definition=CrownBoardRules.Map(shown).Buildings[index];int observer=CrownObserver.Player(shown);
-            var intel=shown.Intel[observer];int owner=intel.BuildingOwners[index];
+            var building=shown.Buildings[index];int owner=building.Owner;
             CrownBuildingController.DescribeBuilding(shown,index,observer,out bool manageable);
             bool queued=component.Commands.Count>0;
             villageOptionsRevision=state.Revision;villageOptionsLanguage=LocApi.GetCurrentLanguage();villageOptionsQueued=queued;
@@ -36,7 +35,7 @@ namespace HighLevelWar
             }
             bool control=manageable && owner==state.CurrentPlayer && CanAct() && state.Phase==CrownPhase.Ready;
             m_View.VillageTitle.text=definition.Headquarters && owner>=0
-                ? CrownUiText.BaseName(shown.Armies[owner].Info.Faction,intel.HeadquartersTiers[index])
+                ? CrownUiText.BaseName(shown.Armies[owner].Info.Faction,building.Tier)
                 : LocApi.GetLocText(definition.Name);
             m_View.VillageProduction.interactable=control && !queued;
             bool recruitment=CrownEconomyRules.RecruitmentEnabled(definition);
@@ -56,19 +55,18 @@ namespace HighLevelWar
                 top+=64;
             }
             ((RectTransform)m_View.ConstructionScroll.transform).offsetMax=new Vector2(-40,-top);
-            var known=index<intel.Settlements.Count?intel.Settlements[index]:emptyConstructionKnowledge;
-            int count=owner< -1?0:definition.Headquarters?1:definition.SettlementMenu?.Routes.Count??0;
+            int count=definition.Headquarters?1:definition.SettlementMenu?.Routes.Count??0;
             m_View.ConstructionOptions.ModifyCount<CrownConstructionCardController>(count);float height=0;
             if(definition.Headquarters && count>0)
                 height=m_View.ConstructionOptions.GetItem<CrownConstructionCardController>(0).BindHeadquarters(shown,definition,observer,control,queued,height,SubmitVillageConstruction);
             else for(int i=0;i<count;i++)
-                height+=m_View.ConstructionOptions.GetItem<CrownConstructionCardController>(i).BindConstruction(shown,definition,definition.SettlementMenu.Routes[i],known,control,queued,height,SubmitVillageConstruction);
+                height+=m_View.ConstructionOptions.GetItem<CrownConstructionCardController>(i).BindConstruction(shown,definition,definition.SettlementMenu.Routes[i],building,control,queued,height,SubmitVillageConstruction);
             for(int i=0;i<count;i++)m_View.ConstructionOptions.GetItem<CrownConstructionCardController>(i).BindHover(ShowConstructionInfo);
             m_View.ConstructionScroll.gameObject.SetActive(count>0);
             m_View.ConstructionScroll.content.sizeDelta=new Vector2(0,Mathf.Max(1,height));
             bool empty=count==0 && !recruitment && !heroRecruitment;
             m_View.VillageHint.gameObject.SetActive(empty);
-            m_View.VillageHint.text=empty?LocApi.GetLocText(owner< -1?"CROWN_BUILD_OPTION_ReadOnly":"CROWN_BUILD_OPTION_NoActions"):"";
+            m_View.VillageHint.text=empty?LocApi.GetLocText("CROWN_BUILD_OPTION_NoActions"):"";
             m_View.VillageActions.sizeDelta=new Vector2(360,Mathf.Min(top+40+(empty?44:height),690));
         }
 

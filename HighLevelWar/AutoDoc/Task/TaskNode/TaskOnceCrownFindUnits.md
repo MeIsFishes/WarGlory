@@ -16,7 +16,6 @@ TaskOnceCrownFindUnits，HighLevelWar.TaskOnceCrownFindUnits。
 - `Relation`，`ECrownScanRelation`，关系筛选；可空，默认 `Any`；`Enemy` 查敌军，`Friendly` 查同队。
 - `Tags`，`ECrownUnitTag`，标签筛选；可空，默认 `None` 表示不限标签。
 - `TagMatch`，`ECrownTagMatch`，可空，默认 `Any` 表示至少匹配一个标签，`All` 要求匹配全部配置标签。
-- `VisibleOnly`，`bool`，可空，默认 false；true 仅保留施法者玩家可见单位，false 不限制可见性。
 - `ExcludeCaster`，`bool`，可空，默认 false；true 排除施法者，false 允许其参与其他筛选。
 - `MinimumCount`，`int`，可空，默认零表示只查询，正数表示最少匹配数量，负数无效。
 - `OutputPrefix`，`string`，可空，默认空。设置后输出 `<Prefix>.Count` 和按战局单位顺序取到的 `<Prefix>.FirstId`，无匹配时 ID 为 -1。

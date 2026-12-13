@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_MarketVendor_Stall_Potion
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_MarketVendor_Stall_Potion
+  Script: "\u8FD1\u4FA7\u722A\u6491\u4F4F\u684C\u89D2\uFF0C\u8FDC\u4FA7\u8098\u62AC\u81F3\u773C\u4FA7\uFF0C\u524D\u81C2\u8D8A\u8FC7\u9F3B\u5C16\u4E0A\u65B9\uFF0C\u624B\u8155\u524D\u6263\uFF0C\u836F\u74F6\u4ECE\u722A\u5C16\u98DE\u51FA\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: market-vendor-stall-potion
+      Offset: {x: 8.57032, y: -1.06247}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.38134
+      RasterPadding: 0
+      Seconds: 0.48
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5433, y: 0.8562, z: 0.10014}
+      Foot: {x: 0.36028, y: 0.02256, z: 0.09269, w: 0.62788}
+      FootEdgeYOffsets: {x: 0, y: 0.01692}
+    DefaultFrameSeconds: 0.48
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_MarketVendor_Stall_Potion
+  VisualId: Werewolf_MarketVendor_Stall
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0.4662, y: 0.4521}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

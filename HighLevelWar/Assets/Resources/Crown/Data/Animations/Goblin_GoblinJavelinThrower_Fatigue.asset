@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 2.181628, y: 0.06022668}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.91942716
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6, y: 0.661, z: 0.068}
+      Foot: {x: 0.464986, y: 0.032967065, z: 0.15966389, w: 0.8935574}
     - SpriteKey: Crown_GOB_JAV_Fatigue_02
       Offset: {x: 2.1649241, y: 0.12704194}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.91942716
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -40,6 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5985517, y: 0.661, z: 0.0711765}
+      Foot: {x: 0.45658264, y: 0.041208815, z: 0.17086835, w: 0.88235295}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -47,17 +53,39 @@ MonoBehaviour:
   VisualId: Goblin_GoblinJavelinThrower
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

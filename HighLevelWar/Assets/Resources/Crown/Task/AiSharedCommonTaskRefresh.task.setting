@@ -337,69 +337,6 @@
       }
     },
     {
-      "Name": "ScoutFriendlyTarget",
-      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
-      "Fields": {
-        "Operation": {
-          "Source": "Value",
-          "Value": "Invalidate"
-        },
-        "Cooldown": {
-          "Source": "Value",
-          "Value": "1"
-        },
-        "Outcome": {
-          "Source": "Value",
-          "Value": "InvalidTarget"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [
-          "ScoutFriendlyTargetCondition0",
-          "ScoutFriendlyTargetCondition1"
-        ],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "ScoutFriendlyTargetCondition0",
-      "Type": "HighLevelWar.TaskConditionCrownStrategy",
-      "Fields": {
-        "Condition": {
-          "Source": "Value",
-          "Value": "TaskKind"
-        },
-        "Kind": {
-          "Source": "Value",
-          "Value": "Scout"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "ScoutFriendlyTargetCondition1",
-      "Type": "HighLevelWar.TaskConditionCrownStrategy",
-      "Fields": {
-        "Condition": {
-          "Source": "Value",
-          "Value": "BuildingFriendly"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "LostGuardBuilding",
       "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
       "Fields": {
@@ -474,69 +411,6 @@
         "Invert": {
           "Source": "Value",
           "Value": "true"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "ScoutResolved",
-      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
-      "Fields": {
-        "Operation": {
-          "Source": "Value",
-          "Value": "Invalidate"
-        },
-        "Cooldown": {
-          "Source": "Value",
-          "Value": "1"
-        },
-        "Outcome": {
-          "Source": "Value",
-          "Value": "InvalidTarget"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [
-          "ScoutResolvedCondition0",
-          "ScoutResolvedCondition1"
-        ],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "ScoutResolvedCondition0",
-      "Type": "HighLevelWar.TaskConditionCrownStrategy",
-      "Fields": {
-        "Condition": {
-          "Source": "Value",
-          "Value": "TaskKind"
-        },
-        "Kind": {
-          "Source": "Value",
-          "Value": "Scout"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "ScoutResolvedCondition1",
-      "Type": "HighLevelWar.TaskConditionCrownStrategy",
-      "Fields": {
-        "Condition": {
-          "Source": "Value",
-          "Value": "BuildingKnown"
         }
       },
       "ConnectPoints": {},
@@ -1738,9 +1612,7 @@
           "CaptureFriendlyTarget",
           "AttackFriendlyTarget",
           "FlankFriendlyTarget",
-          "ScoutFriendlyTarget",
           "LostGuardBuilding",
-          "ScoutResolved",
           "EmergencyExpired",
           "ReinforcementPartnerLost",
           "Maintain"

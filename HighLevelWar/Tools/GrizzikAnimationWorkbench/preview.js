@@ -231,7 +231,7 @@ const Preview = (() => {
     const dedicated = hit.reaction === 'death' && target.dedicatedDeath;
     const type = attack.HitType;
     const elemental = attack.reactionSeconds || AttackTimeline.ElementalReactionSeconds(type);
-    const keepIdle = !dedicated && (type === 'FrostHeavy' || type === 'LightningHeavy');
+    const keepIdle = !dedicated && (attack.healing || type === 'FrostHeavy' || type === 'LightningHeavy');
     const reactionClip = clips[keepIdle ? target.idle : target[hit.reaction]];
     const pose = dedicated
       ? reactionClip.frames.reduce((duration, frame) => duration + frame.seconds, 0)
@@ -261,7 +261,7 @@ const Preview = (() => {
     const range = Board.distance(attackOrigin, unit, enemy, target);
     const allies = combatOptions.allies ?? [];
     const primaryIsAlly = allies.includes(enemyIndex);
-    const legalAttack = strike && !primaryIsAlly && range >= +action.attack.MinRange && range <= +action.attack.MaxRange;
+    const legalAttack = strike && primaryIsAlly === !!action.attack.healing && range >= +action.attack.MinRange && range <= +action.attack.MaxRange;
     const splashRule = Combat.splashForAttack(unit, action.attack);
     const anchor = legalAttack && splashRule ? Board.splashCenter(attackOrigin, unit, enemy, target) : null;
     const blast = anchor ? (action.blast ?? ChainBlast.defaults) : null;
@@ -460,13 +460,13 @@ const Preview = (() => {
   function targetFeedback(point, hit, elapsed) {
     if (!hit || elapsed < 0 || elapsed > Combat.feedbackSeconds) return;
     const shields = hit.shieldLoss + hit.temporaryLoss;
-    const text = [shields ? '盾 −' + shields : '', hit.hpLoss ? '−' + hit.hpLoss : ''].filter(Boolean).join('  ') || '0';
+    const text = hit.healing != null ? '+' + hit.healing : [shields ? '盾 −' + shields : '', hit.hpLoss ? '−' + hit.hpLoss : ''].filter(Boolean).join('  ') || '0';
     ctx.save();
     ctx.font = 'bold 16px system-ui';
     ctx.textAlign = 'center';
     ctx.lineWidth = 2.5;
     ctx.strokeStyle = '#1a1714';
-    ctx.fillStyle = '#ffe699';
+    ctx.fillStyle = hit.healing != null ? '#9cecab' : '#ffe699';
     const textY = point.y - 23 - 10 * clamp(elapsed / Combat.feedbackSeconds);
     ctx.strokeText(text, point.x, textY);
     ctx.fillText(text, point.x, textY);
@@ -617,14 +617,35 @@ const Preview = (() => {
         const [tx, ty] = posed ? motionAt(hitClip.settings, local, facing ? -1 : 1, true, towardActor) : [0, 0];
         const alpha = fatal && !hit.dedicated ? 1 - clamp(local / hit.reactionPoseSeconds) : 1;
         const echo = posed && !fatal ? echoAt(hitClip.settings, local) : null;
-        const flash = hit && local < Combat.flashSeconds;
+        const flash = hit && hit.healing == null && local < Combat.flashSeconds;
         const shake = flash ? Math.sin(local / Combat.feedbackSeconds * 60) * 2 : 0;
         layers.push({
           priority: combatForeground && (primary || hit) ? 4 : 0,
           depth: cellDepth(target, point.x, point.y),
           paint() {
             if (echo) body(target, frame, point.x + tx + shake, point.y + ty, facing, echo.alpha, echo.scale);
-            body(target, frame, point.x + tx + shake, point.y + ty, facing, alpha, 1, flash ? 0.8 : 0);
+            const bodyX = point.x + tx + shake, bodyY = point.y + ty;
+            body(target, frame, bodyX, bodyY, facing, alpha, 1, flash ? 0.8 : 0);
+            const attack = action.attack;
+            if (!hit || !attack || options.frame != null) return;
+            const shape = bodyLayout(target, frame, bodyX, bodyY, facing);
+            const targetImage = texture(frame.url);
+            const sw = targetImage.naturalWidth * frame.uv[2];
+            const sh = targetImage.naturalHeight * frame.uv[3];
+            if (sw && sh) {
+              const size = shape.size / Math.max(sw, sh);
+              MagicEffects.reaction(ctx, attack.reactionShader, frame, shape, sw * size, sh * size,
+                attack.hitKind, local, alpha, index);
+            }
+            const effects = attack.impactEffects.filter(effect => MagicEffects.isBolt(effect.shader));
+            const effect = effects.find(effect => effect.heavy === (hit.reaction !== 'light')) ?? effects[0];
+            if (!effect || local >= effect.seconds) return;
+            const size = effect.size * (effect.scaleWithModel ? target.size / 46 : 1);
+            if (!MagicEffects.bolt(ctx, effect.shader, shape.x, shape.y, size, size, local, 1, local / effect.seconds)) {
+              const fallback = timedFrame(effect.frames, local);
+              expected.push(fallback.url);
+              sprite(fallback.url, shape.x, shape.y, size * fallback.scale, { alpha, uv: fallback.uv });
+            }
           },
         });
         statuses.push({ point, stats: hit?.after ?? startingTargets[index], hit, local, allied: scene.allies.includes(index) });
@@ -678,6 +699,11 @@ const Preview = (() => {
           const angle = returning ? Math.round(spin * 2 * flight.seconds / 360) * 2 * Math.PI *
             ease(elapsed / (2 * flight.seconds), 4) * sign :
             Math.atan2(b.y - a.y, b.x - a.x) + spin * Math.max(0, elapsed) * Math.PI / 180;
+          const age = elapsed < 0 && projectile.charge > 0 ? clamp(1 + elapsed / projectile.charge) : f;
+          const phase = elapsed >= impactAt - release && projectile.afterglow > 0
+            ? clamp((actionTime - impactAt) / projectile.afterglow) : -1;
+          if (MagicEffects.bolt(ctx, projectile.shader, point.x, point.y, +projectile.Size,
+            +projectile.SurfaceHeight || +projectile.Size, elapsed, age, phase, angle)) continue;
           const projectileImage = animated ? timedFrame(animated.frames, Math.max(0, elapsed), true).url : projectile.url;
           if (projectileImage) {
             expected.push(projectileImage);

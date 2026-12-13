@@ -8,6 +8,13 @@ namespace HighLevelWar
     {
         public int ActorId, ActorOwner, TargetId, TargetOwner;
         public ECrownUnitTag Tags;
+        public CrownCell ActorCell,TargetCell;
+        public int TargetMaxHp;
+        public bool DirectAttack;
+
+        internal bool IsEnemyKillBy(CrownBattleState state,CrownUnitState unit)
+            =>ActorId==unit.Id && ActorOwner==unit.Owner && TargetOwner>=0 &&
+              CrownTeamRules.IsEnemy(state,unit.Owner,TargetOwner);
     }
 
     public sealed class TaskContextCrownAttack : TaskContextBase

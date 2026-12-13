@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.58, y: 0.58, z: 0.07}
+      Foot: {x: 0.600939, y: 0.078247, z: 0.124, w: 0.892}
+      FootEdgeYOffsets: {x: 0.166325, y: 0.21293598}
     - SpriteKey: Crown_REP_BAL_Breath04
       Offset: {x: -0.02579121, y: -3.488715}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.59, y: 0.63, z: 0.073}
+      Foot: {x: 0.592988, y: 0.152439, z: 0.116, w: 0.9}
+      FootEdgeYOffsets: {x: 0.16156101, y: 0.20956099}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

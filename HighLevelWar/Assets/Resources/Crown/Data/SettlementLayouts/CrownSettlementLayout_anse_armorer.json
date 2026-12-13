@@ -13,6 +13,7 @@
     "x": 0.5,
     "y": 0.2
   },
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.505,"y":0.71}},{"NodeId":"inner-gate","Position":{"x":0.714,"y":1.022}},{"NodeId":"workshop","Position":{"x":0.64,"y":0.527}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -343,7 +344,13 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Armorer_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true},
+    {"Faction":5,"TemplateId":"*","State":"anse-armorer-1","ModelSpriteKey":"Crown_Werewolf_Armorer_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true},
+    {"Faction":5,"TemplateId":"*","State":"anse-armorer-2","ModelSpriteKey":"Crown_Werewolf_Armorer_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Armorer_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true},
+    {"Faction":5,"TemplateId":"*","State":"anse-armorer-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Armorer_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true},
+    {"Faction":5,"TemplateId":"*","State":"anse-armorer-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Armorer_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.651,"y":0.385,"width":0.043,"height":0.036},{"x":0.651,"y":0.348,"width":0.014,"height":0.037},{"x":0.68,"y":0.348,"width":0.014,"height":0.037},{"x":0.651,"y":0.321,"width":0.043,"height":0.027},{"x":0.65,"y":0.445,"width":0.044,"height":0.015}],"DrawSize":{"x":2.2,"y":2.2},"DrawOffset":{"x":0.51,"y":0.38},"SolidAccents":true}
   ],
   "UnoccupiedModels": [
     {
@@ -388,13 +395,39 @@
         "y": 0.7
       },
       "ConnectExternal": false
+    },
+    {
+      "NodeId": "inner-gate",
+      "Position": {
+        "x": 0.66,
+        "y": 1.13
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "workshop",
+      "Position": {
+        "x": 0.65,
+        "y": 0.56
+      },
+      "ConnectExternal": false
     }
   ],
   "RoadLinks": [
     {
-      "Id": "gate-yard",
+      "Id": "gate-threshold",
       "FromNodeId": "gate",
+      "ToNodeId": "inner-gate"
+    },
+    {
+      "Id": "threshold-yard",
+      "FromNodeId": "inner-gate",
       "ToNodeId": "yard"
+    },
+    {
+      "Id": "yard-workshop",
+      "FromNodeId": "yard",
+      "ToNodeId": "workshop"
     }
   ],
   "RoadPaths": []

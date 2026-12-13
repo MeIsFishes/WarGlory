@@ -32,7 +32,7 @@ ID：`Northern_Ascetic`，北境之民一本步兵。衣衫褴褛的苦修者双
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机随机2～3秒 |
 | Fatigue | CrownAnimationNotMoving；独立疲劳双帧，各0.8秒 |
-| Movement | CrownAnimationMoving；双帧各0.6秒 |
+| Movement | CrownAnimationMoving；四帧各0.3秒 |
 | PrimaryAttack_A、PrimaryAttack_B | CrownAnimationNotMoving；两张普通攻击候选 |
 | Fanaticism | CrownAnimationNotMoving；独立抬杖技能姿态 |
 | HitReaction_Light、HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；致死复用重受击 |
@@ -41,7 +41,7 @@ ID：`Northern_Ascetic`，北境之民一本步兵。衣衫褴褛的苦修者双
 
 俯身低头，双手扶住接地木杖喘息，保留破袍、金色十字、蓝腰绳与赤足。两张完整姿态以胸肩的小幅变化构成呼吸，不缩放或平移整图；正式帧配准保持相对普通待机A的支撑基线和体型。行动/受击结束后按当前疲劳状态恢复，所属阵营回合开始恢复普通待机。
 
-待机双手扶杖，衣袍、足底与身体比例稳定。移动以两张完整人物图交换近远腿支撑，低脚步，不拼接腿部。普通攻击沿既有近战接触、虚影与音效演出；两张单候选各保留1.2秒表现配置。狂信抬杖，使用自身Echo，不位移身体；施放结束仍能普通攻击。轻重受击与死亡分别沿通用受力和重受击渐隐。
+待机双手扶杖，衣袍、足底与身体比例稳定。移动以四张完整人物图表现两侧落脚与经过，低脚步，不拼接腿部。普通攻击沿既有近战接触、虚影与音效演出；两张单候选各保留1.2秒表现配置。狂信抬杖，使用自身Echo，不位移身体；施放结束仍能普通攻击。轻重受击与死亡分别沿通用受力和重受击渐隐。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

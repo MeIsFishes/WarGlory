@@ -15,32 +15,70 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Wanderer_Movement
-  Script: "\u6E38\u8361\u8005\u6CBF\u8DEF\u5F84\u4EE5\u53CC\u811A\u6216\u53CC\u7EC4\u8E44\u4EA4\u66FF\u524D\u8FDB\u3002"
+  Script: "\u6E38\u8361\u8005\u6CBF\u8DEF\u5F84\u4EA4\u66FF\u627F\u91CD\uFF0C\u4EE5\u56DB\u4E2A\u6B65\u76F8\u524D\u8FDB\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Wanderer_Move_A
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_GOB_GrizzikFusion_Wanderer_Move_B
-      Offset: {x: 0, y: 0}
+      Head: {x: 0.5842401, y: 0.6655052, z: 0.0612171}
+      Foot: {x: 0.5070093, y: 0.05841124, z: 0.2780374, w: 0.7359813}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_Wanderer_Movement_F2
+      Offset: {x: -0.7769509, y: 0.4830165}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.0233208
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5988256, y: 0.6507149, z: 0.0578502}
+      Foot: {x: 0.523126, y: 0.0582137, z: 0.4800638, w: 0.5661882}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_GOB_GrizzikFusion_Wanderer_Move_B
+      Offset: {x: -0.0500622, y: -0.4935205}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9950249
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5857551, y: 0.6651452, z: 0.0615232}
+      Foot: {x: 0.4830542, y: 0.0669856, z: 0.3014354, w: 0.6586922}
+      FootEdgeYOffsets: {x: 0.0111643, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_Wanderer_Movement_F4
+      Offset: {x: -0.1887626, y: -0.2302772}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.010101
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5874602, y: 0.6662251, z: 0.0606049}
+      Foot: {x: 0.4716906, y: 0.0677831, z: 0.423445, w: 0.5199362}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -53,7 +91,7 @@ MonoBehaviour:
         - footstep_grass_002
         - footstep_grass_003
         - footstep_grass_004
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings:
@@ -73,6 +111,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -80,6 +119,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -91,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 1.4050478}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6283964, y: 0.825784, z: 0.048343}
+      Foot: {x: 0.4841954, y: 0.043103475, z: 0.07183908, w: 0.8965517}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_ASN_Move_B
       Offset: {x: 0, y: 0.9597586}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6167247, y: 0.8536585, z: 0.0487805}
+      Foot: {x: 0.59, y: 0.049, z: 0.497, w: 0.683}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_ASN_Move_C
       Offset: {x: 0, y: 1.3652903}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6381932, y: 0.8292683, z: 0.0485617}
+      Foot: {x: 0.48563218, y: 0.040229917, z: 0.14655171, w: 0.8591954}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_ASN_Move_D
       Offset: {x: 0, y: 2.176354}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6336759, y: 0.8536585, z: 0.0483688}
+      Foot: {x: 0.595, y: 0.026, z: 0.505, w: 0.687}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -95,17 +111,35 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

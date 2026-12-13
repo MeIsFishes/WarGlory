@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.581, y: 0.752, z: 0.052}
+      Head: {x: 0.5859175, y: 0.8040006, z: 0.056160003}
+      Foot: {x: 0.5138889, y: 0.10000004, z: 0.18148151, w: 0.74444443}
     - SpriteKey: Crown_IMP_SCT_Fatigue_02
       Offset: {x: 0.64, y: -0.81}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.572, y: 0.749, z: 0.052}
+      Head: {x: 0.57622707, y: 0.80042005, z: 0.056160003}
+      Foot: {x: 0.51111114, y: 0.10370374, z: 0.17351852, w: 0.7407407}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

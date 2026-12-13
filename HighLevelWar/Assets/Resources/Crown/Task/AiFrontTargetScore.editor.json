@@ -926,25 +926,6 @@
                         }
                     }
                 }
-            },
-            "1": {
-                "Default.TypeInfo": {
-                    "FullType": "BbxCommon.GraphNodeLineEditData"
-                },
-                "FromTask": "neutral_saturation",
-                "FromPort": 0,
-                "ToTask": "saturation_guard_known",
-                "FieldName": "EnterCondition",
-                "Index": 1,
-                "TaskType": "null",
-                "Fields": {
-                    "Default.TypeInfo": {
-                        "SpecialType": "List",
-                        "GenericType1": {
-                            "FullType": "BbxCommon.TaskEditField"
-                        }
-                    }
-                }
             }
         },
         "17, Key": "neutral_saturation_apply.Tasks",
@@ -1091,7 +1072,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 120,
-                "Y": 2560
+                "Y": 2485
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1154,7 +1135,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 495,
-                "Y": 2560
+                "Y": 2485
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -4672,7 +4653,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 4510
+                "Y": 4435
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -4827,111 +4808,8 @@
                 }
             }
         },
-        "39, Key": "saturation_guard_known",
+        "39, Key": "neutral_required_power",
         "39, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.GraphNodeEditData"
-            },
-            "Name": "saturation_guard_known",
-            "Pos": {
-                "Default.TypeInfo": {
-                    "FullType": "Godot.Vector2"
-                },
-                "X": 1120,
-                "Y": 4210
-            },
-            "m_PortIndexToFieldName": {
-                "Default.TypeInfo": {
-                    "SpecialType": "Dictionary",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    },
-                    "GenericType2": {
-                        "SpecialType": "string"
-                    }
-                },
-                "0, Key": 0,
-                "0, Value": "EnterCondition",
-                "1, Key": 1,
-                "1, Value": "Condition",
-                "2, Key": 2,
-                "2, Value": "ExitCondition"
-            },
-            "TaskType": "TaskConditionCompare",
-            "Fields": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "LeftValue",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Front.Fact.NeutralGuardKnown"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "CompareType",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Equal"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "RightValue",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "int",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "1"
-                }
-            }
-        },
-        "40, Key": "neutral_required_power",
-        "40, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -4941,7 +4819,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1370,
-                "Y": 4360
+                "Y": 4210
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5054,8 +4932,8 @@
                 }
             }
         },
-        "41, Key": "neutral_saturation_apply",
-        "41, Value": {
+        "40, Key": "neutral_saturation_apply",
+        "40, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5065,7 +4943,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1745,
-                "Y": 4735
+                "Y": 4585
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5117,8 +4995,8 @@
                 }
             }
         },
-        "42, Key": "saturation_force_present",
-        "42, Value": {
+        "41, Key": "saturation_force_present",
+        "41, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5128,7 +5006,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1995,
-                "Y": 4510
+                "Y": 4360
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5220,8 +5098,8 @@
                 }
             }
         },
-        "43, Key": "saturation_force_sufficient",
-        "43, Value": {
+        "42, Key": "saturation_force_sufficient",
+        "42, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5231,7 +5109,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1995,
-                "Y": 4660
+                "Y": 4510
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5323,8 +5201,8 @@
                 }
             }
         },
-        "44, Key": "neutral_saturation_penalty",
-        "44, Value": {
+        "43, Key": "neutral_saturation_penalty",
+        "43, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5334,7 +5212,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 2245,
-                "Y": 4810
+                "Y": 4660
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5447,8 +5325,8 @@
                 }
             }
         },
-        "45, Key": "neutral_saturation_log",
-        "45, Value": {
+        "44, Key": "neutral_saturation_log",
+        "44, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5458,7 +5336,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 2245,
-                "Y": 4960
+                "Y": 4810
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5550,8 +5428,8 @@
                 }
             }
         },
-        "46, Key": "neutral_saturation_gate",
-        "46, Value": {
+        "45, Key": "neutral_saturation_gate",
+        "45, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -5561,7 +5439,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 1370,
-                "Y": 4735
+                "Y": 4585
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -5635,6 +5513,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiFrontTargetScore",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiFrontTargetScore",
     "m_BindingContextType": "TaskContextCrownAi"
 }

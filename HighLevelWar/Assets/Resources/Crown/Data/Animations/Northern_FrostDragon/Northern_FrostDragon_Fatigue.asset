@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_FDR_Fatigue_01
-      Offset: {x: 2.76, y: -1.3800004}
+      Offset: {x: 2.95, y: -1.24}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.115
+      RasterPadding: 0
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.675, y: 0.525, z: 0.06}
+      Foot: {x: 0.470339, y: 0.259322, z: 0.394068, w: 0.529661}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_NOR_FDR_Fatigue_02
-      Offset: {x: 3.4003198, y: -1.4830405}
+      Offset: {x: 3.75, y: -1.22}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.96
+      Scale: 1.09
+      RasterPadding: 0
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -40,6 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.675, y: 0.5300153, z: 0.06}
+      Foot: {x: 0.436441, y: 0.18234, z: 0.377119, w: 0.5}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []
@@ -47,17 +55,39 @@ MonoBehaviour:
   VisualId: Northern_FrostDragon
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.4, y: 0.4}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

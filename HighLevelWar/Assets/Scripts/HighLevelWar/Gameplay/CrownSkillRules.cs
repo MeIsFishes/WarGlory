@@ -49,9 +49,11 @@ namespace HighLevelWar
         public static bool HasActiveSkill(CrownUnitState unit)
         {
             foreach(var owned in unit.Skills)
-                if(DataApi.GetData<CrownSkillCsvData>(owned.Id)?.IsPassive==false)return true;
+                if(DataApi.GetData<CrownSkillCsvData>(owned.Id) is {IsPassive:false} skill && MatchesModel(unit,skill))return true;
             return false;
         }
+        internal static bool MatchesModel(CrownUnitState unit,CrownSkillCsvData skill)
+            =>skill!=null && (skill.ModelIds.Length==0 || Array.IndexOf(skill.ModelIds,CrownBoardRules.UnitData(unit).VisualId)>=0);
         public static bool HasSpResource(CrownUnitState unit)
         {
             if(unit==null)return false;
@@ -163,9 +165,18 @@ namespace HighLevelWar
         }
         internal static void DispatchPassives(TaskContextCrownBuff source)
         {
+            if(source.Event is CrownCombatEventKind.ArmyJoined or CrownCombatEventKind.ArmyLeft)
+            {
+                var subject=source.Unit;
+                if(subject==null || subject.Owner<0)return;
+                EnsurePassives(subject);
+                foreach(var mounted in subject.PassiveSkills)DispatchMounted(mounted,source);
+                return;
+            }
             foreach(var unit in source.State.Units)
             {
-                if(unit.Hp<=0 || unit.Owner<0 || (source.Event!=CrownCombatEventKind.DeathsSettled &&
+                bool defeatedHitTarget=source.Event==CrownCombatEventKind.DamageCompleted && source.Damage?.Target==unit;
+                if(unit.Hp<=0 && !defeatedHitTarget || unit.Owner<0 || (source.Event!=CrownCombatEventKind.DeathsSettled &&
                     (source.Damage!=null?unit!=source.Damage.Actor && unit!=source.Damage.Target:source.Unit!=null?unit!=source.Unit:unit.Owner!=source.Player)))continue;
                 // Serialized snapshots carry identities only; rebuild listeners lazily before the first event.
                 EnsurePassives(unit);
@@ -174,7 +185,7 @@ namespace HighLevelWar
         }
         private static void DispatchMounted(TaskContextCrownPassive mount,TaskContextCrownBuff source)
         {
-            if(mount.Root==null)return;
+            if(mount.Root==null || !MatchesModel(mount.Unit,mount.Skill))return;
             var previous=mount.CurrentEvent;
             mount.CurrentEvent=source;
             try { mount.Events.Dispatch(source.Event); }
@@ -204,9 +215,11 @@ namespace HighLevelWar
                 finally { probe.CollectToPool(); }
             }
         }
-        public static void Restore(CrownUnitState unit,int amount)
+        public static void Restore(CrownUnitState unit,int amount,string source=null)
         {
             if(unit==null || unit.Hp<=0 || !HasSpResource(unit) || amount<=0)return;
+            var allowed=DataApi.GetData<CrownUnitCsvData>(unit.UnitId).AllowedSpRecoverySources;
+            if(allowed.Length>0 && Array.IndexOf(allowed,source)<0)return;
             unit.Sp=(int)Math.Min(CrownBoardRules.UnitData(unit).SpMax,(long)unit.Sp+amount);
             CrownUnitChanges.Detail(unit);
         }
@@ -262,6 +275,7 @@ namespace HighLevelWar
             range=null;
             if(unit==null || unit.Hp<=0 || skill==null || unit.Owner!=state.CurrentPlayer)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             if(skill.IsPassive)return LocApi.GetLocText("CROWN_SKILL_PASSIVE_STATUS");
+            if(!MatchesModel(unit,skill))return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
             if(CrownBuffRules.IsFrozen(unit))return LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
             if(CrownSummonRules.ActionBlocked(unit) || CrownChannelRules.BlocksActions(unit) && !skill.CancelChannel)return LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             if(skill.CancelChannel && unit.Channel==null)return LocApi.GetLocText("CROWN_CHANNEL_NOT_ACTIVE");
@@ -343,7 +357,7 @@ namespace HighLevelWar
             if(c.Skill.CastMode!=ECrownSkillCastMode.Default || c.TargetType==ECrownSkillTarget.Instant)return null;
             if(c.TargetType is ECrownSkillTarget.Enemy or ECrownSkillTarget.Friendly)
             {
-                if(!c.MatchesTargetUnit(target) || !CrownBoardRules.Footprint(target).Contains(cell) || !CrownBoardRules.UnitVisible(c.State,c.Unit.Owner,target))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
+                if(!c.MatchesTargetUnit(target) || !CrownBoardRules.Footprint(target).Contains(cell))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
                 if(c.TargetType==ECrownSkillTarget.Friendly?!CrownTeamRules.SameTeam(c.State,c.Unit.Owner,target.Owner):!CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))
                     return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
                 if(c.OwnerOnly && target.Owner!=c.Unit.Owner || c.WoundedOnly && target.Hp>=CrownBoardRules.UnitData(target).Hp &&
@@ -368,15 +382,14 @@ namespace HighLevelWar
                 return LocApi.GetLocText(attack.Reload && CrownBuffRules.CannotAttack(c.State,c.Unit)?"CROWN_TEXT_0169":"CROWN_SKILL_INVALID");
             if(!attack.Scatter)
             {
-                string problem=CrownBoardRules.UnitData(c.Unit).Strikes<=0?"CROWN_TEXT_0164":CrownCombatRules.AttackTargetProblem(c.State,c.Unit,c.Unit.Cell,target);
+                string problem=CrownBoardRules.UnitData(c.Unit).Strikes<=0?"CROWN_TEXT_0164":CrownCombatRules.AttackTargetProblem(c.State,c.Unit,target);
                 return problem==null?null:LocApi.GetLocText(problem);
             }
             bool enemy=false;
             foreach(var areaCell in c.HintCells)
             {
-                if(!CrownBoardRules.CellVisible(c.State,c.Unit.Owner,areaCell))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
                 var victim=CrownBoardRules.UnitAt(c.State,areaCell);
-                if(victim!=null && victim.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,victim.Owner) && CrownBoardRules.UnitVisible(c.State,c.Unit.Owner,victim))enemy=true;
+                if(victim!=null && victim.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,victim.Owner))enemy=true;
             }
             return c.TargetType==ECrownSkillTarget.Cell || enemy?null:LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
         }
@@ -422,7 +435,7 @@ namespace HighLevelWar
                 {
                     ResolveCastMode(unit,skill,ref target,ref action.Destination);
                     if(CrownSkillTossRules.Enabled(skill) && CrownBoardRules.UnitAt(state,action.Destination)!=target)return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
-                    if(relocationRange>0 && !CrownSkillRelocationRules.IsDestination(state,unit,target,action.Destination,relocationRange))
+                    if(relocationRange>0 && !CrownSkillRelocationRules.IsDestination(state,unit,target,action.Destination,relocationRange,skill))
                         return LocApi.GetLocText("CROWN_SKILL_RELOCATION_INVALID");
                     query=QueryCells(state,unit,skill,relocationRange>0?target.Cell:action.Destination,range:range);
                 }
@@ -577,7 +590,7 @@ namespace HighLevelWar
                                 foreach(var areaCell in area.HintCells)
                                 {
                                     var victim=CrownBoardRules.UnitAt(state,areaCell);
-                                    if(victim==null || victim.Hp<=0 || !CrownTeamRules.IsEnemy(state,unit.Owner,victim.Owner) || !CrownBoardRules.UnitVisible(state,unit.Owner,victim))continue;
+                                    if(victim==null || victim.Hp<=0 || !CrownTeamRules.IsEnemy(state,unit.Owner,victim.Owner))continue;
                                     enemyInArea=true;break;
                                 }
                                 if(!enemyInArea)continue;

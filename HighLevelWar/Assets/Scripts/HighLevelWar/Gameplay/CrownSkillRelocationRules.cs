@@ -21,27 +21,33 @@ namespace HighLevelWar
         }
 
         public static bool IsDestination(CrownBattleState state,CrownUnitState caster,CrownUnitState target,
-            CrownCell cell,int range)
+            CrownCell cell,int range,CrownSkillCsvData skill=null)
         {
             if(range<=0 || target==null || target.Hp<=0 ||
                 !CrownTeamRules.SameTeam(state,caster.Owner,target.Owner))return false;
             var from=CrownBoardRules.Footprint(target);
             var to=Destination(target,cell);
-            return !from.Anchor.Equals(to.Anchor) && CrownSkillAreaRules.InCastRange(from,to,0,range) &&
+            var spec=skill?.EffectBlackboard;
+            string models=spec?.GetString("RelocationTargetModels");
+            if(!string.IsNullOrEmpty(models) && Array.IndexOf(models.Split('|'),CrownBoardRules.UnitData(target).VisualId)<0)return false;
+            int minimum=checked((int)(spec?.GetLong("RelocationMinimumRange")??0));
+            var rangeOrigin=(spec?.GetLong("RelocationFromCaster")??0)!=0?CrownBoardRules.Footprint(caster):from;
+            return !from.Anchor.Equals(to.Anchor) && CrownSkillAreaRules.InCastRange(rangeOrigin,to,minimum,range) &&
                 CrownSummonRules.CanPlaceUnit(state,caster.Owner,CrownBoardRules.UnitData(target),to,target);
         }
 
         public static IEnumerable<CrownCell> Destinations(CrownBattleState state,CrownUnitState caster,
-            CrownUnitState target,int range)
+            CrownUnitState target,int range,CrownSkillCsvData skill=null)
         {
             if(target==null || target.Hp<=0)yield break;
             var map=CrownBoardRules.Map(state);
             var from=CrownBoardRules.Footprint(target);
-            for(int y=Math.Max(0,from.Top-range-from.Height+1);y<=Math.Min(map.Height-1,from.Bottom+range+from.Height-1);y++)
-            for(int x=Math.Max(0,from.Anchor.X-range-from.Width+1);x<=Math.Min(map.Width-1,from.Right+range+from.Width-1);x++)
+            var rangeOrigin=(skill?.EffectBlackboard.GetLong("RelocationFromCaster")??0)!=0?CrownBoardRules.Footprint(caster):from;
+            for(int y=Math.Max(0,rangeOrigin.Top-range-from.Height+1);y<=Math.Min(map.Height-1,rangeOrigin.Bottom+range+from.Height-1);y++)
+            for(int x=Math.Max(0,rangeOrigin.Anchor.X-range-from.Width+1);x<=Math.Min(map.Width-1,rangeOrigin.Right+range+from.Width-1);x++)
             {
                 var cell=new CrownCell(x,y);
-                if(IsDestination(state,caster,target,cell,range))yield return cell;
+                if(IsDestination(state,caster,target,cell,range,skill))yield return cell;
             }
         }
 
@@ -55,7 +61,7 @@ namespace HighLevelWar
                 CrownCell? best=null;
                 int nearest=int.MaxValue;
                 var origin=CrownBoardRules.Footprint(target);
-                foreach(var cell in Destinations(state,caster,target,range))
+                foreach(var cell in Destinations(state,caster,target,range,skill))
                 {
                     var moved=Destination(target,cell);
                     int distance=Math.Abs(moved.Anchor.X-origin.Anchor.X)+Math.Abs(moved.Anchor.Y-origin.Anchor.Y);
@@ -76,20 +82,28 @@ namespace HighLevelWar
         {
             var c=(TaskContextCrownSkill)TaskContext;
             int range=checked((int)c.GetBlackBoardLongValue("RelocationRange"));
-            if(!c.RelocationCell.HasValue || !CrownSkillRelocationRules.IsDestination(c.State,c.Unit,c.Target,c.RelocationCell.Value,range))
+            if(!c.RelocationCell.HasValue || !CrownSkillRelocationRules.IsDestination(c.State,c.Unit,c.Target,c.RelocationCell.Value,range,c.Skill))
                 return EOnceState.Failed;
             int min=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"RelocationHealModifier"));
             int max=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"RelocationHealModifier"));
             if(min<0 || max<min)throw new ArgumentException("Invalid relocation healing range");
             var landing=CrownSkillRelocationRules.Destination(c.Target,c.RelocationCell.Value).Anchor;
+            bool flight=c.GetBlackBoardLongValue("UseRelocationCell")!=0;
+            if(flight)
+            {
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
+                    Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,AreaFlightSeconds=CrownSkillTossRules.FlightSeconds});
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownSkillTossRules.FlightKind,Actor=c.Unit.Id,
+                    Target=c.Target.Id,Cell=landing,HasDisplacement=true,DisplacementOrigin=c.Target.Cell});
+            }
             if(c.Target.Channel!=null)CrownChannelRules.Cancel(c.State,c.Target,"relocated");
             c.Target.Cell=landing;
             CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,c.Target);
             CrownFormationRules.Refresh(c.State);
-            CrownBoardRules.UpdateVisibility(c.State);
-            if(max<=0 || c.Target.Hp>=CrownBoardRules.UnitData(c.Target).Hp ||
+
+            if(!flight && (max<=0 || c.Target.Hp>=CrownBoardRules.UnitData(c.Target).Hp ||
                 CrownHealingRules.ApplySingle(c.State,c.Unit,c.Target,CrownCombatRules.RollDamage(c.State,min,max),
-                    attackId:CrownTaskInputs.Text(c,"RelocationHealAttackId"))==0)
+                    attackId:CrownTaskInputs.Text(c,"RelocationHealAttackId"))==0))
                 CrownSkillUtility.RequestAnimation(c);
             c.Resolved=true;return EOnceState.Succeeded;
         }
@@ -99,11 +113,13 @@ namespace HighLevelWar
     internal static class CrownSkillUtility
     {
         internal static void RequestAnimation(TaskContextCrownSkill c, CrownUnitState target=null, int spellBeat=0,
-            ECrownSpellEffect spellEffect=default)
+            ECrownSpellEffect spellEffect=default,CrownSummonEventSnapshot impactSnapshot=null)
         {
-            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=target?.Id??c.Unit.Id,
-                    Cell=target?.Cell??c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,SpellBeat=spellBeat,SpellEffect=spellEffect});
+            if(string.IsNullOrEmpty(c.Skill.AnimationGroup))return;
+            var delivery=CrownDeliveryEffects.Read(c,"Delivery");
+            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=target?.Id??c.Unit.Id,
+                    Cell=delivery==CrownDelivery.None ? target?.Cell??c.Unit.Cell : c.Cell,Delivery=delivery,
+                    SubjectId=c.Skill.AnimationGroup,SpellBeat=spellBeat,SpellEffect=spellEffect,Spawn=impactSnapshot});
         }
     }
 }

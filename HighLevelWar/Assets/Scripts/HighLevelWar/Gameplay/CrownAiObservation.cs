@@ -15,7 +15,7 @@ namespace HighLevelWar
         public CrownAttackRollTargetRules RollRules;
         public int TargetHealthDamagePercent,AdvantageDamage;
     }
-    /// <summary>Visible facts only. Id identifies a battlefield instance, never a unit definition.</summary>
+    /// <summary>Id identifies a battlefield instance.</summary>
     public struct CrownAiUnitInfo
     {
         public int Id, Owner, Hp, MaxHp, Shield, Attack, Strikes, Armor, ScatterCount, Move, MinRange, MaxRange;
@@ -35,15 +35,15 @@ namespace HighLevelWar
     /// <summary>Adapter between authoritative rules and the AI's label-free observation surface.</summary>
     public static class CrownAiObservation
     {
-        /// <summary>Known mobile opponents only. Future paths ignore unit occupancy;
+        /// <summary>Mobile opponents only. Future paths ignore unit occupancy;
         /// terrain costs remain authoritative, and neutral guards never advance.</summary>
         public static Dictionary<CrownCell,int> ReadConstructionApproach(CrownBattleState s,int enemyId,int turns)
         {
-            var unit=s.Units.Find(u=>u.Id==enemyId && u.Owner>=0 && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer) && u.Hp>0 && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u));
+            var unit=s.Units.Find(u=>u.Id==enemyId && u.Owner>=0 && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer) && u.Hp>0);
             if(unit==null)return null;
             var data=CrownBoardRules.UnitData(unit);if(data.Move<=0)return null;
             int budget=(int)Math.Clamp((long)data.Move*turns,0,int.MaxValue);
-            return CrownBoardRules.Reachable(s,unit,out _,s.CurrentPlayer,budget,true);
+            return CrownBoardRules.Reachable(s,unit,out _,budget,true);
         }
         /// <summary>Fill an empty per-decision dictionary. Caller returns its pooled cell sets in finally.</summary>
         public static void ReadNextTurnThreats(CrownBattleState s,List<CrownAiUnitInfo> enemies,Dictionary<int,HashSet<CrownCell>> result)
@@ -61,7 +61,7 @@ namespace HighLevelWar
             output.Clear();
             foreach(var unit in s.Units)
             {
-                if(!CrownTeamRules.IsEnemy(s,unit.Owner,s.CurrentPlayer) || !CrownBoardRules.UnitVisible(s,s.CurrentPlayer,unit))continue;
+                if(unit.Hp<=0 || !CrownTeamRules.IsEnemy(s,unit.Owner,s.CurrentPlayer))continue;
                 var d=CrownBoardRules.UnitData(unit);
                 var attacks=new List<CrownAiAttackInfo>();
                 foreach(var id in d.AttackIds)
@@ -189,14 +189,14 @@ namespace HighLevelWar
         internal static CrownCombatPreview AttackPreview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,int targetId,int vacatingBlockerId,string attackId,List<CrownCell> actionPath)
         {
             // Instance lookup is confined to the rules adapter. No definition key is returned to the planner.
-            var target=s.Units.Find(u=>u.Id==targetId && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer) && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u));
+            var target=s.Units.Find(u=>u.Id==targetId && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer));
             if(CrownCombatRules.AttackError(s,attacker,origin,target,attackId)!=null)return null;
             if(vacatingBlockerId>=0)return CrownCombatRules.PreviewAfterVacating(s,attacker,origin,target,vacatingBlockerId,attackId);
             return CrownCombatRules.Preview(s,attacker,origin,target,actionPath??CrownBoardRules.Path(s,attacker,origin),attackId);
         }
         public static CrownCombatPreview FollowUpPreview(CrownBattleState s,CrownUnitState attacker,int targetId,int hp,int shield)
         {
-            var target=s.Units.Find(u=>u.Id==targetId && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer) && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u));
+            var target=s.Units.Find(u=>u.Id==targetId && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer));
             if(target==null || hp<=0 || attacker.Acted || attacker.Hp<=0)return null;
             var proxy=ObjectPool<CrownUnitState>.Alloc();
             try
@@ -206,7 +206,7 @@ namespace HighLevelWar
                 proxy.Buffs.AddRange(target.Buffs);
                 CrownAttributeRules.CopySnapshot(target,proxy);
                 // Only the observed target's projected HP/shield differ. The normal preview
-                // still checks range, reload, visibility, armor, terrain and counterattacks.
+                // still checks range, reload, armor, terrain and counterattacks.
                 var result=CrownCombatRules.Preview(s,attacker,attacker.Cell,proxy);
                 return result.Error==null?result:null;
             }

@@ -22,7 +22,7 @@ MonoBehaviour:
       Offset: {x: 3.49612, y: 2.9844537}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.154712
-      RasterPadding: 0
+      RasterPadding: 0.035697423
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.505, y: 0.695, z: 0.069}
+      Head: {x: 0.5081622, y: 0.7170095, z: 0.068266146}
+      Foot: {x: 0.4476861, y: 0.09456741, z: 0.16297786, w: 0.7323944}
     - SpriteKey: Crown_IMP_PRI_Pose_MeleeAttack_02
       Offset: {x: 3.9620562, y: 2.4448044}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.552, y: 0.624, z: 0.069}
+      Head: {x: 0.5588042, y: 0.65485865, z: 0.073139995}
+      Foot: {x: 0.506, y: 0.10600002, z: 0.13000003, w: 0.926}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

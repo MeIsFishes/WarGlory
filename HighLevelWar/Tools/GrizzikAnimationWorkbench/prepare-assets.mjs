@@ -1,4 +1,5 @@
 import { convertElementalShader } from '../Shared/elemental-shader.mjs';
+import { convertMagicBoltShader } from '../Shared/magic-bolt-shader.mjs';
 import { exportAttackTimeline } from '../Shared/crown-attack-timeline.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -81,6 +82,8 @@ const strongProjectileCondition = taskFields('CrownProjectileStyle', 'TaskCondit
     fields.RightValue === 'Crown.Projectile.DamageMidpoint');
 if (strongProjectileCondition?.CompareType !== 'Greater')
   throw new Error('投射物强弱条件与共享攻击演出解析不兼容');
+const hitKinds = new Map(readFileSync(join(folder, '../../Assets/Scripts/HighLevelWar/Config/Csv/CrownAttackCsvData.cs'), 'utf8')
+  .match(/enum CrownHitType\s*\{([^}]+)\}/)[1].split(',').map((value, index) => [value.split('=')[0].trim(), index - 1]));
 const table = name => csv('Data/Crown' + name + 'CsvData.csv');
 const units = table('Unit');
 const models = table('UnitModel');
@@ -122,16 +125,27 @@ function params(value) {
   }));
 }
 
+const shaderTasks = new Map();
+function shaderProfile(task, json) {
+  if (json) return JSON.parse(json);
+  if (!task) return null;
+  if (!shaderTasks.has(task)) {
+    const [config] = taskFields(task, 'TaskOnceCrownShader');
+    shaderTasks.set(task, config?.Config ? JSON.parse(config.Config) : null);
+  }
+  return shaderTasks.get(task);
+}
+
 function projectilePreview(id, includeStrong = true) {
   const definition = requireEntry(projectiles, id);
-  const shader = definition.ShaderConfig ? JSON.parse(definition.ShaderConfig) : {};
+  const shader = definition.VisualMode === 'Shader' ? shaderProfile(definition.ShaderTask, definition.ShaderConfig) : null;
   const animation = definition.AnimationId
     ? readClip(requireEntry(registeredClips, definition.AnimationId)) : null;
   const strong = includeStrong && definition.StrongProjectileId
     ? projectilePreview(definition.StrongProjectileId, false) : null;
   return { ...definition, url: image(definition.SpriteKey), tether: image(definition.TetherKey),
-    charge: shader.chargeSeconds ?? (Number(definition.ChargeSeconds) || 0),
-    afterglow: shader.afterglowSeconds ?? (Number(definition.AfterglowSeconds) || 0),
+    shader, charge: shader?.chargeSeconds ?? (Number(definition.ChargeSeconds) || 0),
+    afterglow: shader?.afterglowSeconds ?? (Number(definition.AfterglowSeconds) || 0),
     animation, strong };
 }
 
@@ -247,7 +261,7 @@ function buildUnit(id, includeActions = true) {
     portrait: image(unit.AvatarKey), size: +scalar(layout, 'MapSize'),
     offset: point(scalar(layout, 'MapOffset')), facingCenter: +scalar(layout, 'FacingCenterX'),
     canTurn: scalar(layout, 'CanTurn') === '1', footprint: [+unit.FootprintWidth || 1, +unit.FootprintHeight || 1],
-    stats: Object.fromEntries(['Hp', 'Shield', 'Armor', 'Move', 'Vision', 'Supply', 'SpMax', 'SpRecovery'].map(key => [key, +unit[key]])),
+    stats: Object.fromEntries(['Hp', 'Shield', 'Armor', 'Move', 'Supply', 'SpMax', 'SpRecovery'].map(key => [key, +unit[key]])),
     movement: unit.Movement, tags: unit.Tags,
     idle: clip(model.IdleGroup, visual), light: hit('Light'), heavy: hit('Heavy'),
     death: model.DeathGroup ? clip(model.DeathGroup, visual) : hit('Heavy'),
@@ -305,12 +319,18 @@ function buildUnit(id, includeActions = true) {
       let groundImpact;
       const impactGroup = row.ImpactAnimationGroupId;
       const effects = [...(groups.get(impactGroup + '/' + visual) ?? []), ...(groups.get(impactGroup + '/*') ?? [])];
-      const impactSeconds = Math.max(0, ...effects.map(entry => {
-        const shader = scalar(entry.body, 'ImpactShaderConfig');
-        return (shader && JSON.parse(shader).duration) ||
-          clips[readClip(entry)].frames.reduce((seconds, frame) => seconds + frame.seconds, 0);
-      }));
-      const reactionShader = row.ReactionShaderConfig ? JSON.parse(row.ReactionShaderConfig) : null;
+      const impactEffects = effects.map(entry => {
+        const effect = clips[readClip(entry)];
+        const shader = shaderProfile(scalar(entry.body, 'ImpactShaderTask'), scalar(entry.body, 'ImpactShaderConfig'));
+        return {
+          shader, frames: effect.frames, heavy: effect.id.endsWith('_Heavy'),
+          seconds: shader?.duration || effect.frames.reduce((time, frame) => time + frame.seconds, 0),
+          size: +scalar(entry.body, 'EffectSize'),
+          scaleWithModel: scalar(entry.body, 'EffectScaleWithModel') === '1',
+        };
+      });
+      const impactSeconds = Math.max(0, ...impactEffects.map(effect => effect.seconds));
+      const reactionShader = shaderProfile(row.ReactionShaderTask, row.ReactionShaderConfig);
       const ground = effects.find(entry => scalar(entry.body, 'PresentationTaskKey') === 'CrownGroundImpactPlacement');
       if (ground) {
         const effect = clips[readClip(ground)];
@@ -329,6 +349,7 @@ function buildUnit(id, includeActions = true) {
       return { ...row, clip: id, previewKey: index ? row.Id + '@' + id : row.Id, ranged, healing,
         name: count > 1 ? label + ' · ' + (index + 1) : label, projectile, groundImpact, cannon, impactSeconds,
         muzzle: muzzleOverlay(entry, row, result.size),
+        impactEffects, reactionShader, hitKind: hitKinds.get(row.HitType) ?? 0,
         reactionSeconds: reactionShader?.reactionSeconds ?? 0, reactionEffectSeconds: reactionShader?.duration ?? 0,
         ignoreArmorPercent: row.BuildTask === 'CrownAttackArmorPiercing' ? +armorPiercing.IgnoreArmorPercent : 0,
         rollFactors: row.BuildTask === 'CrownAttackRangedPhysical' ? rangedFactors : [] };
@@ -447,7 +468,17 @@ for (const [id, label, extension] of [
 const unitClips = [...new Set(catalog.flatMap(unit =>
   [unit.idle, unit.move, unit.fatigue, unit.light, unit.heavy, unit.death, ...unit.attacks.map(row => row.clip),
     ...(unit.birth ? [unit.birth] : [])].filter(Boolean)))];
+const targetFrames = [...new Set([target.idle, target.light, target.heavy, target.death])]
+  .flatMap(id => clips[id]?.frames ?? []);
+const magic = {
+  bolt: convertMagicBoltShader(read('Art/Effects/MagicBolt/Crown_MagicBoltSurface.shader')),
+  reaction: convertElementalShader(read('Art/Effects/ElementalHit/Crown_ElementalHitSurface.shader'), { configurable: true }),
+  targetFrames: Object.fromEntries(targetFrames.map(frame => [frame.key, textureData(frame.url)])),
+  flames: textureData(image('Crown_ElementalHit_Flames')),
+  icicle: textureData(image('Crown_ElementalHit_Icicle')),
+};
 const manifest = {
+  magic,
   catalog, clips, target, beam, birthSounds, factions, factionRosters, teamColors, movement,
   audioOptions, bowSounds, bombSounds, anchorSounds, blastSound: blastSample,
   terrain: {
@@ -457,7 +488,7 @@ const manifest = {
   },
   totals: { units: catalog.length, clips: unitClips.length, frames: frameCount(unitClips), attacks: catalog.reduce((n, unit) => n + unit.attacks.length, 0) },
 };
-for (const file of ['index.html', 'style.css', 'app.js', 'board.js', 'combat.js', 'effect-shader.js', 'chain-blast.js', 'cannon-effects.js', 'birth-smoke.js', 'preview.js', 'sound.js']) copyFileSync(join(folder, file), join(dist, file));
+for (const file of ['index.html', 'style.css', 'app.js', 'board.js', 'combat.js', 'effect-shader.js', 'magic-effects.js', 'chain-blast.js', 'cannon-effects.js', 'birth-smoke.js', 'preview.js', 'sound.js']) copyFileSync(join(folder, file), join(dist, file));
 writeFileSync(join(dist, 'attack-timeline.js'), attackTimeline);
 writeFileSync(join(dist, 'catalog.js'), 'globalThis.summonCatalog = ' + JSON.stringify(manifest) + ';\n');
 console.log(JSON.stringify({ ...manifest.totals, assets: media.size + dyeFrames.size }));

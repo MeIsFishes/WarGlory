@@ -35,9 +35,8 @@ namespace HighLevelWar.Editor
                 }
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="pose-movement-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 var state=battle.State;
                 battle.AnnouncedTurnPlayer=state.CurrentPlayer;battle.AnnouncedOwnTurn=state.Armies[state.CurrentPlayer].Info.OwnTurn;
                 try
@@ -63,7 +62,7 @@ namespace HighLevelWar.Editor
                     CrownPresentation.Capture(battle);
                     string purchase=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=state.Revision,Unit=plain.Id,HeroUpgradeId="WILL-CARAVAN"});
                     Check(purchase==null && plain.Skills.Count(s=>s.Id=="will-caravan")==1,"real upgrade purchase grants the listener");
-                    CrownPresentation.RevealParticipants(battle);CrownPresentation.Tick(battle,100,true);
+                    CrownPresentation.BeginEvent(battle);CrownPresentation.Tick(battle,100,true);
                     var late=ObjectPool<CrownUnitState>.Alloc();late.UnitId="Republic_Will";late.HeroLevel=level;late.Hp=10;late.HeroUpgrades.Add("WILL-CARAVAN");
                     try
                     {
@@ -115,7 +114,7 @@ namespace HighLevelWar.Editor
                     state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(6,2)});
                     state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(7,2)});
                     state.Phase=CrownPhase.Presenting;
-                    battle.PresentationIndex=0;CrownPresentation.RevealParticipants(battle);
+                    battle.PresentationIndex=0;CrownPresentation.BeginEvent(battle);
                     var visual=battle.VisualUnits.Single(u=>u.Id==owner.Id);
                     Check(CrownMovementPresentation.UsesMovementModel(visual) && !CrownMovementPresentation.UsesMovementModel(owner),"journal movement belongs to snapshot and leaves authority unchanged");
                     CrownPresentation.Tick(battle,.63f,false);

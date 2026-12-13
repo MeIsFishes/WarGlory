@@ -10,8 +10,10 @@ namespace HighLevelWar
         public CrownFaction Id;
         public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId,UnitBackdropKey;
         public string DisplayNameKey,DescriptionKey;
+        public string[] GlobalSkillIds;
         public int DifficultyStars;
         public string TerrainJsonKey;
+        public CrownFaction? SettlementAppearanceFaction;
         public bool UsesTribute;
         public int TributeFoodPercent,TributeGoldPercent,OutsideTributePercent=150;
         public int TerritoryEndTurnLifeLoss;
@@ -50,6 +52,9 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=ParseEnumFromKey<CrownFaction>(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));
+            GlobalSkillIds=GetStringFromKey(nameof(GlobalSkillIds),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
+            if(new HashSet<string>(GlobalSkillIds).Count!=GlobalSkillIds.Length)
+                throw new ArgumentException("Duplicate global skill: "+Id);
             DescriptionKey=GetStringFromKey(nameof(DescriptionKey),string.Empty);
             string stars=GetStringFromKey(nameof(DifficultyStars),null);
             if(stars!=null && (!int.TryParse(stars,out DifficultyStars) || DifficultyStars<1 || DifficultyStars>5))
@@ -60,6 +65,14 @@ namespace HighLevelWar
             UnitIds=GetStringFromKey(nameof(UnitIds)).Split(';');HeadquartersId=GetStringFromKey(nameof(HeadquartersId)).Trim();
             StartingUnitId=GetStringFromKey(nameof(StartingUnitId));
             TerrainJsonKey=GetStringFromKey(nameof(TerrainJsonKey));
+            string appearanceFaction=GetStringFromKey(nameof(SettlementAppearanceFaction),string.Empty);
+            if(!string.IsNullOrWhiteSpace(appearanceFaction))
+            {
+                if(!Enum.TryParse(appearanceFaction,out CrownFaction appearance) ||
+                    !Enum.IsDefined(typeof(CrownFaction),appearance) || appearance==Id)
+                    throw new ArgumentException("Invalid settlement appearance faction: "+Id);
+                SettlementAppearanceFaction=appearance;
+            }
             UsesTribute=ParseIntFromKey(nameof(UsesTribute),0)!=0;
             TributeFoodPercent=ParseIntFromKey(nameof(TributeFoodPercent),0);
             TributeGoldPercent=ParseIntFromKey(nameof(TributeGoldPercent),0);

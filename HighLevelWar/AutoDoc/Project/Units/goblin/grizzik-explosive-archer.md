@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_ExplosiveArcher`；所属哥布林军阀召唤部队�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧采用独立透明原图。两根红纸炸药棒系在腰带上。近战直刺的短白痕紧贴箭尖，抬弓发射时火星局限在箭尖，举手出场帧保留空手姿势。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-explosive-archer.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_ExplosiveArcher/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

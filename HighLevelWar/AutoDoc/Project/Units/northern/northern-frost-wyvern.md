@@ -10,7 +10,7 @@
 
 ## 3. 外观与武装
 
-水平悬空的冰蓝双翼龙，双翼即前肢、仅两只后足，长颈与冰晶头冠；深蓝翼膜带独立染色。
+冰霜双足飞龙水平悬空，双翼即前肢，仅有两只后足。长颈与冰晶头冠覆有银白叠鳞，翼膜呈蓝灰色。靠近肩部的颈根以金扣系住一条向后飘的金边长布，布上的白色八芒星与北境旗帜一致。只有布底随玩家换色。
 
 普通、疲劳、移动、攻击及受击共用 103.68 地图单位的显示尺度。以待机 A 的爪底配准至占地中心下方约 16.07 地图单位，保留飞行悬空，翼尖随姿态展开。
 
@@ -28,15 +28,17 @@
 
 ## 7. 动画清单
 
-正式路径`Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/`；完整人物帧共9张。
+动画位于 `Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/`，全身帧位于 `Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/`。六段动画共使用七张独立全身帧，移动复用两张普通待机图。
 
 | 动画ID（统一前缀`Northern_FrostWyvern_`） | 条件、循环与姿态 |
 | --- | --- |
 | Idle | CrownAnimationNotMoving；独立重绘Idle_A上拍、Idle_B下拍，2～3秒随机停留 |
 | Fatigue | CrownAnimationNotMoving；疲劳时独立双帧各0.4 秒 |
-| Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
+| Movement | CrownAnimationMoving；复用普通待机的上下翼全身帧，各0.6秒，连续移动保持相位 |
 | PrimaryAttack_Release | CrownAnimationNotMoving；单一冰息释放姿态 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
+
+[各动作红蓝双向对照](../../../media/art/northern-dye/frost-wyvern-poses.png)按同一镜头在编辑模式采样，依次为疲劳、待机、移动、冰息、重受击和轻受击。
 
 ## 8. 动画剧本
 
@@ -44,12 +46,12 @@
 
 疲劳时保持水平悬空，低头张口喘息；双翼A下拍、B上拍，每帧0.4秒，后足保持悬空。保留冰蓝鳞甲、冰晶冠与深蓝浅蓝分区翼膜；正式帧按躯干及骨盆位置匹配普通待机，不把翼尖或悬空爪尖落地。 所属阵营回合开始清除疲劳并恢复普通待机；行动或受击结束按当前状态恢复，移动及攻击使用各自原动作。
 
-[疲劳双向对照](../../../media/art/fatigue/northern-frost-wyvern-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-frost-wyvern-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
+[疲劳双向对照](../../../media/art/northern-dye/frost-wyvern-fatigue.png)与[北境换色对照](../../../media/art/northern-dye/northern-dye-final.png)均为编辑模式预览。
 
 
-普通待机使用图像生成整张重绘的独立Idle_A/B，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动仍使用原Move_A/B，沿公共移动时钟运行，不配置脚步事件，结束或中断释放旧序列。冰息攻击在相邻和隔格距离都沿正式喷口发射弧形 Shader 冰弹，命中时扩散成冰雾并播放冰霜轻受击和音效。单位自身按受击轻重条件切换动作，沿 `CrownAnimationHitPresentation` 配置位移和虚影，致死复用重受击渐隐。
+普通待机使用图像生成整张重绘的独立Idle_A/B，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动复用普通待机图 Idle_A/B，沿公共移动时钟运行，不配置脚步事件，结束或中断释放旧序列。冰息攻击在相邻和隔格距离都沿正式喷口发射弧形 Shader 冰弹，命中时扩散成冰雾并播放冰霜轻受击和音效。单位自身按受击轻重条件切换动作，沿 `CrownAnimationHitPresentation` 配置位移和虚影，致死复用重受击渐隐。
 
-[当前重绘普通双待机与镜像](../../../media/art/northern-flying-idle-redraw-20261110/Northern_FrostWyvern_Idle-native-frames.png)为固定镜头、统一尺度的Edit Mode生产Controller采样；全身预览已按上拍待机重建。[四张重绘提示词与生成记录](../../../../ArtSources/Animations/FrameBakeSources/northern-flying-idle-redraw-20261110/generation.json)。
+[普通双待机与镜像](../../../media/art/northern-dye/frost-wyvern-idle.png)由正式控制器在编辑模式以固定镜头采样。全身预览使用上拍待机图。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次双足飞龙叫声，资源键为`Crown_Death_Wyvern`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

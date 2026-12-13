@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6, y: 0.8654, z: 0.0654}
+      Head: {x: 0.5947375, y: 0.8222997, z: 0.0552685}
+      Foot: {x: 0.46480584, y: 0.014563093, z: 0.06553398, w: 0.8543689}
     - SpriteKey: Crown_DNM_MAM_Attack_B
       Offset: {x: 2.2209995, y: -2.5487359}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.672567, y: 0.87002426, z: 0.07455}
+      Head: {x: 0.6480836, y: 0.8327526, z: 0.0557491}
+      Foot: {x: 0.4257426, y: 0.034653462, z: 0.0074257357, w: 0.97516936}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

@@ -25,7 +25,7 @@ namespace HighLevelWar
         }
         protected override void OnCrownShow()
         {
-            m_View.First.Requested=button=>OpenRule(0,button);m_View.Fog.Requested=button=>OpenRule(1,button);
+            m_View.First.Requested=OpenFirstPlayer;
             m_Notice=null;
             transform.SetAsLastSibling();m_Front=EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>();if(m_Front==null)return;
             m_Changed.RebindTarget(m_Front.SetupChanged);m_Maps.Clear();
@@ -53,8 +53,8 @@ namespace HighLevelWar
             m_View.Players.ModifyCount<CrownSetupPlayerRowController>(setup.Players.Length);
             m_View.PlayerScroll.content.sizeDelta=new Vector2(0,setup.Players.Length*56-8);
             for(int i=0;i<setup.Players.Length;i++)m_View.Players.GetItem<CrownSetupPlayerRowController>(i).Bind(i,setup.Players[i],m_View.PlayerScroll.viewport,m_View.Popup,OpenPlayer,ChangeResourceLevel);
-            m_View.Popup.Register(m_View.First);m_View.Popup.Register(m_View.Fog);
-            m_View.First.Set(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(setup.FirstPlayer+1),null,Color.clear);m_View.Fog.Set(setup.Fog?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0749"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0750"),null,Color.clear);
+            m_View.Popup.Register(m_View.First);
+            m_View.First.Set(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(setup.FirstPlayer+1),null,Color.clear);
             m_View.Maps.ModifyCount<CrownSetupMapRowController>(m_Maps.Count);m_View.MapScroll.content.sizeDelta=new Vector2(0,Mathf.Max(0,m_Maps.Count*50-6));
             for(int i=0;i<m_Maps.Count;i++)m_View.Maps.GetItem<CrownSetupMapRowController>(i).Bind(m_Maps[i],i,map==m_Maps[i],m_Maps[i].MaxPlayers>=2 && m_Maps[i].MaxPlayers<=8,SelectMap);
             m_View.EmptyMaps.text=m_Maps.Count==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0751"):"";
@@ -198,12 +198,12 @@ namespace HighLevelWar
                 Changed(notice);
             });
         }
-        private void OpenRule(int rule,UiChoiceButton button)
+        private void OpenFirstPlayer(UiChoiceButton button)
         {
-            var setup=m_Front.Setup;m_Choices.Clear();int selected=0;var values=new List<int>();
-            if(rule==0){for(int i=0;i<setup.Players.Length;i++)if(setup.Players[i].Enabled){values.Add(i);m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(i+1)));}selected=values.IndexOf(setup.FirstPlayer);}
-            else {values.Add(0);values.Add(1);m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0750")));m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0749")));selected=setup.Fog?1:0;}
-            m_View.Popup.Open(button,m_Choices,selected,index=>{if(rule==0)setup.FirstPlayer=values[index];else setup.Fog=values[index]==1;Changed();});
+            var setup=m_Front.Setup;m_Choices.Clear();var values=new List<int>();
+            for(int i=0;i<setup.Players.Length;i++)if(setup.Players[i].Enabled)
+            {values.Add(i);m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(i+1)));}
+            m_View.Popup.Open(button,m_Choices,values.IndexOf(setup.FirstPlayer),index=>{setup.FirstPlayer=values[index];Changed();});
         }
         private void StartBattle()
         {
@@ -218,7 +218,7 @@ namespace HighLevelWar
         }
         private void ReleasePreview(){m_View.Preview.sprite=null;preview?.Dispose();preview=null;previewMap=null;}
         protected override void OnCrownDestroy()=>ReleasePreview();
-        protected override void OnUiHide(){m_View.First.Requested=m_View.Fog.Requested=null;m_View.Popup.Cancel(false);ReleasePreview();}
-        protected override void OnUiClose(){m_View.First.Requested=m_View.Fog.Requested=null;ReleasePreview();m_View.Popup.ClearButtons();m_Roles.Clear();m_Front=null;}
+        protected override void OnUiHide(){m_View.First.Requested=null;m_View.Popup.Cancel(false);ReleasePreview();}
+        protected override void OnUiClose(){m_View.First.Requested=null;ReleasePreview();m_View.Popup.ClearButtons();m_Roles.Clear();m_Front=null;}
     }
 }

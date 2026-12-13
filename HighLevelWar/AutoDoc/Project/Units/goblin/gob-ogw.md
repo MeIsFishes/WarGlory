@@ -10,7 +10,7 @@ ID：`Goblin_OgreWarrior`；阵营：哥布林；三本普通兵种。黄色巨�
 
 ## 3. 外观与武装
 
-近全黄皮肤、较大头部、红色肩布和破腰裙、灰钢肩甲与护腕/护膝。双手握同一根笔直巨型狼牙棒，棒尾、握点和尖刺棒头共轴；衣物承担所属色，皮肤保持黄色。 全套采用明显深色描边与简洁绘画明暗块，减少皮肤和材质的细碎写实纹理，保留本物种体量与结构。
+近全黄皮肤、较大头部、红色肩布和破腰裙、灰钢肩甲与护腕/护膝。双手握同一根笔直巨型狼牙棒，棒尾、握点和尖刺棒头共轴；衣物承担所属色，皮肤保持黄色。 暖黄皮肤、深红肩布与腰裙、旧钢护具各用独立的哑光色块。两张棒击的淡蓝风痕分别沿上挑外弧和下砸末端收至棒头。
 
 地图自然身体约为多数普通人类的两倍高，更多覆盖原有2×2格；双脚踩在四格占地的下排两格，脚底对齐占地底边属性条上方的共同基线；属性条按占地宽度加长并留边，位置不随模型画布大小改变。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
 
@@ -61,16 +61,13 @@ ID：`Goblin_OgreWarrior`；阵营：哥布林；三本普通兵种。黄色巨�
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_Ogre_TransparentWarrior`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_Ogre_TransparentWarrior.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-疲劳正式资产：[Goblin_OgreWarrior_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_Fatigue.asset)；[疲劳A/B双向](../../../media/art/fatigue/goblin-ogre-warrior-fatigue-native-frames.png)、[普通/疲劳及全动作红蓝双向](../../../media/art/fatigue/goblin-ogre-warrior-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。完整原图与运行图分别位于本外观FlatFrames的Fatigue子目录，选稿和提示词见[制作记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-specialists-prompts.json)。
+疲劳画稿沿正式 `Goblin_OgreWarrior_Fatigue` 动作保存，保留竖直棒柄与双脚支撑。
 
-[正式全姿态双向染色对照](../../../media/art/ogre-club-redraw/Goblin_OgreWarrior-native-poses.png)：重受击采用完整重绘帧，金属棒尾、双手握点、木杆和尖刺棒头同轴笔直，保持黄色皮肤、红布、肩甲及原屈膝支撑关系；致死沿同一重受击帧复用。
 
 单位：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`中的`Goblin_OgreWarrior`；攻击：同目录`CrownAttackCsvData.csv`中的`Goblin_OgreWarrior_PrimaryAttack`；默认模型：`CrownUnitModelCsvData.csv`中的`Goblin_OgreWarrior`，Priority=0，VisualId=`Goblin_OgreWarrior`。阵营名册为`CrownFactionCsvData.csv`的Goblin行。名称与说明在`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`和`Loc_en_US.csv`。
 
-正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_OgreWarrior`，预览键`Crown_GOB_OGW_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-OGW/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/`。精度映射：`ArtSources/Animations/manifest.json`。
+正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_OgreWarrior`，全身预览键 `Crown_IdlePreview_Goblin_OgreWarrior`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-OGW/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/`。精度映射：`ArtSources/Animations/manifest.json`。
 
 移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/`，与同外观其他动作共用模型布局和运行精度流程。
 
-
-四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Goblin_OgreWarrior](../../../media/art/unit-four-frame-movement/goblin-ogrewarrior.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
-
+[当前全动作与红青双色对照](../../../media/art/unit-redraw-20261211/goblin-ogre-warrior.png)由团结编辑模式下的正式动画控制器逐帧采样。每张正式画稿的生成记录见[逐帧原画和提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_OgreWarrior/generation-index.json)。

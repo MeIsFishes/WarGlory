@@ -14,7 +14,7 @@ ID：`Goblin_GrizzikFusion_OgreBomber`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
-肩毛归并为较大的毛簇，胸甲与弹壳用哑光大色面，绿手投掷和远侧熏黑手明确可辨。 [当前动作图](../../../media/art/grizzik-style-redraw-20261123/OgreBomber.png)
+肩毛归并为较大的毛簇，胸甲与弹壳用哑光大色面，绿手投掷和远侧熏黑手明确可辨。 [红蓝双向动作](../../../media/art/unit-redraw-20261213/ogre-bomber.png)
 
 ## 4. 攻击与特殊行为
 
@@ -44,6 +44,8 @@ ID：`Goblin_GrizzikFusion_OgreBomber`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_OgreBomber_PrimaryAttack`；组 `Goblin_GrizzikFusion_OgreBomber_PrimaryAttack`。
 
 包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+
+- `Goblin_GrizzikFusion_OgreBomber_Spawn`，独立的召唤出场举拳姿态。
 
 ## 8. 动画剧本
 

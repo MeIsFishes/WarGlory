@@ -20,7 +20,7 @@ namespace HighLevelWar
         }
         private static void AppendUnit(CrownBattleState state,int observer,CrownUnitState unit,bool afterMove,bool nextOwnTurn,HashSet<CrownCell> result)
         {
-            if(unit==null || unit.Hp<=0 || !CrownTeamRules.IsEnemy(state,unit.Owner,observer) || !CrownBoardRules.UnitVisible(state,observer,unit))return;
+            if(unit==null || unit.Hp<=0 || !CrownTeamRules.IsEnemy(state,unit.Owner,observer))return;
             var map=CrownBoardRules.Map(state);
             var data=CrownBoardRules.UnitData(unit);if(data.Strikes<=0)return;
             if(nextOwnTurn && unit.Owner<0)return;
@@ -32,10 +32,10 @@ namespace HighLevelWar
             var ranges=nextOwnTurn && attack.Definition.Scatter?new HashSet<CrownCell>():result;
             if(afterMove && unit.Owner>=0)
             {
-                var origins=CrownBoardRules.Reachable(state,unit,out _,observer,nextOwnTurn?(int?)CrownTechnologyEffects.MovementNextOwnTurn(state,unit):null,nextOwnTurn);
+                var origins=CrownBoardRules.Reachable(state,unit,out _,nextOwnTurn?(int?)CrownTechnologyEffects.MovementNextOwnTurn(state,unit):null,nextOwnTurn);
                 foreach(var origin in origins.Keys)
                 {
-                    if(!nextOwnTurn && CrownBoardRules.Occupant(state,unit,origin,false,true,observer)!=null)continue;
+                    if(!nextOwnTurn && CrownBoardRules.Occupant(state,unit,origin)!=null)continue;
                     AddRange(map,CrownBoardRules.Footprint(unit,origin),attack.MinRange,attack.MaxRange,ranges);
                 }
             }

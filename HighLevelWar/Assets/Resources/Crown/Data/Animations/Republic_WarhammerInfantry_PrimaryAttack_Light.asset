@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.433, y: 0.714, z: 0.076}
+      Foot: {x: 0.4536638, y: 0.112068966, z: 0.10344829, w: 0.8038793}
     - SpriteKey: Crown_REP_HAM_Pose_PrimaryAttack_02
       Offset: {x: 4.525639, y: 5.3540277}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.629, y: 0.619, z: 0.079}
+      Foot: {x: 0.5136719, y: 0.048828125, z: 0.14453125, w: 0.9003906}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

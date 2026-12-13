@@ -16,8 +16,9 @@ namespace HighLevelWar
         }
         private readonly CrownMapDefinition map;
         private readonly CrownBuildingTemplate[] models;
+        private readonly List<(int index,CrownBuildingTemplate template,CrownSettlementLayoutCsvData layout)> factionRoads=new();
         private readonly List<Segment> segments=new();
-        private readonly Color32[] pixels;
+        private readonly Color32[] pixels,frames;
         private byte[] mergeA,mergeB;
         private int[] mergeQueue;
         private readonly float scaleX,scaleY;
@@ -25,51 +26,76 @@ namespace HighLevelWar
         public int Revision {get;private set;}
         public IReadOnlyList<Segment> Segments=>segments;
         public Texture2D Texture {get;private set;}
+        public Texture2D FrameTexture {get;private set;}
         public int ConnectedExits {get;private set;}
         public int ConnectedRoadCells {get;private set;}
         private readonly List<CrownCell> unconnected=new();
         public IReadOnlyList<CrownCell> UnconnectedCells=>unconnected;
         public int UnconnectedRoads=>unconnected.Count;
 
-        internal CrownBuildingRoadLayout(CrownMapDefinition source,CrownMapCatalogData catalog)
+        internal CrownBuildingRoadLayout(CrownMapDefinition source,CrownMapCatalogData catalog,CrownFactionTerrainLayout factions)
         {
             map=source;models=new CrownBuildingTemplate[map.Buildings.Count];
-            for(int i=0;i<models.Length;i++)models[i]=RoadModel(i,catalog.Template(map.Buildings[i].TemplateId));
+            for(int i=0;i<models.Length;i++)
+            {
+                var building=map.Buildings[i];
+                var template=catalog.Template(building.TemplateId);
+                var layout=CrownSettlementLayoutCsvData.Find(map.Id,building.TemplateId);
+                if(!building.Headquarters && layout!=null && layout.Document.FactionRoads.Length>0)
+                {
+                    factionRoads.Add((i,template,layout));
+                    models[i]=layout.RoadModel(template,building.Owner>=0?factions.PreviewFaction(building.Owner):null);
+                }
+                else models[i]=layout?.RoadModel(template)??template;
+            }
             int resolution=Mathf.Min(32,Mathf.Max(1,2048/Mathf.Max(map.Width,map.Height)));
             bool empty=models.Length==0 && !map.Terrain.Exists(p=>p!=null && p.Terrain==CrownTerrain.Bridge);
             int width=empty?1:map.Width*resolution,height=empty?1:map.Height*resolution;
             scaleX=(float)width/map.Width;scaleY=(float)height/map.Height;
-            pixels=new Color32[width*height];
-            Texture=new Texture2D(width,height,TextureFormat.RGBA32,false,true)
-            {name="Crown building roads",hideFlags=HideFlags.DontSave,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+            pixels=new Color32[width*height];frames=new Color32[pixels.Length];
+            Texture=CreateTexture("Crown building roads",width,height);
+            FrameTexture=CreateTexture("Crown building road directions",width,height);
             dirty=true;try{Apply();}catch{Dispose();throw;}
         }
+        private static Texture2D CreateTexture(string name,int width,int height)
+            =>new Texture2D(width,height,TextureFormat.RGBA32,false,true)
+            {name=name,hideFlags=HideFlags.DontSave,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
         public void SetModel(int index,CrownBuildingTemplate model)
         {
-            model=RoadModel(index,model);
+            model=CrownSettlementLayoutCsvData.Find(map.Id,model.Id)?.RoadModel(model)??model;
             if(Texture==null)throw new ObjectDisposedException(nameof(CrownBuildingRoadLayout));
             if(models[index]==model)return;
             models[index]=model;dirty=true;
         }
-        private CrownBuildingTemplate RoadModel(int index,CrownBuildingTemplate model)
+        public void UpdateOwners(CrownBattleState shown)
         {
-            var row=CrownSettlementLayoutCsvData.Find(map.Id,model.Id);
-            return row==null?model:row.RoadModel(model);
+            foreach(var (index,template,layout) in factionRoads)
+            {
+                int owner=shown.Buildings[index].Owner;
+                var model=layout.RoadModel(template,owner>=0?shown.Armies[owner].Info.Faction:null);
+                if(models[index]==model)continue;
+                models[index]=model;
+                dirty=true;
+            }
         }
         public void Apply()
         {
             if(!dirty)return;
-            Array.Clear(pixels,0,pixels.Length);segments.Clear();ConnectedExits=0;ConnectedRoadCells=0;unconnected.Clear();
+            Array.Clear(pixels,0,pixels.Length);Array.Clear(frames,0,frames.Length);
+            segments.Clear();ConnectedExits=0;ConnectedRoadCells=0;unconnected.Clear();
             for(int i=0;i<models.Length;i++)
             {
                 var building=map.Buildings[i];
+                var model=models[i];
+                if(model.Roads?.Enabled!=true && model.UseMapGround && model.RoadGroundRegions?.Count>0)continue;
                 SuppressCell(building.Anchor);foreach(var cell in building.Members)SuppressCell(cell);
             }
             for(int i=0;i<models.Length;i++)Build(i);
             BuildBridgeApproaches();
             foreach(var segment in segments)Raster(segment);
             MergeJunctions();
-            Texture.SetPixels32(pixels);Texture.Apply(false,false);dirty=false;Revision++;
+            Texture.SetPixels32(pixels);Texture.Apply(false,false);
+            FrameTexture.SetPixels32(frames);FrameTexture.Apply(false,false);dirty=false;Revision++;
         }
         private void BuildBridgeApproaches()
         {
@@ -426,19 +452,31 @@ namespace HighLevelWar
             int x0=Mathf.Max(0,Mathf.FloorToInt(min.x*scaleX)),x1=Mathf.Min(Texture.width-1,Mathf.CeilToInt(max.x*scaleX));
             int y0=Mathf.Max(0,Mathf.FloorToInt(min.y*scaleY)),y1=Mathf.Min(Texture.height-1,Mathf.CeilToInt(max.y*scaleY));
             Vector2 delta=line.B-line.A;float length=delta.sqrMagnitude;
+            // The map shader uses a sign-independent double angle and an upward Y axis.
+            float divisor=Mathf.Max(.000001f,length);
+            var axis=new Vector2(delta.x*delta.x-delta.y*delta.y,-2*delta.x*delta.y)/divisor;
+            byte axisX=(byte)Mathf.RoundToInt((axis.x*.5f+.5f)*255),axisY=(byte)Mathf.RoundToInt((axis.y*.5f+.5f)*255);
             for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++)
             {
                 Vector2 q=new Vector2((x+.5f)/scaleX,(y+.5f)/scaleY);
                 float t=length>.00001f?Mathf.Clamp01(Vector2.Dot(q-line.A,delta)/length):0;
-                float distance=Vector2.Distance(q,line.A+delta*t)-Mathf.Lerp(line.RadiusA,line.RadiusB,t);
+                float centerDistance=Vector2.Distance(q,line.A+delta*t);
+                float halfWidth=Mathf.Lerp(line.RadiusA,line.RadiusB,t);
+                float distance=centerDistance-halfWidth;
                 byte value=(byte)Mathf.RoundToInt(Mathf.Clamp01(.5f-distance/.12f)*255);
                 int index=(Texture.height-1-y)*Texture.width+x;pixels[index].r=Math.Max(pixels[index].r,value);
                 byte field=(byte)Mathf.RoundToInt(Mathf.Clamp01(.5f-distance/distanceBand)*255);
                 byte blend=(byte)Mathf.RoundToInt(Mathf.Lerp(line.RoadBlendA,line.RoadBlendB,t)*255);
+                if(field>0 && (field>pixels[index].b || field==pixels[index].b &&
+                    centerDistance<DecodeLength(frames[index].a)))
+                    frames[index]=new Color32(axisX,axisY,EncodeLength(halfWidth),EncodeLength(centerDistance));
                 if(field>pixels[index].b){pixels[index].b=field;pixels[index].a=blend;}
                 else if(field==pixels[index].b && field>0)pixels[index].a=Math.Max(pixels[index].a,blend);
             }
         }
+        // Preserve narrow paths and multi-cell landings in the same linear-filtered field.
+        private static byte EncodeLength(float value)=>(byte)Mathf.RoundToInt(255*value/(1+value));
+        private static float DecodeLength(byte value)=>value/(255f-value);
         private void MergeJunctions()
         {
             if(segments.Count==0)return;
@@ -488,7 +526,8 @@ namespace HighLevelWar
         public void Dispose()
         {
             if(Texture!=null){if(Application.isPlaying)UnityEngine.Object.Destroy(Texture);else UnityEngine.Object.DestroyImmediate(Texture);}
-            Texture=null;
+            if(FrameTexture!=null){if(Application.isPlaying)UnityEngine.Object.Destroy(FrameTexture);else UnityEngine.Object.DestroyImmediate(FrameTexture);}
+            Texture=null;FrameTexture=null;
         }
     }
 }

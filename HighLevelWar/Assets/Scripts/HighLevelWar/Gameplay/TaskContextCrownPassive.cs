@@ -61,7 +61,10 @@ namespace HighLevelWar
         public void OnRespond(CrownCombatEventKind key,MessageData data)
         {
             var source=bound.CurrentEvent;
-            if(source==null || bound.Unit.Hp<=0)return;
+            if(source==null)return;
+            if(bound.Unit.Hp<=0 && key!=CrownCombatEventKind.ArmyLeft &&
+                !(key==CrownCombatEventKind.DamageCompleted && source.Damage?.Target==bound.Unit &&
+                    bound.Skill.PassiveBlackboard.GetLong("IncludeLethalHit")!=0))return;
             var c=TaskApi.CreateContext<TaskContextCrownBuff>();
             try
             {
@@ -100,6 +103,7 @@ namespace HighLevelWar
             var c=(TaskContextCrownPassive)TaskContext;
             var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName);
             source.Id="skill:"+c.Skill.Id;
+            source.IncludedModelIds=c.Skill.ModelIds;
             int level=c.Unit==null?1:Math.Max(1,c.Unit.HeroLevel);
             int upgrades=Math.Max(0,level-1);
             AddScaled("Level",level);

@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_Outlaw`；所属哥布林军阀召唤部队，由格�
 
 单位头像和召唤图标以常态持枪、背弓的造型绘制。地图和详情使用正常待机预览。
 
+地图模型的 14 张正式动作帧采用独立透明原图。斗笠、面巾、梨花枪与背弓随姿态保持。枪尖上挑使用原短弧，抬弓时小火芯贴在箭头上。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-outlaw.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_Outlaw/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

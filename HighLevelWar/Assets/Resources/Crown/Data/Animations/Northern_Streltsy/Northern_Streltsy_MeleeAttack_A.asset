@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.39314196, y: 0.6937799, z: 0.07496013}
+      Foot: {x: 0.3, y: 0.16041668, z: 0.03333335, w: 0.56666666}
     - SpriteKey: Crown_Northern_Streltsy_MeleeAttack_02
       Offset: {x: 0.014972702, y: -2.849894}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.638703, y: 0.7549209, z: 0.06659833}
+      Head: {x: 0.6655849, y: 0.738676, z: 0.0353609}
+      Foot: {x: 0.5693277, y: 0.21008405, z: 0.26050422, w: 0.94747895}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

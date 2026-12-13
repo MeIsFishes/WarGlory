@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5155951, y: 0.8470999, z: 0.07601674}
+      Head: {x: 0.5173487, y: 0.815331, z: 0.041034}
+      Foot: {x: 0.52963, y: 0.085714, z: 0.396296, w: 0.662963}
     - SpriteKey: Crown_NOR_BDG_Idle_B
       Offset: {x: 0.23736456, y: 0.020431995}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5195797, y: 0.7843224, z: 0.06390534}
+      Head: {x: 0.5398788, y: 0.7665505, z: 0.0343659}
+      Foot: {x: 0.52963, y: 0.142857, z: 0.414815, w: 0.659259}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []
@@ -75,6 +77,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

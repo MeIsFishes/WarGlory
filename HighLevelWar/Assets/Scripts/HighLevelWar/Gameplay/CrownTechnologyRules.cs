@@ -114,11 +114,11 @@ namespace HighLevelWar
             if(state.Armies[player].Economy.Food<technology.Food || state.Armies[player].Economy.Gold<technology.Gold)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0403");
             return Problems(state,player,technology).Count==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0404"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0405");
         }
-        public static List<string> Problems(CrownBattleState state,int player,CrownTechnologyCsvData technology,bool revealBlockers=false)
-            =>Problems(state,player,technology,out _,revealBlockers);
+        public static List<string> Problems(CrownBattleState state,int player,CrownTechnologyCsvData technology)
+            =>Problems(state,player,technology,out _);
 
         internal static List<string> Problems(CrownBattleState state,int player,CrownTechnologyCsvData technology,
-            out bool resourcesMissing,bool revealBlockers=false)
+            out bool resourcesMissing)
         {
             resourcesMissing=false;
             var errors=new List<string>();
@@ -136,7 +136,7 @@ namespace HighLevelWar
             else
             {
                 if(home.Tier<technology.Tier)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0412")+technology.Tier+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0188"));
-                if(CrownEconomyRules.Blocked(state,home,revealBlockers))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0414"));
+                if(CrownEconomyRules.Blocked(state,home))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0414"));
             }
             int otherProblems=errors.Count;
             if(army.Economy.Food<technology.Food)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0192"));
@@ -148,9 +148,7 @@ namespace HighLevelWar
         {
             using var resources=CrownResourceRules.Batch(state);
             var technology=DataApi.GetData<CrownTechnologyCsvData>(id);
-            // A submitted order discovers a real blocker just like recruitment/upgrade.
-            // Read-only UI queries keep revealBlockers false.
-            var errors=Problems(state,state.CurrentPlayer,technology,true);
+            var errors=Problems(state,state.CurrentPlayer,technology);
             if(errors.Count>0)return string.Join("；",errors);
             var home=Headquarters(state,state.CurrentPlayer);
             if(building!=home)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0415");
@@ -186,7 +184,7 @@ namespace HighLevelWar
             var home=Headquarters(state,player);
             if(home==null || army.Info.Defeated){army.Progression.Research=default;return;}
             ref var research=ref army.Progression.Research;
-            research.PauseReason=CrownEconomyRules.Blocked(state,home,true)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0211"):null;
+            research.PauseReason=CrownEconomyRules.Blocked(state,home)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0211"):null;
             if(research.PauseReason!=null || research.SubmittedTurn>=army.Info.OwnTurn)return;
             // Apply before clearing the final turn so invalid effects remain retryable.
             if(research.Remaining<=1)Complete(state,home);

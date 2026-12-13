@@ -5,6 +5,10 @@
 Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊图保持独立入口。
 | Task图集文档 | 入口Task图 | 调用来源说明 |
 | --- | --- | --- |
+| CrownAnimationDirectionalAttack.md | CrownAnimationDirectionalAttack | 攻击动画可由 PresentationTaskKey 按结算格方向选姿态，保留显式技能姿态。 |
+| CrownFactionAbility.md | CrownFactionCastCells | CSV配置 CrownFactionSkillCsvData.csv / full-moon / CastCellTask 目标模式。 |
+| CrownFactionAbility.md | CrownFullMoonStart | CSV配置 CrownFactionSkillCsvData.csv / full-moon / EffectTask 开始变身并切换月夜地形。 |
+| CrownFactionAbility.md | CrownFullMoonEnd | CSV配置 CrownFactionSkillCsvData.csv / full-moon / EndTask 先施加全军疲劳，再解除形态、恢复地表。 |
 | CrownGeoriSpells.md | CrownSkillFireblast、CrownSkillIgnite、CrownSkillBloodlust | 格奥里主动技能的 EffectTask。 |
 | CrownAiConsulStartCheat.md | AiConsulStartCheat | CrownAiRoleCsvData.csv 的 republic-consul.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
 | CrownMorganSkills.md | CrownSkillLifeDrain、CrownMorganChannelAnimation、CrownSkillForestCells、CrownSkillForestDamage、CrownSkillLineCells、CrownSkillLineTargets | CrownSkillCsvData 的摩根技能行通过正式选格、效果与持续动作流程调用。 |
@@ -34,7 +38,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownTechnologyModifier.md | CrownTechnologyModifier | CrownTechnologyCsvData.Modifier按UnitModifiers响应读取TaskKeys；生产、维护、阵型及效果查询复用。 |
 | CrownRepublicTechnology.md | CrownBuffEvents | 战斗事件监听回调按科技CSV ResponseTargets及TaskKeys派发共和国效果图。 |
 | CrownAnimationSound.md | CrownAnimationSound | 配置引用：CrownAnimationData.Sequence.Events[].TaskKey；普通音效帧事件。 |
-| CrownPresentationAudio.md | CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSound 系列 | 动画 CompanionTaskKey/InteractionTaskKey、CrownPresentationData.BattleSounds/CaptureFlagLandSoundTask 及语义提示入口；声音由实例或调用方作用域持有。 |
+| CrownPresentationAudio.md | CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSound 系列 | 动画 CompanionTaskKey/InteractionTaskKey、CrownPresentationData.BattleSounds/CaptureFlagLandSoundTask、CrownFactionSkillCsvData.CastSoundTask（CrownSoundFullMoon）及语义提示入口；声音由实例或调用方作用域持有。 |
 | `CrownAttributeSourceSet.md` | `CrownAttributeSourceSet` | 待确认：配置位于 `Assets/Resources/Crown/Task/CrownAttributeSourceSet.task.setting`；开发检查已通过 TaskApi.RunImmediate 调用，尚无正式建筑业务调用入口。 |
 | CrownSkillCatapult.md | CrownSkillCatapult | CrownSkillCsvData 中攻击与治疗技能的默认 EffectTask；公共攻击与治疗载荷结算。 |
 | CrownSkillFrostBreath.md | CrownSkillFrostBreath | CrownSkillCsvData.csv / northern-frost-breath / EffectTask；实际技能命中后附加冻结。 |
@@ -58,7 +62,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillTargets.md | CrownSkillAreaTargets | CSV配置：CrownSkillCsvData.csv / Id=catapult、goblin-mortar / TargetTask。 |
 | CrownSkillChainTargets.md | CrownSkillChainTargets | CSV配置：CrownSkillCsvData.csv / goblin-healing-wave、goblin-chain-lightning / TargetTask与显式PreviewTargetTask。 |
 | CrownAttackRangedPhysical.md | CrownAttackRangedPhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
-| CrownAttackMammothSweep.md | CrownAttackMammothSweep | CSV配置：CrownAttackCsvData.csv / 半猛犸长矛的 BuildTask。 |
+| CrownAttackMammothSweep.md | CrownAttackMammothSweep | CSV配置：CrownAttackCsvData.csv / 半猛犸长矛和持剑军士换装人形、狼形普攻共用的 BuildTask。 |
 | CrownAttackMeleePhysical.md | CrownAttackMeleePhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackMagical.md | CrownAttackMagical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackGreekFire.md | CrownAttackGreekFire | CSV配置：CrownAttackCsvData.csv / Republic_Will_Watchtower_GreekFireShot 的 BuildTask，正式、预览与观察快照共用。 |
@@ -78,6 +82,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAnimationHitPresentation.md | CrownAnimationHitPresentation / CrownAnimationEchoHitPresentation | 显式Hit组使用轻重受击；HitGroup为空时经Shared_NoHitReaction复制待机虚影后退，本体不动。 |
 | CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build、northern-prayer / ChannelTask；单位独立持有持续施法图，单帧保持、多帧轮换。 |
 | CrownPassiveMovementModel.md | CrownPassiveMovementModel | CSV配置：CrownSkillCsvData.csv / Id=will-caravan / PassiveTask；由WILL-CARAVAN升级授予的自身移动外观监听。 |
+| CrownAnimationPairedOverlayPresentation.md | CrownAnimationPairedOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blacksmith_FineWeapons.asset / PresentationTaskKey，分别指定主体与互动方的特效。 |
 | CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立白色光束样式。 |
 | CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 普通龙息及原定向叠层，七字段契约保持兼容。 |
 | CrownAnimationImpactFootprint.md | CrownAnimationImpactFootprint | 约翰洗礼的目标光翼和招募入场光柱调用，按附着单位占地短边缩放并贴合脚底。 |
@@ -85,6 +90,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAnimationAreaOverlayPresentation.md | CrownAnimationAreaOverlayPresentation | 主动龙息，主体持帧、固定喷口至区域的独立喷流及末帧渐隐。 |
 | CrownAnimationWindmillPresentation.md | CrownAnimationWindmillPresentation | Windmill资产的PresentationTaskKey，配置挥击虚影。 |
 | CrownAnimationRecoveryPresentation.md | CrownAnimationRecoveryPresentation | CrownSkillRingTargets恢复声明，配置恢复姿态虚影。 |
+| CrownSkillWeaponLoadout.md | CrownSkillWeaponLoadout | 精良武器的 EffectTask，给军士换装并同步播放出生光柱。 |
 | CrownSkillKnighthood.md | CrownSkillKnighthood | 两条乔治授勋技能的 EffectTask，沿统一执行入口调用。 |
 | CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CrownSkillCsvData.csv 的 EffectTask，经统一技能入口为自身、命中单位或选定友军挂载限时属性。 |
 | CrownSkillPrayer.md | CrownSkillPrayer | CrownSkillCsvData / northern-prayer / EffectTask |

@@ -15,32 +15,70 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_WandererOgreArcher_Movement
-  Script: "\u98DF\u4EBA\u9B54\u4F0F\u51FB\u8005\u6CBF\u8DEF\u5F84\u4EE5\u53CC\u811A\u6216\u53CC\u7EC4\u8E44\u4EA4\u66FF\u524D\u8FDB\u3002"
+  Script: "\u98DF\u4EBA\u9B54\u4F0F\u51FB\u8005\u6CBF\u8DEF\u5F84\u4EA4\u66FF\u627F\u91CD\uFF0C\u4EE5\u56DB\u4E2A\u6B65\u76F8\u524D\u8FDB\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_WandererOgreArcher_Move_A
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_GOB_GrizzikFusion_WandererOgreArcher_Move_B
-      Offset: {x: 0, y: 0}
+      Head: {x: 0.5098185, y: 0.5783972, z: 0.0637949}
+      Foot: {x: 0.46540177, y: 0.06250002, z: 0.2310268, w: 0.7408053}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererOgreArcher_Movement_F2
+      Offset: {x: 0.0093433, y: 0.0063867}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5096154, y: 0.5769231, z: 0.0637949}
+      Foot: {x: 0.5291069, y: 0.0645933, z: 0.4704944, w: 0.5877193}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererOgreArcher_Movement_F3
+      Offset: {x: 0.0093433, y: -0.1036611}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5096154, y: 0.5769231, z: 0.0637949}
+      Foot: {x: 0.5889155, y: 0.0669856, z: 0.5574163, w: 0.6204147}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_WandererOgreArcher_Movement_F4
+      Offset: {x: 0.0093433, y: -0.1403438}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5096154, y: 0.5769231, z: 0.0637949}
+      Foot: {x: 0.437799, y: 0.0677831, z: 0.38437, w: 0.4912281}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -53,7 +91,7 @@ MonoBehaviour:
         - footstep_grass_002
         - footstep_grass_003
         - footstep_grass_004
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings:
@@ -73,6 +111,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -80,6 +119,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -91,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

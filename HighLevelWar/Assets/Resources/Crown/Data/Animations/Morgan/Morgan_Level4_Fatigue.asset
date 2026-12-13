@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.60998, y: 0.76945, z: 0.0335}
+      Foot: {x: 0.5162162, y: 0.025675682, z: 0.06216217, w: 0.9635135}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_Morgan_L4_Fatigue_B
       Offset: {x: -0.27014512, y: 1.7694349}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.62095, y: 0.60903, z: 0.03275}
+      Head: {x: 0.5889037, y: 0.5957219, z: 0.03275}
+      Foot: {x: 0.42045456, y: 0.13636364, z: 0.04010698, w: 0.97119653}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []
@@ -63,6 +67,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +79,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

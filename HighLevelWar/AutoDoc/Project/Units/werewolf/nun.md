@@ -1,0 +1,38 @@
+# 修女
+
+## 1. 基本信息与一句话描述
+
+ID 为 Werewolf_Nun。狼人阵营兵种。人形治伤，狼形态引雷。
+
+## 2. 单位定位
+
+常态远近支援，狼形转为攻击手。
+
+## 3. 外观与武装
+
+人形穿罩袍并合掌，狼形带法杖。
+
+## 4. 攻击与特殊行为
+
+常态治疗和近战分开。狼形用法杖引雷，靠近时用爪攻击。
+
+## 5. 天生技能
+
+无。
+
+## 6. 可获得技能
+
+无。
+
+## 7. 动画清单
+
+- Werewolf_Nun · Werewolf_Nun_Idle（CrownAnimationNotMoving）、Werewolf_Nun_Move（CrownAnimationMoving）、Werewolf_Nun_Hit_Light（CrownAnimationLightHit）、Werewolf_Nun_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Nun_Primary（CrownAnimationNotMoving）、Werewolf_Nun_Heal（CrownAnimationNotMoving）、Werewolf_Nun_Fatigue（CrownAnimationNotMoving）。
+- Werewolf_Nun_Wolf · Werewolf_Nun_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Move（CrownAnimationMoving）、Werewolf_Nun_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Nun_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Nun_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Melee（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Fatigue（CrownAnimationNotMoving）。
+
+## 8. 动画剧本
+
+待机的两张姿态按配置间隔交替。人形疲劳时双手扶膝，双脚着地，低头闭眼时头巾随肩部下沉。移动使用四张姿态，每帧 0.3 秒。狼形近战从俯身前探和抬爪上抓两张姿态中选取一张。两张姿态都沿用待机时的持杖手，靠近镜头的手臂从胸前伸出，腰包留在同侧。轻伤与重伤使用各自姿态，致死沿用重受击姿态。近战按接触时间结算，使用投射物的动作在发射后由投射流程处理命中。
+
+## 9. 配置与资源索引
+
+单位、攻击、模型及技能表位于 Assets/Resources/Crown/Data/。显示名称及描述键为 CROWN_WEREWOLF_NUN_NAME 与 CROWN_WEREWOLF_NUN_DESC。征募头像键为 Crown_Avatar_Werewolf_Nun_Transparent。动作使用 CrownAnimationData 资产，地图与全身预览共用 CrownPresentationData 中的外观布局。

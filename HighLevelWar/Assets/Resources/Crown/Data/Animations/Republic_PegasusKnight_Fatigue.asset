@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.519, y: 0.586, z: 0.033}
+      Foot: {x: 0.512712, y: 0.234359, z: 0.347458, w: 0.669492}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_PEG_Fatigue_02
       Offset: {x: 0.59, y: -0.83}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.533, y: 0.6, z: 0.034}
+      Head: {x: 0.5571429, y: 0.614977, z: 0.034}
+      Foot: {x: 0.504237, y: 0.21741, z: 0.355932, w: 0.669492}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []

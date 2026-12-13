@@ -26,7 +26,6 @@ namespace HighLevelWar
             if(target==null)return "CROWN_TEXT_0222";
             if(target.Hp<=0)return "CROWN_TEXT_0223";
             if(!CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return "CROWN_TEXT_0224";
-            if(!CrownBoardRules.UnitVisible(state,healer.Owner,target))return "CROWN_TEXT_0225";
             var data=CrownBoardRules.UnitData(healer);
             selected=CrownAttackRules.Select(data,skill?new CrownAttackProfile(data,attackId).MinRange:Distance(healer,origin,target),true,attackId,allowSkill:skill);
             if(!selected.HasValue)return "CROWN_TEXT_0226";
@@ -107,8 +106,7 @@ namespace HighLevelWar
         internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null,bool splash=false,
             (string StyleId,int Minimum,int Maximum,string AudioKey)? dewHealing=null)
         {
-            if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner) ||
-                !CrownBoardRules.UnitVisible(state,healer.Owner,target))return 0;
+            if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return 0;
             bool dispelsFire=!regeneration && amount>0 && CrownBuffRules.IsBurning(target);
             if(dispelsFire)CrownBuffRules.DispelBurning(target);
             if(!regeneration)amount=ReceivedHealing(target,amount);

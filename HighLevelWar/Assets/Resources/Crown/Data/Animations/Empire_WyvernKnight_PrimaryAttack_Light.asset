@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.63333, y: 0.48333, z: 0.03333}
+      Head: {x: 0.6144444, y: 0.5233333, z: 0.0266667}
+      Foot: {x: 0.478814, y: 0.208475, z: 0.419492, w: 0.54661}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_WYV_Pose_PrimaryAttack_02
       Offset: {x: -0.8447694, y: 3.4367433}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.57778, y: 0.53333, z: 0.03333}
+      Head: {x: 0.6177778, y: 0.54, z: 0.0266667}
+      Foot: {x: 0.411017, y: 0.280508, z: 0.360169, w: 0.466102}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -83,6 +87,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | 待机 | Northern_FrostDragon_Idle | NotMoving，独立重绘Pose_01上拍、Pose_02下拍，2～3秒随机停留 |
 | 疲劳 | Northern_FrostDragon_Fatigue | NotMoving，疲劳时上下拍双帧各0.4秒 |
-| 飞行 | Northern_FrostDragon_Movement | Moving，上下翼双帧各0.6秒 |
+| 飞行 | Northern_FrostDragon_Movement | Moving，复用普通待机的上下翼双帧，各0.6秒 |
 | 普通吐息 | Northern_FrostDragon_PrimaryAttack_Release | NotMoving，单施放姿态 |
 | 冰霜吐息 | Northern_FrostDragon_FrostBreath | 独立SkillAction单姿态 |
 | 受击 | Northern_FrostDragon_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
@@ -45,7 +45,7 @@
 
 大本营四格内显形后抬头嘶吼。第 0.52 秒切入嘶吼帧，同时播放 `Crown_Death_Dragon`，口前出现向外传播的折射波，随后回到待机。
 
-普通待机使用图像生成整张重绘的独立Pose_01/02，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动仍使用原Pose_03/04。[当前重绘普通双待机与镜像](../../../media/art/northern-flying-idle-redraw-20261110/Northern_FrostDragon_Idle-native-frames.png)为固定镜头、统一尺度的Edit Mode生产Controller采样；全身预览已按上拍待机重建。[四张重绘提示词与生成记录](../../../../ArtSources/Animations/FrameBakeSources/northern-flying-idle-redraw-20261110/generation.json)。
+普通待机使用图像生成整张重绘的独立Pose_01/02，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动复用普通待机图 Pose_01/02 和同一套配准。[当前重绘普通双待机与镜像](../../../media/art/northern-flying-idle-redraw-20261110/Northern_FrostDragon_Idle-native-frames.png)为固定镜头、统一尺度的Edit Mode生产Controller采样；全身预览已按上拍待机重建。[四张重绘提示词与生成记录](../../../../ArtSources/Animations/FrameBakeSources/northern-flying-idle-redraw-20261110/generation.json)。
 
 疲劳时低头张口喘息，躯干维持既有悬空锚点；双翼A下拍、B上拍持续维持飞行，每帧0.4秒。保持冰白青鳞、白色翼膜与深蓝外翼带、两只后足和长尾，不增加前肢。上拍帧按躯干比例补偿横向画布，未用翼尖定高。 所属阵营回合开始清除疲劳并恢复普通待机；行动或受击结束按当前状态恢复，移动及攻击使用各自原动作。
 

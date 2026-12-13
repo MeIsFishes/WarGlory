@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 1.8545151, y: -5.879251}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.081018
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4962983, y: 0.7070037, z: 0.028222993}
+      Foot: {x: 0.521, y: 0.34, z: 0.354, w: 0.685}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_CAV_Movement_PassingA
-      Offset: {x: 1.4050581, y: 0.7591789}
+      Offset: {x: 1.4041302, y: 1.5197502}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1154561
+      Scale: 1.1002295
+      RasterPadding: 0.029731834
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5016656, y: 0.71356237, z: 0.0478999}
+      Foot: {x: 0.5494404, y: 0.07287365, z: 0.280775, w: 0.8181057}
+      FootEdgeYOffsets: {x: 0.008942, y: 0.0056903}
     - SpriteKey: Crown_REP_CAV_Movement_B
       Offset: {x: 1.8545151, y: -5.879251}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.081018
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.49010205, y: 0.71095806, z: 0.02925731}
+      Foot: {x: 0.511, y: 0.338, z: 0.342, w: 0.674}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_CAV_Movement_PassingB
-      Offset: {x: 1.4050581, y: 0.7591789}
+      Offset: {x: 1.3725336, y: 2.1282046}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1154561
+      Scale: 1.098203
+      RasterPadding: 0.039562665
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.470639, y: 0.7094175, z: 0.0477247}
+      Foot: {x: 0.459153, y: 0.0663737, z: 0.2895579, w: 0.6287481}
+      FootEdgeYOffsets: {x: 0.0071829, y: 0.0039905}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -77,26 +93,39 @@ MonoBehaviour:
   VisualId: Republic_CitizenCavalry
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

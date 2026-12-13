@@ -98,7 +98,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "2%||%3%||%4%||%5%||%6%||%7%||%8%||%9%||%10%||%11%||%12%||%13%||%17%||%"
+                    "Value": "2%||%3%||%4%||%5%||%6%||%7%||%8%||%9%||%10%||%11%||%12%||%16%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -841,79 +841,6 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "Unknown"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "Weight",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "-15"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "12, Key": 12,
-        "12, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownFrontScore",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "Metric",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
                     "Value": "Contested"
                 },
                 "1": {
@@ -963,8 +890,8 @@
                 }
             }
         },
-        "13, Key": 13,
-        "13, Value": {
+        "12, Key": 12,
+        "12, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -987,7 +914,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "15%||%16%||%"
+                    "Value": "14%||%15%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -1023,8 +950,8 @@
                 }
             }
         },
-        "14, Key": 14,
-        "14, Value": {
+        "13, Key": 13,
+        "13, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1109,8 +1036,8 @@
                 }
             }
         },
-        "15, Key": 15,
-        "15, Value": {
+        "14, Key": 14,
+        "14, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1156,7 +1083,7 @@
                         "SpecialType": "int"
                     }
                 },
-                "0": 14
+                "0": 13
             },
             "ConditionReferences": {
                 "Default.TypeInfo": {
@@ -1183,8 +1110,8 @@
                 }
             }
         },
-        "16, Key": 16,
-        "16, Value": {
+        "15, Key": 15,
+        "15, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1243,8 +1170,8 @@
                 }
             }
         },
-        "17, Key": 17,
-        "17, Value": {
+        "16, Key": 16,
+        "16, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },

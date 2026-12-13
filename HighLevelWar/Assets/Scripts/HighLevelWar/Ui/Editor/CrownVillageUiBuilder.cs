@@ -4,6 +4,13 @@ namespace HighLevelWar
 {
     public static class CrownVillageUiBuilder
     {
+        public static void ConfigureGroundShadow(CrownVillageView view)
+        {
+            if(view.GroundShadow==null)
+                view.GroundShadow=CrownSpriteEditor.GroundShadow(view.Ground.rectTransform,"Crown_Shadow_SettlementCast",CrownSpriteOrder.SettlementShadow);
+            view.ShadowBakeShader=AssetDatabase.LoadAssetAtPath<Shader>(CrownSpriteEditor.GroundShadowFolder+"Crown_SettlementShadowBake.shader");
+            if(view.ShadowBakeShader==null)throw new System.InvalidOperationException("Missing settlement shadow bake shader");
+        }
         public static void Build()
         {
             const string busyAtlas="Assets/Resources/Crown/Art/UI/Crown_BuildingBusyAtlas.png";
@@ -18,6 +25,7 @@ namespace HighLevelWar
             view.Order=CrownUiEditor.Text("Order",root,"",0,-42,128,24,12);view.Order.enableWordWrapping=false;view.Order.alignment=TMPro.TextAlignmentOptions.Center;
             view.Ground=CrownSpriteEditor.Image("Ground",root,0,0,96,96,Color.white);
             view.Ground.material=SurfaceMaterial();
+            ConfigureGroundShadow(view);
             view.MatteSurface=SurfaceMaterial(true);
             view.Flag=CrownSpriteEditor.Image("Flag",root,0,0,40,60,Color.white);
             view.Flag.Renderer.sortingOrder=CrownSpriteOrder.SettlementMarkers-3;

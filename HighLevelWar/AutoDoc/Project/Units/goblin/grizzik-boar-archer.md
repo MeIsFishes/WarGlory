@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_BoarArcher`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧已在透明底上逐帧重绘。近战压低坐骑时保留猪吻前短痕，挑头时保留半月弧。远程帧对应鞍上引弓，腰部没有插箭。见[正式动作采样](../../../media/art/unit-redraw-20261211/grizzik-boar-archer.png)和[逐帧原稿索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_BoarArcher/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

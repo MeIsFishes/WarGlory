@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.462, y: 0.695, z: 0.051}
+      Foot: {x: 0.47212836, y: 0.1435811, z: 0.2550676, w: 0.652027}
     - SpriteKey: Crown_REP_HAL_Idle_Flat_04
       Offset: {x: 1.2883949, y: 2.298418}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.471, y: 0.676, z: 0.051}
+      Foot: {x: 0.4704392, y: 0.14864866, z: 0.2550676, w: 0.6537162}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

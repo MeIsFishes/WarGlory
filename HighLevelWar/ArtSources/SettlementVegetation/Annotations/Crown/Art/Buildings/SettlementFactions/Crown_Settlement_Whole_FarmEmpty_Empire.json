@@ -2,7 +2,7 @@
  "Version":1,
  "SpriteKey":"Crown_Settlement_Whole_FarmEmpty_Empire",
  "Width":1254, "Height":1254,
- "SourceHash":"197f043403a6939ef417308c9c1f0e116ecddccd23de6e05ec74e7636172e115",
+ "SourceHash":"06d5127ca95ad6143c5c978a41239e0a450b8824ba842f5f30a75015bae540d2",
  "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
  "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
  "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmEmpty_Empire.png",

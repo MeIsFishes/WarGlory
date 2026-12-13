@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.47192958, y: 0.8381473, z: 0.056232866}
+      Head: {x: 0.4910871, y: 0.818535, z: 0.044304}
+      Foot: {x: 0.43161437, y: 0.04260091, z: 0.15470853, w: 0.68161434}
     - SpriteKey: Crown_DNM_CMR_Idle_B
       Offset: {x: 0.44346642, y: 0.9965286}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4891921, y: 0.8429689, z: 0.05631521}
+      Head: {x: 0.497697, y: 0.853659, z: 0.0454879}
+      Foot: {x: 0.4204036, y: 0.04035876, z: 0.13901345, w: 0.68161434}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []
@@ -63,6 +65,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +77,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -10,7 +10,7 @@ ID：`Goblin_GoblinJavelinThrower`；阵营：哥布林；一本普通兵种。�
 
 ## 3. 外观与武装
 
-草绿皮肤、光头和向上挑起的尖耳，成年矮小哥布林的头部相对躯干略大。仅穿一条不透明的浅褐干草裙式短裤衩，编草腰沿与短叶片覆盖腰胯，躯干、四肢和脚裸露。左手持破木条圆盾，右手持金属尖标枪；盾的缺口、木条与绑绳保持同源。释放姿态中，右投掷臂从右肩连续经过肘腕向前伸出，空掌张开，左臂屈肘支撑盾牌。深色描边与简洁明暗块保持全套一致。飞行矛资源键为`Crown_GOB_JAV_Projectile`。
+橄榄绿皮肤、光头和向上挑起的尖耳，成年矮小哥布林的头部相对躯干略大。浅褐草裙的绳腰沿和短叶片覆盖腰胯，躯干、四肢和脚裸露。左手持绑绳圆木盾，右手持金属尖标枪。皮肤以宽笔触表现体积，盾面留有缺口和旧木纹。疲劳时俯身扶住撑地的矛；释放时右臂向前伸出，空掌张开，左臂屈肘支撑盾牌。飞行矛资源键为`Crown_GOB_JAV_Projectile`。
 
 地图主体保持矮小成年哥布林体型，不计高举武器与高羽饰，保留弯背和屈膝的自然姿态；脚底对齐占地底边属性条上方的共同基线。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
 
@@ -68,7 +68,7 @@ ID：`Goblin_GoblinJavelinThrower`；阵营：哥布林；一本普通兵种。�
 
 独立标枪键为`Crown_GOB_JAV_Projectile`，攻击从正式ActionSettings读取发射点。
 
-近战姿态键为`Crown_GOB_JAV_MeleeAttack_02`及`Crown_GOB_JAV_MeleeAttack_01`，均位于下述`Additional/GOB-JAV/`原图与运行图目录。当前前刺提示词为`ArtSources/Animations/Prompts/GoblinMeleeArtFix20261107/prompts.json`的前刺条目，当前上挑握点修正提示词为`ArtSources/Animations/Prompts/GoblinSpearGrip20261107/prompts.json`；上挑风痕沿用共和国持矛民兵的窄幅参照。基准为`Crown_GOB_JAV_Idle_01`；[全姿态固定镜头对照](../../../media/art/goblin-melee/goblin-javelin-poses.png)覆盖双待机、既有四帧移动、两种近战、远程释放和轻重受击，含双朝向及两种玩家色，来自Edit Mode生产Controller。
+近战姿态键为 `Crown_GOB_JAV_MeleeAttack_02` 及 `Crown_GOB_JAV_MeleeAttack_01`，均位于 `Additional/GOB-JAV/` 原图与运行图目录。上挑风痕沿原稿的单道窄幅淡蓝色弧线收尖，亮部集中在弧线内缘。前刺与上挑均在纹理上保护矛尖风痕区域，两种队伍色下都保留风痕原色。正式控制器采样覆盖双待机、四帧移动、两种近战、远程释放和轻重受击。[双向染色动作对照](../../../media/art/unit-redraw-20261211/goblin-javelin-sweep-fix.png) · [上挑风痕绘制记录](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GoblinJavelinThrower/generation-index.json)
 
 正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_GoblinJavelinThrower`，预览键`Crown_GOB_JAV_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-JAV/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-JAV/`。精度映射：`ArtSources/Animations/manifest.json`。
 

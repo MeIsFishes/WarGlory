@@ -24,6 +24,8 @@
 
 普通近战使用空手拳击或低踢候选。召唤技能按该槽当前组合生成单位；范围和效果分别复核完整占地，失败不扣费、不进入冷却。已有召唤单位保留生成时组合。
 
+召唤战士的两种斩击保留宽幅收尖剑风。长矛手前刺沿枪尖轴线呈楔形，上挑呈单道宽弧。野猪使用冲撞与低身扑咬姿态。[战士](../../../media/art/unit-redraw-20261211/goblin-grizzik-summon-warrior.png) · [长矛手](../../../media/art/unit-redraw-20261211/goblin-grizzik-summon-spearman.png) · [野猪](../../../media/art/unit-redraw-20261211/goblin-grizzik-summon-boar.png)
+
 ## 5. 天生技能
 
 - 技巧纯熟 `hero-proficiency`：升级时提高生命、攻击、护盾与SP上限，每次升级增加SP恢复；成长百分比在共用乘区相加。
@@ -39,6 +41,8 @@
 ## 7. 动画清单
 
 各级模型具有 Idle、Fatigue、Movement、PrimaryAttack、Summon、HitReaction_Light、HitReaction_Heavy 正式动画；五级动作组分别使用对应等级前缀，死亡复用重受击。
+
+一级轻受击的反光收在铁冠轮廓内。各级拳击、低踢及摊掌召唤可对照正式控制器的双向染色采样。[一级动作](../../../media/art/unit-redraw-20261211/goblin-grizzik-l1.png) · [二级动作](../../../media/art/unit-redraw-20261211/goblin-grizzik-l2.png) · [三级动作](../../../media/art/unit-redraw-20261211/goblin-grizzik-l3.png) · [四级动作](../../../media/art/unit-redraw-20261211/goblin-grizzik-l4.png) · [五级动作](../../../media/art/unit-redraw-20261211/goblin-grizzik-l5.png)
 
 ## 8. 动画剧本
 

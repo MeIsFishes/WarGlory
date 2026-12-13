@@ -19,9 +19,8 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="assassin-verification",Width=12,Height=12};
-                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(state);return state;
             }
             try
@@ -140,7 +139,7 @@ namespace HighLevelWar.Editor
                         Unit=striker.Id,Target=victim.Id,Revision=journal.Revision,Destination=striker.Cell,Path=new List<CrownCell>()})==null,
                         "commit backstab through the live action entry");
                     CrownActionScheduling.Seal(playback);
-                    CrownPresentation.RevealParticipants(playback);
+                    CrownPresentation.BeginEvent(playback);
                     Check(victim.FacingLeft && !CrownPresentation.FacesLeft(playback,victim.Id),"queued hit does not turn the victim on screen before impact");
                     var firstHit=playback.PresentationEvents.First(e=>e.Kind=="攻击" && e.StrikeIndex==1);
                     CrownPresentation.Tick(playback,CrownPresentation.ImpactAt(playback,firstHit)+.01f,false);

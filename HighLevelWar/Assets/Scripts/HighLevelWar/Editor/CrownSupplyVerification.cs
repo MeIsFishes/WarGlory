@@ -23,7 +23,7 @@ namespace HighLevelWar.Editor
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=1,Anchor=new CrownCell(1,1)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=1,Anchor=new CrownCell(14,14)});
             map.Buildings.Add(definition);
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready};
             for(int p=0;p<state.Armies.Length;p++)
             {
                 var army=state.Armies[p];army.Info.Control=CrownPlayerControl.Local;army.Info.Team=p;
@@ -35,7 +35,7 @@ namespace HighLevelWar.Editor
             var army0=state.Armies[0];
             try
             {
-                CrownBoardRules.UpdateVisibility(state);
+
                 int food=army0.Economy.Food,gold=army0.Economy.Gold;
                 var action=new CrownAction{Kind=CrownActionKind.Construction,Player=0,Building=village.Id,ConstructionStageId=stage.Id};
                 Check(CrownSettlementConstructionRules.Start(state,village,stage.Id)==LocApi.GetLocText("CROWN_CONSTRUCTION_NoProsperity") &&
@@ -95,7 +95,7 @@ namespace HighLevelWar.Editor
             map.Buildings.Add(new CrownBuildingDefinition{Id="v0",Owner=0,Tier=1,Anchor=new CrownCell(4,4)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="v1",Owner=1,Tier=1,Anchor=new CrownCell(10,10)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",Owner=-1,Tier=1,Anchor=new CrownCell(7,7)});
-            var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready};
+            var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready};
             s.Armies[0].Info.Team=0;s.Armies[1].Info.Team=1;
             s.Armies[0].Info.Control=s.Armies[1].Info.Control=CrownPlayerControl.Local;
             foreach(var a in s.Armies){a.Economy.Food=100000;a.Economy.Gold=100000;}
@@ -141,7 +141,7 @@ namespace HighLevelWar.Editor
             var map=new CrownMapDefinition{Id="recruitment-availability",Width=12,Height=12};
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=3,Anchor=new CrownCell(1,1)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="village",Owner=0,Tier=1,Anchor=new CrownCell(5,5),SettlementTemplateId="anse-hospital"});
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,Fog=false};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready};
             state.Armies[0].Info.Control=CrownPlayerControl.Local;state.Armies[0].Info.Team=0;state.Armies[1].Info.Team=1;
             state.Armies[0].Economy.Food=state.Armies[0].Economy.Gold=1000000;
             foreach(var definition in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=definition.Id,Owner=definition.Owner,Tier=definition.Tier});
@@ -203,7 +203,7 @@ namespace HighLevelWar.Editor
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=3,Anchor=new CrownCell(1,1)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="village",Owner=0,Tier=3,Anchor=new CrownCell(3,3),SupplyCapacity=10});
             map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Anchor=new CrownCell(10,10)});
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,Fog=false};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready};
             state.Armies[0].Info.Faction=CrownFaction.Republic;state.Armies[0].Info.Control=CrownPlayerControl.Local;
             state.Armies[0].Info.Team=0;state.Armies[1].Info.Team=1;state.Armies[1].Info.Faction=CrownFaction.Empire;
             state.Armies[0].Economy.Food=state.Armies[0].Economy.Gold=10000;
@@ -326,7 +326,7 @@ namespace HighLevelWar.Editor
             var map=new CrownMapDefinition{Id="independent-research",Width=12,Height=12};
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=2,Anchor=new CrownCell(1,1)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=2,Anchor=new CrownCell(10,10)});
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready};
             for(int p=0;p<2;p++)
             {
                 var a=state.Armies[p];a.Info.Control=CrownPlayerControl.Local;a.Info.Team=p;a.Info.Faction=CrownFaction.Republic;
@@ -338,7 +338,7 @@ namespace HighLevelWar.Editor
             var other=DataApi.GetData<CrownTechnologyCsvData>("republic-town-garrison");
             try
             {
-                CrownBoardRules.UpdateVisibility(state);
+
                 CrownEconomyRules.AddUnit(state,"Republic_SpearMilitia",1,new CrownCell(9,9),false);
                 Check(CrownEconomyRules.Recruit(state,home,"Republic_SpearMilitia")==null,"headquarters recruitment accepted");
                 Check(home.RecruitmentUsedThisTurn && home.Order==CrownOrderKind.None,"instant recruitment consumes only the turn recruitment quota");
@@ -372,7 +372,7 @@ namespace HighLevelWar.Editor
                 Check(CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.CancelOrder,Player=0,Revision=state.Revision,Building=home.Id})==null,"headquarters order cancellation accepted during research");
                 state.Phase=CrownPhase.Ready;
                 Check(home.Order==CrownOrderKind.None && army.Progression.Research.TechnologyId==technology.Id,"cancelling headquarters order preserves research");
-                var frame=ObjectPool<CrownPresentation.KnowledgeFrame>.Alloc();
+                var frame=ObjectPool<CrownPresentation.BattleFrame>.Alloc();
                 try
                 {
                     frame.Read(state,-1);
@@ -421,7 +421,7 @@ namespace HighLevelWar.Editor
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=3,Anchor=new CrownCell(1,1)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="village",Owner=0,Tier=3,Anchor=new CrownCell(3,3),SupplyCapacity=100,Food=20,Gold=10});
             map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=3,Anchor=new CrownCell(10,10)});
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,Fog=false,RandomState=123};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,RandomState=123};
             for(int p=0;p<2;p++){state.Armies[p].Info.Control=CrownPlayerControl.Local;state.Armies[p].Info.Team=p;state.Armies[p].Economy.Food=10000+p;state.Armies[p].Economy.Gold=9000+p;}
             state.Armies[0].Info.Faction=CrownFaction.Republic;state.Armies[1].Info.Faction=CrownFaction.Empire;
             foreach(var def in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=def.Id,Owner=def.Owner,Tier=def.Tier});
@@ -429,7 +429,7 @@ namespace HighLevelWar.Editor
             var militia=CrownEconomyRules.AddUnit(state,"Republic_SpearMilitia",0,new CrownCell(3,3),false);
             var enemy=CrownEconomyRules.AddUnit(state,"Empire_Swordsman",1,new CrownCell(4,3),false);
             militia.Shield=0;enemy.Shield=0;
-            CrownBoardRules.UpdateVisibility(state);CrownResourceRules.Initialize(state);
+            CrownResourceRules.Initialize(state);
             int changes=0,enemyChanges=0,observerChanges=0,invalidations=0;
             var listener=new ListenableItemListener(state.Armies[0].Economy.Resources,(int)EListenableVariableEvent.Dirty,_=>changes++);
             var enemyListener=new ListenableItemListener(state.Armies[1].Economy.Resources,(int)EListenableVariableEvent.Dirty,_=>enemyChanges++);
@@ -494,7 +494,7 @@ namespace HighLevelWar.Editor
                 state.Armies[home.Owner].Progression.Research.TechnologyId=incomeTech.Id;
                 before=changes;CrownTechnologyRules.Complete(state,home);
                 Check(changes==before+1 && (state.Armies[0].Economy.Resources.Value.NetFood!=beforeTechnology.NetFood || state.Armies[0].Economy.Resources.Value.NetGold!=beforeTechnology.NetGold),"income technology updates saved forecast");
-                // AI spectators follow the active army, including presentation, without reading knowledge snapshots.
+                // AI spectators follow the active army, including presentation, while playback still uses the battle frame.
                 state.Armies[0].Info.Control=state.Armies[1].Info.Control=CrownPlayerControl.RoleAi;
                 state.CurrentPlayer=1;CrownResourceRules.UpdateObserver(state);
                 Check(state.ResourceObserver.Value==1 && observerChanges==1,"spectator switches resource subscription to active AI");
@@ -502,7 +502,7 @@ namespace HighLevelWar.Editor
                 enemy.Acted=false;
                 var attackError=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Attack,Player=1,Revision=state.Revision,Unit=enemy.Id,Target=militia.Id,Destination=enemy.Cell,Path=new List<CrownCell>()});
                 Check(attackError==null,"AI attack commits before presentation: "+attackError);
-                Check(state.Phase==CrownPhase.Presenting && battle.VisualKnowledge.State.Units.Count==0,"attack uses a knowledge-only visual snapshot");
+                Check(state.Phase==CrownPhase.Presenting && battle.VisualFrame.State.Units.Count==0,"attack uses a separate battle frame for presentation");
                 var committed0=state.Armies[0].Economy.Resources.Value;var committed1=state.Armies[1].Economy.Resources.Value;
                 int presentationChanges=changes,enemyPresentationChanges=enemyChanges;
                 Check(committed1.SupplyUsed>0 && committed1.Food==state.Armies[1].Economy.Food && committed1.Gold==state.Armies[1].Economy.Gold,"AI attack retains authoritative balances and population");

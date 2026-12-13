@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5036522, y: 0.8309769, z: 0.08217634}
+      Head: {x: 0.5434611, y: 0.7909408, z: 0.0364228}
+      Foot: {x: 0.5321782, y: 0.096534654, z: 0.29455447, w: 0.71287125}
     - SpriteKey: Crown_NOR_STR_Pose_02
       Offset: {x: -1.1951226, y: -0.0638541}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5255293, y: 0.7704061, z: 0.06881894}
+      Head: {x: 0.5489201, y: 0.7491289, z: 0.0299916}
+      Foot: {x: 0.5489583, y: 0.14791669, z: 0.32430556, w: 0.69374996}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

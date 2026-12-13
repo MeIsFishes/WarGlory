@@ -33,7 +33,7 @@ namespace HighLevelWar
             double health=(double)Math.Max(0,hp<0?stats.Hp:hp)+Math.Max(0,shield<0?stats.Shield:shield);
             if(health<=0)return 0;
             double durability=health*(1+.09*Math.Max(0,armor<0?stats.Armor:armor))+2d*stats.Regeneration;
-            double mobility=1+.35*stats.Move+.015*stats.Vision;
+            double mobility=1+.35*stats.Move;
             if((stats.Tags&ECrownUnitTag.Flying)!=0)mobility*=1.3;
             return Math.Sqrt(durability)*(1+attack+healing*.85)*mobility;
         }

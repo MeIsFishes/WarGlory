@@ -148,6 +148,7 @@ namespace HighLevelWar
         public bool HasBallisticTrajectory,ImpactApplied;
         public float Height,Speed,ReleaseTime,Length,FlightSeconds;
         private float arrivalTime;
+        internal float SurfaceEndTime=>CrownAttackTimeline.ReactionAt(arrivalTime,SurfaceDefinition?.SurfaceAfterglow??0);
         public bool HasProjectile,Visible,Arrived;
         public bool Beam;
         public float BeamHoldSeconds;
@@ -199,7 +200,7 @@ namespace HighLevelWar
             // Recomputing a sum in a comparison can retain extended precision on Mono.
             Visible=HasProjectile && eventTime>=ReleaseTime-(SurfaceDefinition?.SurfaceCharge??0) && eventTime<arrivalTime;
             Arrived=eventTime>=arrivalTime;
-            if(Arrived && SurfaceDefinition!=null && eventTime<arrivalTime+SurfaceDefinition.SurfaceAfterglow)Visible=true;
+            if(Arrived && SurfaceDefinition!=null && eventTime<SurfaceEndTime)Visible=true;
             if(Beam)
             {
                 Visible=HasProjectile && eventTime>=ReleaseTime && eventTime<arrivalTime+BeamHoldSeconds;
@@ -323,7 +324,7 @@ namespace HighLevelWar
             bool scatter=e.Kind=="散射" || e.Kind=="散射落空";
             bool volley=CrownPresentation.IsMultiStrike(e);
             if((!scatter && !volley) || e.StrikeIndex!=1 || e.StrikeCount<1 || e.StrikeCount<2 && !e.Pose.Enabled)return;
-            component.ScatterKnowledgeIndex=component.PresentationIndex;
+            component.ScatterFrameIndex=component.PresentationIndex;
             for(int i=component.PresentationIndex;i<component.PresentationEvents.Count;i++)
             {
                 var entry=component.PresentationEvents[i];
@@ -359,7 +360,7 @@ namespace HighLevelWar
                    entry.Actor!=first.Actor || entry.AttackId!=first.AttackId || entry.Kind!=first.Kind)break;
                 if(hop==2)
                 {
-                    component.ScatterKnowledgeIndex=head;
+                    component.ScatterFrameIndex=head;
                     component.ScatterEventIndices.Add(head);
                     PrepareFlight(component,first,animation,component.ScatterProjectiles[0],head);
                     RevealBatchTarget(component,first);
@@ -381,8 +382,6 @@ namespace HighLevelWar
         private static void RevealBatchTarget(CrownBattleComponent component,CrownBattleEvent entry)
         {
             if(!component.VisualUnits.Exists(u=>u.Id==entry.Target))return;
-            for(int p=0;p<component.VisualVisible.Length;p++)
-                if((entry.TargetMask&(1<<p))!=0)component.VisualVisible[p].Add(entry.Target);
         }
 
         private static void PrepareFlight(CrownBattleComponent component,CrownBattleEvent e,CrownAttackAnimation animation,CrownProjectileFlight flight,int eventIndex,Vector2? chainStart=null)
@@ -487,7 +486,7 @@ namespace HighLevelWar
         }
 
         private static bool IsDamageFacingCaptured(CrownBattleEvent e)
-            =>e.KnowledgeCaptured && (e.Kind is "攻击" or "反击" or "散射") &&
+            =>e.PresentationCaptured && (e.Kind is "攻击" or "反击" or "散射") &&
               (e.HitPresentation&CrownHitPresentationOptions.KeepFacing)==0;
     }
 }

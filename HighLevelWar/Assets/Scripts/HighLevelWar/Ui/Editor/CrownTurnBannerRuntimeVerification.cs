@@ -36,7 +36,7 @@ namespace HighLevelWar
             {
                 if(board==null)return;
                 // Runtime materials normally use delayed Destroy; this isolated Editor preview owns them.
-                foreach(string name in new[]{"terrainSurface","headquartersRoadMaterial","fogTexture"})
+                foreach(string name in new[]{"terrainSurface","headquartersRoadMaterial"})
                 {
                     var field=typeof(CrownBoardController).GetField(name,flags);
                     var resource=field.GetValue(board) as UnityEngine.Object;field.SetValue(board,null);

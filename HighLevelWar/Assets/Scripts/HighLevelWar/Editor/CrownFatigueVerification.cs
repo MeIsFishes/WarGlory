@@ -18,8 +18,8 @@ namespace HighLevelWar.Editor
             var records=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);records.Add("PASS "+label);}
             var map=new CrownMapDefinition{Id="fatigue-routing",Width=12,Height=12};
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=71231,
-                Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=71231,
+                Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
             var battle=ObjectPool<CrownBattleComponent>.Alloc();battle.State=state;
             battle.AnnouncedTurnPlayer=0;battle.AnnouncedOwnTurn=1;
             var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();GameObject root=null;CrownUnitController controller=null;
@@ -33,7 +33,7 @@ namespace HighLevelWar.Editor
                 state.Events.Clear();actor.Acted=false;target.FacingLeft=true;
                 CrownPresentation.Capture(battle);
                 Check(CrownCombatRules.Resolve(state,actor,target,target.Cell,false,"Republic_Assassin_Daggers"),"third real attack group resolves");
-                CrownPresentation.RecordKnowledge(state,default);
+                CrownPresentation.RecordFrame(state,default);
                 state.Phase=CrownPhase.Presenting;state.PhaseAfterPresentation=CrownPhase.Ready;
                 Check(CrownAnimationRules.IdleGroup(target)=="Fatigue","authoritative third-round state selects fatigue mapping");
                 var visual=battle.VisualUnits.Single(u=>u.Id==target.Id);
@@ -159,9 +159,8 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="fatigue-verification",Width=16,Height=16};
-                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(s);return s;
             }
             CrownUnitState Unit(CrownBattleState s,string id,int owner,int x,int y)

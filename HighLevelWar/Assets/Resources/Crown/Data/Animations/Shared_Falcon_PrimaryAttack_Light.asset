@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.814, y: 0.338, z: 0.043}
+      Foot: {x: 0.487288, y: 0.286216, z: 0.432203, w: 0.533898}
     - SpriteKey: Crown_FALCON_Pose_PrimaryAttack_02
       Offset: {x: -1.8502213, y: 5.9526763}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.667, y: 0.376, z: 0.052}
+      Foot: {x: 0.716102, y: 0.125146, z: 0.631356, w: 0.813559}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

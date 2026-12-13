@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.643, y: 0.619, z: 0.062}
+      Foot: {x: 0.580508, y: 0.236761, z: 0.521186, w: 0.644068}
     - SpriteKey: Crown_FALCON_Fatigue_02
       Offset: {x: 1.81, y: -3}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.619, y: 0.614, z: 0.061}
+      Foot: {x: 0.584746, y: 0.231447, z: 0.512712, w: 0.644068}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []

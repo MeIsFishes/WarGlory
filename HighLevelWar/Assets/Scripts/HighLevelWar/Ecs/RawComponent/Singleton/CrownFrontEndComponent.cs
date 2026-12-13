@@ -5,14 +5,14 @@ namespace HighLevelWar
     {
         public CrownBattleStageStartupData Setup=CrownSetupRules.CreateDefault();
         public readonly ListenableVariable<int> SetupChanged=new(0);
-        private readonly System.Collections.Generic.Dictionary<(long Palette,string Exclusion,int AvatarTile),UnityEngine.Material> dyes=new();
+        private readonly System.Collections.Generic.Dictionary<(long Palette,string Exclusion,int AvatarTile,UnityEngine.Vector4 Finish),UnityEngine.Material> dyes=new();
         public UnityEngine.Material DyeMaterial(string spriteName,int rgb,bool acted=false,CrownDyePass pass=CrownDyePass.Default,int avatarDyeTile=-1)
         {
             int profile=CrownPlayerColors.SourceProfile(spriteName);
             bool priest=spriteName.Contains("IMP_PRI") || spriteName.Contains("REP_PRI");
             long key=((long)profile<<24)|(uint)rgb|(acted?1L<<28:0)|(priest?1L<<37:0)|((long)pass<<38);
             var exclusion=CrownPlayerColors.DyeExclusion(spriteName);
-            var cacheKey=(key,exclusion==null?string.Empty:spriteName,avatarDyeTile);
+            var cacheKey=(key,exclusion==null?string.Empty:spriteName,avatarDyeTile,CrownPlayerColors.UnitFinish(spriteName));
             if(dyes.TryGetValue(cacheKey,out var result))return result;
             // Edit Mode previews use the authored bootstrap; Instance would create an unconfigured engine.
             var engine=UnityEngine.Application.isPlaying?HighLevelWarGameEngine.Instance:

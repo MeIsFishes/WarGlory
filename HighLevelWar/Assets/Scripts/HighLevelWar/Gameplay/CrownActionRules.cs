@@ -60,6 +60,7 @@ namespace HighLevelWar
                     break;
                 case CrownActionKind.Command:error=Command(s);break;
                 case CrownActionKind.Skill:error=CrownSkillRules.Execute(s,action,cast);break;
+                case CrownActionKind.FactionAbility:error=CrownFactionAbilityRules.Cast(s,action);break;
                 case CrownActionKind.BuyHeroUpgrade:error=CrownHeroRules.BuyUpgrade(s,actor,action.HeroUpgradeId);break;
                 case CrownActionKind.EndTurn:EndTurn(s);error=null;break;
                 case CrownActionKind.Surrender:Surrender(s);error=null;break;
@@ -73,13 +74,13 @@ namespace HighLevelWar
             s.Revision++;CheckVictory(s);
             if(s.Winner==-2 && s.Armies[s.CurrentPlayer].Info.Defeated)AdvanceTurn(s);
             CrownAiSquads.Prune(s);
-            CrownBoardRules.UpdateVisibility(s);
+
             if(trackUnit)CrownAiUnitBehavior.RecordOutcome(s,action,originalCell,originalDistance);
             CrownBattleLog.PresentConstructionCompletions(s);
-            if(s.Events.Count>0)CrownPresentation.RecordKnowledge(s,default);
+            if(s.Events.Count>0)CrownPresentation.RecordFrame(s,default);
             if(s.Events.Count>0)
             {
-                // Local turn-start effects belong to the incoming player's existing knowledge view.
+                // Use the incoming player for turn-start presentation and private UI.
                 s.PresentationPlayer=CrownObserver.IsSpectating(s) || action.Kind==CrownActionKind.EndTurn && CrownObserver.IsLocal(s,s.CurrentPlayer)?s.CurrentPlayer:action.Player;
                 s.PhaseAfterPresentation=s.Phase;
                 s.Phase=CrownPhase.Presenting;
@@ -132,32 +133,31 @@ namespace HighLevelWar
         }
         public static string HealError(CrownBattleState s,CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null)
             =>CrownHealingRules.Error(s,healer,origin,target,attackId);
-        private static bool CaptureBlocked(CrownBattleState s,CrownBuildingDefinition village,int player,bool knownOnly)
+        private static bool CaptureBlocked(CrownBattleState s,CrownBuildingDefinition village,int player)
         {
             foreach(var other in s.Units)
-                if(other.Hp>0 && CrownTeamRules.IsEnemy(s,other.Owner,player) && CrownBoardRules.Footprint(other).Intersects(village) &&
-                    (!knownOnly || CrownBoardRules.UnitVisible(s,player,other)))return true;
+                if(other.Hp>0 && CrownTeamRules.IsEnemy(s,other.Owner,player) && CrownBoardRules.Footprint(other).Intersects(village))return true;
             return false;
         }
-        public static CrownUnitState AlliedCapturer(CrownBattleState s,CrownBuildingDefinition village,int player,bool knownOnly=false)
+        public static CrownUnitState AlliedCapturer(CrownBattleState s,CrownBuildingDefinition village,int player)
         {
-            if(village==null || CaptureBlocked(s,village,player,knownOnly))return null;
-            int owner=knownOnly?s.Intel[player].BuildingOwners[CrownBoardRules.Map(s).Buildings.IndexOf(village)]:CrownBoardRules.Building(s,village.Id).Owner;
-            var first=FirstResident(s,village,player,knownOnly);
+            if(village==null || CaptureBlocked(s,village,player))return null;
+            int owner=CrownBoardRules.Building(s,village.Id).Owner;
+            var first=FirstResident(s,village,player);
             return first!=null && first.Owner!=player && !CrownTeamRules.SameTeam(s,owner,player)?first:null;
         }
-        public static string CaptureError(CrownBattleState s,CrownUnitState unit,CrownCell cell,bool knownOnly=false)
+        public static string CaptureError(CrownBattleState s,CrownUnitState unit,CrownCell cell)
         {
             if(CrownSummonRules.ActionBlocked(unit))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var village=CrownBoardRules.BuildingUnder(s,unit,cell);
             if(unit==null || village==null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0010");
             int index=CrownBoardRules.Map(s).Buildings.IndexOf(village);
-            if(CrownSettlementDefenseRules.Blocks(s,unit.Owner,index,knownOnly))return LocApi.GetLocText(CrownSettlementDefenseRules.NoEntryKey);
-            int owner=knownOnly?s.Intel[unit.Owner].BuildingOwners[index]:CrownBoardRules.Building(s,village.Id).Owner;
+            if(CrownSettlementDefenseRules.Blocks(s,unit.Owner,index))return LocApi.GetLocText(CrownSettlementDefenseRules.NoEntryKey);
+            int owner=CrownBoardRules.Building(s,village.Id).Owner;
             if(CrownTeamRules.SameTeam(s,owner,unit.Owner))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0011");
             if(!village.Headquarters && owner>=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0012");
-            if(CaptureBlocked(s,village,unit.Owner,knownOnly))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0013");
-            var capturer=AlliedCapturer(s,village,unit.Owner,knownOnly);
+            if(CaptureBlocked(s,village,unit.Owner))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0013");
+            var capturer=AlliedCapturer(s,village,unit.Owner);
             return capturer==null?null:BbxCommon.LocApi.GetLocText("CROWN_TEXT_0014")+(capturer.Owner+1)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0015");
         }
         private static bool Move(CrownBattleState s,CrownUnitState u,CrownAction action)
@@ -172,18 +172,17 @@ namespace HighLevelWar
                 {
                     u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;CrownFormationRules.Refresh(s);
                     if(!u.Cell.Equals(original))CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);
-                    s.LastMessage=LocApi.GetLocText(entryProblem);CrownBoardRules.UpdateVisibility(s);return false;
+                    s.LastMessage=LocApi.GetLocText(entryProblem);return false;
                 }
                 u.Moved=true;u.MovementSpent+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),cell);
-                // The landing check includes hidden units and every cell of the mover's footprint.
+                // The landing check includes every cell of the mover's footprint.
                 var other=canTraverse && i<action.Path.Count-1?null:CrownBoardRules.Occupant(s,u,cell,!canTraverse);
                 if(other!=null)
                 {
-                    if(!s.Intel[u.Owner].RevealedUnits.Contains(other.Id))s.Intel[u.Owner].RevealedUnits.Add(other.Id);
                     u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;CrownFormationRules.Refresh(s);
                     if(!u.Cell.Equals(original)){u.CaptureProgress=0;u.CaptureBuilding=null;CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);}
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="遭遇阻挡",Actor=u.Id,Target=other.Id,Cell=other.Cell});
-                    s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0017");CrownBoardRules.UpdateVisibility(s);return false;
+                    s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0017");return false;
                 }
                 CrownBoardRules.FaceHorizontally(u,cell.X-u.Cell.X);u.Cell=cell;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);CrownFormationRules.Refresh(s);
                 CrownFrontOperations.RecordMovementCell(s,u,cell);
@@ -215,12 +214,12 @@ namespace HighLevelWar
             }
             else CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领进度",Actor=u.Id,Cell=u.Cell,HpAfter=b.CapturePoints,SubjectId=b.Id,Player=u.Owner});
         }
-        private static CrownUnitState FirstResident(CrownBattleState s,CrownBuildingDefinition village,int player,bool knownOnly)
+        private static CrownUnitState FirstResident(CrownBattleState s,CrownBuildingDefinition village,int player)
         {
             CrownUnitState first=null;
             foreach(var u in s.Units)
             {
-                if(u.Hp<=0 || u.Owner<0 || !CrownTeamRules.SameTeam(s,u.Owner,player) || CrownBoardRules.BuildingUnder(s,u,u.Cell)?.Id!=village.Id || knownOnly && !CrownBoardRules.UnitVisible(s,player,u))continue;
+                if(u.Hp<=0 || u.Owner<0 || !CrownTeamRules.SameTeam(s,u.Owner,player) || CrownBoardRules.BuildingUnder(s,u,u.Cell)?.Id!=village.Id)continue;
                 long order=u.VillageArrival>0?u.VillageArrival:u.Id;
                 long prior=first==null?long.MaxValue:first.VillageArrival>0?first.VillageArrival:first.Id;
                 if(order<prior || order==prior && u.Id<first.Id)first=u;
@@ -229,7 +228,7 @@ namespace HighLevelWar
         }
         public static void RefreshVillagePresence(CrownBattleState s)
         {
-            
+
             foreach(var u in s.Units)
             {
                 var village=CrownBoardRules.BuildingUnder(s,u,u.Cell);string id=village?.Id;
@@ -240,7 +239,7 @@ namespace HighLevelWar
             foreach(var def in CrownBoardRules.Map(s).Buildings)
             {
                 var b=CrownBoardRules.Building(s,def.Id);
-                var first=b.CaptureOwner<0?null:FirstResident(s,def,b.CaptureOwner,false);
+                var first=b.CaptureOwner<0?null:FirstResident(s,def,b.CaptureOwner);
                 // Presence refreshes are also called during movement and combat. Only the
                 // turn-start settlement may discard the building's accumulated progress.
                 if(first==null || first.Owner!=b.CaptureOwner)continue;
@@ -250,24 +249,23 @@ namespace HighLevelWar
             }
         }
         private static int SettledProsperity(int prosperity,bool enemy)=>enemy?Math.Max(0,prosperity-1):Math.Min(3,prosperity+1);
-        // A read-only next-own-turn projection. Hidden occupiers never enter an observer's forecast.
-        public static (int Owner,int Prosperity,bool ClearConstruction) NextHolding(CrownBattleState s,CrownBuildingDefinition def,int player,bool knownOnly)
+        // A read-only next-own-turn projection.
+        public static (int Owner,int Prosperity,bool ClearConstruction) NextHolding(CrownBattleState s,CrownBuildingDefinition def,int player)
         {
-            var b=CrownBoardRules.Building(s,def.Id);int index=CrownBoardRules.Map(s).Buildings.IndexOf(def);
-            int owner=knownOnly?s.Intel[player].BuildingOwners[index]:b.Owner;
-            int prosperity=knownOnly?s.Intel[player].Prosperity[index]:b.Prosperity;bool clear=false;
+            var b=CrownBoardRules.Building(s,def.Id);
+            int owner=b.Owner;
+            int prosperity=b.Prosperity;bool clear=false;
             if(!def.Headquarters && owner==player)
             {
-                bool Visible(CrownUnitState u)=>!knownOnly || CrownBoardRules.UnitVisible(s,player,u);
-                bool enemy=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.IsEnemy(s,u.Owner,player) && Visible(u) && CrownBoardRules.Footprint(u).Intersects(def));
+                bool enemy=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.IsEnemy(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
                 int previous=prosperity;prosperity=SettledProsperity(prosperity,enemy);
                 clear=enemy && previous>0 && prosperity==0;
-                bool friendly=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.SameTeam(s,u.Owner,player) && Visible(u) && CrownBoardRules.Footprint(u).Intersects(def));
+                bool friendly=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.SameTeam(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
                 if(enemy && prosperity==0 && !friendly){owner=-1;clear=true;}
             }
             if(owner!=player)
             {
-                var candidate=CaptureCandidate(s,def,player,knownOnly);
+                var candidate=CaptureCandidate(s,def,player);
                 if(candidate?.Owner==player && (b.CaptureOwner==player?b.CapturePoints:0)+1>=3)
                 {owner=player;prosperity=0;clear=true;}
             }
@@ -337,7 +335,7 @@ namespace HighLevelWar
                     CrownSettlementChanges.Set(s,building,-1,0);building.CapturePoints=0;building.CaptureOwner=-1;building.CaptureCelebration=false;CrownEconomyRules.ClearOrder(s,building);
                 }
             foreach(var building in s.Buildings)if(building.CaptureOwner==player){building.CaptureOwner=-1;building.CapturePoints=0;}
-            s.Intel[player].RevealedUnits.Clear();CrownResourceRules.Changed(s);
+            CrownResourceRules.Changed(s);
         }
         private static void Surrender(CrownBattleState s)
         {
@@ -352,7 +350,7 @@ namespace HighLevelWar
             foreach(var village in CrownBoardRules.Map(s).Buildings)
             {
                 var building=CrownBoardRules.Building(s,village.Id);
-                if(building.CaptureOwner>=0 && FirstResident(s,village,building.CaptureOwner,false)==null)
+                if(building.CaptureOwner>=0 && FirstResident(s,village,building.CaptureOwner)==null)
                 {building.CaptureOwner=-1;building.CapturePoints=0;}
                 var chosen=CaptureCandidate(s,village,s.CurrentPlayer);
                 if(chosen!=null)Capture(s,chosen,village);
@@ -397,22 +395,20 @@ namespace HighLevelWar
             }
             s.CurrentPlayer=next;CrownEconomyRules.BeginTurn(s);
         }
-        public static CrownUnitState CaptureCandidate(CrownBattleState s,CrownBuildingDefinition village,int player,bool knownOnly=false)
+        public static CrownUnitState CaptureCandidate(CrownBattleState s,CrownBuildingDefinition village,int player)
         {
-            var first=FirstResident(s,village,player,knownOnly);
-            return first!=null && first.Owner==player && CaptureError(s,first,first.Cell,knownOnly)==null?first:null;
+            var first=FirstResident(s,village,player);
+            return first!=null && first.Owner==player && CaptureError(s,first,first.Cell)==null?first:null;
         }
         public static int CaptureGain(CrownUnitState unit)=>1;
         public static string CaptureExpectation(CrownBattleState s,CrownUnitState unit)
         {
             if(unit==null || unit.Owner<0)return "";
             var village=CrownBoardRules.BuildingUnder(s,unit,unit.Cell);if(village==null)return "";
-            int observer=CrownObserver.Player(s),index=CrownBoardRules.Map(s).Buildings.IndexOf(village);
-            if(s.Intel[observer].BuildingOwners[index]==unit.Owner)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0027");
-            if(!CrownBoardRules.CellVisible(s,observer,village.Anchor) || !village.Members.TrueForAll(c=>CrownBoardRules.CellVisible(s,observer,c)))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0028");
-            string error=CaptureError(s,unit,unit.Cell,true);
+            if(CrownBoardRules.Building(s,village.Id).Owner==unit.Owner)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0027");
+            string error=CaptureError(s,unit,unit.Cell);
             if(error!=null)return error;
-            var chosen=CaptureCandidate(s,village,unit.Owner,true);
+            var chosen=CaptureCandidate(s,village,unit.Owner);
             return chosen==null?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0028"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0029")+CrownBoardRules.UnitData(chosen).DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0030")+CaptureGain(chosen);
         }
         public static void CheckVictory(CrownBattleState s)

@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.329, y: 0.591, z: 0.05}
+      Foot: {x: 0.44, y: 0.11258, z: 0.254, w: 0.628}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

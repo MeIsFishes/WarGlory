@@ -22,7 +22,7 @@ namespace HighLevelWar
         {
             // Spectators follow the incoming player as soon as the turn changes,
             // including that player's start-of-turn presentation. Each view still
-            // reads only this player's existing intel and event visibility masks.
+            // controls which player's resources and private orders the UI displays.
             if(IsSpectating(s))return s.CurrentPlayer;
             int presented=s.Phase==CrownPhase.Presenting?s.PresentationPlayer:s.CurrentPlayer;
             if(IsLocal(s,presented))return presented;

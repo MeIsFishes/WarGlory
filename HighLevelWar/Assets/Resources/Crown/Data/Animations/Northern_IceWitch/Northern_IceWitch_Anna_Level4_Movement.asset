@@ -15,38 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_IceWitch_Anna_Level4_Movement
-  Script: "\u771F\u5B9E\u6362\u811A\u627F\u91CD\u7684\u53CC\u5B8C\u6574\u79FB\u52A8\u59FF\u6001\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u8FD1\u8FDC\u80A2\u4F53\u4EA4\u6362\uFF0C\u4F4E\u819D\u4F4E\u811A\uFF0C\u4FDD\u6301\u8863\u7532\u4E0E\u6B66\u5668\u4E00\u81F4\u3002"
+  Script: "\u771F\u5B9E\u6362\u811A\u627F\u91CD\u7684\u56DB\u5F20\u5B8C\u6574\u79FB\u52A8\u59FF\u6001\uFF0C\u6BCF\u5E270.3\u79D2\uFF1B\u8FD1\u8FDC\u80A2\u4F53\u4EA4\u6362\uFF0C\u4F4E\u819D\u4F4E\u811A\uFF0C\u4FDD\u6301\u8863\u7532\u4E0E\u6B66\u5668\u4E00\u81F4\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_Anna_L4_MoveA
       Offset: {x: 5.056169e-10, y: 4.358939}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_Anna_L4_MoveB
-      Offset: {x: 5.056169e-10, y: 2.8083775}
+      Head: {x: 0.5735923, y: 0.8083624, z: 0.0416209}
+      Foot: {x: 0.49804688, y: 0.025390625, z: 0.20117188, w: 0.8027344}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_IceWitch_Anna_Level4_Movement_F2
+      Offset: {x: -1.0184498, y: 4.977472}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.0663636
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.6346621, y: 0.7900262, z: 0.0374588}
+      Foot: {x: 0.5600586, y: 0.0423177, z: 0.4804688, w: 0.6396484}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Anna_L4_MoveB
+      Offset: {x: 1.680496, y: 3.8804047}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0083424
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.540217, y: 0.8045296, z: 0.0424533}
+      Foot: {x: 0.3928274, y: 0.0396341, z: 0.3085905, w: 0.4770642}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_IceWitch_Anna_Level4_Movement_F4
+      Offset: {x: 0.0592679, y: 3.908308}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0119368
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.571451, y: 0.8001525, z: 0.0393318}
+      Foot: {x: 0.4134769, y: 0.0406699, z: 0.3564593, w: 0.4704944}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -59,6 +97,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -66,6 +105,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -77,6 +117,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

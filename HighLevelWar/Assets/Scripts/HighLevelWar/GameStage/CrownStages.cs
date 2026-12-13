@@ -53,7 +53,7 @@ namespace HighLevelWar
         }
         public sealed class InitializeFrontEnd : IStageLoad
         {
-            public void Load(GameStage stage){CrownLocalization.Initialize();CrownTechnologyRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();EcsApi.AddSingletonRawComponent<CrownFrontEndComponent>();CrownCursor.Initialize();DataApi.GetData<CrownMapCatalogData>().RefreshCustomMaps();}
+            public void Load(GameStage stage){CrownLocalization.Initialize();CrownTechnologyRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();foreach(var faction in DataApi.GetEnumerator<CrownFactionCsvData>())CrownFactionAbilityRules.Validate(faction);EcsApi.AddSingletonRawComponent<CrownFrontEndComponent>();CrownCursor.Initialize();DataApi.GetData<CrownMapCatalogData>().RefreshCustomMaps();}
             public void Unload(GameStage stage){CrownCursor.Shutdown();EcsApi.RemoveSingletonRawComponent<CrownFrontEndComponent>();}
         }
         public sealed class PrepareShaders : IStageAsyncLoad
@@ -152,14 +152,13 @@ namespace HighLevelWar
                 var component=EcsApi.GetSingletonRawComponent<CrownBattleComponent>();
                 var s=component.State;
                 s.MapId=map.Id;s.CurrentPlayer=s.FirstPlayer=input.FirstPlayer;s.HumanPlayer=input.HumanPlayer;
-                s.Fog=input.Fog;s.LocalMultiplayer=input.LocalMultiplayer;s.AiEnabled=input.AiEnabled;s.RandomState=s.InitialSeed=input.Seed;
+                s.LocalMultiplayer=input.LocalMultiplayer;s.AiEnabled=input.AiEnabled;s.RandomState=s.InitialSeed=input.Seed;
                 s.FullTechnology=input.FullTechnology;
-                s.Armies=new CrownArmyState[input.Players.Length];s.Intel=new CrownIntel[input.Players.Length];
+                s.Armies=new CrownArmyState[input.Players.Length];
                 for(int p=0;p<input.Players.Length;p++)
                 {
                     var row=input.Players[p];
                     s.Armies[p]=new CrownArmyState{Info={Control=row.Control,RoleId=row.RoleId,AiResourceLevel=row.EffectiveAiResourceLevel,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0}};
-                    s.Intel[p]=new CrownIntel();
                 }
                 s.ActiveMap=CrownSetupRules.ActiveMap(map,s.Armies);map=s.ActiveMap;
                 CrownNavigationCache.Prepare(s);

@@ -10,6 +10,8 @@
 
 ## 3. 外观与武装
 
+兜帽、披肩和鞍毯的深色布面随玩家换色，浅色十字纹布袍与棕马保留本色。
+
 披甲骑手、宗教披肩和十字纹布袍，棕马、鞍具、马镫与完整长矛；披肩和鞍毯为蓝色衣料。
 
 ## 4. 攻击与特殊行为
@@ -32,7 +34,7 @@
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机，2～3秒随机停留 |
 | Fatigue | CrownAnimationNotMoving；独立疲劳双帧，各0.8秒 |
-| Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
+| Movement | CrownAnimationMoving；四张不同的完整帧各0.3秒，连续移动保持相位 |
 | PrimaryAttack_A / PrimaryAttack_B | CrownAnimationNotMoving；同一近战模式两候选姿态 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
 
@@ -40,7 +42,7 @@
 
 骑手低头俯向马颈喘息，保留完整长矛、披甲、十字纹衣袍、卷毯和马具；棕马四蹄静立、头颈略低，缰绳保持连接。两张完整姿态以胸肩的小幅变化构成呼吸，不缩放或平移整图；正式帧配准保持相对普通待机A的支撑基线和体型。行动/受击结束后按当前疲劳状态恢复，所属阵营回合开始恢复普通待机。
 
-待机在同一角色双姿态间小幅交替。移动为两种完整马步，沿公共移动时钟播放两帧及蹄声事件，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影，不配置远程释放或弹体。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。
+待机在同一角色双姿态间小幅交替。移动为四张完整马步，沿公共移动时钟播放姿态及蹄声事件，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影，不配置远程释放或弹体。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。
 
 移动各帧的支撑脚底或蹄底按本外观待机基准配准，换脚保留自然抬脚与屈膝；帧偏移保存在正式动画资产，播放时沿原模型布局及朝向中心应用。
 

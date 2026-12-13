@@ -1,9 +1,50 @@
 using BbxCommon;
+using Cysharp.Threading.Tasks;
+using UnityEngine.UI;
 
 namespace HighLevelWar
 {
     public static class CrownUnitPortrait
     {
+        // Each detail panel holds only the displayed idle sprite, never the whole clip.
+        public sealed class Detail
+        {
+            private readonly FrameAnimationViewResources frames=new();
+            private string visualId;
+            private int playerColor,revision;
+
+            public void Bind(Image image,string visual,int color)
+            {
+                playerColor=color;
+                if(visualId==visual)
+                {
+                    if(image.sprite!=null)CrownPlayerColors.Apply(image,color);
+                    return;
+                }
+                Clear(image);
+                string key=CrownAnimationRules.Select("Idle",visual).Frames[0].SpriteKey;
+                visualId=visual;
+                Load(image,key,revision).Forget();
+            }
+
+            private async UniTask Load(Image image,string key,int request)
+            {
+                using var frame=await ResourceApi.AcquireAnimationSpriteAsync(key);
+                if(request!=revision || image==null)return;
+                frames.Bind(image,frame.Sprite);
+                CrownPlayerColors.Apply(image,playerColor);
+                image.enabled=true;
+            }
+
+            public void Clear(Image image)
+            {
+                revision++;
+                visualId=null;
+                image.enabled=false;
+                frames.Dispose();
+            }
+        }
+
         public static string AvatarKey(string unitId)=>DataApi.GetData<CrownUnitCsvData>(unitId)?.AvatarKey;
         public static void BindAvatar(UnityEngine.UI.Image image, string unitId, int playerColor)
         {

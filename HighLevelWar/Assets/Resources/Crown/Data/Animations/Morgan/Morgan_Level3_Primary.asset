@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.56337, y: 0.61305, z: 0.03316}
+      Foot: {x: 0.41666666, y: 0.115591414, z: 0.021505387, w: 0.8336989}
     DefaultFrameSeconds: 0.55
     Events:
     - Frame: 0
@@ -73,6 +74,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

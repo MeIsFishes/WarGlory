@@ -41,9 +41,8 @@ namespace HighLevelWar.Editor
                 var originalAttacks=unitDefinition.AttackIds;
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="power-strike-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 try
                 {
                     if(reordered)unitDefinition.AttackIds=new[]{skill.AttackId,"Northern_Hunter_Bow",meleeId,"Northern_Hunter_Axe"};
@@ -93,7 +92,7 @@ namespace HighLevelWar.Editor
                     Check(CrownActionRules.Execute(state,action)==null,label+" formal action succeeds");
                     var sequence=state.Events.Where(x=>x.Actor==actor.Id && (x.Kind==overlayEventKind || x.Kind=="攻击")).ToArray();
                     Check(sequence.Length==2 && sequence[0].Kind==overlayEventKind && sequence[0].SubjectId==castEffect.Id &&
-                        sequence[0].Target==actor.Id && sequence[0].KnowledgeCaptured && sequence[1].Kind=="攻击" &&
+                        sequence[0].Target==actor.Id && sequence[0].PresentationCaptured && sequence[1].Kind=="攻击" &&
                         sequence[1].AttackId==skill.AttackId && sequence[1].Target==target.Id,label+" caster VFX precedes one enemy hit");
                     Check(actor.Sp==sp-skill.SpCost && actor.Acted,label+" one payment and attack action consumed");
                     Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)!=null,label+" spent attack action blocks recast");
@@ -263,9 +262,9 @@ namespace HighLevelWar.Editor
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="tower-upgrade-verification",Width=16,Height=12};
                 map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(6,5),Terrain=CrownTerrain.Forest});
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,
                     Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1,Control=CrownPlayerControl.Local,Faction=CrownFaction.Republic}},
-                        new CrownArmyState{Info={Team=1,OwnTurn=1,Control=CrownPlayerControl.Local}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Team=1,OwnTurn=1,Control=CrownPlayerControl.Local}}}};
                 var state=battle.State;
                 try
                 {
@@ -306,7 +305,7 @@ namespace HighLevelWar.Editor
                     Check(tower.Summon.Completed && tower.Summon.AttackId==attackId,"inherited weapon selects "+suffix);
                     Check(state.Events.Any(e=>e.Actor==tower.Id && e.Kind=="攻击" && e.AttackId==attackId),"selector branch settles real attack "+suffix+
                         "; legality="+CrownCombatRules.AttackError(state,tower,tower.Cell,enemy,attackId,true)+
-                        "; visible="+CrownBoardRules.UnitVisible(state,tower.Owner,enemy)+"; enemy="+CrownTeamRules.IsEnemy(state,tower.Owner,enemy.Owner));
+                        "; enemy="+CrownTeamRules.IsEnemy(state,tower.Owner,enemy.Owner));
                     var stats=CrownBoardRules.UnitData(tower);var profile=new CrownAttackProfile(stats,attackId);
                     Check(stats.AttackIds.Length==1 && stats.AttackIds[0]==attackId,"unit inspection and AI expose only the inherited weapon "+suffix);
                     if(choice==musket.Id)Check(profile.Minimum==4 && profile.Maximum==9 && profile.MaxRange==4,"musket adds damage 1 to 2 and one range");
@@ -314,21 +313,30 @@ namespace HighLevelWar.Editor
                     {
                         Check(stats.VisualId=="Republic_Will_Watchtower_"+suffix+"Shot","weapon selects matching completed model "+suffix);
                         var action=CrownAnimationRules.Select("TowerShot",stats.VisualId);
-                        var projectile=CrownAnimationRules.Select("Projectile",action.ActionSettings.ProjectileKey);
-                        Check(projectile.Frames.Length==4 && projectile.Kind==CrownAnimationKind.Presentation,"authored animated projectile selected "+suffix);
-                        foreach(var frame in projectile.Frames)Check(ResourceApi.LoadSprite(frame.SpriteKey)!=null,"projectile frame resolves "+frame.SpriteKey);
+                        bool greekFire=choice==greek.Id;
+                        var projectile=greekFire?null:CrownAnimationRules.Select("Projectile",action.ActionSettings.ProjectileKey);
+                        if(!greekFire)
+                        {
+                            Check(projectile.Frames.Length==4 && projectile.Kind==CrownAnimationKind.Presentation,"authored musket projectile selected");
+                            foreach(var frame in projectile.Frames)Check(ResourceApi.LoadSprite(frame.SpriteKey)!=null,"projectile frame resolves "+frame.SpriteKey);
+                        }
                         foreach(float direction in new[]{1f,-1f})
                         {
                             var flight=new CrownProjectileFlight{HasProjectile=true,Animation=projectile,SpriteKey=action.ActionSettings.ProjectileKey,Size=action.ActionSettings.ProjectileSize};
                             var style=CrownProjectileStyles.Resolve(action.Action,action,default,tower,enemy);
                             flight.Configure(Vector2.zero,new Vector2(3*direction,0),style,0);
                             float time=flight.FlightSeconds*.5f;flight.Advance(time);
-                            Check(flight.Visible && flight.Position.x*direction>0 && ResourceApi.LoadSprite(CrownProjectileSystem.SpriteKey(flight,time))!=null,"animated projectile moves and resolves in direction "+direction+" "+suffix);
+                            bool visibleWeapon=greekFire?flight.SurfaceDefinition?.Surface!=null:
+                                ResourceApi.LoadSprite(CrownProjectileSystem.SpriteKey(flight,time))!=null;
+                            Check(flight.Visible && flight.Position.x*direction>0 && visibleWeapon,"projectile moves with its configured presentation in direction "+direction+" "+suffix);
                             flight.Advance(flight.FlightSeconds+1);
                             Check(flight.Arrived && !flight.Visible,"projectile retires after arrival "+suffix);
                             flight.Reset();Check(!flight.HasProjectile && flight.Animation==null,"reused flight clears authored animation "+suffix);
                         }
-                        Check(CrownAnimationRules.Select(profile.Definition.ImpactAnimationGroupId,stats.VisualId).Frames.Length==4,"authored impact effect selected "+suffix);
+                        Check(greekFire
+                            ?profile.Definition.HitType==CrownHitType.FireLight && string.IsNullOrEmpty(profile.Definition.ImpactAnimationGroupId)
+                            :CrownAnimationRules.Select(profile.Definition.ImpactAnimationGroupId,stats.VisualId).Frames.Length==4,
+                            "configured hit effect selected "+suffix);
                     }
                     if(choice==greek.Id)
                     {
@@ -399,9 +407,9 @@ namespace HighLevelWar.Editor
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="tower-combinations",Width=16,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,
                     Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1,Control=CrownPlayerControl.Local,Faction=CrownFaction.Republic}},
-                        new CrownArmyState{Info={Team=1,OwnTurn=1,Control=CrownPlayerControl.Local}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Team=1,OwnTurn=1,Control=CrownPlayerControl.Local}}}};
                 var state=battle.State;
                 string weaponName=weapon=="ARROW"?"Arrow":weapon=="MUSKET"?"Musket":"GreekFire";
                 string expected="Republic_Will_Watchtower_"+(weapon=="ARROW"?arrow[mask]:weaponName+(mask==0?"Shot":mask.ToString("00")));
@@ -450,7 +458,7 @@ namespace HighLevelWar.Editor
                         var beforeAttack=new CrownAttackProfile(before.Stats,before.Summon.AttackId);
                         var afterAttack=new CrownAttackProfile(after.Stats,after.Summon.AttackId);
                         Check(after.Hp==before.Hp && after.Stats.Hp==before.Stats.Hp && after.Stats.Armor==before.Stats.Armor &&
-                            after.Stats.Vision==before.Stats.Vision && after.Stats.VisualId==before.Stats.VisualId &&
+                            after.Stats.VisualId==before.Stats.VisualId &&
                             afterAttack.Minimum==beforeAttack.Minimum && afterAttack.Maximum==beforeAttack.Maximum &&
                             afterAttack.MaxRange==beforeAttack.MaxRange && afterAttack.Strikes==beforeAttack.Strikes,
                             "completed tower retains its attributes and model after "+expected);
@@ -489,15 +497,32 @@ namespace HighLevelWar.Editor
                             if(ResourceApi.LoadSprite(frame.SpriteKey)==null)throw new InvalidOperationException(expected+" missing "+group+" sprite "+frame.SpriteKey);
                     }
                     Check(true,"complete animation resources resolve "+expected);
+                    var shot=CrownAnimationRules.Select("TowerShot",expected);
+                    Check(shot.Frames.Length==1 && shot.Frames[0].SpriteKey==idle.Frames[0].SpriteKey &&
+                        shot.Frames[0].Offset==idle.Frames[0].Offset && shot.Frames[0].Scale==idle.Frames[0].Scale,
+                        "firing holds the registered idle tower "+expected);
                     if(weapon!="ARROW")
                     {
                         var attack=new CrownAttackProfile(stats,stats.AttackIds[0]);
-                        var shot=CrownAnimationRules.Select("TowerShot",expected);
-                        Check(CrownAnimationRules.Select("Projectile",shot.ActionSettings.ProjectileKey).Frames.Length==4 &&
-                            CrownAnimationRules.Select(attack.Definition.ImpactAnimationGroupId,expected).Frames.Length==4,"shared family projectile and impact "+expected);
+                        Check(shot.ActionSettings.FrameEffectOrigin(0)==shot.ActionSettings.LaunchOffset &&
+                            shot.OverlayShader.Material.shader.name=="Crown/Effects/WatchtowerWeapon",
+                            "muzzle shader and projectile start share the registered nozzle "+expected);
+                        if(attack.Definition.HitType==CrownHitType.FireLight)
+                        {
+                            var projectile=CrownProjectileCsvData.Require(shot.ActionSettings.ProjectileId);
+                            Check(projectile.HasSurface && projectile.Surface==shot.OverlayShader.Material &&
+                                string.IsNullOrEmpty(attack.Definition.ImpactAnimationGroupId),"shader flight and fire light hit "+expected);
+                        }
+                        else
+                            Check(CrownAnimationRules.Select("Projectile",shot.ActionSettings.ProjectileKey).Frames.Length==4 &&
+                                CrownAnimationRules.Select(attack.Definition.ImpactAnimationGroupId,expected).Frames.Length==4,
+                                "musket projectile and impact "+expected);
                     }
                     int hp=stats.Hp,armor=stats.Armor;
-                    Check(hp==((mask&4)!=0?25:15) && armor==((mask&4)!=0?9:4),"reinforcement inheritance "+expected);
+                    var baseTower=DataApi.GetData<CrownUnitCsvData>("Republic_Will_Watchtower");
+                    bool reinforced=(mask&4)!=0;
+                    Check(hp==baseTower.Hp+(reinforced?10:0) && armor==baseTower.Armor+(reinforced?5:0),
+                        "reinforcement inheritance "+expected);
                     CrownPresentation.Capture(battle);
                     string mastery=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,
                         Revision=state.Revision,Unit=actor.Id,HeroUpgradeId="WILL-MASTERY"});
@@ -534,9 +559,8 @@ namespace HighLevelWar.Editor
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="creation-tags-verification",Width=20,Height=20};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,
-                    Armies=new[]{new CrownArmyState{Info={Team=0,Faction=CrownFaction.Republic,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,
+                    Armies=new[]{new CrownArmyState{Info={Team=0,Faction=CrownFaction.Republic,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}}}};
                 var state=battle.State;
                 try
                 {
@@ -593,7 +617,6 @@ namespace HighLevelWar.Editor
         {
             public string Map,Error,Reason,Cpu,StopReason;
             public int First,LeftFaction,Winner,Round,Revision,Decisions,Turns;
-            public bool Fog;
             public uint Seed;
             public double TotalThinkMs,MaxDecisionMs,MaxTurnThinkMs;
             public long InitialManagedBytes,PeakManagedBytes,FinalManagedBytes,PlanningAllocatedBytes;
@@ -605,7 +628,7 @@ namespace HighLevelWar.Editor
         }
         [Serializable] public sealed class AiPurchaseSample
         {
-            public int Round,Player,Food,Gold,IncomeFood,IncomeGold,HeadquartersTier,VisibleEnemies,MaxObservedCluster;
+            public int Round,Player,Food,Gold,IncomeFood,IncomeGold,HeadquartersTier,EnemyCount,MaxObservedCluster;
             public string Building,Selected;
             public List<string> Eligible=new();
             public List<CrownAiScoreRecord> Evaluations=new();
@@ -638,7 +661,7 @@ namespace HighLevelWar.Editor
             var report=new AiMatchResult
             {
                 Map=input.MapId,First=input.FirstPlayer,LeftFaction=(int)input.Players[0].Faction,
-                Fog=input.Fog,Seed=input.Seed,Cpu=SystemInfo.processorType,
+                Seed=input.Seed,Cpu=SystemInfo.processorType,
                 Recruited=new int[input.Players.Length],Captured=new int[input.Players.Length],
                 Lost=new int[input.Players.Length]
             };
@@ -674,11 +697,11 @@ namespace HighLevelWar.Editor
                     {
                         var army=s.Armies[s.CurrentPlayer];var building=CrownBoardRules.Building(s,action.Building);
                         var home=map.Buildings.Find(b=>b.Headquarters && CrownBoardRules.Building(s,b.Id).Owner==s.CurrentPlayer);
-                        var sample=new AiPurchaseSample{Round=s.Round,Player=s.CurrentPlayer,Food=army.Economy.Food,Gold=army.Economy.Gold,IncomeFood=army.Economy.IncomeFood,IncomeGold=army.Economy.IncomeGold,HeadquartersTier=home==null?0:CrownBoardRules.Building(s,home.Id).Tier,Building=action.Building,Selected=action.RecruitId,VisibleEnemies=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u)).Count};
+                        var sample=new AiPurchaseSample{Round=s.Round,Player=s.CurrentPlayer,Food=army.Economy.Food,Gold=army.Economy.Gold,IncomeFood=army.Economy.IncomeFood,IncomeGold=army.Economy.IncomeGold,HeadquartersTier=home==null?0:CrownBoardRules.Building(s,home.Id).Tier,Building=action.Building,Selected=action.RecruitId,EnemyCount=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer).Count};
                         sample.Evaluations.AddRange(army.Ai.AiPlan.Trace.FindAll(x=>x.Stage=="recruit"));
                         foreach(var data in DataApi.GetEnumerator<CrownUnitCsvData>())
                             if(data.SupportsFaction(army.Info.Faction) && CrownEconomyRules.RecruitProblems(s,building,data).Count==0)sample.Eligible.Add(data.Id);
-                        var seen=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u));
+                        var seen=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer);
                         var centers=new HashSet<CrownCell>();
                         foreach(var target in seen)
                         {
@@ -688,7 +711,6 @@ namespace HighLevelWar.Editor
                         foreach(var center in centers)
                         {
                             var area=CrownCombatRules.ScatterArea(s,center);
-                            if(area.Exists(cell=>!CrownBoardRules.CellVisible(s,s.CurrentPlayer,cell)))continue;
                             int covered=seen.FindAll(unit=>area.Exists(cell=>CrownBoardRules.Footprint(unit).Contains(cell))).Count;
                             sample.MaxObservedCluster=Math.Max(sample.MaxObservedCluster,covered);
                         }
@@ -728,7 +750,7 @@ namespace HighLevelWar.Editor
         [MenuItem("Tools/HighLevelWar/Verify Current Rules")]
         public static void RunFromMenu() => Debug.Log(Run());
 
-        public static string VerifyHeroHalo(string output="AutoDoc/Temp/hero-halo-preview.png",float pixelsPerUnit=4)
+        public static async System.Threading.Tasks.Task<string> VerifyHeroHalo(string output="AutoDoc/Temp/hero-halo-preview.png",float pixelsPerUnit=4)
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
@@ -756,11 +778,30 @@ namespace HighLevelWar.Editor
                 unit.Id=100;unit.UnitId="Republic_Elliott";unit.Owner=-1;unit.HeroLevel=1;unit.Hp=100;
                 var stats=CrownBoardRules.UnitData(unit);var clip=CrownAnimationRules.Select("Idle",stats.VisualId);
                 var sprite=ResourceApi.LoadSprite(clip.Frames[0].SpriteKey);
-                controller.Paint(sprite,0);controller.UnitStatus(unit,false);controller.Pose(sprite,clip.Frames[0],false);
+                controller.Paint(sprite,0);controller.UnitStatus(unit,false);
+                await controller.PrepareIdleAnimationAsync();
+                controller.Pose(sprite,clip.Frames[0],false);
                 foreach(var graphic in root.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
                     if(graphic!=view.Unit && graphic!=view.HeroHalo)graphic.enabled=false;
                 controller.SetHeroHaloEligibility(true);
                 if(!view.HeroHalo.enabled)throw new InvalidOperationException("Living visible hero halo is disabled");
+                var idleAnchor=view.HeroHalo.rectTransform.anchoredPosition;
+                var idleColor=view.HeroHalo.color;var ringColor=view.HeroRing.color;
+                controller.Pose(ResourceApi.LoadSprite(clip.Frames[1].SpriteKey),clip.Frames[1],false);
+                if(view.HeroHalo.rectTransform.anchoredPosition!=idleAnchor ||
+                    view.HeroRing.rectTransform.anchoredPosition!=idleAnchor)
+                    throw new InvalidOperationException("Switching idle frames moved the hero halo");
+                var action=new FrameAnimationFrame{Offset=new Vector2(10,18),Scale=1.3f,GroundMotion=Vector2.one};
+                controller.Pose(sprite,action,false);
+                if(view.HeroHalo.rectTransform.anchoredPosition!=idleAnchor ||
+                    view.HeroRing.rectTransform.anchoredPosition!=idleAnchor)
+                    throw new InvalidOperationException("Action registration moved the hero halo away from idle frame one");
+                controller.Pose(sprite,clip.Frames[0],true);
+                var mirroredAnchor=view.HeroHalo.rectTransform.anchoredPosition;
+                controller.Pose(sprite,action,true);
+                if(view.HeroHalo.rectTransform.anchoredPosition!=mirroredAnchor)
+                    throw new InvalidOperationException("Action registration moved the mirrored hero halo");
+                controller.Pose(sprite,clip.Frames[0],false);
                 target=new RenderTexture(384,384,24);target.Create();camera.targetTexture=target;
                 pixels=new Texture2D(384,384,TextureFormat.RGB24,false);
                 Canvas.ForceUpdateCanvases();viewport.GetComponent<UnityEngine.UI.RectMask2D>().PerformClipping();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;
@@ -825,8 +866,9 @@ namespace HighLevelWar.Editor
                 update.Invoke(controller,new object[]{.37f});
                 update.Invoke(controller,new object[]{.47f});
                 float expectedAlpha=DataApi.GetData<CrownPresentationData>().HeroHaloColor.a*view.Unit.color.a*.8f;
-                if(!Mathf.Approximately(view.HeroHalo.color.a,steadyAlpha) || !Mathf.Approximately(steadyAlpha,expectedAlpha))
-                    throw new InvalidOperationException("Aura must stay steady at 80 percent opacity while time advances");
+                if(view.HeroHalo.color!=idleColor || view.HeroRing.color!=ringColor ||
+                    !Mathf.Approximately(steadyAlpha,expectedAlpha))
+                    throw new InvalidOperationException("Aura and ring must retain steady opacity while time advances");
                 controller.SetHeroHaloEligibility(false);
                 if(view.HeroHalo.enabled || view.HeroRing.enabled)throw new InvalidOperationException("Hidden hero halo is enabled");
                 controller.SetHeroHaloEligibility(true);float readyAlpha=view.HeroHalo.color.a;
@@ -839,7 +881,8 @@ namespace HighLevelWar.Editor
                 controller.UnitStatus(ordinary,false);
                 if(view.HeroHalo.enabled || view.HeroRing.enabled)throw new InvalidOperationException("Ordinary unit halo is enabled");
                 if(changed==0)throw new InvalidOperationException("Enabled hero halo produces no visible pixels");
-                return "Hero aura visible pixels="+changed+"; unit lit pixels="+litPixels+"; upward falloff/hidden/dead/non-hero/dimming passed; "+output;
+                return "Hero aura visible pixels="+changed+"; unit lit pixels="+litPixels+
+                    "; idle/action anchor, mirrored anchor, steady brightness, upward falloff, visibility and dimming passed; "+output;
             }
             finally
             {
@@ -1179,7 +1222,7 @@ namespace HighLevelWar.Editor
             return checks+" positive checks passed\n"+string.Join("\n",records);
         }
 
-        /// <summary>Checks every skill/upgrade translation and its link to authoritative CSV values.</summary>
+        /// <summary>Checks skill, technology and upgrade translations against their CSV inputs.</summary>
         public static string RunCombatDescriptions()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -1203,6 +1246,8 @@ namespace HighLevelWar.Editor
                     }
                     foreach(var upgrade in DataApi.GetEnumerator<CrownHeroUpgradeCsvData>())Description(upgrade.Id,upgrade.DescriptionKey,upgrade.Description);
                     foreach(var skill in DataApi.GetEnumerator<CrownSkillCsvData>())Description(skill.Id,skill.DescriptionKey,skill.Description);
+                    foreach(var skill in DataApi.GetEnumerator<CrownFactionSkillCsvData>())
+                        Description(skill.Id,skill.DescriptionKey,LocApi.GetLocText(skill.DescriptionKey,skill.Duration,skill.Cooldown));
                     foreach(var technology in DataApi.GetEnumerator<CrownTechnologyCsvData>())
                     {
                         var text=technology.Description;
@@ -1219,8 +1264,15 @@ namespace HighLevelWar.Editor
                     }
                     finally{tough.Responses.Blackboard=inputs;}
                     var reload=DataApi.GetData<CrownSkillCsvData>("reload");int cost=reload.SpCost;
-                    try{reload.SpCost=37;Check(reload.Description.Contains("37"),language+" skill description follows changed SP cost");}
-                    finally{reload.SpCost=cost;}
+                    string reloadText=reload.Description;
+                    var caster=ObjectPool<CrownUnitState>.Alloc();
+                    try
+                    {
+                        reload.SpCost=cost+1;
+                        Check(CrownSkillRules.Cost(caster,reload)==cost+1 && reload.Description==reloadText && !reloadText.Contains("SP"),
+                            language+" reload cost changes independently of the tooltip text");
+                    }
+                    finally{reload.SpCost=cost;caster.CollectToPool();}
                     var hammer=DataApi.GetData<CrownSkillCsvData>("will-hammer");var callback=hammer.EffectBlackboard;
                     try
                     {
@@ -1265,9 +1317,8 @@ namespace HighLevelWar.Editor
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="skill-casting-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 try{verify(battle.State);}finally{battle.CollectToPool();}
             }
             CrownSummonRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();
@@ -1401,9 +1452,8 @@ namespace HighLevelWar.Editor
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="counter-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Fog=false,RandomState=71231,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,RandomState=71231,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 try
                 {
                     var state=battle.State;
@@ -1494,9 +1544,8 @@ namespace HighLevelWar.Editor
             void Scenario(Action<CrownBattleState> verify)
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();var map=new CrownMapDefinition{Id="attack-data-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Fog=false,RandomState=71231,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,RandomState=71231,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 try{verify(battle.State);}finally{battle.CollectToPool();}
             }
             CrownSummonRules.ValidateCatalog();
@@ -1636,9 +1685,9 @@ namespace HighLevelWar.Editor
             var state=new CrownBattleState
             {
                 MapId=map.Id,CurrentPlayer=input.FirstPlayer,FirstPlayer=input.FirstPlayer,
-                HumanPlayer=input.HumanPlayer,Fog=input.Fog,LocalMultiplayer=input.LocalMultiplayer,AiEnabled=input.AiEnabled,
+                HumanPlayer=input.HumanPlayer,LocalMultiplayer=input.LocalMultiplayer,AiEnabled=input.AiEnabled,
                 RandomState=input.Seed,InitialSeed=input.Seed,FullTechnology=input.FullTechnology,
-                Armies=new CrownArmyState[input.Players.Length],Intel=new CrownIntel[input.Players.Length]
+                Armies=new CrownArmyState[input.Players.Length]
             };
             try
             {
@@ -1648,7 +1697,6 @@ namespace HighLevelWar.Editor
                     state.Armies[player]=new CrownArmyState
                     {Info={Control=row.Control,RoleId=row.RoleId,AiResourceLevel=row.EffectiveAiResourceLevel,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0
 }};
-                    state.Intel[player]=new CrownIntel();
                 }
                 state.ActiveMap=CrownSetupRules.ActiveMap(map,state.Armies);
                 foreach(var building in state.ActiveMap.Buildings)
@@ -1727,31 +1775,6 @@ namespace HighLevelWar.Editor
                 finally{Release(state);}
             }
 
-            foreach(bool occupiedLanding in new[]{false,true})
-            {
-                var state=State(8,1);
-                state.Fog=true;
-                try
-                {
-                    var mover=CrownEconomyRules.AddUnit(state,"Northern_FrostWyvern",0,new CrownCell(0,0),false);
-                    var hidden=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(3,0),false);
-                    CrownUnitState blocker=occupiedLanding?CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(6,0),false):null;
-                    var path=CrownBoardRules.Path(state,mover,goal);
-                    check(!CrownBoardRules.UnitVisible(state,mover.Owner,hidden) &&
-                        (!occupiedLanding || !CrownBoardRules.UnitVisible(state,mover.Owner,blocker)) && path!=null,
-                        "fog preview admits a route without exposing occupants");
-                    var error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Unit=mover.Id,Player=0,
-                        Revision=state.Revision,Path=path,Destination=goal});
-                    if(occupiedLanding)
-                        check(error==null && mover.Cell.Equals(new CrownCell(4,0)) &&
-                            state.Events.Exists(e=>e.Kind=="遭遇阻挡" && e.Target==blocker.Id),
-                            "hidden enemy overlapping only the landing's second cell stops the flier at the last free anchor");
-                    else
-                        check(error==null && mover.Cell.Equals(goal) && !state.Events.Exists(e=>e.Kind=="遭遇阻挡"),
-                            "hidden enemy along the flight path does not interrupt movement");
-                }
-                finally{Release(state);}
-            }
         }
         public static string Run(string output="AutoDoc/Temp/2026-10-19-BStar-rules.txt")
         {
@@ -1803,10 +1826,6 @@ namespace HighLevelWar.Editor
                 var infantry=CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(7,7),false);
                 s.ActiveMap.Terrain.Add(new CrownTerrainPlacement{Cell=infantry.Cell,Terrain=CrownTerrain.Forest});s.Revision++;
                 Check(CrownBoardRules.TerrainArmor(s,infantry)>0,"single ground unit keeps terrain armor");
-                s.Fog=true;s.Intel[1].VisibleCells.Add(7*12+7);
-                Check(!CrownBoardRules.UnitVisible(s,1,infantry),"single ground unit retains forest concealment");
-                s.Fog=true;s.Intel[0].VisibleCells.Add(4*12+6);
-                Check(CrownBoardRules.UnitVisible(s,0,target),"visibility sees a wide unit through its right occupied cell");s.Fog=false;
                 s.ActiveMap.Buildings.Clear();s.Buildings.Clear();s.Revision++;
                 var tiny=new CrownBuildingDefinition{Id="tiny",Anchor=new CrownCell(11,8),Owner=0};s.ActiveMap.Buildings.Add(tiny);
                 var order=new CrownBuildingState{Id=tiny.Id,Owner=0,UnitId="Empire_WyvernKnight",Order=CrownOrderKind.Recruit,Remaining=0,ProductionRemaining=1};s.Buildings.Add(order);s.Revision++;
@@ -1855,11 +1874,9 @@ namespace HighLevelWar.Editor
                     var u=CrownEconomyRules.AddUnit(s,sample%2==0?"Empire_WyvernKnight":"Empire_Spearman",0,new CrownCell(2,2),false);u.TemporaryMove=60;
                     for(int i=0;i<30;i++)
                     {var at=new CrownCell(random.Next(4,19),random.Next(1,15));if(CrownBoardRules.UnitAt(s,at)==null)CrownEconomyRules.AddUnit(s,"Empire_Spearman",i%2,at,false);}
-                    s.Fog=sample%3==0;
-                    if(s.Fog)for(int i=0;i<20*16;i++)if(i%3!=0)s.Intel[0].VisibleCells.Add(i);
                     var reserved=new HashSet<CrownCell>();for(int i=0;i<6;i++)reserved.Add(new CrownCell(random.Next(4,19),random.Next(1,15)));
                     var goal=new CrownCell(17,12);var a=CrownBoardRules.PathAStar(s,u,goal,40,reserved);var b=CrownBoardRules.Path(s,u,goal,40,reserved);
-                    Check((a==null)==(b==null),"dynamic occupancy/fog/reservations reachability "+sample);
+                    Check((a==null)==(b==null),"dynamic occupancy and reservations reachability "+sample);
                     if(b!=null)Check(CrownBoardRules.ValidatePath(s,u,b,goal)==null && !b.Exists(at=>CrownBoardRules.Footprint(u,at).Intersects(reserved)),"dynamic path validation "+sample);
                 }
                 finally{Release(s);}

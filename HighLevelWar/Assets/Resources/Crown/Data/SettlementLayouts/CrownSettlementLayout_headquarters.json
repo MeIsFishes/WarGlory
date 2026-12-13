@@ -613,7 +613,13 @@
                     "height": 0.128
                 }
             ]
-        }
+        },
+    {"Faction":5,"TemplateId":"*","State":"tier-1","ModelSpriteKey":"Crown_HQ_Werewolf_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.23,"y":0.21,"width":0.35,"height":0.3}],"DrawSize":{"x":1.76,"y":1.76},"DrawOffset":{"x":0.6614,"y":0.6874}},
+    {"Faction":5,"TemplateId":"*","State":"tier-2","ModelSpriteKey":"Crown_HQ_Werewolf_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.18,"width":0.35,"height":0.24},{"x":0.6,"y":0.4,"width":0.25,"height":0.29}],"ConstructionAnimationId":"CrownAnimation_HQUpgrade_Werewolf_1_2","ConstructionTintPalette":2,"ConstructionFullFrame":true,"ConstructionRegion":{"x":0,"y":0,"width":1,"height":1},"DrawSize":{"x":1.86,"y":1.86},"DrawOffset":{"x":0.681,"y":0.5021}},
+    {"Faction":5,"TemplateId":"*","State":"tier-3","ModelSpriteKey":"Crown_HQ_Werewolf_3","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.17,"y":0.41,"width":0.19,"height":0.26},{"x":0.69,"y":0.39,"width":0.2,"height":0.28},{"x":0.31,"y":0.13,"width":0.39,"height":0.38}],"ConstructionAnimationId":"CrownAnimation_HQUpgrade_Werewolf_2_3","ConstructionTintPalette":2,"ConstructionFullFrame":true,"ConstructionRegion":{"x":0,"y":0,"width":1,"height":1},"DrawSize":{"x":2.16,"y":2.16},"DrawOffset":{"x":0.5189,"y":0.3367}},
+    {"Faction":5,"TemplateId":"*","State":"tier-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_HQ_Werewolf_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.23,"y":0.21,"width":0.35,"height":0.3}],"DrawSize":{"x":1.76,"y":1.76},"DrawOffset":{"x":0.6614,"y":0.6874}},
+    {"Faction":5,"TemplateId":"*","State":"tier-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_HQ_Werewolf_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.18,"width":0.35,"height":0.24},{"x":0.6,"y":0.4,"width":0.25,"height":0.29}],"ConstructionAnimationId":"CrownAnimation_HQUpgrade_Werewolf_1_2_FullMoon","ConstructionTintPalette":2,"ConstructionFullFrame":true,"ConstructionRegion":{"x":0,"y":0,"width":1,"height":1},"DrawSize":{"x":1.86,"y":1.86},"DrawOffset":{"x":0.681,"y":0.5021}},
+    {"Faction":5,"TemplateId":"*","State":"tier-3","TerrainState":"FullMoon","ModelSpriteKey":"Crown_HQ_Werewolf_3_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.17,"y":0.41,"width":0.19,"height":0.26},{"x":0.69,"y":0.39,"width":0.2,"height":0.28},{"x":0.31,"y":0.13,"width":0.39,"height":0.38}],"ConstructionAnimationId":"CrownAnimation_HQUpgrade_Werewolf_2_3_FullMoon","ConstructionTintPalette":2,"ConstructionFullFrame":true,"ConstructionRegion":{"x":0,"y":0,"width":1,"height":1},"DrawSize":{"x":2.16,"y":2.16},"DrawOffset":{"x":0.5189,"y":0.3367}}
     ],
     "UnoccupiedModels": [
         {

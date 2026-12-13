@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.481, y: 0.6, z: 0.047}
+      Foot: {x: 0.455556, y: 0.118367, z: 0.285185, w: 0.611111}
     - SpriteKey: Crown_IMP_SWD_Idle_Flat_24
       Offset: {x: 3.9657626, y: 4.9667616}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.481, y: 0.605, z: 0.048}
+      Foot: {x: 0.451852, y: 0.126531, z: 0.285185, w: 0.618519}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

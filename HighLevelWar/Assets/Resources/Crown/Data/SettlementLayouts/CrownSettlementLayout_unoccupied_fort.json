@@ -27,7 +27,9 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_SpawnFort_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.24,"y":0.18,"width":0.35,"height":0.16}],"DrawSize":{"x":1.98,"y":1.98},"DrawOffset":{"x":0.53,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_SpawnFort_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.24,"y":0.18,"width":0.35,"height":0.16}],"DrawSize":{"x":1.98,"y":1.98},"DrawOffset":{"x":0.53,"y":0.36}}
   ],
   "UnoccupiedModels": [
     {"Faction": 0, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]}

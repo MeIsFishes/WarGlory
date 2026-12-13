@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Cook_Wolf_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Cook_Wolf_Move
+  Script: "\u56DB\u5F20\u79FB\u52A8\u59FF\u6001\u4F9D\u6B21\u5FAA\u73AF\u3002\u79FB\u52A8\u7ED3\u675F\u6062\u590D\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: cook-wolf-move-a
+      Offset: {x: -0.11776, y: -2.804634}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.064
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.65, y: 0.7375, z: 0.1}
+      Foot: {x: 0.5160891, y: 0.096534654, z: 0.037128706, w: 0.9331683}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_Cook_Wolf_Move_F2
+      Offset: {x: -0.563389, y: -0.452948}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0593
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.6682692, y: 0.7644231, z: 0.109}
+      Foot: {x: 0.5633971, y: 0.0494418, z: 0.5167464, w: 0.6100478}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: cook-wolf-move-b
+      Offset: {x: -0.49, y: -1.746354}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.056
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.646, y: 0.779, z: 0.118}
+      Foot: {x: 0.24, y: 0.0766, z: 0.151, w: 0.33}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_Cook_Wolf_Move_F4
+      Offset: {x: -0.609522, y: -1.394498}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.06526
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.6682692, y: 0.7644231, z: 0.109}
+      Foot: {x: 0.4692982, y: 0.0717703, z: 0.4449761, w: 0.4936204}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0023923}
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_Cook_Wolf_Move
+  VisualId: Werewolf_Cook_Wolf
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

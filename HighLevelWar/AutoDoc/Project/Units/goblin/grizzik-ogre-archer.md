@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_OgreArcher`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧采用独立透明原图。巨弓保留木弓、铁箍和粗箭。平射时箭沿原搭箭处出手，近战分别用粗箭直刺和低踢。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-ogre-archer.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_OgreArcher/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

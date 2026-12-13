@@ -10,7 +10,7 @@ ID：`Goblin_GrizzikFusion_Archer`；所属哥布林军阀召唤部队，由格�
 
 ## 3. 外观与武装
 
-召唤槽2 - 哥布林弓箭手
+召唤槽 2 的弓箭手采用橄榄绿色皮肤、蓝围巾与腰布、黄褐皮革和深棕毛边。整套十四张动作以分组笔触处理皮肤、毛边、包革与弓木。出场时弓在手中，箭全在背后箭袋。刺击时手握箭杆，拉弓时箭尾贴住拉开的弦。
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
@@ -37,6 +37,7 @@ ID：`Goblin_GrizzikFusion_Archer`；所属哥布林军阀召唤部队，由格�
 - `Goblin_GrizzikFusion_Archer_MeleeAttack`；组 `Goblin_GrizzikFusion_Archer_MeleeAttack`。
 - `Goblin_GrizzikFusion_Archer_Movement`；组 `Goblin_GrizzikFusion_Archer_Movement`。
 - `Goblin_GrizzikFusion_Archer_PrimaryAttack`；组 `Goblin_GrizzikFusion_Archer_PrimaryAttack`。
+- `Goblin_GrizzikFusion_Archer_Spawn`，持弓举拳的召唤出场帧。
 
 包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
@@ -51,3 +52,5 @@ ID：`Goblin_GrizzikFusion_Archer`；所属哥布林军阀召唤部队，由格�
 ## 9. 配置与资源索引
 
 单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `Archer`，技能 `grizzik-summon-archer`，召唤定义 `Archer`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_Archer`；模型 `Goblin_GrizzikFusion_Archer`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+
+[固定镜头红青双向动作采样](../../../media/art/unit-redraw-20261211/grizzik-archer-native.png) · [逐帧原稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_Archer/generation-index.json)

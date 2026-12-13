@@ -31,10 +31,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.66, y: 0.6, z: 0.09}
+      Foot: {x: 0.424469, y: 0.044847, z: 0.14, w: 0.884}
+      FootEdgeYOffsets: {x: 0.127827, y: 0.127827}
     - SpriteKey: Crown_IMP_CAT_Breath04
-      Offset: {x: -0.8021462, y: -1.222074}
+      Offset: {x: -0.8178548, y: -0.17494057}
       GroundMotion: {x: -0, y: 0}
-      Scale: 0.9538714
+      Scale: 0.9550147
       RasterPadding: 0
       Seconds: 2.5
       SourceUv:
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.64, y: 0.61, z: 0.09}
+      Head: {x: 0.6402242, y: 0.5859887, z: 0.08989225}
+      Foot: {x: 0.42504394, y: 0.04390954, z: 0.12870952, w: 0.8877975}
+      FootEdgeYOffsets: {x: 0.13272941, y: 0.12550116}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

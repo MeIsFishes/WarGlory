@@ -4,6 +4,8 @@
 
 | Context文档 | Context类全名 | 是否抽象 | 用途分类 | 说明 |
 | --- | --- | --- | --- | --- |
+| TaskContextCrownFactionCells.md | HighLevelWar.TaskContextCrownFactionCells | 否 | 全局技能 | 承载施放玩家、指向格及只读候选集。 |
+| TaskContextCrownFactionAbility.md | HighLevelWar.TaskContextCrownFactionAbility | 否 | 阵营能力 | 为起止图提供施放玩家、战局、目标及独立技能记录。 |
 | TaskContextFrameAnimationEvent.md | BbxCommon.TaskContextFrameAnimationEvent | 否 | 通用动画事件 | 承载源动画、事件帧和可配置音频输出，也用于实例及提示音效，可派生业务扩展。 |
 | TaskContextCrownPassive.md | HighLevelWar.TaskContextCrownPassive | 否 | 单位被动 | 单位被动参数、等级回调、战斗监听及独立移动表现输出，支持只读来源声明。 |
 | TaskContextCrownIncomingDamage.md | HighLevelWar.TaskContextCrownIncomingDamage | 否 | 受击响应 | 承载攻击来源标签和本次减伤查询结果，不持有战局引用。 |

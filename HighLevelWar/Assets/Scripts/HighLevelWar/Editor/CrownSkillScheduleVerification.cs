@@ -21,9 +21,8 @@ namespace HighLevelWar.Editor
             (CrownBattleState state,CrownUnitState actor,List<CrownBattleEvent> hits,string error) Cast(bool left,int mask,int level=1,bool friend=false,bool lethal=false,bool ogre=false,CrownCell? origin=null)
             {
                 var map=new CrownMapDefinition{Id="windmill-pose-verification",Width=14,Height=14};
-                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 var center=origin??new CrownCell(6,6);states.Add(s);var actor=CrownEconomyRules.AddUnit(s,"Empire_Karl",0,center,false);actor.Sp=100;actor.HeroLevel=level;actor.AttributesReady=false;
                 for(int i=0;i<8;i++)if((mask&(1<<i))!=0)
                 {
@@ -80,7 +79,7 @@ namespace HighLevelWar.Editor
                         try
                         {
                             CrownPresentation.Capture(battle);battle.PresentationIndex=cast.state.Events.FindIndex(e=>e.Pose.Enabled);
-                            var first=cast.state.Events[battle.PresentationIndex];CrownPresentation.RevealParticipants(battle);
+                            var first=cast.state.Events[battle.PresentationIndex];CrownPresentation.BeginEvent(battle);
                             CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
                             var actor=battle.VisualUnits.Find(u=>u.Id==cast.actor.Id);
                             for(int j=0;j<expected.Length;j++)
@@ -125,7 +124,7 @@ namespace HighLevelWar.Editor
                 {
                     CrownPresentation.Capture(playback);
                     playback.PresentationIndex=lifecycle.state.Events.FindIndex(h=>h.Pose.Enabled);
-                    CrownPresentation.RevealParticipants(playback);
+                    CrownPresentation.BeginEvent(playback);
                     var entry=lifecycle.state.Events[playback.PresentationIndex];
                     CrownProjectileSystem.Prepare(playback,entry,CrownProjectileSystem.Animation(playback,entry));
                     lifecycle.state.Phase=CrownPhase.Presenting;lifecycle.state.PhaseAfterPresentation=CrownPhase.Ready;
@@ -139,7 +138,7 @@ namespace HighLevelWar.Editor
                     Check(playback.PresentationWasSkipped && playback.Presentations.Count==0,"skip consumes and releases the committed pose journal");
                     Check(lifecycle.state.RandomState==random && lifecycle.state.Units.Select(u=>u.Hp).SequenceEqual(hp),"skip never resolves damage or random a second time");
                     Check(!playback.VisualSnapshot && playback.VisualUnits.Count==0 && playback.ScatterEventIndices.Count==0 && !playback.Projectile.HasProjectile,"skip releases snapshots, pose grouping and projectile scope");
-                    CrownPresentation.Capture(playback);playback.PresentationIndex=index;CrownPresentation.RevealParticipants(playback);
+                    CrownPresentation.Capture(playback);playback.PresentationIndex=index;CrownPresentation.BeginEvent(playback);
                     CrownProjectileSystem.Prepare(playback,entry,CrownProjectileSystem.Animation(playback,entry));
                     CrownPresentation.ClearSnapshot(playback);
                     Check(!playback.VisualSnapshot && playback.VisualUnits.Count==0 && playback.ScatterEventIndices.Count==0,"interruption clears an active eight-pose snapshot");

@@ -38,8 +38,8 @@ namespace HighLevelWar.Editor
                     var skill=DataApi.GetData<CrownSkillCsvData>(sid);string sourceId="skill:"+sid;
                     var map=new CrownMapDefinition{Id="tech-passive-test",Width=12,Height=12};
                     map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(10,10)});
-                    var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=9876,
-                        Armies=new[]{new CrownArmyState{Info={Faction=tech.Faction,Control=CrownPlayerControl.Local,OwnTurn=1,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,OwnTurn=1,Team=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=9876,
+                        Armies=new[]{new CrownArmyState{Info={Faction=tech.Faction,Control=CrownPlayerControl.Local,OwnTurn=1,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,OwnTurn=1,Team=1}}}};
                     states.Add(state);
                     var actor=CrownEconomyRules.AddUnit(state,spec.Item2,0,new CrownCell(2,2),false);
                     var enemy=CrownEconomyRules.AddUnit(state,spec.Item2,1,new CrownCell(4,2),false);

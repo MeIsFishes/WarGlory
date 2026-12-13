@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -1.4375, y: -0.58786124}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1574078
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.508, y: 0.492, z: 0.032}
+      Foot: {x: 0.49895397, y: 0.17364019, z: 0.41317993, w: 0.584728}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L5_Movement_PassingA
       Offset: {x: -1.4375, y: -0.58786124}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1574078
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.504, y: 0.488, z: 0.032}
+      Foot: {x: 0.5, y: 0.17468622, z: 0.4320084, w: 0.55543935}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L5_Movement_B
       Offset: {x: -1.4375, y: -0.58786124}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1574078
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.516, y: 0.492, z: 0.032}
+      Foot: {x: 0.5073222, y: 0.17364019, z: 0.40585774, w: 0.6087866}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L5_Movement_PassingB
-      Offset: {x: -1.4375, y: -0.58786124}
+      Offset: {x: -1.4278451, y: -1.1015233}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1574078
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5, y: 0.482, z: 0.032}
+      Foot: {x: 0.4930013, y: 0.1901042, z: 0.4527995, w: 0.5332031}
+      FootEdgeYOffsets: {x: 0.0071615, y: 0.0029297}
     DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
@@ -69,26 +85,39 @@ MonoBehaviour:
   VisualId: Empire_Karl_Level5
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

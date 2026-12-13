@@ -18,7 +18,7 @@
 - `<row>标签<value>数值</row>` 生成属性行。调用 Open 时可用 `rowSpacing` 和 `columnGap` 设置行间距和最小列间距。窄栏会压缩列距，以留出两列的显示空间。
 - CrownAttackTooltipColumnController 测量段落和属性行，布局正文及分隔线。共用窗口通过 UiList 复用条目，按内容和可用区域调整大小，内容超出时提供滚动。
 - CrownBoardController 沿用格子悬停延迟与定位。CrownMapHoverContent 按地形、据点、可见区域效果顺序提供卡片，地形标题保留坐标，据点标题显示名称及已知归属。OpenMapPreview 用同一个公共窗口的 UiList 从上到下布局卡片，按内容测量高度，空间不足时缩放整列。每张卡复用公共底板、标题和段落布局，关闭射线接收以保留地图悬停。
-- 据点正文读取观察者情报。占领与繁荣共用身份行，战斗数据与产出之间使用建筑分割线。攻击配置与回合自动攻击共用入口，迷雾下不读取不可见敌方的实时科技。Alt 展开时把原产出与零繁荣的已知产出比较，建筑效果按路线读取当前完成阶段。
+- 据点正文读取当前战局或演出帧中的据点状态。占领与繁荣共用身份行，战斗数据与产出之间使用建筑分割线。攻击配置与回合自动攻击共用入口。Alt 展开时把原产出与零繁荣的产出比较，建筑效果按路线读取当前完成阶段。
 - 城防数值后用 `<gauge=现值/上限>` 增加进度条。共享段落预制体按比例更新填充，底轨与攻击预览共用 CrownBattleInteractionUiLayout 的配色，填充使用 CrownShieldBar 的通用护盾色。零现值显示空底轨，复用条目显示普通文字时收起进度条。
 - CrownTechnologyCardController 将名称、建筑与阶段组合为窗口标题，并拼接效果和费用正文。CrownAttackTooltipContent 为每种攻击设置分页标题和正文。它向 DescribeAttack 提供首行数值格式，沿用攻击预览的衬线字体、字号层级与配色，并为适用的攻击保留延迟伤害说明。属性基础值和修正按攻击力、射程、攻击次数等分组，排在各自数值行下面，基础值、目标加成及修正均以短横线开头。基础行和目标加成使用悬浮窗专用本地化模板。优劣势集中在页内横线之后，用正文标记设置箭头方向，由条目复用 UiCombatRollIcon。格式化回调分别接收条件、来源和层数，来源另起一行，无来源时仍显示多层数值。
 
@@ -32,4 +32,4 @@ CrownAttributeTooltipController 通过 ModelWrapper 在 Show 生命周期监听 
 
 ## 3. 所属GameStage
 
-CrownBattleUI 和 CrownMapEditorUI 的模态层各注册一个 CrownAttributeTooltip 页面。CrownAttributeTooltipUiBuilder 维护公共浮窗和图集，CrownMapTooltipCardUiBuilder 复用公共预制体结构并导出地图卡片，CrownAttackTooltipColumnUiBuilder 维护段落。地图卡片与段落通过 PreLoadUiData 注册。
+CrownBattleUI 和 CrownMapEditorUI 的模态层各注册一个 CrownAttributeTooltip 页面。CrownAttributeTooltipUiBuilder 维护公共浮窗和图集，CrownMapTooltipCardUiBuilder 复用公共预制体结构并导出地图卡片，CrownAttackTooltipColumnUiBuilder 维护段落。地图卡片与段落通过 PreLoadUiData 注册。公共浮窗和地图卡片共用 CrownAttributeTooltipView，控制器的打开查询和对象池按各自的具体类型登记。

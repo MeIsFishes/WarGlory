@@ -1,5 +1,7 @@
 using BbxCommon.Ui;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace HighLevelWar
@@ -8,12 +10,16 @@ namespace HighLevelWar
     public sealed class CrownBattleSpriteViewport : BbxUiItem,IUiOpen,IUiShow,IUiHide,IUiClose,IUiDestroy
     {
         private static readonly Unity.Profiling.ProfilerMarker viewportSyncMarker=new("HighLevelWar.Board.ViewportSync");
-        public const int Layer=31,ForegroundLayer=30,HudIconLayer=29;
+        public const int Layer=31,ForegroundLayer=30,HudIconLayer=29,ShadowLayer=28;
+        private static readonly int BoardShadowMask=Shader.PropertyToID("_CrownBoardShadowMask");
+        private static readonly int BoardShadowActive=Shader.PropertyToID("_CrownBoardShadowActive");
         public Camera Camera,ForegroundCamera;
         public RawImage Surface,ForegroundSurface;
         public RectTransform Viewport,Board,ForegroundWorld;
         public Canvas WorldCanvas,ForegroundCanvas;
-        private RenderTexture target,foregroundTarget;
+        private RenderTexture target,foregroundTarget,shadowTarget;
+        private Camera shadowCamera;
+        private CommandBuffer bindShadows,unbindShadows;
         private Transform boardOwner,foregroundOwner;
         private Camera mainCamera;
         private int removedMainLayers;
@@ -37,9 +43,9 @@ namespace HighLevelWar
         {
             shown=true;Board.gameObject.SetActive(true);ForegroundWorld.gameObject.SetActive(true);
             mainCamera=UnityEngine.Camera.main;
-            removedMainLayers=mainCamera!=null?mainCamera.cullingMask&((1<<Layer)|(1<<ForegroundLayer)):0;
+            removedMainLayers=mainCamera!=null?mainCamera.cullingMask&((1<<Layer)|(1<<ForegroundLayer)|(1<<ShadowLayer)):0;
             if(mainCamera!=null)mainCamera.cullingMask&=~removedMainLayers;
-            Synchronize(true);Camera.enabled=true;Surface.enabled=true;RefreshForeground();
+            Synchronize(true);shadowCamera.enabled=true;Camera.enabled=true;Surface.enabled=true;RefreshForeground();
             Canvas.preWillRenderCanvases+=BeforeCanvasRender;
         }
         private void BeforeCanvasRender()=>Synchronize();
@@ -83,7 +89,8 @@ namespace HighLevelWar
             using var profile=viewportSyncMarker.Auto();
             if(Camera==null || Surface==null || Viewport==null)return;
             var matrix=Viewport.localToWorldMatrix;var size=Viewport.rect.size;
-            bool texturesReady=target!=null && target.IsCreated() && (foregroundTarget==null || foregroundTarget.IsCreated());
+            bool texturesReady=target!=null && target.IsCreated() && shadowTarget!=null && shadowTarget.IsCreated() &&
+                (foregroundTarget==null || foregroundTarget.IsCreated());
             if(!force && texturesReady && matrix==lastMatrix && size==lastSize && Screen.width==lastWidth && Screen.height==lastHeight)return;
             lastMatrix=matrix;lastSize=size;lastWidth=Screen.width;lastHeight=Screen.height;
             Viewport.GetWorldCorners(corners);var eventCamera=UiCamera;
@@ -93,6 +100,7 @@ namespace HighLevelWar
             if(shown && (!texturesReady || target.width!=width || target.height!=height))
             {
                 ReleaseTargets();target=CreateTarget("Crown battlefield",width,height);Camera.targetTexture=target;Surface.texture=target;
+                AllocateShadows(width,height);
             }
             ApplyProjection();RefreshForeground();
         }
@@ -104,6 +112,11 @@ namespace HighLevelWar
             ForegroundCamera.transform.SetPositionAndRotation(Camera.transform.position,Quaternion.identity);
             Camera.orthographicSize=ForegroundCamera.orthographicSize=Mathf.Max(.001f,Viewport.rect.height/(2*zoom));
             Camera.aspect=ForegroundCamera.aspect=Viewport.rect.width/Mathf.Max(.001f,Viewport.rect.height);
+            if(shadowCamera!=null)
+            {
+                shadowCamera.orthographicSize=Camera.orthographicSize;
+                shadowCamera.aspect=Camera.aspect;
+            }
         }
         private static RenderTexture CreateTarget(string name,int width,int height)
         {
@@ -113,9 +126,42 @@ namespace HighLevelWar
         {
             foregroundTarget=CreateTarget("Crown foreground",width,height);ForegroundCamera.targetTexture=foregroundTarget;ForegroundSurface.texture=foregroundTarget;
         }
+        private void AllocateShadows(int width,int height)
+        {
+            if(shadowCamera==null)
+            {
+                var node=new GameObject("Crown shadow mask",typeof(Camera));
+                node.transform.SetParent(Camera.transform,false);
+                shadowCamera=node.GetComponent<Camera>();
+                shadowCamera.CopyFrom(Camera);
+                shadowCamera.enabled=false;
+                shadowCamera.cullingMask=1<<ShadowLayer;
+                shadowCamera.clearFlags=CameraClearFlags.SolidColor;
+                shadowCamera.backgroundColor=Color.clear;
+                shadowCamera.useOcclusionCulling=false;
+            }
+            GraphicsFormat format=SystemInfo.IsFormatSupported(GraphicsFormat.R8_UNorm,FormatUsage.Blend)
+                ?GraphicsFormat.R8_UNorm:GraphicsFormat.R8G8B8A8_UNorm;
+            shadowTarget=new RenderTexture(width,height,0,format){name="Crown shadow strength",filterMode=FilterMode.Point};
+            shadowTarget.Create();
+            shadowCamera.targetTexture=shadowTarget;
+            shadowCamera.depth=Camera.depth-1;
+            shadowCamera.enabled=shown;
+
+            // The mask belongs to this camera. Terrain baking and other views see no board shadow.
+            bindShadows=new CommandBuffer{name="Bind Crown board shadows"};
+            bindShadows.SetGlobalTexture(BoardShadowMask,shadowTarget);
+            bindShadows.SetGlobalFloat(BoardShadowActive,1);
+            Camera.AddCommandBuffer(CameraEvent.BeforeForwardAlpha,bindShadows);
+            unbindShadows=new CommandBuffer{name="Clear Crown board shadows"};
+            unbindShadows.SetGlobalFloat(BoardShadowActive,0);
+            unbindShadows.SetGlobalTexture(BoardShadowMask,Texture2D.blackTexture);
+            Camera.AddCommandBuffer(CameraEvent.AfterForwardAlpha,unbindShadows);
+        }
         public void OnUiHide(UiControllerBase controller)
         {
             shown=false;Canvas.preWillRenderCanvases-=BeforeCanvasRender;
+            if(shadowCamera!=null)shadowCamera.enabled=false;
             if(Camera!=null)Camera.enabled=false;
             if(ForegroundCamera!=null)ForegroundCamera.enabled=false;
             if(Surface!=null)Surface.enabled=false;
@@ -140,11 +186,23 @@ namespace HighLevelWar
         private static void DestroyWorld(GameObject root){if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);}
         private void ReleaseTargets()
         {
+            if(shadowCamera!=null)shadowCamera.targetTexture=null;
+            if(bindShadows!=null)
+            {
+                if(Camera!=null)
+                {
+                    Camera.RemoveCommandBuffer(CameraEvent.BeforeForwardAlpha,bindShadows);
+                    Camera.RemoveCommandBuffer(CameraEvent.AfterForwardAlpha,unbindShadows);
+                }
+                bindShadows.Release();unbindShadows.Release();
+                bindShadows=unbindShadows=null;
+            }
             if(Camera!=null)Camera.targetTexture=null;
             if(ForegroundCamera!=null)ForegroundCamera.targetTexture=null;
             if(Surface!=null)Surface.texture=null;
             if(ForegroundSurface!=null)ForegroundSurface.texture=null;
             Release(target);Release(foregroundTarget);target=foregroundTarget=null;
+            Release(shadowTarget);shadowTarget=null;
         }
         private static void Release(RenderTexture texture)
         {

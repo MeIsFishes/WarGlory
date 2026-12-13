@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace HighLevelWar.Editor
 {
-    /// <summary>Influence, fog, fallback and cached-surface regression using the actual renderer in Edit Mode.</summary>
+    /// <summary>Influence, fallback and cached-surface regression using the actual renderer in Edit Mode.</summary>
     public static class CrownFactionTerrainVerification
     {
         public const string Output="AutoDoc/Temp/FactionTerrain/Validation/";
@@ -62,6 +62,7 @@ namespace HighLevelWar.Editor
                 try{scaleProof.Validate(CrownFaction.Republic);}catch(ArgumentException){atlasRejected=true;}
                 Check(atlasRejected,"field sampling scale cannot change forest atlas coordinates");
                 var catalog=DataApi.GetData<CrownMapCatalogData>();
+                CheckRoadGeometryTags(catalog,Check);
                 var map=new CrownMapDefinition{Id="faction-terrain-proof",Width=30,Height=16};
                 for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
                 {
@@ -78,8 +79,13 @@ namespace HighLevelWar.Editor
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);Capture(material,map,"three-factions",96);
                     Check(material.GetVectorArray("_FactionFieldScales")[(int)CrownTerrain.Road].y==Array.Find(republic.Textures,t=>t.Type==CrownTerrain.Road).FieldScale,
                         "Republic road density reaches the actual terrain material");
-                    Check(material.GetVectorArray("_FactionFieldScales")[(int)CrownTerrain.Road].x==1 && material.GetVectorArray("_FactionFieldScales")[(int)CrownTerrain.Road].z==1,
-                        "other factions retain original road sampling density");
+                    var roadDensity=material.GetVectorArray("_FactionFieldScales")[(int)CrownTerrain.Road];
+                    foreach(var faction in new[]{CrownFaction.Empire,CrownFaction.Goblin})
+                    {
+                        var terrain=CrownFactionCsvData.Get(faction).TerrainDocument;
+                        Check(roadDensity[(int)faction]==Array.Find(terrain.Textures,t=>t.Type==CrownTerrain.Road).FieldScale,
+                            "configured road sampling density reaches the actual terrain material: "+faction);
+                    }
                     Check(layout.Forests.Placements.Count>0,"whole-cell forest templates are assembled into the terrain material");
                     Capture(material,map,"three-factions-1x",48);Capture(material,map,"three-factions-6x",288);
                     layout.PrepareSurface(material);int baked=layout.BakeCount;layout.PrepareSurface(material);
@@ -88,15 +94,7 @@ namespace HighLevelWar.Editor
                     Check(layout.BakeCount==baked+1,"prosperity invalidates cached terrain exactly once");
                     state.Buildings[1].Owner=2;CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.PrepareSurface(material);
                     Check(layout.Factions.FactionAt(new CrownCell(14,8))==2&&layout.BakeCount==baked+2,"capture updates faction and cached terrain");
-                    state.Fog=true;state.Intel=new[]{new CrownIntel{BuildingOwners=new List<int>{0,-2,-2},Prosperity=new List<int>{3,0,0}}};
-                    CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);int knownRevision=layout.Factions.Revision;
-                    Check(layout.Factions.FactionAt(new CrownCell(24,8))==-1,"unknown settlements do not leak territory through fog");
-                    state.Buildings[2].Owner=1;state.Buildings[2].Prosperity=0;CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);
-                    Check(layout.Factions.Revision==knownRevision,"hidden ownership/prosperity changes do not update observed terrain");
-                    state.Intel[0].BuildingOwners[1]=-1;CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);knownRevision=layout.Factions.Revision;
-                    state.Buildings[1].Owner=0;state.Buildings[1].Prosperity=3;CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);
-                    Check(layout.Factions.Revision==knownRevision,"last-known neutral village ignores hidden capture and prosperity changes");
-                    state.Fog=false;foreach(var building in state.Buildings)building.Owner=-1;
+                    foreach(var building in state.Buildings)building.Owner=-1;
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);Capture(material,map,"neutral-default",96);
                     foreach(var building in state.Buildings){building.Owner=2;building.Prosperity=3;}
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);Capture(material,map,"goblin-continuous",96);
@@ -104,6 +102,60 @@ namespace HighLevelWar.Editor
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);Capture(material,map,"republic-continuous",96);
                     foreach(var building in state.Buildings)building.Owner=0;
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);Capture(material,map,"empire-continuous",96);
+                    state.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                    state.Armies[2].Info.Faction=CrownFaction.DesertNomads;
+                    state.Buildings[2].Owner=2;
+                    CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);
+                    var werewolfCell=new CrownCell(4,5);
+                    var desertCell=new CrownCell(24,5);
+                    Check(layout.Factions.FactionAt(werewolfCell)==(int)CrownFaction.Werewolf &&
+                        layout.Factions.FactionAt(desertCell)==(int)CrownFaction.DesertNomads,"both extra factions retain independent territory");
+                    Check(layout.Forests.Drawings.Any(p=>p.Cell.Equals(werewolfCell) && p.AtlasSpriteKey=="Crown_ForestTemplates_Werewolf") &&
+                        layout.Forests.Drawings.Any(p=>p.Cell.Equals(desertCell) && p.AtlasSpriteKey=="Crown_ForestTemplates_DesertNomads"),
+                        "both extra factions show their own forest atlas");
+                    Check(layout.Meadows.Placements.All(p=>layout.Factions.FactionAt(p.Cell)!=(int)CrownFaction.Werewolf),
+                        "Werewolf suppresses independent meadow sprites including neutral fallback");
+                    var roadStyles=material.GetVectorArray("_FactionRoadStyles");
+                    var roadDetails=material.GetVectorArray("_FactionRoadDetails");
+                    var roadTextureStyles=material.GetVectorArray("_FactionRoadTextureDirections");
+                    Check(roadStyles[(int)CrownFaction.Werewolf].w>0 && material.GetFloatArray("_FactionMeadowSuppression")[(int)CrownFaction.Werewolf]==1,
+                        "Werewolf road profile and meadow suppression reach the shader");
+                    Check(roadDetails[(int)CrownFaction.Werewolf].y>0 && roadDetails[(int)CrownFaction.DesertNomads].y==0 &&
+                        roadDetails[(int)CrownFaction.DesertNomads].x>0,"directional wear and sand verge retain independent faction weights");
+                    Check(roadTextureStyles[(int)CrownFaction.Werewolf].w>0 &&
+                        roadTextureStyles[(int)CrownFaction.DesertNomads].w>0 &&
+                        roadTextureStyles[(int)CrownFaction.Republic].w==0 && roadTextureStyles[(int)CrownFaction.Republic].z>0,
+                        "dirt and sand bind center wear while Republic paving binds direction only");
+                    Capture(material,map,"werewolf-and-desert-nomads",96);
+                    var empire=CrownFactionCsvData.Get(CrownFaction.Empire).TerrainDocument;
+                    var originalRoadStyle=empire.RoadStyle;
+                    try
+                    {
+                        empire.RoadStyle=JsonUtility.FromJson<CrownFactionRoadStyle>("{\"EdgeVariation\":0.04}");
+                        using(var defaults=CrownTerrainAdapter.Build(map,catalog))
+                        {
+                            defaults.Bind(material);
+                            var optional=material.GetVectorArray("_FactionRoadDetails")[(int)CrownFaction.Empire];
+                            Check(optional.y==0 && optional.z==0 && optional.w==0,"omitted road direction, feather and centerline bind as disabled");
+                            Check(material.GetVectorArray("_SurfacePaint")[(int)CrownFaction.Empire]==Vector4.zero,
+                                "legacy road style leaves center paint and outer slopes disabled");
+                        }
+                        empire.RoadStyle=JsonUtility.FromJson<CrownFactionRoadStyle>("{\"DirectionalWear\":0.5,\"EdgeFeather\":0.4,\"CenterlineStrength\":0.8}");
+                        empire.RoadStyle.SurfacePaint=new CrownTerrainSurfacePaint{CenterStrength=.6f,CenterWidth=.15f,SlopeStrength=.35f};
+                        empire.Validate(CrownFaction.Empire);
+                        using var optedIn=CrownTerrainAdapter.Build(map,catalog);
+                        optedIn.Bind(material);
+                        var details=material.GetVectorArray("_FactionRoadDetails")[(int)CrownFaction.Empire];
+                        Check(details==new Vector4(0,.5f,.4f,.8f),"Empire uses the same optional road direction, feather and centerline fields");
+                        int owner=(int)CrownFaction.Empire;
+                        var sources=material.GetVectorArray("_PaintSources")[owner];
+                        var layers=material.GetVectorArray("_FactionLayers");
+                        Check(material.GetVectorArray("_SurfacePaint")[owner]==new Vector4(.6f,0,0,.35f) &&
+                            material.GetVectorArray("_CenterStrip")[owner]==new Vector4(.15f,1,1,0) &&
+                            sources.x==layers[(int)CrownTerrain.Road].x && sources.z==layers[(int)CrownTerrain.Plain].x,
+                            "optional center strip and slopes bind the requesting faction's own textures without center wear");
+                    }
+                    finally{empire.RoadStyle=originalRoadStyle;}
                     Check(!ShaderUtil.ShaderHasError(material.shader),"terrain shader compiles with faction texture array");
                 }
                 finally{UnityEngine.Object.DestroyImmediate(material);}
@@ -125,7 +177,7 @@ namespace HighLevelWar.Editor
             {
                 var map=new CrownMapDefinition{Id="cell-speed-"+prosperity,Width=24,Height=24};
                 map.Buildings.Add(new CrownBuildingDefinition{Id="center",Anchor=new CrownCell(10,10),TemplateId="village-spawn-4"});
-                var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false};
+                var state=new CrownBattleState{ActiveMap=map,MapId=map.Id};
                 state.Armies[0].Info.Faction=CrownFaction.Empire;state.Armies[1].Info.Faction=CrownFaction.Republic;
                 state.Buildings.Add(new CrownBuildingState{Id="center",Owner=0,Prosperity=prosperity});
                 using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
@@ -135,7 +187,7 @@ namespace HighLevelWar.Editor
                 {
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);
                     state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                    layout.Factions.Update(state,0,true);
+                    layout.Factions.Update(state,true);
                     float duration=layout.Factions.TransitionRemainingSeconds;
                     var texture=(Texture2D)material.GetTexture("_FactionCells");
                     Color Sample(int x,int y=10)=>texture.GetPixel(x,map.Height-1-y);
@@ -167,7 +219,7 @@ namespace HighLevelWar.Editor
             var captureMap=new CrownMapDefinition{Id="capture-order-proof",Width=16,Height=16};
             captureMap.Buildings.Add(new CrownBuildingDefinition{Id="first",Owner=-1,Anchor=new CrownCell(4,4)});
             captureMap.Buildings.Add(new CrownBuildingDefinition{Id="second",Owner=-1,Anchor=new CrownCell(10,10)});
-            var captureState=new CrownBattleState{ActiveMap=captureMap,MapId=captureMap.Id,Fog=false};
+            var captureState=new CrownBattleState{ActiveMap=captureMap,MapId=captureMap.Id};
             foreach(var d in captureMap.Buildings)captureState.Buildings.Add(new CrownBuildingState{Id=d.Id,Owner=-1});
             try
             {
@@ -190,20 +242,19 @@ namespace HighLevelWar.Editor
             void Check(bool value,string text){if(!value)throw new InvalidOperationException(text);records.Add("PASS "+text);}
             var map=new CrownMapDefinition{Id="transition-proof",Width=14,Height=7};
             map.Buildings.Add(new CrownBuildingDefinition{Id="center",Anchor=new CrownCell(3,3),TemplateId="village-spawn-4"});
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,
-                Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}},new CrownArmyState{Info={Faction=CrownFaction.Goblin}}},
-                Intel=new[]{new CrownIntel{BuildingOwners=new(){0},Prosperity=new(){0}}}};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,
+                Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}},new CrownArmyState{Info={Faction=CrownFaction.Goblin}}}};
             state.Buildings.Add(new CrownBuildingState{Id="center",Owner=0});
             using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
             var material=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
             try
             {
-                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0,true);layout.Bind(material);layout.PrepareSurface(material);
+                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,true);layout.Bind(material);layout.PrepareSurface(material);
                 int baked=layout.BakeCount;
                 Color Sample(int x,int y)=>((Texture2D)material.GetTexture("_FactionCells")).GetPixel(x,map.Height-1-y);
                 var before=Sample(3,3);
                 state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);
                 Check(layout.Factions.IsTransitioning && Sample(3,3)==before,"changed terrain starts at its displayed old faction");
                 Check(layout.BakeCount==baked+1 && material.GetFloat("_UseFactionTransition")==1,"transition bakes its target once and preserves the source cache");
                 layout.Factions.TickTransition(CrownPresentation.TerritoryStepSeconds*.5f);
@@ -211,15 +262,13 @@ namespace HighLevelWar.Editor
                 Check(near.g>far.g && near.g>0 && near.g<1,"conversion fades outward from the nearest target-faction settlement");
                 Check(Mathf.Abs(near.r+near.g+near.b+near.a-1)<.02f,"interpolated faction weights remain normalized");
                 state.Buildings[0].Owner=2;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);
                 Check(Sample(3,3)==near,"interrupted transition continues from displayed colour without jumping");
                 layout.Factions.TickTransition(layout.Factions.TransitionRemainingSeconds+.001f);layout.PrepareSurface(material);
                 Check(!layout.Factions.IsTransitioning && Sample(3,3).b==1 && layout.BakeCount==baked+2,"interrupted transition bakes one replacement target and reuses it at completion");
-                state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state);layout.Factions.Update(state,0,true);
+                state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state);layout.Factions.Update(state,true);
                 layout.Factions.TickTransition(0,true);
                 Check(!layout.Factions.IsTransitioning && Sample(3,3).g==1,"skip resolves all outstanding transitions immediately");
-                state.Fog=true;layout.Factions.Update(state,0,false);
-                Check(Sample(3,3).r==1,"observer snapshot snaps to known faction without exposing actual ownership");
                 var config=DataApi.GetData<CrownPresentationData>();
                 Check(TaskApi.PreloadTaskDefinition(config.CaptureFlagLandSoundTask),"configured flag landing sound Task exists");
                 Check(!ShaderUtil.ShaderHasError(material.shader),"animated terrain shader has no compilation errors");
@@ -244,10 +293,61 @@ namespace HighLevelWar.Editor
                     }
                     finally{village?.Close();UnityEngine.Object.DestroyImmediate(root);}
                 }
+                CheckTerrainVariants(material,Check);
                 return string.Join("\n",records);
             }
             catch(Exception error){records.Add("FAIL "+error);throw;}
             finally{UnityEngine.Object.DestroyImmediate(material);File.WriteAllLines(Output+"transition-verification.txt",records);}
+        }
+        private static void CheckTerrainVariants(Material material,Action<bool,string> check)
+        {
+            var catalog=DataApi.GetData<CrownMapCatalogData>();
+            foreach(int width in new[]{20,48})
+            {
+                var map=new CrownMapDefinition{Id="terrain-variants",Width=width,Height=12};
+                var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,
+                    Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Werewolf}},new CrownArmyState{Info={Faction=CrownFaction.Werewolf}}}};
+                foreach(int x in new[]{2,11,18})
+                {
+                    int owner=x==18?1:0;
+                    map.Buildings.Add(new CrownBuildingDefinition{Id="site"+x,Headquarters=x!=11,Owner=owner,
+                        TemplateId=x==11?"village-spawn-4":catalog.HeadquartersTemplate(CrownFaction.Werewolf,1).Id,Anchor=new CrownCell(x,5)});
+                    state.Buildings.Add(new CrownBuildingState{Id="site"+x,Owner=owner,Prosperity=3});
+                }
+                using var factions=new CrownFactionTerrainLayout(map,catalog);
+                CrownTerritoryRules.Refresh(state);factions.Update(state,true);
+                var skills=state.Armies[0].Progression.GlobalSkills;
+                skills.Add(new CrownFactionSkillState{Id="full-moon",TerrainState="FullMoon",EndsOwnTurn=4,LockUnitOrdersDuringTransition=true});
+                factions.Update(state,true);factions.Bind(material);
+                var texture=(Texture2D)material.GetTexture("_TerrainTint");
+                float Sample(int dx,int dy=0)=>texture.GetPixel(2+dx,map.Height-6-dy).r;
+                float night=CrownFactionCsvData.Get(CrownFaction.Werewolf).TerrainDocument.TerrainTint("FullMoon").r;
+                const float cellsPerSecond=2.5f;
+                const float fiveCells=5f/cellsPerSecond,halfCell=.5f/cellsPerSecond;
+                check(factions.UnitOrdersLocked,"orders locked on expansion, width "+width);
+                factions.TickTransition(fiveCells);
+                check(Mathf.Abs(Sample(0)-night)<.01f && Sample(5)==1,"moon starts at headquarters");
+                factions.Update(state,true);factions.TickTransition(halfCell);
+                float half=(1+night)/2;
+                check(Mathf.Abs(Sample(5)-half)<.01f && Sample(5)==Sample(3,4) && Sample(10)==1,
+                    "fixed 2.5 cells per second, including diagonals and across a friendly settlement");
+                factions.TickTransition(fiveCells);
+                check(Mathf.Abs(Sample(10)-half)<.01f && Sample(16)==1,"ten-cell arrival and same-faction isolation");
+                float edge=new Vector2(width-3,6).magnitude/cellsPerSecond;
+                factions.TickTransition(edge-2*fiveCells-halfCell);
+                check(factions.UnitOrdersLocked,"wave crosses the entire map beyond controlled tiles");
+                factions.TickTransition(2*halfCell+.01f);
+                check(!factions.UnitOrdersLocked && Mathf.Abs(Sample(10)-night)<.01f,"complete wave releases orders");
+                skills.Clear();factions.Update(state,true);
+                factions.TickTransition(edge-2*fiveCells+halfCell);
+                check(factions.UnitOrdersLocked && Mathf.Abs(Sample(10)-half)<.01f && Mathf.Abs(Sample(5)-night)<.01f,
+                    "day returns from map edge after source removal");
+                factions.Update(state,true);factions.TickTransition(fiveCells);
+                check(Sample(10)==1 && Mathf.Abs(Sample(5)-half)<.01f && Sample(5)==Sample(3,4) &&
+                    Mathf.Abs(Sample(0)-night)<.01f,"inward front reaches equal distances together, headquarters last");
+                factions.TickTransition(0,true);
+                check(Sample(0)==1 && !factions.UnitOrdersLocked,"skip completes terrain and releases orders");
+            }
         }
         public static string RunBoardTransitions()
         {
@@ -282,18 +382,20 @@ namespace HighLevelWar.Editor
                     map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,y),Terrain=CrownTerrain.Forest});
                 map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(0,0),Terrain=CrownTerrain.Forest});
                 map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(map.Width-1,map.Height-1),Terrain=CrownTerrain.Forest});
-                var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,
-                    Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}},Intel=Array.Empty<CrownIntel>()};
+                var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,
+                    Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}}};
                 state.Buildings.Add(new CrownBuildingState{Id="capture",Owner=0,Prosperity=3});
                 using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
-                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0,true);layout.Bind(material);
+                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,true);layout.Bind(material);
                 material.SetFloat("_ForestOpacity",0);layout.PrepareSurface(material);
                 material.SetMatrix("_WorldToMap",Matrix4x4.identity);material.SetVector("_PreviewCell",Vector4.zero);
                 view.MapTerrain.rectTransform.sizeDelta=new Vector2(720,432);view.MapTerrain.texture=layout.Surface;view.MapTerrain.enabled=true;
                 foreach(var renderer in view.Board.GetComponentsInChildren<SpriteRenderer>(true))if(renderer!=view.MapTerrain.Renderer)renderer.enabled=false;
                 componentField.SetValue(board,new CrownBattleComponent{State=state,Terrain=layout});
                 refreshTrees.Invoke(board,new object[]{map});
-                var rows=view.Tiles.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>();
+                // Each plant also owns a sorting group for its shadow. Only direct children are rows.
+                var rows=view.Tiles.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>()
+                    .Where(group=>group.transform.parent==view.Tiles.transform).ToArray();
                 var expectedRows=layout.Forests.Drawings.GroupBy(p=>p.Cell.Y).ToArray();
                 Check(rows.Length==expectedRows.Length && view.Tiles.ItemWrapper.Count==layout.Forests.Drawings.Count,
                     "native board binds one pooled renderer per plant, including at map corners");
@@ -303,7 +405,7 @@ namespace HighLevelWar.Editor
                     var row=rows.Single(g=>g.sortingOrder==CrownSpriteOrder.ForestCell(0,y,map.Width));
                     Check((y==0 || CrownSpriteOrder.UnitCell(map.Width-1,y-1,map.Width)<row.sortingOrder) &&
                         row.sortingOrder<CrownSpriteOrder.UnitCell(0,y,map.Width),"native forest row keeps the adjacent unit depths: "+y);
-                    var drawn=row.GetComponentsInChildren<SpriteRenderer>().OrderBy(renderer=>renderer.sortingOrder).ToArray();
+                    var drawn=row.GetComponentsInChildren<CrownTileView>().Select(tile=>tile.Terrain.Renderer).OrderBy(renderer=>renderer.sortingOrder).ToArray();
                     var expected=expectedRow.ToArray();
                     Check(drawn.Length==expected.Length && drawn.Select((renderer,i)=>
                         renderer.sortingOrder==i && Vector2.Distance(
@@ -333,7 +435,7 @@ namespace HighLevelWar.Editor
                 float Difference(Color a,Color b)=>Mathf.Abs(a.r-b.r)+Mathf.Abs(a.g-b.g)+Mathf.Abs(a.b-b.b);
                 var before=Frame("board-transition-before");int bakes=layout.BakeCount;
                 state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);
                 var start=Frame("board-transition-start");
                 Check(Difference(before[0],start[0])<.003f && Difference(before[1],start[1])<.003f,
                     "transition start preserves the old cached texture: near="+Difference(before[0],start[0])+", far="+Difference(before[1],start[1]));
@@ -349,10 +451,10 @@ namespace HighLevelWar.Editor
                 Check(Difference(before[1],final[1])>.005f,"native camera pixels eventually convert at the outer wave radius");
                 Check(!layout.Factions.IsTransitioning && layout.BakeCount==bakes+1 && material.GetFloat("_UseBakedSurface")==1,"actual renderer returns to the single final terrain cache");
                 state.Buildings[0].Owner=0;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);layout.Factions.TickTransition(CrownPresentation.TerritorySecondsPerCell*2f);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);layout.Factions.TickTransition(CrownPresentation.TerritorySecondsPerCell*2f);
                 var interrupted=Frame("board-transition-interrupted-before");
                 state.Buildings[0].Owner=1;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);
                 var resumed=Frame("board-transition-interrupted-after");
                 Check(Difference(interrupted[0],resumed[0])<.003f && Difference(interrupted[1],resumed[1])<.003f,"retargeting preserves the currently displayed terrain instead of reverting to a base texture");
                 int retargetBakes=layout.BakeCount;
@@ -363,7 +465,7 @@ namespace HighLevelWar.Editor
                     viewport.Camera.orthographicSize=216/zoom;viewport.Camera.transform.position=new Vector3(48,-24,-100);
                     var oldView=Frame("board-continuity-"+zoom+"-before");
                     state.Buildings[0].Owner=1-state.Buildings[0].Owner;CrownTerritoryRules.MarkDirty(state,map.Buildings[0]);CrownTerritoryRules.FlushDirty(state,map.Buildings[0]);
-                    layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                    layout.Factions.Update(state,true);layout.PrepareSurface(material);
                     var firstView=Frame("board-continuity-"+zoom+"-start");
                     Check(Difference(oldView[0],firstView[0])<.003f && Difference(oldView[1],firstView[1])<.003f,"panned terrain retains its texture at transition start, zoom="+zoom);
                     layout.Factions.TickTransition(0,true);layout.PrepareSurface(material);
@@ -382,6 +484,40 @@ namespace HighLevelWar.Editor
                 File.WriteAllLines(Output+"board-transition-verification.txt",records);
             }
         }
+        private static void CheckRoadGeometryTags(CrownMapCatalogData catalog,Action<bool,string> check)
+        {
+            var map=new CrownMapDefinition{Id="extended-road-geometry-proof",Width=26,Height=17};
+            void Place(int x,int y,CrownTerrain type)=>map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,y),Terrain=type});
+            void Road(int x,int y)=>Place(x,y,CrownTerrain.Road);
+
+            for(int x=4;x<=7;x++)Road(x,5);
+            Road(4,6);Road(4,7);Road(7,4);Road(7,3);
+            for(int y=3;y<=6;y++)Road(12,y);
+            Road(11,3);Road(10,3);Road(13,6);Road(14,6);
+
+            for(int x=6;x<=9;x++)Road(x,13);
+            for(int y=10;y<=12;y++)Road(6,y);
+            Road(17,3);Road(18,3);Road(18,4);Road(19,4);Road(20,4);
+            Road(16,7);Road(17,7);Road(18,7);Road(19,7);Road(16,8);
+
+            for(int x=17;x<=20;x++){Road(x,11);Road(x,12);}
+            Place(21,11,CrownTerrain.Bridge);Place(22,11,CrownTerrain.Water);
+            using var layout=CrownTerrainAdapter.Build(map,catalog);
+            var pixels=layout.Topology.GetPixels32();
+            Color32 Tag(int x,int y)=>pixels[(map.Height-1-y)*map.Width+x];
+            check(Enumerable.Range(0,4).All(step=>Tag(4+step,5).r==34+8*step),
+                "opposed horizontal bends share an extended dry span");
+            check(Enumerable.Range(0,4).All(step=>Tag(12,3+step).r==36+8*step),
+                "opposed vertical bends share an extended dry span");
+            check(Tag(6,13).r==68 && Tag(7,13).r==72 && Tag(6,12).r==76 && Tag(8,13).r==0,
+                "a broad corner extends only into its first two approach cells");
+            check(Tag(16,7).r==78 && Tag(17,7).r==82 && Tag(16,8).r==0,
+                "a corner can soften its straight approach while preserving a short connected end");
+            check(Tag(18,3).g>>2==4 && Tag(18,4).g>>2==3,
+                "compact vertical turn pairs use the shader's south and north links");
+            check(Tag(20,11).r==0 && Tag(20,12).r==0 && Tag(21,11).r>=128 && Tag(22,11).r==255,
+                "wide roads and bridge landings retain topology, and water keeps the wet flag");
+        }
         public static string RunPlayerEdges()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
@@ -392,7 +528,7 @@ namespace HighLevelWar.Editor
             for(int x=0;x<16;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,5),Terrain=CrownTerrain.Road});
             for(int x=0;x<16;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,0),Terrain=CrownTerrain.Water});
             for(int p=0;p<2;p++)map.Buildings.Add(new CrownBuildingDefinition{Id="edge-"+p,TemplateId="village-spawn-4",Anchor=new CrownCell(p==0?3:12,5),Owner=p,Headquarters=true});
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id};
             state.Buildings.Clear();
             for(int p=0;p<2;p++)state.Buildings.Add(new CrownBuildingState{Id="edge-"+p,Owner=p,Prosperity=3});
             var material=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
@@ -400,7 +536,7 @@ namespace HighLevelWar.Editor
             try
             {
                 var competitionMap=new CrownMapDefinition{Id="no-faction-merging",Width=12,Height=1};
-                var competition=new CrownBattleState{ActiveMap=competitionMap,MapId=competitionMap.Id,Fog=false,
+                var competition=new CrownBattleState{ActiveMap=competitionMap,MapId=competitionMap.Id,
                     Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}}};
                 int[] positions={0,3,8};
                 for(int p=0;p<3;p++)
@@ -409,13 +545,13 @@ namespace HighLevelWar.Editor
                     competition.Buildings.Add(new CrownBuildingState{Id="independent-"+p,Owner=p});
                 }
                 CrownTerritoryRules.Refresh(competition);
-                Check(competition.Territory.OwnerAt(new CrownCell(6,0))==2 && competition.Territory.InfluenceFor(-1,false).Cells[6]==(int)CrownFaction.Republic,
+                Check(competition.Territory.OwnerAt(new CrownCell(6,0))==2 && competition.Territory.FactionInfluence.Cells[6]==(int)CrownFaction.Republic,
                     "two Empire players cannot combine contributions to overrule the independent Republic winner");
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))
                 {
                     for(int p=0;p<state.Armies.Length;p++)state.Armies[p].Info.Faction=faction;
                     CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);
-                    var influence=state.Territory.InfluenceFor(-1,false);
+                    var influence=state.Territory.FactionInfluence;
                     bool consistent=true;
                     for(int i=0;i<influence.Cells.Length;i++)consistent&=influence.PlayerCells[i]==state.Territory.CellOwners[i];
                     Check(consistent,"all displayed player cells match authoritative territory "+faction);
@@ -424,8 +560,15 @@ namespace HighLevelWar.Editor
                     Color leftScores=edges.GetPixel(7,4),rightScores=edges.GetPixel(8,4);
                     Check(leftScores.r>leftScores.g && rightScores.g>rightScores.r,"independent influence fields cross inside the same-faction frontier "+faction);
                     var document=CrownFactionCsvData.Get(faction).TerrainDocument;
-                    Check(document.BorderSpriteKey=="Crown_Terrain_Border_"+faction && ResourceApi.LoadSprite(document.BorderSpriteKey)!=null,
-                        "faction references its independently generated border texture "+faction);
+                    string expectedBorder=faction==CrownFaction.Werewolf?"Crown_Terrain_Border_Neutral":"Crown_Terrain_Border_"+faction;
+                    Check(document.BorderSpriteKey==expectedBorder && ResourceApi.LoadSprite(expectedBorder)!=null,
+                        "faction references the intended border texture "+faction);
+                    if(faction==CrownFaction.Werewolf)
+                    {
+                        float neutralLayer=material.GetFloat("_NeutralBorderLayer");
+                        Check(neutralLayer>=0 && material.GetVector("_ExtraFactionBorderLayers").y==neutralLayer,
+                            "Werewolf uses the neutral border texture while retaining its own frontier");
+                    }
                     Capture(material,map,"player-edges-"+faction,96);
                     if(faction==CrownFaction.Northern)
                     {
@@ -436,7 +579,7 @@ namespace HighLevelWar.Editor
                 var turnMap=new CrownMapDefinition{Id="in-cell-turning-frontier",Width=14,Height=12};
                 for(int y=2;y<11;y++)turnMap.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(7,y),Terrain=CrownTerrain.Road});
                 for(int x=2;x<12;x++)if(x!=7)turnMap.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,6),Terrain=CrownTerrain.Road});
-                var turnState=new CrownBattleState{ActiveMap=turnMap,MapId=turnMap.Id,Fog=false,Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Northern}},new CrownArmyState{Info={Faction=CrownFaction.Northern}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}}};
+                var turnState=new CrownBattleState{ActiveMap=turnMap,MapId=turnMap.Id,Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Northern}},new CrownArmyState{Info={Faction=CrownFaction.Northern}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}}};
                 var anchors=new[]{new CrownCell(2,2),new CrownCell(11,4),new CrownCell(5,10)};
                 for(int p=0;p<3;p++)
                 {
@@ -463,7 +606,7 @@ namespace HighLevelWar.Editor
                 CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.PrepareSurface(material);
                 state.Buildings[1].Owner=0;
                 CrownTerritoryRules.MarkDirty(state,map.Buildings[1]);CrownTerritoryRules.FlushDirty(state,map.Buildings[1]);
-                layout.Factions.Update(state,0,true);layout.PrepareSurface(material);
+                layout.Factions.Update(state,true);layout.PrepareSurface(material);
                 Check(layout.Factions.IsTransitioning,"same-faction capture animates changing borders");
                 int transitionBakes=layout.BakeCount;
                 layout.Factions.TickTransition(CrownPresentation.TerritorySecondsPerCell*2);layout.PrepareSurface(material);
@@ -472,12 +615,6 @@ namespace HighLevelWar.Editor
                 Check(!layout.Factions.IsTransitioning && material.GetTexture("_FactionSourceSurface")==null,"edge animation skip releases preserved surface");
                 var finalEdges=(Texture2D)material.GetTexture("_BorderCells");
                 Check(finalEdges.GetPixel(7,4).g==0 && finalEdges.GetPixel(8,4).g==0,"same-owner former frontier disappears");
-                state.Fog=true;state.Intel=new[]{new CrownIntel{BuildingOwners=new List<int>{0,-2},Prosperity=new List<int>{3,0}}};
-                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);int known=layout.Factions.Revision;
-                state.Buildings[1].Owner=1;CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0);
-                Check(layout.Factions.Revision==known,"hidden same-faction capture cannot leak through border data");
-                var copy=new CrownBattleState();CrownTerritoryRules.CopyCommitted(state,copy);
-                Check(copy.Territory.InfluenceFor(0,true).PlayerCells[5*16+12]==state.Territory.InfluenceFor(0,true).PlayerCells[5*16+12],"committed snapshots include observed player projection");
                 Check(!ShaderUtil.ShaderHasError(material.shader),"border and snow shader has no compile errors");
             }
             catch(Exception error){records.Add("FAIL "+error);throw;}
@@ -495,7 +632,7 @@ namespace HighLevelWar.Editor
             var map=new CrownMapDefinition{Id="texture-fallback-proof",Width=12,Height=8};
             map.Buildings.Add(new CrownBuildingDefinition{Id="hq",TemplateId="village-spawn-4",Anchor=new CrownCell(6,4),Owner=0,Headquarters=true});
             var placement=new CrownTerrainPlacement{Cell=new CrownCell(8,4),Terrain=CrownTerrain.Hill};map.Terrain.Add(placement);
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Armies=new[]{new CrownArmyState()}};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Armies=new[]{new CrownArmyState()}};
             state.Buildings.Add(new CrownBuildingState{Id="hq",Owner=0});
             var material=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
             var rock=new Material(material);var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
@@ -508,7 +645,9 @@ namespace HighLevelWar.Editor
             camera.transform.position=new Vector3(120,-24,-100);camera.orthographicSize=40;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.blue;
             var target=RenderTexture.GetTemporary(400,400,24);camera.targetTexture=target;
             var image=new Texture2D(400,400,TextureFormat.RGBA32,false);var prior=RenderTexture.active;
-            var table=new List<string>{"| 地形 | Neutral | Empire | Republic | Goblin | Northern | DesertNomads |","| --- | --- | --- | --- | --- | --- | --- |"};
+            var factionNames=Enum.GetNames(typeof(CrownFaction));
+            var table=new List<string>{"| 地形 | Neutral | "+string.Join(" | ",factionNames)+" |",
+                "| "+string.Join(" | ",Enumerable.Repeat("---",factionNames.Length+2))+" |"};
             try
             {
                 var missing=new CrownFactionTerrainDocument{Faction="Neutral"};bool rejected=false;
@@ -619,7 +758,7 @@ namespace HighLevelWar.Editor
             for(int x=0;x<map.Width;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,7),Terrain=CrownTerrain.Road});
             map.Buildings.Add(new CrownBuildingDefinition{Id="owned",TemplateId="village-spawn-4",Anchor=new CrownCell(3,5),Owner=0,Headquarters=true});
             map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",TemplateId="village-spawn-4",Anchor=new CrownCell(10,5),Owner=-1});
-            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Northern}}}};
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Northern}}}};
             state.Buildings.Add(new CrownBuildingState{Id="owned",Owner=0});state.Buildings.Add(new CrownBuildingState{Id="neutral",Owner=-1});
             var material=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
             using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());

@@ -1,10 +1,270 @@
 {
     "Version": 1,
     "Faction": "Empire",
-    "BorderWidth": 0.23000000417232514,
-    "BorderOpacity": 0.8500000238418579,
+    "BorderWidth": 0.25,
+    "BorderOpacity": 0.60,
     "SnowCover": 0.0,
     "BorderSpriteKey": "Crown_Terrain_Border_Empire",
+    "RoadStyle": {
+        "SurfacePaint": {
+            "RoadRibbonSpriteKey": "Crown_Terrain_Faction_Empire_RoadLight",
+            "RoadRibbonLength": 4.25,
+            "RoadRibbonStrength": 0.94,
+            "FineGravel": 0.16,
+            "TurfShoulderTint": 0.88,
+            "CenterStrength": 0.77,
+            "CenterRelief": 1.03,
+            "CenterTint": {
+                "x": 0.95,
+                "y": 1.02,
+                "z": 1.08
+            },
+            "CenterWidth": 0.21,
+            "CenterAlongScale": 1.28,
+            "CenterAcrossScale": 1.18,
+            "ShoulderScatter": 0.26
+        },
+        "MaxWidth": 0.46,
+        "TransitionLength": 2.0,
+        "GroundCompaction": 0.12,
+        "EdgeWidth": 0.095,
+        "EdgeDepth": 0.012,
+        "EdgeVariation": 0.040,
+        "DirectionalWear": 0.36,
+        "CenterWearStrength": 0.57,
+        "TextureAlignment": 0.55,
+        "TextureHeading": 15,
+        "EdgeFeather": 0.42,
+        "CenterlineStrength": 0.94,
+        "SideTrailWidth": 0.57,
+        "CurveDrift": 0.11,
+        "ShoulderBreakup": 0.56,
+        "SmoothTurnPairs": 0.93
+    },
+    "RoadDecorations": {
+        "Version": 1,
+        "AtlasSpriteKey": "Crown_MeadowTemplates_Empire",
+        "OutlinePixels": 0,
+        "EmptyProbability": 0.22,
+        "Templates": [
+            {
+                "Id": "shoulder-01",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.45541401,
+                    "y": 0.42675159,
+                    "width": 0.29299363,
+                    "height": 0.21656051
+                },
+                "DrawSize": {
+                    "y": 0.64,
+                    "x": 0.64
+                },
+                "DrawOffset": {
+                    "y": 0.1576,
+                    "x": 0.1148
+                },
+                "RoadsideOffset": 0.245,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-02",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.31309904,
+                    "y": 0.41401274,
+                    "width": 0.36102236,
+                    "height": 0.25796178
+                },
+                "DrawSize": {
+                    "y": 0.69,
+                    "x": 0.69
+                },
+                "DrawOffset": {
+                    "y": 0.1253,
+                    "x": 0.1594
+                },
+                "RoadsideOffset": 0.25,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-05",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.31210191,
+                    "y": 0.34185304,
+                    "width": 0.38216561,
+                    "height": 0.23642173
+                },
+                "DrawSize": {
+                    "y": 0.7,
+                    "x": 0.7
+                },
+                "DrawOffset": {
+                    "y": 0.178,
+                    "x": 0.1478
+                },
+                "RoadsideOffset": 0.265,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-medium-01",
+                "Weight": 12.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.15923567,
+                    "y": 0.25159236,
+                    "width": 0.55095541,
+                    "height": 0.43312102
+                },
+                "DrawSize": {
+                    "y": 0.61,
+                    "x": 0.61
+                },
+                "DrawOffset": {
+                    "y": 0.2144,
+                    "x": 0.2348
+                },
+                "RoadsideOffset": 0.255,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-medium-02",
+                "Weight": 12.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.14696486,
+                    "y": 0.25477707,
+                    "width": 0.60063898,
+                    "height": 0.4522293
+                },
+                "DrawSize": {
+                    "y": 0.54,
+                    "x": 0.54
+                },
+                "DrawOffset": {
+                    "y": 0.2403,
+                    "x": 0.2585
+                },
+                "RoadsideOffset": 0.25,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-medium-04",
+                "Weight": 12.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.19426752,
+                    "y": 0.21019108,
+                    "width": 0.55095541,
+                    "height": 0.48089172
+                },
+                "DrawSize": {
+                    "y": 0.58,
+                    "x": 0.58
+                },
+                "DrawOffset": {
+                    "y": 0.2386,
+                    "x": 0.2275
+                },
+                "RoadsideOffset": 0.265,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-07",
+                "Weight": 6,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.26517572,
+                    "y": 0.38658147,
+                    "width": 0.39936102,
+                    "height": 0.22044728
+                },
+                "DrawSize": {
+                    "x": 0.65,
+                    "y": 0.65
+                },
+                "DrawOffset": {
+                    "x": 0.1978,
+                    "y": 0.1771
+                },
+                "RoadsideOffset": 0.235,
+                "RequiredCells": []
+            },
+            {
+                "Id": "shoulder-08",
+                "Weight": 6,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.30573248,
+                    "y": 0.37060703,
+                    "width": 0.42675159,
+                    "height": 0.26198083
+                },
+                "DrawSize": {
+                    "x": 0.65,
+                    "y": 0.65
+                },
+                "DrawOffset": {
+                    "x": 0.1626,
+                    "y": 0.174
+                },
+                "RoadsideOffset": 0.235,
+                "RequiredCells": []
+            }
+        ]
+    },
     "Forest": {
         "Version": 2,
         "AtlasSpriteKey": "Crown_ForestTemplates_Empire",
@@ -13,7 +273,7 @@
         "Templates": [
             {
                 "Id": "grove-01",
-                "Weight": 1.0,
+                "Weight": 1.5,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -62,7 +322,7 @@
             },
             {
                 "Id": "grove-02",
-                "Weight": 1.0,
+                "Weight": 0.65,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -125,7 +385,7 @@
             },
             {
                 "Id": "grove-03",
-                "Weight": 1.0,
+                "Weight": 0.74,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.5,
@@ -181,7 +441,7 @@
             },
             {
                 "Id": "grove-04",
-                "Weight": 1.0,
+                "Weight": 1.35,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.75,
@@ -230,7 +490,7 @@
             },
             {
                 "Id": "grove-05",
-                "Weight": 1.0,
+                "Weight": 0.76,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -398,7 +658,7 @@
             },
             {
                 "Id": "grove-08",
-                "Weight": 1.0,
+                "Weight": 1.4,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.75,
@@ -725,7 +985,7 @@
         "Version": 1,
         "AtlasSpriteKey": "Crown_MeadowTemplates_Empire",
         "OutlinePixels": 0.0,
-        "EmptyProbability": 0.32,
+        "EmptyProbability": 0.49,
         "Templates": [
             {
                 "Id": "meadow-01",
@@ -1148,13 +1408,13 @@
     "Textures": [
         {
             "Terrain": "Road",
-            "SpriteKey": "Crown_Terrain_Faction_Empire_RoadLight",
-            "FieldScale": 1.0
+            "SpriteKey": "Crown_Terrain_Faction_Empire_RoadEarth",
+            "FieldScale": 2.08
         },
         {
             "Terrain": "Plain",
-            "SpriteKey": "Crown_Terrain_Plain_Quiet",
-            "FieldScale": 1.0
+            "SpriteKey": "Crown_Terrain_Faction_Empire_Grass",
+            "FieldScale": 1.78
         }
     ]
 }

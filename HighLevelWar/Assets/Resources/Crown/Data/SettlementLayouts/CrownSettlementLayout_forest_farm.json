@@ -161,6 +161,7 @@
     }
   ],
   "Version": 2,
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"n1","Position":{"x":-0.035,"y":-0.121}},{"NodeId":"n2","Position":{"x":-0.13,"y":0.33}},{"NodeId":"n4","Position":{"x":0.34,"y":0.345}},{"NodeId":"n6","Position":{"x":-0.065,"y":0.632}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -464,7 +465,13 @@
         { "x": 0.395, "y": 0.588, "width": 0.051, "height": 0.061 }
       ],
       "ConstructionRegion": { "x": 0.34, "y": 0.58, "width": 0.40, "height": 0.42 }
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_CrossFarm_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}},
+    {"Faction":5,"TemplateId":"*","State":"mill","ModelSpriteKey":"Crown_Werewolf_CrossFarm_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}},
+    {"Faction":5,"TemplateId":"*","State":"post","ModelSpriteKey":"Crown_Werewolf_CrossFarm_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CrossFarm_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}},
+    {"Faction":5,"TemplateId":"*","State":"mill","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CrossFarm_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}},
+    {"Faction":5,"TemplateId":"*","State":"post","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CrossFarm_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.18,"y":0.35,"width":0.15,"height":0.17},{"x":0.41,"y":0.59,"width":0.23,"height":0.18},{"x":0.49,"y":0.15,"width":0.09,"height":0.19}],"DrawSize":{"x":3,"y":3},"DrawOffset":{"x":0,"y":0}}
   ],
   "SharedGrassEdges": true,
   "UnoccupiedModels": [

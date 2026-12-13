@@ -16,11 +16,13 @@
 
 砖红兜帽和象牙色祭衣沿肩披、内襟和下摆分层。牧师一臂抱经书，一手持太阳轮杖，圣光弹从举杖帧的轮心出发。两阵营共用模型。
 
+待机时兜帽到支撑靴底的高度与剑士接近。地图主体的各个动作保留原支撑脚底和持杖姿势。[同尺度待机对照](../../../media/art/republic-unit-size/idle-comparison.png)
+
 ### 模型选择
 
 | 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
 | --- | --- | --- | --- |
-| `Shared_Priest` | `Shared_Priest` | 默认；Priority=0 | [Crown_IMP_PRI_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_PRI_Preview.png) |
+| `Shared_Priest` | `Shared_Priest` | 默认，Priority=0 | [Crown_IdlePreview_Shared_Priest](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IdlePreview_Shared_Priest.png) |
 
 ## 4. 攻击与特殊行为
 

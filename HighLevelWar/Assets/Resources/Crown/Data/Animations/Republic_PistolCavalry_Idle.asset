@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.495, y: 0.795, z: 0.063}
+      Foot: {x: 0.515, y: 0.024, z: 0.173, w: 0.858}
     - SpriteKey: Crown_REP_PCV_Idle_04
       Offset: {x: 1.0821736, y: -1.2909743}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.505, y: 0.795, z: 0.063}
+      Foot: {x: 0.521, y: 0.019, z: 0.178, w: 0.868}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

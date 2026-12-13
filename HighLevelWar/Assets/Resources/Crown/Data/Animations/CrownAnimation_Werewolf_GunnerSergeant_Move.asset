@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_GunnerSergeant_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_GunnerSergeant_Move
+  Script: "\u56DB\u5F20\u79FB\u52A8\u59FF\u6001\u4F9D\u6B21\u5FAA\u73AF\u3002\u79FB\u52A8\u7ED3\u675F\u6062\u590D\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: gunner-sergeant-human-move-a
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.541, y: 0.835, z: 0.081}
+      Foot: {x: 0.47772276, y: 0.034653462, z: 0.17079209, w: 0.75495046}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Werewolf_GunnerSergeant_Move_F2
+      Offset: {x: 0.0866576, y: -0.0516263}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0027746
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5360162, y: 0.8312034, z: 0.0698063}
+      Foot: {x: 0.5227273, y: 0.0422648, z: 0.4569378, w: 0.5885167}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: gunner-sergeant-human-move-b
+      Offset: {x: 0.25, y: -0.525978}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.997
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.529, y: 0.836, z: 0.083}
+      Foot: {x: 0.483, y: 0.0423, z: 0.191, w: 0.743}
+      FootEdgeYOffsets: {x: 0, y: 0.009}
+    - SpriteKey: Crown_Werewolf_GunnerSergeant_Move_F4
+      Offset: {x: 0.3621644, y: 0.3889449}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0094923
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5326562, y: 0.8304834, z: 0.0769392}
+      Foot: {x: 0.3965805, y: 0.0358232, z: 0.3160967, w: 0.4770642}
+      FootEdgeYOffsets: {x: 0.0030488, y: 0.0030488}
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_GunnerSergeant_Move
+  VisualId: Werewolf_GunnerSergeant
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

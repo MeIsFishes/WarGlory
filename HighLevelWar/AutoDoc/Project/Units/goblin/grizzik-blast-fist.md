@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_BlastFist`；所属哥布林军阀召唤部队，由�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+短炮筒用磨损的黑铁和钝钢箍分色，两张攻击分别表现从单孔直向喷出与向地面喷出再散开的橙焰。
+
 ## 4. 攻击与特殊行为
 
 只有近战攻击；不因爆破装药的外观增加远程攻击。基础模板与组件固定增量累加后，再结算食人魔倍率，不从武装名称额外追加效果。
@@ -51,3 +53,5 @@ ID：`Goblin_GrizzikFusion_BlastFist`；所属哥布林军阀召唤部队，由�
 ## 9. 配置与资源索引
 
 单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BlastFist`，技能 `grizzik-summon-blastfist`，召唤定义 `BlastFist`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BlastFist`；模型 `Goblin_GrizzikFusion_BlastFist`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+
+[当前全动作与红青双色对照](../../../media/art/unit-redraw-20261211/goblin-fusion-blast-fist.png)由团结编辑模式下的正式动画控制器逐帧采样。每张正式画稿的生成记录见[逐帧原画和提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_BlastFist/generation-index.json)。

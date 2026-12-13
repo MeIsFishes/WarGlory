@@ -16,38 +16,76 @@ MonoBehaviour:
   GroupName: Crown
   Id: Northern_BearCavalry_Movement
   Script: Northern_BearCavalry Movement; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+    at 0.3 seconds.
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_BRC_Move_A
-      Offset: {x: 0, y: -2.2797382}
+      Offset: {x: -0.0313012, y: -1.4574422}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.041
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5165966, y: 0.766551, z: 0.0538818}
+      Foot: {x: 0.433, y: 0.064, z: 0.087, w: 0.779}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_BearCavalry_Movement_F2
+      Offset: {x: -0.0436199, y: -1.8202842}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0358683
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5169373, y: 0.7666834, z: 0.0554983}
+      Foot: {x: 0.3652313, y: 0.0645933, z: 0.1124402, w: 0.6180223}
+      FootEdgeYOffsets: {x: 0.0087719, y: 0.0031898}
     - SpriteKey: Crown_NOR_BRC_Move_B
-      Offset: {x: 0, y: -2.9012856}
+      Offset: {x: -0.0075944, y: -2.0884197}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.041
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5040267, y: 0.773519, z: 0.0541485}
+      Foot: {x: 0.587, y: 0.069, z: 0.251, w: 0.923}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_BearCavalry_Movement_F4
+      Offset: {x: 0.3339484, y: -2.5512645}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0312505
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4968649, y: 0.776356, z: 0.0531274}
+      Foot: {x: 0.3173844, y: 0.0709729, z: 0.0494418, w: 0.585327}
+      FootEdgeYOffsets: {x: 0.0111643, y: 0.0127592}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -56,17 +94,39 @@ MonoBehaviour:
   VisualId: Northern_BearCavalry
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

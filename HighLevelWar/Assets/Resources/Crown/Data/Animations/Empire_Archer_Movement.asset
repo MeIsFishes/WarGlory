@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_BOW_Movement_A
-      Offset: {x: -0.5865536, y: -1.6003537}
+      Offset: {x: -0.8009949, y: -3.5238745}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1864946
+      Scale: 0.8826816
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -30,11 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.514, y: 0.729, z: 0.055}
+      Head: {x: 0.5065898, y: 0.8373401, z: 0.0717702}
+      Foot: {x: 0.4732855, y: 0.0749601, z: 0.2607656, w: 0.6858054}
+      FootEdgeYOffsets: {x: 0.0119617, y: 0.0127592}
     - SpriteKey: Crown_IMP_BOW_Movement_PassingA
-      Offset: {x: -0.8630884, y: -3.2675252}
+      Offset: {x: -0.5466986, y: -3.2339244}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8536973
+      Scale: 0.876
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -43,11 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.519, y: 0.824, z: 0.08}
+      Head: {x: 0.5143541, y: 0.8229665, z: 0.0797448}
+      Foot: {x: 0.5406699, y: 0.0653907, z: 0.4633174, w: 0.6251994}
+      FootEdgeYOffsets: {x: 0.0039872, y: 0.0143541}
     - SpriteKey: Crown_IMP_BOW_Movement_B
-      Offset: {x: -0.5865536, y: -1.9050198}
+      Offset: {x: -1.0702631, y: -1.5041478}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1864946
+      Scale: 1.201
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -57,10 +61,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.51, y: 0.714, z: 0.057}
+      Foot: {x: 0.50416666, y: 0.14791669, z: 0.2541667, w: 0.7355952}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_BOW_Movement_PassingB
-      Offset: {x: -0.86005604, y: -3.145527}
+      Offset: {x: -0.6044968, y: -3.1736937}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8473383
+      Scale: 0.874
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -70,6 +76,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.51, y: 0.819, z: 0.079}
+      Foot: {x: 0.41715115, y: 0.058139548, z: 0.25000003, w: 0.7622591}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

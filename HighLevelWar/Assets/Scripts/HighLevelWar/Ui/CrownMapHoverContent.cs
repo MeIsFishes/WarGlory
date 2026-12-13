@@ -12,24 +12,22 @@ namespace HighLevelWar
         {
             var definition=CrownBoardRules.BuildingAt(state,cell);
             int index=definition==null?-1:CrownBoardRules.Map(state).Buildings.IndexOf(definition);
-            var intel=state.Intel[observer];
-            int owner=index<0?-2:intel.BuildingOwners[index];
+            var site=index<0?null:state.Buildings[index];
+            int owner=site?.Owner??-2;
             cards.Add(TerrainCard(state,cell,observer,index>=0,owner));
             var text=SimplePool<StringBuilder>.Alloc();
             try
             {
-                bool visible=CrownBoardRules.CellVisible(state,observer,cell);
                 if(definition!=null)
                 {
-                    AppendSettlement(text,state,definition,intel,index,owner,observer,visible,altHeld);
+                    AppendSettlement(text,state,definition,site,observer,altHeld);
                     string name=definition.Headquarters && owner>=0
-                        ?CrownHeadquartersCsvData.Get(state.Armies[owner].Info.Faction,Math.Max(1,intel.HeadquartersTiers[index])).DisplayName
+                        ?CrownHeadquartersCsvData.Get(state.Armies[owner].Info.Faction,Math.Max(1,site.Tier)).DisplayName
                         :LocApi.GetLocText(definition.Name);
-                    string holding=owner==-2?LocApi.GetLocText("CROWN_TEXT_0244"):
-                        owner<0?LocApi.GetLocText("CROWN_TEXT_0352"):PlayerName(state,owner);
+                    string holding=owner<0?LocApi.GetLocText("CROWN_TEXT_0352"):PlayerName(state,owner);
                     cards.Add(new CrownMapHoverCard(name,text.ToString().TrimEnd(),holding));
                 }
-                if(visible && CrownDelayedAreaRules.At(state,cell) is { } area)
+                if(CrownDelayedAreaRules.At(state,cell) is { } area)
                     cards.Add(new CrownMapHoverCard(LocApi.GetLocText("CROWN_AREA_NAME"),CrownDelayedAreaRules.Summary(state,area)));
             }
             finally { text.Clear();text.CollectToPool(); }
@@ -56,22 +54,21 @@ namespace HighLevelWar
             =>CrownNavigationCache.For(state).MapInfo.Cells[cell.Y*CrownBoardRules.Map(state).Width+cell.X].Terrain;
 
         private static void AppendSettlement(StringBuilder text,CrownBattleState state,CrownBuildingDefinition definition,
-            CrownIntel intel,int index,int owner,int observer,bool visible,bool altHeld)
+            CrownBuildingState site,int observer,bool altHeld)
         {
-            var known=intel.Settlements[index];
-            int capture=intel.CaptureProgress[index];
-            int capturer=intel.CapturePlayers[index];
-            int prosperity=!definition.Headquarters && owner>=0 && capture<=0?intel.Prosperity[index]:0;
+            int owner=site.Owner;
+            int capture=site.CapturePoints;
+            int capturer=site.CaptureOwner;
+            int prosperity=!definition.Headquarters && owner>=0 && capture<=0?site.Prosperity:0;
             if(capture>0 && capturer>=0)
                 AppendProgress(text,state,capturer,capture,"CROWN_MAP_HOVER_CAPTURE");
             else if(prosperity>0)
                 AppendProgress(text,state,owner,prosperity,"CROWN_MAP_HOVER_PROSPERITY");
 
-            bool inspectTechnology=owner==observer || visible;
-            string id=CrownSettlementEffectRules.AttackId(state,definition,owner,inspectTechnology);
+            string id=CrownSettlementEffectRules.AttackId(state,definition,owner,true,site.CompletedConstruction);
             if(!string.IsNullOrEmpty(id))
             {
-                var attack=new CrownAttackProfile(inspectTechnology?state.Armies[owner]:null,id);
+                var attack=new CrownAttackProfile(owner>=0?state.Armies[owner]:null,id);
                 text.Append("<row>");
                 AppendIcon(text,"SiteArrows");
                 text.Append(Range(attack.Minimum,attack.Maximum)).Append("    ");
@@ -79,20 +76,20 @@ namespace HighLevelWar
                 text.Append(Range(attack.MinRange,attack.MaxRange)).Append(' ')
                     .Append(LocApi.GetLocText("CROWN_CONSTRUCTION_UnitCells")).Append("</row>");
             }
-            if(known.MaxDefense>0)
+            if(site.MaxDefense>0)
             {
                 text.Append(string.IsNullOrEmpty(id)?"<row>":"<row spaced>");
                 AppendIcon(text,"Fortification");
-                text.Append(LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_POINTS",known.Defense,known.MaxDefense));
-                text.Append("</row><gauge=").Append(known.Defense).Append('/').Append(known.MaxDefense).Append('>');
+                text.Append(LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_POINTS",site.Defense,site.MaxDefense));
+                text.Append("</row><gauge=").Append(site.Defense).Append('/').Append(site.MaxDefense).Append('>');
             }
-            if(!string.IsNullOrEmpty(id) || known.MaxDefense>0)text.Append(CrownAttributeTooltipController.SectionBreak);
+            if(!string.IsNullOrEmpty(id) || site.MaxDefense>0)text.Append(CrownAttributeTooltipController.SectionBreak);
             AppendProduction(text,state,observer,definition,altHeld && prosperity>0);
 
             if(definition.Headquarters || definition.SettlementMenu==null)return;
             foreach(var route in definition.SettlementMenu.Routes)
             {
-                var completed=known.Completed.Find(b=>b.RouteId==route.Id);
+                var completed=site.CompletedConstruction.Find(b=>b.RouteId==route.Id);
                 var current=completed==null?null:route.Stages.Find(stage=>stage.Id==completed.StageId);
                 if(current!=null)AppendUpgrade(text,current,definition.SettlementMenu.BonusKind);
             }
@@ -122,8 +119,8 @@ namespace HighLevelWar
         private static void AppendProduction(StringBuilder text,CrownBattleState state,int observer,
             CrownBuildingDefinition definition,bool expanded)
         {
-            var total=CrownEconomyRules.KnownBuildingIncome(state,observer,definition);
-            var baseline=expanded?CrownEconomyRules.KnownBuildingIncome(state,observer,definition,projectedProsperity:0):total;
+            var total=CrownEconomyRules.DisplayedBuildingIncome(state,observer,definition);
+            var baseline=expanded?CrownEconomyRules.DisplayedBuildingIncome(state,observer,definition,projectedProsperity:0):total;
             AppendYield("Food",total.Food,baseline.Food);
             AppendYield("Gold",total.Gold,baseline.Gold);
             if(total.Tribute!=0 || baseline.Tribute!=0)AppendYield("Tribute",total.Tribute,baseline.Tribute);

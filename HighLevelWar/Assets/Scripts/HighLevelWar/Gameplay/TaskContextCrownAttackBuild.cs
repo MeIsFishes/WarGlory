@@ -17,15 +17,14 @@ namespace HighLevelWar
         public bool Healing,IgnoreArmor;
         public int IgnoreArmorPercent;
         public string BonusLocKey,ArmorLocKey,ReductionLocKey;
-        public int DirectionalWidth,DirectionalDepth;
+        public int DirectionalDepth;
         public string DirectionalUp,DirectionalDown,DirectionalSide;
         public bool DirectionalMirrorLeft;
         public enum EField { Data,Healing,IgnoreArmor,BonusLocKey,ArmorLocKey,ReductionLocKey,IgnoreArmorPercent,
-            DirectionalWidth,DirectionalDepth,DirectionalUp,DirectionalDown,DirectionalSide,DirectionalMirrorLeft }
+            DirectionalDepth,DirectionalUp,DirectionalDown,DirectionalSide,DirectionalMirrorLeft }
         protected override void RegisterFields()
         {
             RegisterField(EField.Data,Data,(f,c)=>Data=ReadValue<CrownAttackData>(f,c));
-            RegisterField(EField.DirectionalWidth,DirectionalWidth,(f,c)=>DirectionalWidth=ReadInt(f,c));
             RegisterField(EField.DirectionalDepth,DirectionalDepth,(f,c)=>DirectionalDepth=ReadInt(f,c));
             RegisterField(EField.DirectionalUp,DirectionalUp,(f,c)=>DirectionalUp=ReadString(f,c));
             RegisterField(EField.DirectionalDown,DirectionalDown,(f,c)=>DirectionalDown=ReadString(f,c));
@@ -58,12 +57,12 @@ namespace HighLevelWar
                 if(Data.Armor>0)Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Armor,Amount=Data.Armor,LocKey=ArmorLocKey});
                 if(Data.Reduction>0)Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Reduction,Amount=Data.Reduction,LocKey=ReductionLocKey,AttackTags=attack.Tags});
             }
-            if(DirectionalWidth!=0 || DirectionalDepth!=0 || DirectionalUp!=null || DirectionalDown!=null || DirectionalSide!=null || DirectionalMirrorLeft)
+            if(DirectionalDepth!=0 || DirectionalUp!=null || DirectionalDown!=null || DirectionalSide!=null || DirectionalMirrorLeft)
             {
-                if(Healing || DirectionalWidth<1 || DirectionalDepth<1 ||
+                if(Healing || DirectionalDepth<1 ||
                     string.IsNullOrWhiteSpace(DirectionalUp) || string.IsNullOrWhiteSpace(DirectionalDown) ||
                     string.IsNullOrWhiteSpace(DirectionalSide))return EOnceState.Failed;
-                Data.Directional=new CrownDirectionalAttack(DirectionalWidth,DirectionalDepth,DirectionalUp,DirectionalDown,DirectionalSide,DirectionalMirrorLeft);
+                Data.Directional=new CrownDirectionalAttack(DirectionalDepth,DirectionalUp,DirectionalDown,DirectionalSide,DirectionalMirrorLeft);
             }
             Data.MuteDefaultHitSound=TaskContext.GetBlackBoardLongValue("MuteDefaultHitSound")!=0;
             Data.Initialized=true;return EOnceState.Succeeded;
@@ -71,7 +70,7 @@ namespace HighLevelWar
         protected override void OnTaskCollect()
         {
             Data=null;Healing=IgnoreArmor=false;IgnoreArmorPercent=0;BonusLocKey=ArmorLocKey=ReductionLocKey=null;
-            DirectionalWidth=DirectionalDepth=0;DirectionalUp=DirectionalDown=DirectionalSide=null;DirectionalMirrorLeft=false;
+            DirectionalDepth=0;DirectionalUp=DirectionalDown=DirectionalSide=null;DirectionalMirrorLeft=false;
         }
     }
     [TaskComment("仅注册带颜色的本地化攻击说明，不修改结算数值或优劣势")]

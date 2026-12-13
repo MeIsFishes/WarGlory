@@ -12,7 +12,7 @@ namespace HighLevelWar
     {
         public const string DividerPath="Assets/Resources/Crown/Art/UI/Crown_UI_TooltipDivider.png";
         public const string FortificationPath="Assets/Resources/Crown/Art/UI/Crown_UI_Fortification.png";
-        private const string MapIconsPath="Assets/Resources/Crown/UI/CrownMapHoverIcons.asset";
+        internal const string MapIconsPath="Assets/Resources/Crown/UI/CrownMapHoverIcons.asset";
 
         public static void UpdateMapPreview()
         {

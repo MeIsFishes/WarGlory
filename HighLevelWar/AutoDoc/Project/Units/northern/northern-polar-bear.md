@@ -34,11 +34,13 @@
 | --- | --- | --- |
 | 待机 | Northern_PolarBear_Idle | NotMoving，双帧2～3秒 |
 | 疲劳 | Northern_PolarBear_Fatigue | NotMoving，独立双帧各0.8秒 |
-| 移动 | Northern_PolarBear_Movement | Moving，真实反相换脚双帧各0.6秒 |
+| 移动 | Northern_PolarBear_Movement | Moving，四相换脚各0.3秒 |
 | 咬/爪 | Northern_PolarBear_PrimaryAttack_A | NotMoving，同一正式资产中三个单帧候选 |
 | 受击 | Northern_PolarBear_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
 
 召唤亮相使用 `Northern_PolarBear_RitualEntrance`。
+
+横扫沿着前爪保留一道冷白弧，两爪下扑使用各自的浅蓝短弧。正式采样覆盖围巾染色、交替踏步和仪式出场咆哮。[双向动作对照](../../../media/art/unit-redraw-20261211/north-polar-bear.png)
 
 ## 8. 动画剧本
 

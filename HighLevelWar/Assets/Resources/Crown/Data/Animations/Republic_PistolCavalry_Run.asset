@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_PCV_Movement_A
-      Offset: {x: 1.0821736, y: -1.3003745}
+      Offset: {x: 1.0739443, y: -2.1627154}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5789523
+      Scale: 0.5566683
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -30,11 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.495, y: 0.795, z: 0.061}
+      Head: {x: 0.4951212, y: 0.7951535, z: 0.0610669}
+      Foot: {x: 0.6973684, y: 0.0350877, z: 0.4210526, w: 0.9736842}
+      FootEdgeYOffsets: {x: 0.0119617, y: 0.0103668}
     - SpriteKey: Crown_REP_PCV_Movement_PassingA
-      Offset: {x: 2.0755765, y: -1.495734}
+      Offset: {x: 2.043362, y: -1.7099065}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5614013
+      Scale: 0.5498376
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -43,11 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.457, y: 0.8, z: 0.06}
+      Head: {x: 0.4573693, y: 0.7998597, z: 0.0600252}
+      Foot: {x: 0.4062998, y: 0.0199362, z: 0.1778309, w: 0.6347687}
+      FootEdgeYOffsets: {x: 0.0055821, y: 0.0135566}
     - SpriteKey: Crown_REP_PCV_Movement_B
-      Offset: {x: 1.0821736, y: -1.279137}
+      Offset: {x: 1.0446188, y: -2.2173488}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5789523
+      Scale: 0.545858
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -56,11 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.495, y: 0.8, z: 0.062}
+      Head: {x: 0.4993862, y: 0.7928311, z: 0.0495708}
+      Foot: {x: 0.5183413, y: 0.0239234, z: 0.1905901, w: 0.8460925}
+      FootEdgeYOffsets: {x: 0.0119617, y: 0.0055821}
     - SpriteKey: Crown_REP_PCV_Movement_PassingB
-      Offset: {x: 2.0755765, y: -1.495734}
+      Offset: {x: 1.0570012, y: -2.1707237}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5614013
+      Scale: 0.5498276
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -69,7 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.467, y: 0.8, z: 0.061}
+      Head: {x: 0.4989011, y: 0.7964699, z: 0.0507892}
+      Foot: {x: 0.3624402, y: 0.0255183, z: 0.0773525, w: 0.6475279}
+      FootEdgeYOffsets: {x: 0.0119617, y: 0.0047847}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

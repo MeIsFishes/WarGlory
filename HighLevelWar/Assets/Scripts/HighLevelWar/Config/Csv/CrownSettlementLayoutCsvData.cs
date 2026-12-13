@@ -10,7 +10,7 @@ namespace HighLevelWar
     {
         public string Id,MapId,TemplateId,JsonKey;
         private CrownSettlementLayoutDocument m_Document;
-        private readonly Dictionary<string,CrownBuildingTemplate> m_RoadModels=new();
+        private readonly Dictionary<(string,CrownSettlementRoadVariant),CrownBuildingTemplate> m_RoadModels=new();
         public CrownSettlementLayoutDocument Document
         {
             get
@@ -40,15 +40,24 @@ namespace HighLevelWar
             =>DataApi.GetData<CrownSettlementLayoutCsvData>(mapId+":"+templateId)??DataApi.GetData<CrownSettlementLayoutCsvData>("*:"+templateId);
         public static bool HasTemplate(string templateId)
         {foreach(var row in DataApi.GetEnumerator<CrownSettlementLayoutCsvData>())if(row.TemplateId==templateId)return true;return false;}
-        public CrownBuildingTemplate RoadModel(CrownBuildingTemplate model)
+        public CrownBuildingTemplate RoadModel(CrownBuildingTemplate model,CrownFaction? faction=null)
         {
-            if(m_RoadModels.TryGetValue(model.Id,out var result))return result;
+            CrownSettlementRoadVariant variant=null;
+            if(faction.HasValue)
+                foreach(var item in Document.FactionRoads)
+                    if(item.Faction==faction.Value){variant=item;break;}
+            var key=(model.Id,variant);
+            if(m_RoadModels.TryGetValue(key,out var result))return result;
             var roads=new CrownBuildingRoadProfile{Width=RoadWidth};
             Vector2 Uv(Vector2 p)=>new(.5f+(p.x-model.ModelOffset.x)/model.ModelSize.x,.5f-(p.y-model.ModelOffset.y)/model.ModelSize.y);
             var ids=new Dictionary<string,int>(StringComparer.Ordinal);
             foreach(var node in Document.RoadNodes)
             {
-                ids.Add(node.NodeId,roads.Points.Count);roads.Points.Add(Uv(node.Position));
+                var position=node.Position;
+                if(variant!=null)
+                    foreach(var point in variant.Nodes)
+                        if(point.NodeId==node.NodeId){position=point.Position;break;}
+                ids.Add(node.NodeId,roads.Points.Count);roads.Points.Add(Uv(position));
                 if(node.ConnectExternal)roads.Exits.Add(roads.Points.Count-1);
             }
             foreach(var edge in Document.RoadLinks)
@@ -65,7 +74,7 @@ namespace HighLevelWar
             result=new CrownBuildingTemplate{Id=model.Id,Name=model.Name,SpriteKey=model.SpriteKey,Headquarters=model.Headquarters,
                 Faction=model.Faction,Tier=model.Tier,Footprint=model.Footprint,ModelSize=model.ModelSize,ModelOffset=model.ModelOffset,
                 UseMapGround=true,Occluders=model.Occluders,OwnershipTintRegions=model.OwnershipTintRegions,Roads=roads};
-            roads.Validate(Id);m_RoadModels.Add(model.Id,result);return result;
+            roads.Validate(Id);m_RoadModels.Add(key,result);return result;
         }
     }
 }

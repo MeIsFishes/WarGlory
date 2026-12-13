@@ -63,7 +63,7 @@ const sceneFields = [
 function actionsFor(unit) {
   return [
     ...unit.attacks.map(attack => ({ key: attack.previewKey ?? attack.Id, label: attack.name, clip: attack.clip,
-      attack: attack.healing ? null : attack })),
+      attack })),
     { key: 'move', label: '移动', clip: unit.move },
     { key: 'idle', label: '待机', clip: unit.idle },
     { key: 'fatigue', label: '疲劳', clip: unit.fatigue },
@@ -280,7 +280,8 @@ function showBoardStatus() {
   $('scene').textContent = scene.action.attack
     ? '占地距离 ' + scene.range + ' 格 · ' + (scene.legalAttack
       ? '射程内' + (scene.splash ? ' · 溅射 ' + scene.splash.indices.length + ' 个' : '')
-      : scene.primaryIsAlly ? '选择敌军作为主目标' : '超出当前攻击射程')
+      : scene.action.attack.healing && !scene.primaryIsAlly ? '选择友军作为治疗目标'
+        : !scene.action.attack.healing && scene.primaryIsAlly ? '选择敌军作为主目标' : '超出当前作用距离')
     : scene.action.key === 'move' && !state.still
       ? '路径 ' + route.length + ' 步 · 移动力 ' + reach.get(Board.key(goal)).cost + '/' + state.unit.stats.Move
       : '点击棋格设置' + placementLabels[state.placement];
@@ -510,7 +511,7 @@ function renderMarkers() {
       ...(!scene.cannon && scene.groundStrike === undefined && (!scene.blast || scene.path)
         ? [[scene.path ? '出手' : '接触', scene.preparation + scene.releases[0]]] : []),
       [scene.cannon ? '开炮 / 即时命中' : scene.groundStrike !== undefined ? '插地命中' : scene.blast ? '主击 / 中心起爆'
-        : scene.splash?.indices.length ? '命中 + 溅射' : '首次命中', scene.preparation + scene.impact],
+        : scene.splash?.indices.length ? '命中 + 溅射' : scene.action.attack.healing ? '治疗生效' : '首次命中', scene.preparation + scene.impact],
     ]),
     ...(scene.blast ? [
       ...pathPulses.map(pulse => [
@@ -519,7 +520,7 @@ function renderMarkers() {
       ]),
       ...(secondary ? [['邻格受击', scene.preparation + secondary.time]] : []),
     ] : []),
-    ...(lastPrimary ? [['主目标受击结束', scene.preparation +
+    ...(lastPrimary ? [[scene.action.attack.healing ? '治疗效果结束' : '主目标受击结束', scene.preparation +
       AttackTimeline.ReactionAt(lastPrimary.time, lastPrimary.feedbackSeconds)]] : []),
     ...scene.flights.filter(flight => flight?.returnAt != null)
       .map(flight => ['回收', scene.preparation + flight.returnAt]),
@@ -631,7 +632,7 @@ function renderInspector() {
         renderInspector();
       }), dataList([['正式射程', action.attack.MinRange + '–' + action.attack.MaxRange + ' 格'],
         ['占地距离', scene.range + ' 格'],
-        ['攻击伤害', action.attack.DamageMin + '–' + action.attack.DamageMax], ['攻击次数', action.attack.Strikes],
+        [action.attack.healing ? '治疗量' : '攻击伤害', action.attack.DamageMin + '–' + action.attack.DamageMax], ['攻击次数', action.attack.Strikes],
         ['装填', action.attack.ReloadTurns + ' 回合']]),
         heading('出手'), fieldGrid(action.key, contactFields, base));
       const splash = scene.splashRule;
@@ -687,7 +688,7 @@ function renderInspector() {
   }
   pane.append(heading(unit.name), element('p', { textContent: unit.description }),
     dataList([['生命', unit.stats.Hp], ['护盾', unit.stats.Shield], ['护甲', unit.stats.Armor], ['移动力', unit.stats.Move],
-      ['视野', unit.stats.Vision], ['人口占用', unit.stats.Supply], ['占地', unit.footprint.join(' × ')],
+      ['人口占用', unit.stats.Supply], ['占地', unit.footprint.join(' × ')],
       ...(unit.summon ? [['召唤 SP', unit.summonSkill.SpCost], ['冷却', unit.summonSkill.Cooldown + ' 回合'],
         ['基础寿命', unit.summon.Lifetime + ' 回合']] : [])]), heading(unit.summon ? '被动技能' : '技能'));
   if (!unit.skills.length) pane.append(element('p', { textContent: '无' }));
@@ -767,7 +768,7 @@ function renderCombatResult(pane, index) {
       dataList([['受击时间', (scene.preparation + hit.time).toFixed(3) + ' s'],
         ['减伤前伤害', Number(hit.amount.toFixed(2))], ['总护甲', hit.armor],
         ['临时护盾 / 护盾损失', hit.temporaryLoss + ' / ' + hit.shieldLoss],
-        ['生命损失 / 剩余', hit.hpLoss + ' / ' + hit.after.hp],
+        [hit.healing != null ? '生命恢复 / 剩余' : '生命损失 / 剩余', (hit.healing ?? hit.hpLoss) + ' / ' + hit.after.hp],
         ['演出', reactionText[hit.reaction] + (hit.manual ? '（手动）' : '')]]));
   }
 }

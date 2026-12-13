@@ -16,7 +16,6 @@ namespace HighLevelWar
                 entity.AddRawComponent<CrownPlayerEconomyComponent>().Data=army.Economy;
                 entity.AddRawComponent<CrownPlayerProgressionComponent>().Data=army.Progression;
                 entity.AddRawComponent<CrownPlayerAiComponent>().Data=army.Ai;
-                entity.AddRawComponent<CrownPlayerIntelComponent>().Data=state.Intel[p];
                 var units=entity.AddRawComponent<CrownPlayerUnitsComponent>();
                 foreach(var unit in state.Units)if(unit.Owner==p && unit.Hp>0)units.Add(unit);
                 entity.AddRawComponent<CrownPlayerTerritoryComponent>();

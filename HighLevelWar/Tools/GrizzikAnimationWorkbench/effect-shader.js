@@ -9,13 +9,14 @@ const EffectShader = (() => {
       gl_Position = vec4(position, 0.0, 1.0);
     }
   `;
-  function create(fragment) {
+  function create(fragment, vertexSource = vertex) {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 192;
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    const modern = vertexSource.startsWith('#version 300 es');
+    const gl = canvas.getContext(modern ? 'webgl2' : 'webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
     if (!gl) return null;
     const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragment]]) {
       const shader = gl.createShader(type);
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
@@ -29,8 +30,10 @@ const EffectShader = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const position = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    if (position >= 0) {
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    }
     return { canvas, gl, uniform: name => gl.getUniformLocation(program, name) };
   }
 

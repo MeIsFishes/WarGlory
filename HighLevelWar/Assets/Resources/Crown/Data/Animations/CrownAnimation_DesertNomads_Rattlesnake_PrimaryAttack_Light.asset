@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.8041081, y: 0.7716731, z: 0.07362315}
+      Head: {x: 0.8606272, y: 0.7804878, z: 0.0627178}
+      Foot: {x: 0.36585364, y: 0.20905922, z: 0.027874539, w: 0.7456446}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_RTS_Attack_B
       Offset: {x: -0.027380938, y: 1.4603184}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.78341025, y: 0.9735505, z: 0.07515616}
+      Head: {x: 0.8604982, y: 0.7120996, z: 0.0640569}
+      Foot: {x: 0.45017794, y: 0.21708186, z: 0.078291826, w: 0.7900356}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -83,6 +87,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -75,7 +75,7 @@ namespace HighLevelWar
                 var fronts=s.Armies[p].Ai.AiCampaign?.Fronts;
                 if(fronts==null || frontIndex>=fronts.Count)return false;
                 c.StrategyTarget=map.Buildings.Find(b=>b.Id==fronts[frontIndex].TargetBuilding);
-                if(c.StrategyTarget!=null && CrownTeamRules.SameTeam(s,s.Intel[p].BuildingOwners[map.Buildings.IndexOf(c.StrategyTarget)],p))c.StrategyTarget=null;
+                if(c.StrategyTarget!=null && CrownTeamRules.SameTeam(s,CrownBoardRules.Building(s,c.StrategyTarget.Id).Owner,p))c.StrategyTarget=null;
                 return c.StrategyTarget!=null;
             }
             if(c.StrategyHome==null && c.Friendly.Count==0)return false;
@@ -85,7 +85,7 @@ namespace HighLevelWar
             {
             foreach(var b in map.Buildings)
             {
-                int index=map.Buildings.IndexOf(b),owner=s.Intel[p].BuildingOwners[index];
+                int index=map.Buildings.IndexOf(b),owner=s.Buildings[index].Owner;
                 if(CrownTeamRules.SameTeam(s,owner,p))continue;
                 goals.Clear();goals.Add(b.Anchor);goals.AddRange(b.Members);
                 var costs=CrownAiPlanner.Distances(s,goals);int distance=costs[origin.Y*map.Width+origin.X];
@@ -272,7 +272,7 @@ namespace HighLevelWar
             try
             {
                 var map=CrownBoardRules.Map(s);var data=CrownBoardRules.UnitData(u);
-                var reachable=CrownBoardRules.Reachable(s,u,out _,u.Owner,map.Width*map.Height*10);
+                var reachable=CrownBoardRules.Reachable(s,u,out _,map.Width*map.Height*10);
                 var infantryG=CrownAiPlanner.InfantryGField(s,u.Cell);
                 foreach(var candidate in candidates)
                 {
@@ -281,8 +281,7 @@ namespace HighLevelWar
                     {
                         var footprint=CrownBoardRules.Footprint(u,pair.Key);
                         int distance=CrownBoardRules.Footprint(front).DistanceTo(footprint);
-                        if(distance<1 || distance>(data.Healer?policy.HealerSupportDistance:policy.SupportDistance) || !BehindFront(c,u,front,pair.Key) ||
-                            !CrownAiRecruitment.FullyVisible(s,footprint) || CrownBoardRules.Occupant(s,u,pair.Key,false,true,u.Owner)!=null)continue;
+                        if(distance<1 || distance>(data.Healer?policy.HealerSupportDistance:policy.SupportDistance) || !BehindFront(c,u,front,pair.Key) || CrownBoardRules.Occupant(s,u,pair.Key)!=null)continue;
                         float damage=Math.Max(0,Danger(c,u,pair.Key)-u.Shield);
                         if(damage>=u.Hp || damage*100>u.Hp*c.StrategyRole.CautiousRiskPercent)continue;
                         int travel=CrownAiPlanner.InfantryTravelG(s,infantryG,u.Cell,pair.Key);if(travel==int.MaxValue)continue;
@@ -315,15 +314,14 @@ namespace HighLevelWar
                 if(!CrownAiMilitaryTargets.Reference(c,policy.ReferenceSource,out var reference))return false;
                 foreach(var b in CrownBoardRules.Map(s).Buildings)
                 {
-                    if(CrownTeamRules.SameTeam(s,KnownOwner(s,b,u.Owner),u.Owner))continue;
+                    if(CrownTeamRules.SameTeam(s,Owner(s,b),u.Owner))continue;
                     if(CrownAiMilitaryTargets.Evaluate(c,policy.CandidateTask,null,b,reference,out double score))candidates.Add((b,score));
                 }
                 candidates.Sort((a,b)=>{int result=b.score.CompareTo(a.score);return result!=0?result:string.CompareOrdinal(a.building.Id,b.building.Id);});
                 foreach(var candidate in candidates)
                 {
                     var b=candidate.building;
-                    int owner=KnownOwner(s,b,u.Owner);
-                    PrepareIntent(c,owner==-2?ECrownStrategicTask.Scout:ECrownStrategicTask.Capture,stance,b.Anchor,b.Id,owner==-2?Math.Max(1,d.Vision-1):0,30);
+                    PrepareIntent(c,ECrownStrategicTask.Capture,stance,b.Anchor,b.Id,0,30);
                     var goals=SimplePool<List<CrownCell>>.Alloc();goals.Clear();
                     try
                     {
@@ -337,16 +335,14 @@ namespace HighLevelWar
             }
             finally {candidates.Clear();candidates.CollectToPool();}
         }
-        private static int KnownOwner(CrownBattleState s,CrownBuildingDefinition b,int player)=>s.Intel[player].BuildingOwners[CrownBoardRules.Map(s).Buildings.IndexOf(b)];
+        private static int Owner(CrownBattleState s,CrownBuildingDefinition b)=>CrownBoardRules.Building(s,b.Id)?.Owner??-2;
         internal static bool Arrived(CrownBattleState s,CrownUnitState u,CrownCell cell)
         {
             var t=u.Strategy;if(t==null || t.Kind==ECrownStrategicTask.None)return false;
             if(t.OperationId>0)
             {
                 var operation=s.Armies[u.Owner].Ai.AiCampaign?.Operations.Find(op=>op.Id==t.OperationId);
-                // A reconnaissance member has left the assembly duty until the garrison is known.
                 // Treating its source rally as arrival makes the ordinary position tree hold it there.
-                if(operation?.Phase==ECrownOperationPhase.Assembling && t.Reconnaissance)return false;
                 if(operation?.Phase==ECrownOperationPhase.Assembling)
                     return CrownBoardRules.Footprint(u,cell).DistanceTo(t.Destination)<=t.Radius;
             }
@@ -389,7 +385,7 @@ namespace HighLevelWar
             {
                 int distance=e.Footprint.DistanceTo(CrownBoardRules.Footprint(u,cell));
                 if(distance>(long)e.MaxRange+e.Move)continue;
-                damage+=(float)CrownAiObservation.ExpectedGroupDamage(e,d,CrownCombatRules.Armor(c.State,u,cell,u.Owner),0,u.Hp);
+                damage+=(float)CrownAiObservation.ExpectedGroupDamage(e,d,CrownCombatRules.Armor(c.State,u,cell),0,u.Hp);
             }
             return damage;
         }
@@ -401,7 +397,7 @@ namespace HighLevelWar
             foreach(var pair in cells)
             {
                 if(pair.Key.Equals(u.Cell))continue;var footprint=CrownBoardRules.Footprint(u,pair.Key);
-                if(leave!=null && footprint.Intersects(leave) || blockedPoint.HasValue && footprint.Contains(blockedPoint.Value) || !CrownAiRecruitment.FullyVisible(c.State,footprint) || CrownBoardRules.Occupant(c.State,u,pair.Key,false,true,u.Owner)!=null)continue;
+                if(leave!=null && footprint.Intersects(leave) || blockedPoint.HasValue && footprint.Contains(blockedPoint.Value) || CrownBoardRules.Occupant(c.State,u,pair.Key)!=null)continue;
                 float danger=Danger(c,u,pair.Key);if(danger>=u.Hp || retreat && danger>=original || !retreat && danger>0)continue;
                 int travel=CrownAiPlanner.InfantryTravelG(c.State,infantryG,u.Cell,pair.Key);if(travel==int.MaxValue)continue;
                 int score=(int)Math.Min(int.MaxValue,(double)danger*100+travel);
@@ -432,7 +428,7 @@ namespace HighLevelWar
             var d=CrownBoardRules.UnitData(u);var t=u.Strategy;var s=c.State;
             if(u.Hp<=0 || u.Hp*3<d.Hp || !CrownAiRecruitment.IsFrontline(d) || u.CaptureProgress>0 || c.GuardUnitIds.Contains(u.Id) ||
                 t.Priority>=50 || t.PartnerId!=0 || t.ReplanAfterTurn>s.Armies[u.Owner].Info.OwnTurn)return false;
-            if(t.Kind!=ECrownStrategicTask.None && t.Kind!=ECrownStrategicTask.Capture && t.Kind!=ECrownStrategicTask.Attack && t.Kind!=ECrownStrategicTask.Scout)return false;
+            if(t.Kind!=ECrownStrategicTask.None && t.Kind!=ECrownStrategicTask.Capture && t.Kind!=ECrownStrategicTask.Attack)return false;
             foreach(var b in s.Buildings)
                 if(b.Owner==u.Owner && b.Order==CrownOrderKind.Recruit && b.Remaining==0 && CrownBoardRules.Footprint(u).Intersects(Definition(s,b.Id)))return false;
             return true;
@@ -447,13 +443,12 @@ namespace HighLevelWar
                 proxy.Id=unit.Id;proxy.UnitId=unit.UnitId;proxy.Owner=unit.Owner;proxy.Hp=unit.Hp;proxy.Cell=from;
                 CrownAttributeRules.CopySnapshot(unit,proxy);
                 CrownHeroRules.CopyProgression(unit,proxy);
-                var costs=CrownBoardRules.Reachable(s,proxy,out var parents,unit.Owner,map.Width*map.Height*10);
+                var costs=CrownBoardRules.Reachable(s,proxy,out var parents,map.Width*map.Height*10);
                 if(!costs.ContainsKey(to))return false;
                 var cell=to;
                 while(true)
                 {
                     var footprint=CrownBoardRules.Footprint(unit,cell);
-                    for(int i=0;i<footprint.Width*footprint.Height;i++){var point=footprint.CellAt(i);if(!s.Intel[unit.Owner].ExploredCells.Contains(point.Y*map.Width+point.X))return false;}
                     if(cell.Equals(from))break;cell=parents[cell];
                 }
                 return true;
@@ -468,10 +463,10 @@ namespace HighLevelWar
                 var d=CrownBoardRules.UnitData(u);
                 if(u.Hp<=0 || u.Acted || d.Movement!=CrownMovement.Foot || u.Strategy==null || u.Strategy.Kind==ECrownStrategicTask.None || Arrived(s,u,u.Cell))continue;
                 var field=DistanceField(s,u);int ordinary=int.MaxValue,boosted=int.MaxValue;
-                var cells=CrownBoardRules.Reachable(s,u,out _,u.Owner,CrownBoardRules.MovementTotal(u,1));
+                var cells=CrownBoardRules.Reachable(s,u,out _,CrownBoardRules.MovementTotal(u,1));
                 foreach(var pair in cells)
                 {
-                    if(!CrownAiRecruitment.FullyVisible(s,CrownBoardRules.Footprint(u,pair.Key)) || CrownBoardRules.Occupant(s,u,pair.Key,false,true,u.Owner)!=null || Danger(c,u,pair.Key)>=u.Hp)continue;
+                    if(CrownBoardRules.Occupant(s,u,pair.Key)!=null || Danger(c,u,pair.Key)>=u.Hp)continue;
                     int distance=field[pair.Key.Y*map.Width+pair.Key.X];boosted=Math.Min(boosted,distance);
                     if(pair.Value<=CrownBoardRules.MovementTotal(u))ordinary=Math.Min(ordinary,distance);
                 }

@@ -33,7 +33,13 @@ namespace HighLevelWar
         public Vector2 PreviewOffset;
         [Tooltip("站立预览原画幅每边新增的透明像素边距。")]
         public float PreviewRasterPadding;
+        [Tooltip("站立预览的脚底标注，使用与动画帧 Foot 相同的坐标。")]
+        public Vector4 PreviewFoot;
+        [Tooltip("站立预览的左右接地点相对 PreviewFoot.Y 的高度差，单位为预览画布高。")]
+        public Vector2 PreviewFootEdgeYOffsets;
         public float PreviewRasterExtent=>1+2*PreviewRasterPadding;
+        // Foot.y is the near contact. Average it with the two endpoints in frame space.
+        public static float GroundContactOffset(Vector2 edgeYOffsets)=>(edgeYOffsets.x+edgeYOffsets.y)/3f;
         public float MapSize=46;
         public Vector2 MapOffset=new(0,3);
         [Tooltip("主体镜像中心相对逻辑占格中心的横向偏移；按人体、坐骑躯干或车架配准。")]
@@ -116,7 +122,6 @@ namespace HighLevelWar
         [Tooltip("脚底向上散发的暖白柔光画布，脚边较亮，向上及横向边缘平滑衰减。")]
         public Vector2 HeroHaloSize=new(52,52),HeroHaloOffset=Vector2.zero;
         public Color HeroHaloColor=new(1,.96f,.78f,.85f);
-        [Min(.01f)] public float HeroHaloPeriod=2,HeroHaloUpgradeSeconds=.6f;
         [Range(0,1)] public float HeroHaloActedBrightness=.65f;
         [Range(.35f,.45f)] public float DestinationAlpha=.4f;
         public List<CrownUnitPoses> Units=new();
@@ -173,7 +178,6 @@ namespace HighLevelWar
         public void ValidateHeroHalo()
         {
             if(!CrownUnitPoses.PositiveFinite(HeroHaloSize.x) || !CrownUnitPoses.PositiveFinite(HeroHaloSize.y) ||
-                !CrownUnitPoses.PositiveFinite(HeroHaloPeriod) || !CrownUnitPoses.PositiveFinite(HeroHaloUpgradeSeconds) ||
                 !Finite(HeroHaloOffset.x) || !Finite(HeroHaloOffset.y) || !Finite(HeroHaloActedBrightness) ||
                 HeroHaloActedBrightness<0 || HeroHaloActedBrightness>1 ||
                 !Finite(HeroHaloColor.r) || !Finite(HeroHaloColor.g) || !Finite(HeroHaloColor.b) || !Finite(HeroHaloColor.a) ||

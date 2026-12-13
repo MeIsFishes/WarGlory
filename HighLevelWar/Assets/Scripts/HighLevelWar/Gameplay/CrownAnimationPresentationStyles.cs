@@ -7,7 +7,7 @@ namespace HighLevelWar
     public enum ECrownAnimationEase { Linear,InCubic,OutCubic,InOutCubic,SmoothStep }
     public enum ECrownAnimationDirection { Facing,OppositeFacing,TowardInteraction,AwayFromInteraction,Right,Left,Up,Down }
     public enum ECrownOverlayAimMode { None,AtCell,CardinalToCell,HorizontalSweepToCell,HorizontalToCell }
-    public enum ECrownOverlayPlacement { ActorOrigin,ActorToCapturedArea }
+    public enum ECrownOverlayPlacement { ActorOrigin,ActorToCapturedArea,InteractionOrigin,InteractionBackdrop }
 
     public struct CrownAnimationMotion
     {
@@ -80,13 +80,14 @@ namespace HighLevelWar
         public float HoldSeconds;
         public CrownAnimationMotion Motion;
         public CrownAnimationEcho Echo;
-        public CrownAnimationOverlay Overlay;
+        public CrownAnimationOverlay Overlay,InteractionOverlay,InteractionBackdrop;
         public CrownAnimationDisplacement Displacement;
         public CrownGroundImpactPlacement? GroundImpact;
         internal int ImpactFootprintScale;
         public int ImpactSizeMultiplier=>ImpactFootprintScale>0?ImpactFootprintScale:1;
         public bool AlignImpactToFeet=>ImpactFootprintScale>0;
-        public float Duration=>Mathf.Max(Mathf.Max(Mathf.Max(Motion.Enabled?Motion.Delay+Motion.Duration:0,Echo.Enabled?Echo.Delay+Echo.Duration:0),Overlay.Duration),Displacement.Enabled?Displacement.Delay+Displacement.Duration:0);
+        public float Duration=>Mathf.Max(Mathf.Max(Mathf.Max(Motion.Enabled?Motion.Delay+Motion.Duration:0,Echo.Enabled?Echo.Delay+Echo.Duration:0),
+            Mathf.Max(Overlay.Duration,Mathf.Max(InteractionOverlay.Duration,InteractionBackdrop.Duration))),Displacement.Enabled?Displacement.Delay+Displacement.Duration:0);
     }
 
     public readonly struct CrownGroundImpactPlacement
@@ -123,7 +124,7 @@ namespace HighLevelWar
             if(!float.IsFinite(HorizontalCells) || !float.IsFinite(DownCells) ||
                 Mathf.Abs(HorizontalCells)>.5f || Mathf.Abs(DownCells)>.5f)
                 throw new InvalidOperationException("Ground impact offset falls outside the target cell");
-            bool left=hit.KnowledgeCaptured?hit.ActorFacingLeft:context.Interaction.FacingLeft;
+            bool left=hit.PresentationCaptured?hit.ActorFacingLeft:context.Interaction.FacingLeft;
             context.PresentationStyle.GroundImpact=new CrownGroundImpactPlacement(hit.Cell,
                 new Vector2(left?-HorizontalCells:HorizontalCells,-DownCells),left);
             return EOnceState.Succeeded;
@@ -186,6 +187,7 @@ namespace HighLevelWar
         public ECrownOverlayAimMode AimMode;
         public ECrownOverlayPlacement Placement;
         public Vector2 OriginOffset;
+        public float UniformScale;
         public bool UseFrameOrigin;
         public float Duration=>Animation==null?0:Delay+Animation.Duration/PlaybackRate+FadeOutSeconds;
         public bool FacesLeftForAim(Vector2 delta,bool facingLeft)=>Mathf.Abs(delta.x)>Mathf.Abs(delta.y)?delta.x<0:facingLeft;
@@ -219,8 +221,8 @@ namespace HighLevelWar
         public float Delay,PlaybackRate=1,Opacity=1,FadeOutSeconds;
         public ECrownOverlayAimMode AimMode;
         public ECrownOverlayPlacement Placement;
-        public float OriginOffsetX,OriginOffsetY;
-        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity,AimMode,OriginOffsetX,OriginOffsetY,FadeOutSeconds,Placement }
+        public float OriginOffsetX,OriginOffsetY,UniformScale=1;
+        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity,AimMode,OriginOffsetX,OriginOffsetY,FadeOutSeconds,Placement,UniformScale }
         protected override void RegisterFields()
         {
             RegisterField(EField.AnimationKey,AnimationKey,(f,c)=>AnimationKey=ReadString(f,c));
@@ -231,19 +233,35 @@ namespace HighLevelWar
             RegisterField(EField.OriginOffsetX,OriginOffsetX,(f,c)=>OriginOffsetX=ReadFloat(f,c));
             RegisterField(EField.OriginOffsetY,OriginOffsetY,(f,c)=>OriginOffsetY=ReadFloat(f,c));
             RegisterField(EField.FadeOutSeconds,FadeOutSeconds,(f,c)=>FadeOutSeconds=ReadFloat(f,c));
+            RegisterField(EField.UniformScale,UniformScale,(f,c)=>UniformScale=ReadFloat(f,c));
             RegisterField(EField.Placement,Placement,(f,c)=>Placement=ReadEnum<ECrownOverlayPlacement>(f,c));
         }
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownAnimationEvent)TaskContext;
-            if(c.HasOverlay)throw new InvalidOperationException("Animation overlay already submitted");
+            bool interaction=Placement==ECrownOverlayPlacement.InteractionOrigin;
+            bool backdrop=Placement==ECrownOverlayPlacement.InteractionBackdrop;
+            if(backdrop?c.PresentationStyle.InteractionBackdrop.Animation!=null:
+                interaction?c.PresentationStyle.InteractionOverlay.Animation!=null:c.HasOverlay)
+                throw new InvalidOperationException("Animation overlay already submitted for "+Placement);
             var effect=DataApi.GetData<CrownAnimationData>(AnimationKey)
                 ??throw new InvalidOperationException("Missing independent effect: "+AnimationKey);
             if(ReferenceEquals(effect,c.Animation))throw new InvalidOperationException("An overlay cannot reference its actor animation");
             var overlay=new CrownAnimationOverlay{Animation=effect,Delay=Delay,PlaybackRate=PlaybackRate,Opacity=Opacity,AimMode=AimMode,OriginOffset=new Vector2(OriginOffsetX,OriginOffsetY),FadeOutSeconds=FadeOutSeconds,Placement=Placement};
-            overlay.Validate();c.PresentationStyle.Overlay=overlay;c.HasOverlay=true;return EOnceState.Succeeded;
+            overlay.Validate();
+            if(backdrop)
+            {
+                if(!CrownUnitPoses.PositiveFinite(UniformScale) || AimMode!=ECrownOverlayAimMode.None ||
+                    effect.ImpactSurface!=null || effect.ImpactShader!=null)
+                    throw new InvalidOperationException("Target backdrop requires a sprite sequence and positive scale");
+                overlay.UniformScale=UniformScale;
+                c.PresentationStyle.InteractionBackdrop=overlay;
+            }
+            else if(interaction)c.PresentationStyle.InteractionOverlay=overlay;
+            else{c.PresentationStyle.Overlay=overlay;c.HasOverlay=true;}
+            return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){AnimationKey=null;Delay=FadeOutSeconds=0;PlaybackRate=Opacity=1;AimMode=default;Placement=default;OriginOffsetX=OriginOffsetY=0;}
+        protected override void OnTaskCollect(){AnimationKey=null;Delay=FadeOutSeconds=0;PlaybackRate=Opacity=1;AimMode=default;Placement=default;OriginOffsetX=OriginOffsetY=0;UniformScale=1;}
     }
 
     [TaskComment("同步提交当前动画所属单位的纯视觉位移，不改变棋盘格或持有UI")]
@@ -351,6 +369,9 @@ namespace HighLevelWar
                 if(context.FirstCandidateFrame<0 || context.LastCandidateFrame>=animation.Frames.Length)
                     throw new InvalidOperationException("Explicit pose outside animation candidate list: "+animation.Id);
                 context.ApplyBlackBoardInjection(parameters);
+                var direction=actor==null?default:CrownSkillAreaRules.Cardinal(actor.Cell,e.Cell);
+                context.SetBlackBoardDoubleValue("Crown.Presentation.AimVertical",direction.Y);
+                context.SetBlackBoardDoubleValue("Crown.Presentation.HasExplicitPose",explicitPose?1:0);
                 if(e.HasPresentationValue && !double.IsFinite(e.PresentationValue))throw new InvalidOperationException("Invalid presentation value snapshot");
                 context.SetBlackBoardDoubleValue("Crown.Presentation.HasValue",e.HasPresentationValue?1:0);
                 context.SetBlackBoardDoubleValue("Crown.Presentation.Value",e.HasPresentationValue?e.PresentationValue:0);

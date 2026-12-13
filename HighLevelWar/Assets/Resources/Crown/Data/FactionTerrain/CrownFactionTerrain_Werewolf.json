@@ -1,0 +1,177 @@
+{
+  "Version": 1,
+  "Faction": "Werewolf",
+  "Variants": [
+    { "Key": "FullMoon", "Tint": { "r": 0.37, "g": 0.60, "b": 0.82, "a": 1 } }
+  ],
+  "BorderWidth": 0.18,
+  "BorderOpacity": 0.36,
+  "BorderSpriteKey": "Crown_Terrain_Border_Neutral",
+  "RoadStyle": {
+    "SurfacePaint": {
+      "TurfShoulderTint": 0.4,
+      "CenterStrength": 0.8,
+      "CenterRelief": 0.95,
+      "CenterTint": {
+        "x": 1.09,
+        "y": 1.075,
+        "z": 1.025
+      },
+      "CenterWidth": 0.22,
+      "CenterAlongScale": 1.72,
+      "CenterAcrossScale": 1.3,
+      "ShoulderScatter": 0.34
+    },
+    "MaxWidth": 0.46,
+    "TransitionLength": 1.65,
+    "GroundCompaction": 0.10,
+    "EdgeWidth": 0.105,
+    "EdgeDepth": 0.008,
+    "EdgeVariation": 0.06,
+    "DirectionalWear": 0.24,
+    "CenterWearStrength": 0.61,
+    "EdgeFeather": 0.51,
+    "CenterlineStrength": 0.96,
+    "SideTrailWidth": 0.52,
+    "CurveDrift": 0.12,
+    "ShoulderBreakup": 0.60,
+    "SmoothTurnPairs": 0.96,
+    "TextureAlignment": 0.45,
+    "TextureHeading": 30
+  },
+  "Forest": {
+    "Version": 2,
+    "AtlasSpriteKey": "Crown_ForestTemplates_Werewolf",
+    "OutlinePixels": 1.65,
+    "Models": [
+      {"Id":"grey-willow-01","SourceUv":{"x":0.070175617,"y":0.843228226,"width":0.12280733,"height":0.138808341},"Size":{"x":0.416705883,"y":0.69},"Root":{"x":0.480519481,"y":0.97254902}},
+      {"Id":"grey-willow-02","SourceUv":{"x":0.270335616,"y":0.84268388,"width":0.205742151,"height":0.141530074},"Size":{"x":1.099476924,"y":1.108},"Root":{"x":0.523255814,"y":0.973076923}},
+      {"Id":"grey-willow-03","SourceUv":{"x":0.537481431,"y":0.84268388,"width":0.172249242,"height":0.140985727},"Size":{"x":0.855660232,"y":1.026},"Root":{"x":0.481481481,"y":0.972972973}},
+      {"Id":"grey-willow-04","SourceUv":{"x":0.77831139,"y":0.849760384,"width":0.184210995,"height":0.112135366},"Size":{"x":0.740097088,"y":0.66},"Root":{"x":0.493506494,"y":0.966019417}},
+      {"Id":"grey-willow-05","SourceUv":{"x":0.056618964,"y":0.672847791,"width":0.137958884,"height":0.146973538},"Size":{"x":0.720833332,"y":1.125},"Root":{"x":0.502890173,"y":0.974074074}},
+      {"Id":"grey-willow-06","SourceUv":{"x":0.271133066,"y":0.679379949,"width":0.197767648,"height":0.133909224},"Size":{"x":0.947642276,"y":0.94},"Root":{"x":0.596774194,"y":0.971544715}},
+      {"Id":"grey-willow-07","SourceUv":{"x":0.519140076,"y":0.679379949,"width":0.215311552,"height":0.131731838},"Size":{"x":1.172603305,"y":1.051},"Root":{"x":0.462962963,"y":0.97107438}},
+      {"Id":"grey-willow-08","SourceUv":{"x":0.824563501,"y":0.679379949,"width":0.105263426,"height":0.131187491},"Size":{"x":0.326987552,"y":0.597},"Root":{"x":0.5,"y":0.970954357}},
+      {"Id":"grey-willow-09","SourceUv":{"x":0.028708207,"y":0.503556049,"width":0.204944699,"height":0.14207442},"Size":{"x":0.915747126,"y":0.93},"Root":{"x":0.498054475,"y":0.973180077}},
+      {"Id":"grey-willow-10","SourceUv":{"x":0.318980078,"y":0.506277781,"width":0.114832828,"height":0.139897034},"Size":{"x":0.594490272,"y":1.061},"Root":{"x":0.5,"y":0.972762646}},
+      {"Id":"grey-willow-11","SourceUv":{"x":0.529506929,"y":0.503556049,"width":0.187400796,"height":0.140441381},"Size":{"x":0.87624031,"y":0.962},"Root":{"x":0.476595745,"y":0.972868217}},
+      {"Id":"grey-willow-12","SourceUv":{"x":0.761564936,"y":0.515531671,"width":0.223286055,"height":0.122477948},"Size":{"x":0.983111111,"y":0.79},"Root":{"x":0.507142857,"y":0.968888889}},
+      {"Id":"grey-willow-13","SourceUv":{"x":0.018341354,"y":0.339707772,"width":0.216906453,"height":0.133909224},"Size":{"x":1.149918699,"y":1.04},"Root":{"x":0.496323529,"y":0.971544715}},
+      {"Id":"grey-willow-14","SourceUv":{"x":0.309410675,"y":0.335353,"width":0.128389481,"height":0.140441381},"Size":{"x":0.459286822,"y":0.736},"Root":{"x":0.534161491,"y":0.972868217}},
+      {"Id":"grey-willow-15","SourceUv":{"x":0.503191072,"y":0.347328622,"width":0.234450357,"height":0.118123177},"Size":{"x":1.110967742,"y":0.82},"Root":{"x":0.482993197,"y":0.967741935}},
+      {"Id":"grey-willow-16","SourceUv":{"x":0.767147087,"y":0.336441693,"width":0.209729401,"height":0.140441381},"Size":{"x":1.11418217,"y":1.093},"Root":{"x":0.524714829,"y":0.972868217}},
+      {"Id":"grey-willow-elder","SourceUv":{"x":0.025477707,"y":0.011956522,"width":0.48089172,"height":0.285869565},"Size":{"x":1.356129278,"y":1.181},"Root":{"x":0.535,"y":0.958}},
+      {"Id":"grey-willow-sapling","SourceUv":{"x":0.613853503,"y":0.011956522,"width":0.270700637,"height":0.269021739},"Size":{"x":0.508969697,"y":0.741},"Root":{"x":0.315,"y":0.965}}
+    ],
+    "Templates": [
+      {
+        "Id": "grove-01",
+        "Weight": 1.15,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":0,"Root":{"x":0.19,"y":0.967}},
+          {"Model":1,"Root":{"x":0.61,"y":0.842}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-02",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":2,"Root":{"x":0.337,"y":0.943}},
+          {"Model":8,"Root":{"x":0.74,"y":0.737}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-03",
+        "Weight": 1.05,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":4,"Root":{"x":0.702,"y":0.969}},
+          {"Model":5,"Root":{"x":0.307,"y":0.701}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-04",
+        "Weight": 0.9,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":6,"Root":{"x":0.596,"y":0.864}},
+          {"Model":7,"Root":{"x":0.197,"y":0.968}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-05",
+        "Weight": 0.8,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":12,"Root":{"x":0.392,"y":0.947}},
+          {"Model":9,"Root":{"x":0.796,"y":0.897}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-06",
+        "Weight": 1.05,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":10,"Root":{"x":0.225,"y":0.646}},
+          {"Model":11,"Root":{"x":0.686,"y":0.942}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-07",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "Plants": [
+          {"Model":15,"Root":{"x":0.651,"y":0.957}},
+          {"Model":13,"Root":{"x":0.205,"y":0.72}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-08",
+        "Weight": 1.5,
+        "AllowBoundary": false,
+        "Plants": [
+          {"Model":14,"Root":{"x":0.441,"y":0.681}},
+          {"Model":3,"Root":{"x":0.737,"y":0.894}},
+          {"Model":7,"Root":{"x":0.188,"y":0.953}}
+        ],
+        "RequiredCells": []
+      },
+      {
+        "Id": "grove-09",
+        "Weight": 0.76,
+        "AllowBoundary": true,
+        "RequiredCells": [],
+        "Plants": [
+          {"Model":16,"Root":{"x":0.49,"y":0.938}},
+          {"Model":17,"Root":{"x":0.143,"y":0.98}}
+        ]
+      },
+      {
+        "Id": "grove-10",
+        "Weight": 0.57,
+        "AllowBoundary": true,
+        "RequiredCells": [],
+        "Plants": [
+          {"Model":17,"Root":{"x":0.635,"y":0.971}},
+          {"Model":8,"Root":{"x":0.353,"y":0.824}}
+        ]
+      }
+    ]
+  },
+  "Meadow": {
+    "EmptyProbability": 1
+  },
+  "Textures": [
+    {"Terrain":"Plain","SpriteKey":"Crown_Terrain_Faction_Werewolf_Grass","FieldScale":0.76},
+    {"Terrain":"Road","SpriteKey":"Crown_Terrain_Faction_Werewolf_RoadClay","FieldScale":1.88}
+  ]
+}

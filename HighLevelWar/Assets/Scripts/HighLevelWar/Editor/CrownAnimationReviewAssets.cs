@@ -116,7 +116,10 @@ namespace HighLevelWar.Editor
                     var requested=new HashSet<string>(visuals,StringComparer.Ordinal);
                     m_Clips=AssetDatabase.FindAssets("t:CrownAnimationData",new[]{CrownAnimationResolutionAssets.AnimationFolder.TrimEnd('/')})
                         .Select(g=>AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetDatabase.GUIDToAssetPath(g)))
-                        .Where(c=>requested.Contains(c.VisualId) && (c.Kind<=CrownAnimationKind.Move || c.Kind==CrownAnimationKind.SkillAction) && (onlyGroup==null || c.GroupId==onlyGroup))
+                        .Where(c=>requested.Contains(c.VisualId) &&
+                            (onlyGroup==null
+                                ? c.Kind<=CrownAnimationKind.Move || c.Kind==CrownAnimationKind.SkillAction
+                                : c.GroupId==onlyGroup && c.Kind!=CrownAnimationKind.Impact))
                         .OrderBy(c=>c.VisualId,StringComparer.Ordinal).ThenBy(c=>c.Kind==CrownAnimationKind.Idle?0:1).ThenBy(c=>c.Id,StringComparer.Ordinal).ToList();
                     if(m_Clips.Count==0)throw new InvalidOperationException("No authored unit animations found.");
                     if(candidateSources!=null)

@@ -1,10 +1,23 @@
 {
     "Version": 1,
     "Faction": "Republic",
-    "BorderWidth": 0.18000000715255738,
-    "BorderOpacity": 0.8500000238418579,
+    "BorderWidth": 0.19,
+    "BorderOpacity": 0.61,
     "SnowCover": 0.0,
     "BorderSpriteKey": "Crown_Terrain_Border_Republic",
+    "RoadStyle": {
+        "MaxWidth": 0.52,
+        "TransitionLength": 1.7,
+        "EdgeVariation": 0.018,
+        "EdgeFeather": 0.16,
+        "CenterWearStrength": 0.0,
+        "TextureAlignment": 0.72,
+        "CenterlineStrength": 0.94,
+        "SideTrailWidth": 0.81,
+        "CurveDrift": 0.04,
+        "ShoulderBreakup": 0.22,
+        "SmoothTurnPairs": 0.0
+    },
     "Forest": {
         "Version": 2,
         "AtlasSpriteKey": "Crown_ForestTemplates_Republic",
@@ -13,7 +26,7 @@
         "Templates": [
             {
                 "Id": "grove-01",
-                "Weight": 1.0,
+                "Weight": 1.15,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -125,7 +138,7 @@
             },
             {
                 "Id": "grove-03",
-                "Weight": 1.0,
+                "Weight": 0.6,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.5,
@@ -188,7 +201,7 @@
             },
             {
                 "Id": "grove-04",
-                "Weight": 1.0,
+                "Weight": 1.25,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.75,
@@ -244,7 +257,7 @@
             },
             {
                 "Id": "grove-05",
-                "Weight": 1.0,
+                "Weight": 1.65,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -293,7 +306,7 @@
             },
             {
                 "Id": "grove-06",
-                "Weight": 1.0,
+                "Weight": 0.55,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -356,7 +369,7 @@
             },
             {
                 "Id": "grove-07",
-                "Weight": 1.0,
+                "Weight": 0.85,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.5,
@@ -732,7 +745,7 @@
         "Version": 1,
         "AtlasSpriteKey": "Crown_MeadowTemplates_Republic",
         "OutlinePixels": 0.0,
-        "EmptyProbability": 0.16,
+        "EmptyProbability": 0.47,
         "Templates": [
             {
                 "Id": "meadow-01",
@@ -1160,8 +1173,8 @@
         },
         {
             "Terrain": "Road",
-            "SpriteKey": "Crown_Terrain_Faction_Republic_RoadBrick",
-            "FieldScale": 2.0
+            "SpriteKey": "Crown_Terrain_Faction_Republic_RoadSetts",
+            "FieldScale": 3.85
         }
     ]
 }

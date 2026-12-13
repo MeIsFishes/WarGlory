@@ -3072,7 +3072,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "40%||%46%||%"
+                    "Value": "39%||%45%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -3082,8 +3082,7 @@
                         "SpecialType": "int"
                     }
                 },
-                "0": 38,
-                "1": 39
+                "0": 38
             },
             "ConditionReferences": {
                 "Default.TypeInfo": {
@@ -3201,92 +3200,6 @@
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
-            "FullTypeName": "BbxCommon.TaskConditionCompare",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LeftValue",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Front.Fact.NeutralGuardKnown"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "CompareType",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Equal"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "RightValue",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "1"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "40, Key": 40,
-        "40, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
             "FullTypeName": "BbxCommon.TaskOnceBlackboardNumber",
             "FieldInfos": {
                 "Default.TypeInfo": {
@@ -3381,8 +3294,8 @@
                 }
             }
         },
-        "41, Key": 41,
-        "41, Value": {
+        "40, Key": 40,
+        "40, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3405,7 +3318,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "44%||%45%||%"
+                    "Value": "43%||%44%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -3415,8 +3328,8 @@
                         "SpecialType": "int"
                     }
                 },
-                "0": 42,
-                "1": 43
+                "0": 41,
+                "1": 42
             },
             "ConditionReferences": {
                 "Default.TypeInfo": {
@@ -3443,8 +3356,8 @@
                 }
             }
         },
-        "42, Key": 42,
-        "42, Value": {
+        "41, Key": 41,
+        "41, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3529,8 +3442,8 @@
                 }
             }
         },
-        "43, Key": 43,
-        "43, Value": {
+        "42, Key": 42,
+        "42, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3615,8 +3528,8 @@
                 }
             }
         },
-        "44, Key": 44,
-        "44, Value": {
+        "43, Key": 43,
+        "43, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3714,8 +3627,8 @@
                 }
             }
         },
-        "45, Key": 45,
-        "45, Value": {
+        "44, Key": 44,
+        "44, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3800,8 +3713,8 @@
                 }
             }
         },
-        "46, Key": 46,
-        "46, Value": {
+        "45, Key": 45,
+        "45, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -3837,7 +3750,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "41%||%"
+                    "Value": "40%||%"
                 }
             },
             "EnterConditionReferences": {

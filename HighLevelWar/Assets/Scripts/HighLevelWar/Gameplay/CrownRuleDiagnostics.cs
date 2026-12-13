@@ -32,8 +32,7 @@ namespace HighLevelWar
                 var e=state.Events[i];
                 UnityEngine.Debug.Log("[CrownRule] action="+action.Kind+" actionRevision="+revision+" committedRevision="+state.Revision+
                     " eventIndex="+i+" event="+UnityEngine.JsonUtility.ToJson(new Result{value=e.Kind})+
-                    " player="+e.Player+" subject="+UnityEngine.JsonUtility.ToJson(new Result{value=e.SubjectId})+
-                    " observerMask="+e.ObserverMask+" cellMask="+e.CellMask);
+                    " player="+e.Player+" subject="+UnityEngine.JsonUtility.ToJson(new Result{value=e.SubjectId}));
             }
 #endif
         }

@@ -30,11 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.286, y: 0.867, z: 0.11}
+      Head: {x: 0.4345, y: 0.868, z: 0.097}
+      Foot: {x: 0.41369048, y: 0, z: 0.017857127, w: 0.7827381}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_HAM_Movement_PassingA
-      Offset: {x: 2.8841949, y: 0.32908607}
+      Offset: {x: 2.9143286, y: 0.2028803}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97169846
+      Scale: 0.9770437
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -43,11 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.486, y: 0.895, z: 0.102}
+      Head: {x: 0.4854061, y: 0.895117, z: 0.1018462}
+      Foot: {x: 0.4457735, y: 0.0478469, z: 0.3644338, w: 0.5271132}
+      FootEdgeYOffsets: {x: 0.007177, y: 0.0079745}
     - SpriteKey: Crown_REP_HAM_Movement_B
-      Offset: {x: 4.8307996, y: 0.5186128}
+      Offset: {x: 4.6980352, y: -0.2442667}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.93002164
+      Scale: 0.9431093
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -56,7 +60,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.281, y: 0.862, z: 0.11}
+      Head: {x: 0.450066, y: 0.8725945, z: 0.0925024}
+      Foot: {x: 0.3890977, y: 0.037594, z: 0.1090226, w: 0.6691729}
+      FootEdgeYOffsets: {x: 0.0225564, y: 0}
     - SpriteKey: Crown_REP_HAM_Movement_PassingB
       Offset: {x: 3.8920445, y: 0.32908607}
       GroundMotion: {x: 0, y: 0}
@@ -70,6 +76,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.452, y: 0.89, z: 0.11}
+      Foot: {x: 0.46448863, y: 0.03409091, z: 0.23863637, w: 0.75}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

@@ -20,24 +20,6 @@ namespace HighLevelWar
             throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_RoutesReached");
         }
 
-        public static void CopyKnowledge(CrownSettlementKnowledge source,CrownSettlementKnowledge target)
-        {
-            if(ReferenceEquals(source,target))return;
-            target.UsedBuilds=source.UsedBuilds;target.ConstructionStageId=source.ConstructionStageId;
-            target.Defense=source.Defense;target.MaxDefense=source.MaxDefense;
-            target.Completed.Clear();
-            foreach(var built in source.Completed)target.Completed.Add(built.Copy());
-        }
-
-        public static void ReadKnowledge(CrownBuildingState source,CrownSettlementKnowledge target)
-        {
-            target.UsedBuilds=source.UsedBuilds;
-            target.Defense=source.Defense;target.MaxDefense=source.MaxDefense;
-            target.ConstructionStageId=source.Order==CrownOrderKind.Construction?source.ConstructionStageId:null;
-            target.Completed.Clear();
-            foreach(var built in source.CompletedConstruction)target.Completed.Add(built.Copy());
-        }
-
         private static CrownSettlementPartSnapshot[] Parts(CrownBuildingDefinition definition,CrownBuildingState building,string plannedStage=null)
         {
             var parts=SimplePool<List<CrownSettlementPartSnapshot>>.Alloc();
@@ -95,6 +77,7 @@ namespace HighLevelWar
             var snapshot=Snapshot(state,definition,building);snapshot.ClearReason=reason;
             CrownSettlementEffectRules.RemoveBuildingSources(state,building.Owner,building.Id);
             building.CompletedConstruction.Clear();building.UsedBuilds=0;CrownEconomyRules.ClearOrder(state,building);
+            CrownSettlementDefenseRules.SyncMaximum(state,definition,building);
             Record(state,definition,building,snapshot,"建筑拆除");
             CrownResourceRules.Changed(state);
             return true;

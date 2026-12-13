@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_SMIL_Movement_A
-      Offset: {x: -0.78876495, y: -1.957476}
+      Offset: {x: -1.1028719, y: -0.9012812}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.7877736
+      Scale: 0.8339369
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5, y: 0.8684211, z: 0.0789474}
+      Foot: {x: 0.5031898, y: 0.1028708, z: 0.2583732, w: 0.7480064}
+      FootEdgeYOffsets: {x: 0.0119617, y: 0.0111643}
     - SpriteKey: Crown_REP_SMIL_Movement_PassingA
-      Offset: {x: -3.2811146, y: -0.3089646}
+      Offset: {x: -0.6655229, y: 0.9816563}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.87304515
+      Scale: 1.4019729
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5069444, y: 0.6805556, z: 0.0492484}
+      Foot: {x: 0.4751969, y: 0.2362205, z: 0.407874, w: 0.5425197}
+      FootEdgeYOffsets: {x: 0.0086614, y: 0}
     - SpriteKey: Crown_REP_SMIL_Movement_B
-      Offset: {x: -0.78876495, y: -1.8918959}
+      Offset: {x: -1.3813723, y: -0.2619849}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.7877736
+      Scale: 0.910723
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5277778, y: 0.7916667, z: 0.0743358}
+      Foot: {x: 0.4633858, y: 0.123622, z: 0.2527559, w: 0.6740157}
+      FootEdgeYOffsets: {x: 0.0007874, y: 0}
     - SpriteKey: Crown_REP_SMIL_Movement_PassingB
-      Offset: {x: -1.0172997, y: -0.3089646}
+      Offset: {x: -0.8478537, y: -0.5956566}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.87304515
+      Scale: 1.3151647
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5104167, y: 0.7083333, z: 0.0538867}
+      Foot: {x: 0.4425197, y: 0.2448819, z: 0.4, w: 0.4850394}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -91,26 +107,39 @@ MonoBehaviour:
   VisualId: Republic_SwordMilitia
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

@@ -10,7 +10,9 @@
 
 ## 3. 外观与武装
 
-边防军与猎人共用同一套冬装画稿。毛帽、灰蓝菱格棉衣、三枚黄铜衣扣、奶油色毛边、肩带、箭袋和窄筒靴采用相同体型与色板。常规动作在离线阶段合成独立背弓，手持直矛和握持的手在整帧里共同绘制。前刺沿待机造型重绘，后手推进，前手承托，双手握点和矛杆共用一条直轴。射击与猎人共用抬弓底图，独立长矛挂在箭袋背侧，尾端高于靴底。全身预览源于普通待机 A，独立头像仍沿用当前配置。
+棉帽与外套随玩家换色，毛边、皮带和浅蓝风痕保持原色。
+
+边防军与猎人沿用同一套冬装设计。边防军的毛帽、灰紫菱格棉衣、三枚黄铜衣扣、奶油色毛边、肩带和箭袋使用分层哑光笔触。常规动作的背弓、直矛与双手和人物合为整帧。前刺沿待机造型重绘，后手推进，前手承托，双手握点和矛杆共用一条直轴。射击时抬弓，长矛挂在箭袋背侧，尾端高于靴底。全身预览源于普通待机 A，独立头像仍沿用当前配置。
 
 ## 4. 攻击与特殊行为
 
@@ -32,13 +34,13 @@ Northern_Hunter_Bow沿Primary向斜上抛射，箭矢沿高弧轨迹抵达目标
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机，2～3秒随机停留 |
 | Fatigue | CrownAnimationNotMoving；疲劳时独立双帧各0.8秒 |
-| Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
+| Movement | CrownAnimationMoving；四张不同的完整帧各0.3秒，连续移动保持相位 |
 | PrimaryAttack_Release；MeleeAttack_A（内含两张候选） | 普通攻击CrownAnimationNotMoving；近战两候选、远程单发射姿态 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
 
 ## 8. 动画剧本
 
-俯身低头，双手扶接地直长矛喘息，背弓、箭袋和腰袋保留。两张完整姿态以头肩与胸部的小幅变化表达呼吸，每帧0.8秒；逐张对照普通待机A核对衣甲、身体比例、配色和武装，正式帧偏移匹配普通待机的靴底与支撑中心，不按各帧包围框缩放。行动/受击结束按当前疲劳状态恢复待机；所属阵营回合开始清除疲劳并恢复普通待机。[疲劳双向图](../../../media/art/northern-shared-uniform-20261207/Northern_BorderGuard-native-poses.png)和[全姿态镜像/染色对照](../../../media/art/northern-shared-uniform-20261207/Northern_BorderGuard-native-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，非游戏截图。
+俯身低头，双手扶接地直长矛喘息，背弓、箭袋和腰袋保留。两张完整姿态以头肩与胸部的小幅变化表达呼吸，每帧0.8秒；逐张对照普通待机A核对衣甲、身体比例、配色和武装，正式帧偏移匹配普通待机的靴底与支撑中心，不按各帧包围框缩放。行动/受击结束按当前疲劳状态恢复待机；所属阵营回合开始清除疲劳并恢复普通待机。[疲劳双向图](../../../media/art/unit-redraw-20261211/northern-border-guard-native.png)和[全姿态镜像/染色对照](../../../media/art/unit-redraw-20261211/northern-border-guard-native.png)为固定镜头、同尺度Edit Mode生产Controller采样，非游戏截图。
 
 待机在同一角色双姿态间小幅交替。移动为前后腿交替的完整步态，沿公共移动时钟与脚步事件运行，结束或中断释放旧序列。近战前刺以肩、胯和前腿共同前压，双手与贯通的矛杆一体绘制，浅蓝白风痕沿矛尖方向。在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影；远程抬弓向斜上方开弓，沿CrownProjectileStyle及Projectile_FX_Arrow_02的高弧箭矢配置，从正式配准的箭尖释放点飞行，抵达后命中，无近战剑风。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。
 
@@ -54,10 +56,10 @@ Northern_Hunter_Bow沿Primary向斜上抛射，箭矢沿高弧轨迹抵达目标
 
 运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BorderGuard/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_BorderGuard/`。独立头像`Crown_NOR_BDG_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_BorderGuard`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 
-[当前双向与染色姿态对照](../../../media/art/northern-shared-uniform-20261207/Northern_BorderGuard-native-poses.png)覆盖十一张姿态，含红蓝染色和左右镜像，来自正式 Controller 的同镜头 Edit Mode 采样。[原稿与重绘提示索引](../../../../ArtSources/Animations/FrameBakeSources/northern-shared-uniform-20261207/generation-index.json)。
+[当前双向与染色姿态对照](../../../media/art/unit-redraw-20261211/northern-border-guard-native.png)覆盖十一张姿态，含红青染色和左右镜像，来自正式 Controller 的同镜头 Edit Mode 采样。[原稿与重绘提示索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Northern_BorderGuard/generation-index.json)。
 
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_Fatigue.asset)。完整源图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/，运行帧位于对应Resources镜像目录。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/northern-shared-uniform-20261207/generation-index.json)。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_Fatigue.asset)。完整源图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/，运行帧位于对应Resources镜像目录。[当前成稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Northern_BorderGuard/generation-index.json)。
 
 [描边修正前后同尺度对照](../../../media/art/northern-outlines-2026-11-08/Northern_BorderGuard-outline-before-after.png)：上排修正前、下排正式运行图，均为180视口、每世界单位3像素，含A/B双帧与左右朝向。
 

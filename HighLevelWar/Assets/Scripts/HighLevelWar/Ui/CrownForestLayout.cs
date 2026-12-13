@@ -13,6 +13,7 @@ namespace HighLevelWar
         public readonly CrownForestTemplate Template;
         public readonly string AtlasSpriteKey;
         public readonly float OutlinePixels;
+        public readonly bool NoShadow;
         public readonly Rect DrawRect;
         public readonly Rect SourceUv;
         public readonly Vector2 Foot;
@@ -20,12 +21,14 @@ namespace HighLevelWar
         public CrownForestTemplatePlacement(CrownCell cell,CrownForestTemplate template,CrownForestTemplateDocument document,Rect drawRect,float rotationDegrees=0)
         {
             Cell=cell;Template=template;AtlasSpriteKey=document.AtlasSpriteKey;OutlinePixels=document.OutlinePixels;
+            NoShadow=false;
             DrawRect=drawRect;SourceUv=template.SourceUv;Foot=new Vector2(cell.X+.5f,cell.Y+1);
             RotationDegrees=rotationDegrees;
         }
         public CrownForestTemplatePlacement(CrownForestTemplatePlacement group,CrownForestPlantModel model,Vector2 root)
         {
             Cell=group.Cell;Template=group.Template;AtlasSpriteKey=group.AtlasSpriteKey;OutlinePixels=group.OutlinePixels;
+            NoShadow=model.NoShadow;
             SourceUv=model.SourceUv;Foot=new Vector2(Cell.X,Cell.Y)+root;
             DrawRect=new Rect(Foot-Vector2.Scale(model.Root,model.Size),model.Size);
             RotationDegrees=0;
@@ -33,6 +36,7 @@ namespace HighLevelWar
         private CrownForestTemplatePlacement(CrownForestTemplatePlacement source,Rect drawRect)
         {
             Cell=source.Cell;Template=source.Template;AtlasSpriteKey=source.AtlasSpriteKey;OutlinePixels=source.OutlinePixels;
+            NoShadow=source.NoShadow;
             DrawRect=drawRect;SourceUv=source.SourceUv;Foot=source.Foot+(drawRect.position-source.DrawRect.position);
             RotationDegrees=source.RotationDegrees;
         }
@@ -257,6 +261,16 @@ namespace HighLevelWar
             if(shoulder==Vector2.zero)
                 shoulder=new Vector2(side,CrownTerrainAdapter.Hash(cell.X,cell.Y,RoadShoulderSalt+1)<.5f?-1:1);
             var shift=shoulder.normalized*template.RoadsideOffset;
+            if(west+east==1 && north+south==1 && template.RoadsideOffset>0)
+            {
+                // Place the group beside an approach, where ordinary and eased
+                // turns converge towards a connected face. The apex can move
+                // far into the tile when several corners form a longer curve.
+                const float along=.28f,radius=.5f;
+                float across=radius-Mathf.Sqrt(radius*radius-(radius-along)*(radius-along))-template.RoadsideOffset;
+                shift=Vector2.Scale(new Vector2(east-west,south-north),
+                    side>0?new Vector2(along,across):new Vector2(across,along));
+            }
             // Keep painted pixels inside the road cell where its overlay is composited.
             float left=cell.X+.015f-drawing.xMin-bounds.xMin*drawing.width;
             float right=cell.X+.985f-drawing.xMin-bounds.xMax*drawing.width;

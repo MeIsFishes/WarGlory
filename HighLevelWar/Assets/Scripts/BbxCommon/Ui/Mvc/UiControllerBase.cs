@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -386,36 +385,16 @@ namespace BbxCommon.Ui
         #endregion
 
         #region ControllerTypeId
-        private static bool m_ControllerTypeIdInited;
-        internal static int m_ControllerTypeId;
+        // Controllers sharing a TView can have distinct concrete types and pools.
+        private int? m_ControllerTypeId;
 
-        public override int GetControllerTypeId()
-        {
-            if (m_ControllerTypeIdInited)
-                return m_ControllerTypeId;
-            else
-            {
-                // register type id via reflection
-                var type = typeof(ClassTypeId<,>).MakeGenericType(typeof(UiControllerBase), this.GetType());
-                var method = type.GetMethod("GetId", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-                SetControllerTypeId((int)method.Invoke(null, null));
-                return m_ControllerTypeId;
-            }
-        }
+        public override int GetControllerTypeId() => m_ControllerTypeId ??= ClassTypeId<UiControllerBase>.GetId(GetType());
 
         int IUiControllerTypeId.GetControllerTypeId()
         {
             return GetControllerTypeId();
         }
 
-        private void SetControllerTypeId(int id)
-        {
-            if (m_ControllerTypeIdInited == false)
-            {
-                m_ControllerTypeId = id;
-                m_ControllerTypeIdInited = true;
-            }
-        }
         #endregion
 
         #region BbxUiItem

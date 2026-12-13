@@ -37,7 +37,9 @@
 - **攻击**　近战 3～6，对步兵 +3。
 - **技能**　二连击、甘露。
 
-![部落民动作逐帧对照](./media/desert-nomads-faction/tribesman-frames.png)
+![部落民十三张正式动作双向对照](./media/art/unit-redraw-20261211/desert-tribesman-native.png)
+
+部落民的裹布、弯刀和木盾沿各动作维持相同造型。下劈保留细长的象牙色风痕，盾击沿圆盾外缘描出短弧。[逐帧重绘记录](../ArtSources/Animations/Work/UnitFrameRedraw20261211/DesertNomads_Tribesman/generation-index.json)
 
 ### 沙漠弓箭手
 
@@ -54,13 +56,15 @@
 - **攻击**　远程 5～8，射程 2～3，对远程或飞行单位 +4。近战 3～6，背弓时手持弯刀。
 - **技能**　甘露。
 
-![沙漠弓箭手动作逐帧对照](./media/desert-nomads-faction/desert-archer-frames.png)
+![沙漠弓箭手十三张正式动作双向对照](./media/art/unit-redraw-20261211/desert-archer-native.png)
+
+沙漠弓箭手使用哑光的暖米白裹布、靛蓝腰封与磨损的木弓和皮箭袋。两张近战分别保留贴刀尖的双短风痕与长弧，射击时弓弦贴合箭尾。[逐帧绘制记录](../ArtSources/Animations/Work/UnitFrameRedraw20261211/DesertNomads_DesertArcher/generation-index.json)
 
 ### 骆驼骑兵
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![骆驼骑兵待机 A](./media/desert-nomads-faction/camel-rider-idle-a.png) | ![骆驼骑兵待机 B](./media/desert-nomads-faction/camel-rider-idle-b.png) |
+| ![骆驼骑兵待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Idle_A.png) | ![骆驼骑兵待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Idle_B.png) |
 
 米白头巾与赭色布带包住额头，蒙面只露眼睛。骑成年单峰骆驼，一手持金柄弯刀，另一手持靛蓝圆盾。
 
@@ -71,13 +75,13 @@
 - **攻击**　近战 6～11，对骑兵或大型单位 +6。
 - **技能**　甘露。
 
-![骆驼骑兵动作逐帧对照](./media/desert-nomads-faction/camel-rider-frames.png)
+![骆驼骑兵正式动作双向染色对照](./media/art/unit-redraw-20261211/desert-camel-rider.png)
 
 ### 响尾蛇
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![响尾蛇待机 A](./media/desert-nomads-faction/rattlesnake-idle-a.png) | ![响尾蛇待机 B](./media/desert-nomads-faction/rattlesnake-idle-b.png) |
+| ![响尾蛇待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Idle_A.png) | ![响尾蛇待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Idle_B.png) |
 
 盘起身体，抬头与尾，尾梢露出响环。
 
@@ -88,7 +92,7 @@
 - **攻击**　近战 4～8。
 - **技能**　毒素、穿行。
 
-![响尾蛇动作逐帧对照](./media/desert-nomads-faction/rattlesnake-frames.png)
+![响尾蛇正式动作双向染色对照](./media/art/unit-redraw-20261211/desert-rattlesnake.png)
 
 ## 二本
 
@@ -96,9 +100,9 @@
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![古拉姆待机 A](./media/desert-nomads-faction/ghulam-idle-a.png) | ![古拉姆待机 B](./media/desert-nomads-faction/ghulam-idle-b.png) |
+| ![古拉姆待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Idle_A.png) | ![古拉姆待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Idle_B.png) |
 
-白布蒙面，只露眼睛。银金具装铠甲配靛蓝腰封，一手持弯刀，另一手持花纹圆盾。
+白布蒙面，只露眼睛。银灰甲片、黄铜镶边、靛蓝腰封与旧皮革用成组明暗区分，一手持弯刀，另一手持花纹圆盾。走步时面巾沿颈部束紧，前刺、下劈和盾击时布尾随动作展开。
 
 | 食物 | 黄金 | 人口 | 生命 | 护甲 | 护盾 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,15 +111,15 @@
 - **攻击**　近战 7～11，对步兵 +6。
 - **技能**　二连击、甘露。
 
-![古拉姆动作逐帧对照](./media/desert-nomads-faction/ghulam-frames.png)
+![古拉姆十三张动作双向染色对照](./media/art/unit-redraw-20261211/ghulam-native.png)
 
 ### 重装骆驼骑兵
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![重装骆驼骑兵待机 A](./media/desert-nomads-faction/heavy-camel-rider-idle-a.png) | ![重装骆驼骑兵待机 B](./media/desert-nomads-faction/heavy-camel-rider-idle-b.png) |
+| ![重装骆驼骑兵待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Idle_A.png) | ![重装骆驼骑兵待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Idle_B.png) |
 
-骑手以白布蒙面，只露眼睛，戴手套持弯刀。骆驼以简化分段护片保护胸颈，鞍装配靛蓝鞍毯。
+骑手以白布蒙面，只露眼睛，戴手套持弯刀。骆驼以简化分段护片保护胸颈，鞍装配靛蓝鞍毯。疲劳时骑手低头，骆驼随之垂首，四蹄保持原位。
 
 | 食物 | 黄金 | 人口 | 生命 | 护甲 | 护盾 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -124,13 +128,13 @@
 - **攻击**　近战 10～18，对骑兵或大型单位 +10。
 - **技能**　甘露。
 
-![重装骆驼骑兵动作逐帧对照](./media/desert-nomads-faction/heavy-camel-rider-frames.png)
+![重装骆驼骑兵正式动作双向染色对照](./media/art/idle-redraw-20261213/desert-heavy-camel-rider.png)
 
 ### 骆驼骑射手
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![骆驼骑射手待机 A](./media/desert-nomads-faction/camel-archer-idle-a.png) | ![骆驼骑射手待机 B](./media/desert-nomads-faction/camel-archer-idle-b.png) |
+| ![骆驼骑射手待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Idle_A.png) | ![骆驼骑射手待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Idle_B.png) |
 
 素色头巾蒙面，只露眼睛。靛蓝披布和鞍毯以平织布边收口。骑成年单峰骆驼，腰间束红布腰封，近战时手持弯刀。仰射帧中，箭尾扣在近镜侧的弓弦上，箭杆越过弓把斜向上方。
 
@@ -141,7 +145,7 @@
 - **攻击**　远程 7～12，射程 2～3，对远程或飞行单位 +8。近战用弯刀，攻击 4～8，对骑兵或大型单位 +4。
 - **技能**　甘露。
 
-![骆驼骑射手动作逐帧对照](./media/desert-nomads-faction/camel-archer-frames.png)
+![骆驼骑射手正式动作双向染色对照](./media/art/unit-redraw-20261211/desert-camel-archer.png)
 
 ### 毒蝎
 
@@ -158,7 +162,7 @@
 - **攻击**　近战 5～10。
 - **技能**　毒素。
 
-![毒蝎动作逐帧对照](./media/desert-nomads-faction/scorpion-frames.png)
+![毒蝎十二张正式动作双向对照](./media/art/unit-redraw-20261211/desert-scorpion-native.png)
 
 ## 三本
 
@@ -168,7 +172,7 @@
 | --- | --- |
 | ![马穆鲁克待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Idle_A.png) | ![马穆鲁克待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Idle_B.png) |
 
-人马具装超重装骑兵。骑手戴带护鼻和短锁子甲护颈的铁盔，骑手与战马身披素面分层钢甲，阴影用冷灰块面铺开，钢甲外缘保留少量高光。骑手与下马形态采用同一体型、铁盔和圆盾样式。骑手待机、移动和疲惫时由近侧手在腰前斜持长柄棱头锤，锤头朝前上方。疲惫时骑手俯身，战马垂首。各动作沿用待机的冷灰钢甲、米白披布、靛蓝布料和棕木锤柄。另一手把圆盾收近躯干，留出窄缝，盾面有中央盾脐和简单饰纹。
+人马具装超重装骑兵。骑手戴带护鼻和短锁子甲护颈的铁盔，骑手与战马身披素面分层钢甲。骑手与下马形态采用同一体型、铁盔和圆盾样式。乘骑的十二张动作按狼人底稿重绘，冷灰暗面成组铺开，甲片边缘聚拢少量高光，米白披布、靛蓝布料与棕木锤柄分别呈现材质。骑手在待机、移动和疲惫时斜持长柄棱头锤，锤头朝前上方。疲惫时骑手俯身，战马垂首。另一手把圆盾收近躯干，盾面有中央盾脐和简单饰纹。
 
 | 食物 | 黄金 | 人口 | 生命 | 护甲 | 护盾 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -177,13 +181,13 @@
 - **攻击**　近战 12～20，对构装体 +8。棱头锤使用横刺和下挥两种命中姿态。
 - **技能**　破甲、甘露。
 
-![马穆鲁克动作逐帧对照](./media/desert-nomads-faction/mamluk-frames.png)
+![马穆鲁克十二张动作双向染色对照](./media/art/unit-redraw-20261211/mamluk-native.png)
 
 ### 下马马穆鲁克
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![下马马穆鲁克待机 A](./media/desert-nomads-faction/dismounted-mamluk-upright-idle-a.png) | ![下马马穆鲁克待机 B](./media/desert-nomads-faction/dismounted-mamluk-upright-idle-b.png) |
+| ![下马马穆鲁克待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Idle_A.png) | ![下马马穆鲁克待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Idle_B.png) |
 
 超重装步兵，戴带护鼻和短锁子甲护颈的铁盔，穿素面分层钢甲。铁盔、圆盾和钢甲沿用骑乘形态的灰钢色与哑光明暗，搭配暖白披布和靛蓝腰封。一手持带外凸翼片的长柄西式圆头战锤，另一手将饰有盾脐和简单纹样的圆盾收近躯干，留出窄缝。
 
@@ -196,13 +200,13 @@
 - **攻击**　近战 7～11，对构装体 +4。
 - **技能**　破甲、二连击、甘露。
 
-![下马马穆鲁克动作逐帧对照](./media/desert-nomads-faction/dismounted-mamluk-frames.png)
+![下马马穆鲁克十三张动作双向染色对照](./media/art/unit-redraw-20261211/dismounted-mamluk-native.png)
 
 ### 眼镜王蛇
 
 | 待机 A | 待机 B |
 | --- | --- |
-| ![眼镜王蛇待机 A](./media/desert-nomads-faction/king-cobra-idle-a.png) | ![眼镜王蛇待机 B](./media/desert-nomads-faction/king-cobra-idle-b.png) |
+| ![眼镜王蛇待机 A](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Idle_A.png) | ![眼镜王蛇待机 B](../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Idle_B.png) |
 
 身体盘地，前身抬高，以大块土黄和橄榄棕表现鳞纹明暗。张开的颈褶两侧各有一道用于显示队伍色的色带。
 
@@ -213,7 +217,7 @@
 - **攻击**　近战 5～10。
 - **技能**　毒素、二连击、穿行。
 
-![眼镜王蛇动作逐帧对照](./media/desert-nomads-faction/king-cobra-frames.png)
+![眼镜王蛇正式动作双向染色对照](./media/art/unit-redraw-20261211/desert-king-cobra.png)
 
 ### 秃鹫
 
@@ -232,7 +236,7 @@
 - **技能**　食腐。
 - **单位类型**　飞行。
 
-![秃鹫动作逐帧对照](./media/desert-nomads-faction/vulture-frames.png)
+![秃鹫正式动作双向染色对照](./media/art/unit-redraw-20261211/desert-vulture.png)
 
 ## 可染色待机原图
 

@@ -16,38 +16,76 @@ MonoBehaviour:
   GroupName: Crown
   Id: Northern_WarriorMonk_Movement
   Script: Northern_WarriorMonk Movement; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+    at 0.3 seconds.
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_WMK_Move_A
-      Offset: {x: 0, y: -2.0402682}
+      Offset: {x: -0.2, y: -1.102691}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.046
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.476626, y: 0.056910563, z: 0.08130083, w: 0.8191057}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_WarriorMonk_Movement_F2
+      Offset: {x: -0.1904696, y: -1.1844785}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0463012
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.459228, y: 0.79126, z: 0.053444}
+      Foot: {x: 0.38118, y: 0.062201, z: 0.137959, w: 0.624402}
+      FootEdgeYOffsets: {x: 0.004785, y: 0}
     - SpriteKey: Crown_NOR_WMK_Move_B
-      Offset: {x: 0, y: -2.0402682}
+      Offset: {x: -0.2, y: -1.0940893}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.046
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.49898374, y: 0.052845526, z: 0.08536587, w: 0.8333333}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_WarriorMonk_Movement_F4
+      Offset: {x: -0.1536627, y: -0.5072602}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.051207
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.458657, y: 0.790556, z: 0.053194}
+      Foot: {x: 0.627193, y: 0.050239, z: 0.392344, w: 0.862041}
+      FootEdgeYOffsets: {x: 0, y: 0.007177}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
       RandomStrings: []
@@ -56,17 +94,39 @@ MonoBehaviour:
   VisualId: Northern_WarriorMonk
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

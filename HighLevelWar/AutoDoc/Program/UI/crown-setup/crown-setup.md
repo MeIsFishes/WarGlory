@@ -2,12 +2,12 @@
 
 ## 1. 核心数据来源
 ### 1.1 Component
-CrownFrontEndComponent.Setup保存MapId、Players深快照、FirstPlayer和Fog。每槽记录Control、RoleId、Faction、LastLocalFaction/HasLocalFaction、ColorRgb和Team；SetupChanged通知刷新，Loading和LoadError决定入口状态。CrownSetupRules在面板刷新中只检查角色身份、活动人数、队伍、颜色及地图容量；打开页面、切图、角色列表和角色选择不检查行为树、黑板、兵种与科技内容，完整角色和地图校验保留到开始战斗；允许零本地玩家，全 AI 与本地对局共用配置就绪提示，加载失败时显示错误。角色科技校验使用包含自带技能的单位属性。新建默认本地帝国与执政官共和国；旧无身份AI设置要求重选，不静默改阵营。RoleId保留在ArmyState中，当前没有整场对局文件的加载入口。
+CrownFrontEndComponent.Setup保存MapId、Players深快照、FirstPlayer。每槽记录Control、RoleId、Faction、LastLocalFaction/HasLocalFaction、ColorRgb和Team；SetupChanged通知刷新，Loading和LoadError决定入口状态。CrownSetupRules在面板刷新中只检查角色身份、活动人数、队伍、颜色及地图容量；打开页面、切图、角色列表和角色选择不检查行为树、黑板、兵种与科技内容，完整角色和地图校验保留到开始战斗；允许零本地玩家，全 AI 与本地对局共用配置就绪提示，加载失败时显示错误。角色科技校验使用包含自带技能的单位属性。新建默认本地帝国与执政官共和国；旧无身份AI设置要求重选，不静默改阵营。RoleId保留在ArmyState中，当前没有整场对局文件的加载入口。
 玩家行通过等级数字左、右两侧的按钮递减、递增 AiResourceLevel。两个按钮通过 UiEventListener 的悬停事件打开通用说明窗，移出时按箭头关闭。该值随席位快照传入战斗，并随战斗状态还原到席位。角色 AI 的有效范围为 0 至 5，本地与关闭席位的有效值为 0。预览与回合结算均在 SettleResources 中按每级 10% 计算基础产出加成，角色固有的发展储备另行计算。
 
 ### 1.2 Csv和ScriptableObject配置项
 
-本地玩家阵营选择读取CrownFaction枚举与CrownFactionCsvData，当前提供帝国、共和国、哥布林、北境之民和沙漠游牧民。阵营选项从 CrownFactionCsvData 读取 EmblemKey、DifficultyStars 和富文本简介 DescriptionKey，通过同一选项悬浮窗展示。FactionCSV.StartingUnitId明确地图默认部队的阵营适配：帝国Empire_Spearman、共和国Republic_SwordMilitia、哥布林Goblin_GoblinBoy、沙漠游牧民DesertNomads_Tribesman。CrownStages初始化地图Units/Guards时使用，Startup.Players.Units中的显式单位保持原输入身份。哥布林和沙漠游牧民各有独立的主城配置，共用经济、占地与生产规则。
+本地玩家阵营选择读取CrownFaction枚举与CrownFactionCsvData，当前提供帝国、共和国、哥布林、北境之民、沙漠游牧民和狼人阵营。阵营选项从 CrownFactionCsvData 读取 EmblemKey、DifficultyStars 和富文本简介 DescriptionKey，通过同一选项悬浮窗展示。FactionCSV.StartingUnitId明确地图默认部队的阵营适配：帝国Empire_Spearman、共和国Republic_SwordMilitia、哥布林Goblin_GoblinBoy、沙漠游牧民DesertNomads_Tribesman、狼人阵营Werewolf_Farmer。CrownStages初始化地图Units/Guards时使用，Startup.Players.Units中的显式单位保持原输入身份。哥布林和沙漠游牧民各有独立的主城配置，共用经济、占地与生产规则。
 
 AI 角色头像为可选表现资源，不参与角色可选资格校验。缺失时操作者显示框与下拉选项使用黑色填充，战斗身份保留空头像键，不借用本地玩家的个人头像。
 CrownMapCatalogData提供地图、MaxPlayers与出生配置，当前目录含林岭争途与安塞列岛；作者数据支持2—8槽，每槽独立SpawnPoint出生村庄和合法单位出生。出生村庄固定2×2，可单独配置产出；ActiveMap只把启用槽位替换成阵营主城，关闭槽位保留中立村庄。初始资源读取规则配置。CrownPlayerColors提供八种颜色。

@@ -23,6 +23,7 @@ MonoBehaviour:
       Offset: {x: -0.036682617, y: 0.2200957}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -30,10 +31,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4918971, y: 0.7038328, z: 0.0699713}
+      Foot: {x: 0.46710527, y: 0.030701777, z: 0.114035085, w: 0.8969298}
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_PassingA
       Offset: {x: 0.000581, y: 0.288723}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.011121
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -41,10 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4710452, y: 0.6933798, z: 0.0665813}
+      Foot: {x: 0.45652175, y: 0.032608718, z: 0.110869564, w: 0.90434784}
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_B
       Offset: {x: -0.036682617, y: -0.36682615}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -52,10 +59,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4532131, y: 0.7073171, z: 0.0700593}
+      Foot: {x: 0.48135966, y: 0.04385966, z: 0.12280703, w: 0.89254385}
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_PassingB
       Offset: {x: -0.049105, y: 0.251792}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.014336
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -63,6 +73,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4789549, y: 0.7003484, z: 0.0695733}
+      Foot: {x: 0.50431037, y: 0.034482777, z: 0.112068966, w: 0.9008621}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -82,6 +94,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -89,6 +102,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -100,6 +114,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

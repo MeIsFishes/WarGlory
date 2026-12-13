@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5132996, y: 0.8821543, z: 0.07563621}
+      Head: {x: 0.4808362, y: 0.8327526, z: 0.0418118}
+      Foot: {x: 0.5065617, y: 0.094488196, z: 0.26509187, w: 0.71391076}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_TRB_Move_AB
       Offset: {x: -0.1797534, y: 0.6084419}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5162516, y: 0.8836193, z: 0.07591327}
+      Head: {x: 0.5017422, y: 0.8362369, z: 0.0418118}
+      Foot: {x: 0.50928384, y: 0.092838205, z: 0.29682535, w: 0.65371734}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_TRB_Move_B
       Offset: {x: 0.220094, y: 0.32881063}
       GroundMotion: {x: 0, y: 0}
@@ -56,11 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.50896794, y: 0.8879727, z: 0.07576393}
+      Head: {x: 0.4947735, y: 0.8292683, z: 0.0418118}
+      Foot: {x: 0.5039578, y: 0.10026385, z: 0.24802111, w: 0.7255937}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_TRB_Move_BA
-      Offset: {x: 0.0312969, y: 0.2857696}
+      Offset: {x: 0.0130303, y: -0.6278128}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0473697
+      Scale: 1.0398711
       RasterPadding: 0.072
       Seconds: 0.3
       SourceUv:
@@ -69,7 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.51239705, y: 0.88894767, z: 0.07579466}
+      Head: {x: 0.5146614, y: 0.8991375, z: 0.0760835}
+      Foot: {x: 0.4607552, y: 0.1170039, z: 0.392357, w: 0.5291535}
+      FootEdgeYOffsets: {x: 0.0046111, y: 0.0061482}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -123,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

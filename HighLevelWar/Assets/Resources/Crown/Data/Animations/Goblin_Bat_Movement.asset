@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 2.677831, y: 0.93224406}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.4690645
+      RasterPadding: 0
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6325552, y: 0.3671329, z: 0.0550833}
+      Foot: {x: 0.411017, y: 0.077953, z: 0.347458, w: 0.449153}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_GOB_BAT_Idle_05
       Offset: {x: 2.677831, y: 0.93224406}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.4690645
+      RasterPadding: 0
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -40,6 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.6077727, y: 0.5559441, z: 0.0597788}
+      Foot: {x: 0.427966, y: 0.253497, z: 0.389831, w: 0.457627}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0
@@ -55,6 +63,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -62,6 +71,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -73,6 +83,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -42,6 +42,8 @@ ID：`Goblin_Ogre`；哥布林二本普通兵种，大王寨保留招募。双�
 | 双待机 | `Goblin_Ogre_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
 | 移动 | `Goblin_Ogre_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 
+下砸沿原木棒末端保留短窄的蓝色风痕。 [正式控制器双向采样](../../../media/art/unit-redraw-20261211/goblin-ogre-regular.png)
+
 ## 8. 动画剧本
 
 移动落脚时，从草地脚步声中随机取样。

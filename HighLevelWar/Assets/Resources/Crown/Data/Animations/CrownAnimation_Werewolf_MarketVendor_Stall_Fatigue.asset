@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_MarketVendor_Stall_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_MarketVendor_Stall_Fatigue
+  Script: "\u4E24\u5F20\u59FF\u6001\u6309\u968F\u673A\u95F4\u9694\u4EA4\u66FF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: market-vendor-stall-fatigue-a
+      Offset: {x: 1.03436, y: 0.44755}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.11769
+      RasterPadding: 0
+      Seconds: 2.4
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.70574, y: 0.72727, z: 0.1244}
+      Foot: {x: 0.45295, y: 0.05901, z: 0.14514, w: 0.76077}
+      FootEdgeYOffsets: {x: 0, y: 0.01515}
+    - SpriteKey: market-vendor-stall-fatigue-b
+      Offset: {x: 0.01037, y: -0.38044}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.00864
+      RasterPadding: 0
+      Seconds: 2.4
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.64593, y: 0.75598, z: 0.13716}
+      Foot: {x: 0.49721, y: 0.01276, z: 0.12998, w: 0.86443}
+      FootEdgeYOffsets: {x: 0, y: 0.01754}
+    DefaultFrameSeconds: 2.4
+    Events: []
+    Dependencies: []
+  GroupId: Werewolf_MarketVendor_Stall_Fatigue
+  VisualId: Werewolf_MarketVendor_Stall
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

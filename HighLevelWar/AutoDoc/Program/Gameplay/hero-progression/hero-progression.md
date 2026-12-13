@@ -26,7 +26,7 @@ CrownHeroUpgradeCsvData.DisabledUpgradeIds 使用分号分隔升级ID，可一�
 
 CrownHeroProgressionData通过Crown数据组加载，配置等级门槛、升级点、经验奖励半径与成本系数；数值成长由技能配置承担。英雄表关联单位、等级外观及肖像、升级ID；CrownHeroUpgradeCsvData配置独立图标、名称和描述、全部前置、点数成本、购买次数与Task响应。
 
-升级和主动技能的描述共用CrownTechnologyText。中英文本地化以命名占位符引用CSV实际效果黑板；Changes.<属性>.Flat、SummonChanges.<属性>.Flat读取属性增量；GrowthChanges.<属性>.Percent读取倍率相对单位倍率的增量，RollRules.Advantage及IncomingRollRules.Disadvantage读取明确的掷值规则，普通参数直接读取同名输入。Amount按原修正配置格式化；百分比由原倍率格式化，不保存第二份数值。技能和科技的固定攻击力增益模板把DamageMin.Flat与DamageMax.Flat配成带空格的ASCII波浪线区间，以“攻击力增加a ~ b”显示；倍率区间保留乘法语义。
+升级和主动技能的描述共用CrownTechnologyText。中英文本地化以命名占位符引用CSV实际效果黑板；Changes.<属性>.Flat、SummonChanges.<属性>.Flat读取属性增量；GrowthChanges.<属性>.Percent读取倍率相对单位倍率的增量，RollRules.Advantage及IncomingRollRules.Disadvantage读取明确的掷值规则，普通参数直接读取同名输入。Amount按原修正配置格式化；百分比由原倍率格式化，不保存第二份数值。固定伤害增益从 DamageMin.Flat 与 DamageMax.Flat 读取上下限。解锁项可以通过 Skill 前缀引用关联技能的攻击、目标、持续和冷却参数。说明保留升级对施放费用的修正，实际施放费用由技能图标显示。
 
 主动技能还可引用SpCost、Cooldown、Cast、Target、Effect各阶段输入、Summon.ConstructionTurns及Summon.Lifetime。Attack.DamageMultiplier读取关联攻击CSV倍率，飞锤解锁说明通过跨技能路径引用同一字段。Skill.<技能ID>.<参数路径>读取另一技能原配置，嵌套CallbackBlackboard仍由统一注入解析器读取。缺失或歧义参数抛出格式错误。正文只包含战斗效果与触发条件，不包含动画、画面和发射时序。
 
@@ -52,7 +52,7 @@ CollectDead 在攻击与反击完成后结算击杀奖励和死亡经验，再�
 
 马丁的治疗波通过链式目标规格登记弹射次数、射程、衰减与优先规则。最低当前生命策略只在后续跳选择施法者所属玩家的单位，命中预览与结算共用选取规则和倍率。传送在技能命令的 Target 保存单位 ID，在 Destination 保存独立落点，依照召唤占地规则检查完整足迹。曳光弹的状态节点在攻击后读取已结算命中记录，目标状态在其后续本人回合结束时移除。辩经按实际扣除的 SP 计算返还。近战护佑按战局轮次记录消耗，伤害预览读取同一记录。指引之光、信仰的苦修和信心拷问使用既有 PrerequisiteIds。见[马丁配置索引](../../../Project/Units/republic/rep-martin.md)。
 
-摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合结束且连接仍然有效时消耗行动，用实际生命流失结算恢复和永久 Buff 计数；移动、攻击或成功改施其他技能会中断连接。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
+摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合结束且连接仍然有效时消耗行动，按目标实际生命损失恢复生命。移动、攻击或成功改施其他技能会中断连接。CrownHeroRules.SettleKillRewards 在死亡结算时调用 CrownLifeDrainRules.SettleKills，按 CrownAttackDeath.IsEnemyKillBy 筛选持有者亲手击杀的敌军，同批按目标去重。永久 Buff LifeDrainProgress 记录计入成长的击杀数，汲取结算和状态说明共用同一加成计算。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
 
 格奥里的主动法术、射程和多重施法概率由英雄升级表授予。`CrownSkillRules` 统一完成首次目标校验、SP 与行动结算。各法术的即时 Task 图以 `TaskContextCrownSkill` 记录本次重数和当前效果目标，逐重选择目标并结算效果和吉运。`CrownBuffRules` 在回合边界处理眩晕、引燃和嗜血状态，治疗入口处理引燃解除。见[格奥里图集](../../../Task/TaskGraph/CrownGeoriSpells.md)。
 
@@ -89,7 +89,7 @@ ReviveHero 命令按阵亡单位 ID 重新核对归属、据点、占地及黄�
 
 受击组计数复用疲劳Buff，近战反击首组消费保存在独立MeleeCounterRounds Buff；组内多击不重复消费，本人回合开始清空。CrownUnitStats只投射计数，不持有单位引用。瞄准效果用普通来源和Weapon前缀来源配对登记，分别约束移动与远程射程/对盾优势；到期同时撤回，模型缓存重新选择。正式模型CSV只改变待机组，其余动作共享本级资产。
 
-威尔塔相关选项在升级CSV及英雄名册内连续排列。火枪和希腊火由 DisabledUpgradeIds 互斥；召唤表默认及备用武器映射选择基础攻击，升级通过SummonAttributes叠加伤害、射程、次数、视野与防御来源，继承记录避免重复叠加，塔在施工完毕时锁定继承结果。完成模型沿现有动作映射引用箭矢、火枪或希腊火的投射物CSV行，模板替换不改写攻击数值；各组合不再复制独立攻击行。原投石升级已从英雄与攻击配置移除。
+威尔塔相关选项在升级CSV及英雄名册内连续排列。火枪和希腊火由 DisabledUpgradeIds 互斥；召唤表默认及备用武器映射选择基础攻击，升级通过SummonAttributes叠加伤害、射程、次数与防御来源，继承记录避免重复叠加，塔在施工完毕时锁定继承结果。完成模型沿现有动作映射引用箭矢、火枪或希腊火的投射物CSV行，模板替换不改写攻击数值；各组合不再复制独立攻击行。原投石升级已从英雄与攻击配置移除。
 
 经验结算捕获死者位置与KillExperience。单位CSV可填写非负整数覆盖值，显式0有效；空值才按基础食物/黄金系数与生产人数均摊计算。显式奖励不随生产人数、招募地点、贡品、实际付款或维护变化。各存活且满足距离条件的英雄独立获取。允许连续升级，满级停止累积。全部固定属性先与基础值相加，再应用Growth、Legacy与Settlement百分比乘区；Growth与Settlement各自将百分比增量相加，常规整数属性最终统一取整，人口最终向下取整。升级只补新增生命/护盾上限差，不重置SP、移动及行动。
 

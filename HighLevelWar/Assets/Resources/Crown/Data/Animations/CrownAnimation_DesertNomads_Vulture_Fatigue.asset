@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6017253, y: 0.58773804, z: 0.05849202}
+      Head: {x: 0.61628, y: 0.599303, z: 0.034884}
+      Foot: {x: 0.457627, y: 0.108763, z: 0.411017, w: 0.504237}
     - SpriteKey: Crown_DNM_VUL_Fatigue_B
       Offset: {x: -0.95, y: 0.65}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.609375, y: 0.66796875, z: 0.059895832}
+      Head: {x: 0.625581, y: 0.679443, z: 0.034884}
+      Foot: {x: 0.470339, y: 0.184664, z: 0.427966, w: 0.504237}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -54,7 +56,7 @@ MonoBehaviour:
   CompanionTaskKey: 
   InteractionTaskKey: 
   InteractionAnimationKey: 
-  IdleFrameInterval: {x: 0.42, y: 0.42}
+  IdleFrameInterval: {x: 0.4, y: 0.4}
   EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2

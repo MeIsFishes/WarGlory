@@ -12,7 +12,7 @@ namespace HighLevelWar
               ??throw new InvalidOperationException("Missing front policy");
         internal static void Fact(TaskContextCrownAi c,string key,double value)=>c.SetBlackBoardDoubleValue("Front.Fact."+key,value);
         internal static CrownBuildingDefinition Building(CrownBattleState s,string id)=>CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==id);
-        internal static int KnownOwner(CrownBattleState s,int player,string id)=>s.Intel[player].BuildingOwners[CrownBoardRules.Map(s).Buildings.FindIndex(b=>b.Id==id)];
+        internal static int Owner(CrownBattleState s,string id)=>CrownBoardRules.Building(s,id)?.Owner??-2;
         internal static CrownSquadState Squad(CrownBattleState s,int player,int id)=>s.Armies[player].Ai.Squads.Find(q=>q.MobilizationId==id);
         internal static long Population(CrownBattleState s,CrownSquadState squad)
         {
@@ -62,18 +62,18 @@ namespace HighLevelWar
         {
             var campaign=s.Armies[player].Ai.AiCampaign??=new CrownAiCampaignState();
             if(s.FrontTopology?.Ready!=true)return;
-            int revision=s.Intel[player].OwnershipRevision;
+            int revision=s.OwnershipRevision;
             if(campaign.ObservedOwnershipRevision==revision)
             {RefreshMarchRoutes(s,player,Policy(s,player));return;}
             campaign.ObservedFronts.Clear();var policy=Policy(s,player);
             foreach(var source in CrownBoardRules.Map(s).Buildings)
             {
-                if(KnownOwner(s,player,source.Id)!=player)continue;
+                if(Owner(s,source.Id)!=player)continue;
                 if(!s.FrontTopology.Neighbors.TryGetValue(source.Id,out var neighbors))continue;
                 foreach(string target in neighbors)
                 {
-                    int owner=KnownOwner(s,player,target);if(CrownTeamRules.SameTeam(s,owner,player))continue;
-                    campaign.ObservedFronts.Add(new CrownObservedFront{Source=source.Id,Target=target,Neutral=owner==-1,Unknown=owner< -1});
+                    int owner=Owner(s,target);if(CrownTeamRules.SameTeam(s,owner,player))continue;
+                    campaign.ObservedFronts.Add(new CrownObservedFront{Source=source.Id,Target=target,Neutral=owner==-1});
                 }
             }
             campaign.ObservedFronts.Sort((a,b)=>{int n=string.CompareOrdinal(a.Source,b.Source);return n==0?string.CompareOrdinal(a.Target,b.Target):n;});
@@ -91,7 +91,7 @@ namespace HighLevelWar
                     if(batch.ProductionAssigned || batch.ProductionBuildings?.Count>0)campaign.PlanningTurn=-1;
                     batch.ProductionBuildings?.Clear();batch.ProductionAssigned=false;continue;
                 }
-                int owner=KnownOwner(s,player,batch.Target);
+                int owner=Owner(s,batch.Target);
                 if(CrownTeamRules.SameTeam(s,owner,player))Complete(batch,ECrownOperationPhase.Captured);
                 else if(batch.Phase==ECrownOperationPhase.Attacking)
                 {
@@ -99,7 +99,7 @@ namespace HighLevelWar
                         if(Squad(s,player,route.SquadId)?.Members.Exists(id=>s.Units.Exists(u=>u.Id==id && u.Owner==player && u.Hp>0))==true)living=true;
                     if(!living)Complete(batch,ECrownOperationPhase.Destroyed);
                 }
-                else if(KnownOwner(s,player,batch.Source)!=player)
+                else if(Owner(s,batch.Source)!=player)
                 {
                     // Only unlaunched preparations can be invalidated by a lost source.
                     Complete(batch,ECrownOperationPhase.Destroyed);
@@ -115,16 +115,6 @@ namespace HighLevelWar
                     }
                     productionChanged=changed;
                 }
-                var targetDefinition=Building(s,batch.Target);
-                bool visible=CrownBoardRules.CellVisible(s,player,targetDefinition.Anchor);
-                foreach(var cell in targetDefinition.Members)visible&=CrownBoardRules.CellVisible(s,player,cell);
-                bool defenderSeen=false;double observedPower=0;
-                foreach(var enemy in c.Enemies)if(enemy.Hp>0 && CrownFrontTopology.Gap(enemy.Footprint,targetDefinition)<=policy.AssemblyRadius)
-                {observedPower+=enemy.CombatPower;if(enemy.Footprint.Intersects(targetDefinition))defenderSeen=true;}
-                // A positively observed defender is usable knowledge even before the entire site is revealed.
-                // A zero garrison requires full visibility; an unseen defender is never treated as zero.
-                if(visible || defenderSeen)
-                {batch.GuardKnown=true;batch.ObservedGuardPower=observedPower;batch.GuardObservedRevision=s.Revision;}
                 foreach(var route in batch.Routes)
                 {
                     var squad=Squad(s,player,route.SquadId);if(squad==null)continue;
@@ -165,39 +155,6 @@ namespace HighLevelWar
                         AssignProductionSupport(c,batch,null,ref random);campaign.PlanningRandom=random;
                     }
                 }
-                if(batch.Phase==ECrownOperationPhase.Assembling && !batch.GuardKnown && KnownOwner(s,player,batch.Target)==-1)
-                {
-                    CrownUnitState scout=null;CrownOperationRoute scoutRoute=null;int bestApproach=int.MaxValue,bestTarget=int.MaxValue;
-                    var sourceDefinition=Building(s,batch.Source);
-                    foreach(var route in batch.Routes)
-                    {
-                        var q=Squad(s,player,route.SquadId);if(q==null)continue;
-                        foreach(int id in q.Members)
-                        {
-                            var candidate=c.Friendly.Find(u=>u.Id==id && u.Hp>0);if(candidate==null)continue;
-                            if(candidate.Strategy.Reconnaissance){scout=candidate;scoutRoute=route;break;}
-                            // The reconnaissance member follows this source's route. A unit closer to
-                            // the target on another flank can otherwise walk backwards to its start.
-                            int approach=CrownFrontTopology.Gap(CrownBoardRules.Footprint(candidate),sourceDefinition);
-                            int targetGap=CrownFrontTopology.Gap(CrownBoardRules.Footprint(candidate),targetDefinition);
-                            if(scout==null || approach<bestApproach || approach==bestApproach && (targetGap<bestTarget || targetGap==bestTarget && candidate.Id<scout.Id))
-                            {scout=candidate;scoutRoute=route;bestApproach=approach;bestTarget=targetGap;}
-                        }
-                        if(scout?.Strategy.Reconnaissance==true)break;
-                    }
-                    if(scout!=null)
-                    {
-                        scout.Strategy.Reconnaissance=true;
-                        if(scout.Strategy.Waypoints.Count==0)scout.Strategy.Waypoints.AddRange(scoutRoute.Waypoints);
-                        AdvanceWaypoint(s,scout,batch,scoutRoute,policy);
-                    }
-                }
-                else if(batch.Phase==ECrownOperationPhase.Assembling && (batch.GuardKnown || KnownOwner(s,player,batch.Target)>=0))
-                    foreach(var route in batch.Routes)
-                    {
-                        var q=Squad(s,player,route.SquadId);if(q==null)continue;
-                        foreach(int id in q.Members){var unit=c.Friendly.Find(u=>u.Id==id);if(unit?.Strategy.Reconnaissance==true)SetDuty(s,unit,batch,route,q);}
-                    }
                 if(batch.Phase==ECrownOperationPhase.Assembling && DepartureAllowed(c,batch,policy))Launch(c,batch,policy);
             }
             void Complete(CrownFrontOperation batch,ECrownOperationPhase phase)
@@ -259,11 +216,17 @@ namespace HighLevelWar
                 duty.WaypointIndex=nearest;
             }
         }
+        private static double GuardPower(TaskContextCrownAi context,CrownBuildingDefinition site,int radius)
+        {
+            double power=0;
+            foreach(var enemy in context.Enemies)
+                if(enemy.Hp>0 && CrownFrontTopology.Gap(enemy.Footprint,site)<=radius)power+=enemy.CombatPower;
+            return power;
+        }
         private static bool DepartureAllowed(TaskContextCrownAi c,CrownFrontOperation batch,CrownAiFrontPolicyData policy)
         {
             var s=c.State;var source=Building(s,batch.Source);long assembled=0,planned=0;double power=0;
-            // Training and rallying must finish for every confirmed slot. Guard knowledge and
-            // the score graph may delay departure further, but cannot launch a partial formation.
+            // Training and rallying must finish for every confirmed slot. The score graph may delay departure further, but cannot launch a partial formation.
             foreach(var route in batch.Routes)
             {
                 var squad=Squad(s,s.CurrentPlayer,route.SquadId);if(squad==null || PendingPopulation(s,s.CurrentPlayer,squad.MobilizationId)>0)return false;
@@ -286,8 +249,8 @@ namespace HighLevelWar
                 }
                 allRoutes&=present;
             }
-            Fact(c,"IsNeutral",KnownOwner(s,s.CurrentPlayer,batch.Target)==-1?1:0);Fact(c,"GuardKnown",batch.GuardKnown?1:0);
-            Fact(c,"ObservedGuardPower",batch.ObservedGuardPower);Fact(c,"ActualCombatPower",power);Fact(c,"HasCombatUnit",hasCombat?1:0);
+            Fact(c,"IsNeutral",Owner(s,batch.Target)==-1?1:0);
+            Fact(c,"GuardPower",GuardPower(c,Building(s,batch.Target),policy.AssemblyRadius));Fact(c,"ActualCombatPower",power);Fact(c,"HasCombatUnit",hasCombat?1:0);
             Fact(c,"AssemblyPopulationRatio",planned>0?(double)assembled/planned:0);Fact(c,"RequiredRolesReady",roles?1:0);
             Fact(c,"AllRoutesHaveMembers",allRoutes?1:0);Fact(c,"RouteValid",1);
             c.SetBlackBoardDoubleValue("Front.Config.DepartureRatio",policy.DepartureRatio);c.SetBlackBoardDoubleValue("Front.Config.NeutralAttackPowerRatio",policy.NeutralPowerRatio);

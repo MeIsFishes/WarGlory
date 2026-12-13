@@ -3,7 +3,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownFaction { Empire=0, Republic=1, Goblin=2, Northern=3, DesertNomads=4 }
+    public enum CrownFaction { Empire=0, Republic=1, Goblin=2, Northern=3, DesertNomads=4, Werewolf=5 }
     public enum CrownMovement { Foot, Mounted }
     public enum CrownTerrain { Plain, Road, Forest, Hill, Mountain, Shoal, Water, Bridge }
 
@@ -18,15 +18,17 @@ namespace HighLevelWar
         public string Description => LocApi.GetLocText(DescriptionKey);
         public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
         public CrownMovement Movement;
-        public int Tier, Hp, Shield, Armor, Move, Vision;
+        public int Tier, Hp, Shield, Armor, Move;
         public int Food, Gold, Supply;
         public int Tribute,GoldUpkeep;
         public int ProductionCount=1;
+        public bool Unique;
         public int SpMax=20,SpRecovery=5;
         public bool StartWithZeroSp;
         public int? KillExperience;
         public bool IsSummon;
         public string[] SkillIds=Array.Empty<string>();
+        public string[] AllowedSpRecoverySources=Array.Empty<string>();
         public string[] AttackIds=Array.Empty<string>();
         public CrownAttackCsvData AttackDefinition(string attackId)
         {
@@ -74,10 +76,11 @@ namespace HighLevelWar
             Movement = ParseEnumFromKey<CrownMovement>(nameof(Movement));
             Tier=ParseIntFromKey(nameof(Tier)); Hp=ParseIntFromKey(nameof(Hp)); Shield=ParseIntFromKey(nameof(Shield));
             Armor=ParseIntFromKey(nameof(Armor)); Move=ParseIntFromKey(nameof(Move));
-            Vision=ParseIntFromKey(nameof(Vision)); Food=ParseIntFromKey(nameof(Food)); Gold=ParseIntFromKey(nameof(Gold));
+            Food=ParseIntFromKey(nameof(Food)); Gold=ParseIntFromKey(nameof(Gold));
             Tribute=ParseIntFromKey(nameof(Tribute),0);
             GoldUpkeep=ParseIntFromKey(nameof(GoldUpkeep),0);
             ProductionCount=ParseIntFromKey(nameof(ProductionCount),1);
+            Unique=GetStringFromKey(nameof(Unique),null)=="1";
             Supply=int.Parse(GetStringFromKey(nameof(Supply)),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
             FootprintWidth=ParseIntFromKey(nameof(FootprintWidth),1);FootprintHeight=ParseIntFromKey(nameof(FootprintHeight),1);
             SpMax=ParseIntFromKey(nameof(SpMax),20);SpRecovery=ParseIntFromKey(nameof(SpRecovery),5);
@@ -85,6 +88,7 @@ namespace HighLevelWar
             string killExperience=GetStringFromKey(nameof(KillExperience));
             KillExperience=string.IsNullOrWhiteSpace(killExperience)?(int?)null:int.Parse(killExperience,System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
             SkillIds=GetStringFromKey(nameof(SkillIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
+            AllowedSpRecoverySources=GetStringFromKey(nameof(AllowedSpRecoverySources),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
             AttackIds=GetStringFromKey(nameof(AttackIds)).Split(';');
             Tags=ECrownUnitTag.None;
             foreach (var tag in GetStringFromKey(nameof(Tags)).Split(';'))
@@ -121,7 +125,6 @@ namespace HighLevelWar
         int ICrownUnitStats.Move => Move;
         int ICrownUnitStats.MinRange => MinRange;
         int ICrownUnitStats.MaxRange => MaxRange;
-        int ICrownUnitStats.Vision => Vision;
         int ICrownUnitStats.Food => Food;
         int ICrownUnitStats.Gold => Gold;
         int ICrownUnitStats.ProductionCount => ProductionCount;
@@ -137,8 +140,9 @@ namespace HighLevelWar
             CrownTaskInputs.ValidateUnitTags(Tags);
             // Balance values belong to the table; validate only usable data and supported structure.
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(AvatarKey) || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
-                Armor<0 || Shield<0 || Move<0 || Vision<0 || SpMax<0 || SpRecovery<0 ||
-                GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
+                Armor<0 || Shield<0 || Move<0 || SpMax<0 || SpRecovery<0 ||
+                GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Unique && ProductionCount!=1 ||
+                Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0481") + Id);
             var ids=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             foreach(var id in AttackIds)if(string.IsNullOrWhiteSpace(id) || !ids.Add(id))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0482")+Id);

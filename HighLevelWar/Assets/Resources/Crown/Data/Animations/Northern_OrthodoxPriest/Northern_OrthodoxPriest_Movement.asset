@@ -16,38 +16,76 @@ MonoBehaviour:
   GroupName: Crown
   Id: Northern_OrthodoxPriest_Movement
   Script: Northern_OrthodoxPriest Movement; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+    at 0.3 seconds.
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_OPR_Move_A
-      Offset: {x: -0.33014354, y: -0.5502392}
+      Offset: {x: -0.2640286, y: 0.0834542}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.033
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.456446, y: 0.752613, z: 0.0762515}
+      Foot: {x: 0.4587264, y: 0.08254715, z: 0.20754716, w: 0.7099057}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_OrthodoxPriest_Movement_F2
+      Offset: {x: -0.2775603, y: 0.4936381}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.033
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4567308, y: 0.7548077, z: 0.0762515}
+      Foot: {x: 0.4976077, y: 0.0781499, z: 0.4330144, w: 0.562201}
+      FootEdgeYOffsets: {x: 0.0023923, y: 0.0031898}
     - SpriteKey: Crown_NOR_OPR_Move_B
-      Offset: {x: -0.33014354, y: -0.036682617}
+      Offset: {x: -0.2775603, y: 0.6073174}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.033
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.4567308, y: 0.7548077, z: 0.0762515}
+      Foot: {x: 0.6028708, y: 0.0757576, z: 0.5909091, w: 0.6148325}
+      FootEdgeYOffsets: {x: 0.0031898, y: 0.0031898}
+    - SpriteKey: Crown_Northern_OrthodoxPriest_Movement_F4
+      Offset: {x: -0.2775603, y: 0.9104625}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.033
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4567308, y: 0.7548077, z: 0.0762515}
+      Foot: {x: 0.4158692, y: 0.069378, z: 0.3500797, w: 0.4816587}
+      FootEdgeYOffsets: {x: 0.0023923, y: 0.0031898}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -60,16 +98,35 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

@@ -41,17 +41,16 @@ namespace HighLevelWar
             targets.Clear();
             if(caster==null || caster.Hp<=0)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             int side=Side(caster,selected);
-            if(side<0 || !CrownBoardRules.CellVisible(state,caster.Owner,selected))return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
+            if(side<0)return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
             var origin=CrownBoardRules.Footprint(caster);
             var grab=CrownSkillAreaRules.Side(origin,side,2,1);
             for(int i=0;i<grab.Width*grab.Height;i++)
             {
                 var cell=grab.CellAt(i);
-                if(!CrownBoardRules.Map(state).InBounds(cell) || !CrownBoardRules.CellVisible(state,caster.Owner,cell))continue;
+                if(!CrownBoardRules.Map(state).InBounds(cell))continue;
                 var candidate=CrownBoardRules.UnitAt(state,cell);
                 if(candidate==null || candidate==caster || targets.Exists(t=>t.Unit==candidate) ||
-                    (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0 ||
-                    !CrownBoardRules.UnitVisible(state,caster.Owner,candidate))continue;
+                    (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0)continue;
                 targets.Add(new Toss(candidate,Reflect(origin,CrownBoardRules.Footprint(candidate),side)));
             }
             if(targets.Count==0)return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
@@ -63,11 +62,9 @@ namespace HighLevelWar
                 if(entryProblem!=null)return LocApi.GetLocText(entryProblem);
                 if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(toss.Unit),toss.Landing)<0)
                     return LocApi.GetLocText(NoLandingLocKey);
-                for(int i=0;i<footprint.Width*footprint.Height;i++)
-                    if(!CrownBoardRules.CellVisible(state,caster.Owner,footprint.CellAt(i)))return LocApi.GetLocText(NoLandingLocKey);
                 var occupant=CrownBoardRules.Occupant(state,toss.Unit,toss.Landing);
                 if(occupant!=null)
-                    return LocApi.GetLocText(CrownBoardRules.UnitVisible(state,caster.Owner,occupant)?LandingOccupiedLocKey:NoLandingLocKey);
+                    return LocApi.GetLocText(LandingOccupiedLocKey);
             }
             return null;
         }
@@ -81,7 +78,7 @@ namespace HighLevelWar
                 for(int i=0;i<grab.Width*grab.Height;i++)
                 {
                     var cell=grab.CellAt(i);
-                    if(map.InBounds(cell) && CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell))c.Cells.Add(cell);
+                    if(map.InBounds(cell))c.Cells.Add(cell);
                 }
             }
             if(!c.CheckTargetCell)return;
@@ -135,7 +132,7 @@ namespace HighLevelWar
                         Target=toss.Unit.Id,Cell=toss.Landing,HasDisplacement=true,DisplacementOrigin=toss.Unit.Cell});
                 foreach(var toss in targets)toss.Unit.Cell=toss.Landing;
                 foreach(var toss in targets)CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,toss.Unit);
-                CrownFormationRules.Refresh(c.State);CrownBoardRules.UpdateVisibility(c.State);
+                CrownFormationRules.Refresh(c.State);
                 foreach(var toss in targets)
                     if(toss.Unit.Hp>0)CrownCombatRules.SkillImpact(c.State,c.Unit,toss.Unit,TossImpactAttackId,hitType:hitType,preserveFacing:true);
                 CrownBattleLog.CompleteAreaBurst(c.State,first,pendingFirst);

@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.5378, y: 0.63647, z: 0.03421}
+      Foot: {x: 0.41899443, y: 0.12011172, z: 0.013966467, w: 0.84489524}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0
@@ -58,7 +60,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_Morgan_Fireball
-    LaunchOffset: {x: -7.74, y: 63.23}
+    LaunchOffset: {x: -9.691951, y: 63.132328}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []
@@ -67,12 +69,13 @@ MonoBehaviour:
     PlaySkillFrameSequence: 0
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-7.74;Overlay.OriginOffsetY,float,63.23
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-9.6919509;Overlay.OriginOffsetY,float,63.1323272
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

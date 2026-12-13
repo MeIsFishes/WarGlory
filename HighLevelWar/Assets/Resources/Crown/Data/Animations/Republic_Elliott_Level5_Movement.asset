@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_ELLIOTT_L5_Movement_A
-      Offset: {x: -12.706235, y: 1.733654}
+      Offset: {x: -12.706235, y: 1.498612}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1169844
+      Scale: 1.1058146
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.5638298, y: 0.042553216, z: 0.15425533, w: 0.8696808}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_ELLIOTT_L5_Movement_PassingA
-      Offset: {x: -15.428202, y: 0.71868825}
+      Offset: {x: -15.432362, y: 0.9250371}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0776112
+      Scale: 1.1160641
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5827068, y: 0.8609023, z: 0.0902256}
+      Foot: {x: 0.5334928, y: 0.0637959, z: 0.4489633, w: 0.6180223}
+      FootEdgeYOffsets: {x: 0.0079745, y: 0.0087719}
     - SpriteKey: Crown_REP_ELLIOTT_L5_Movement_B
-      Offset: {x: -12.706235, y: 1.733654}
+      Offset: {x: -12.706235, y: 2.0140646}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1169844
+      Scale: 1.1303881
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.57047874, y: 0.045212787, z: 0.16966757, w: 0.82978725}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_ELLIOTT_L5_Movement_PassingB
-      Offset: {x: -13.751649, y: 0.71868825}
+      Offset: {x: -13.704762, y: 1.2539741}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0776112
+      Scale: 1.123918
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4849624, y: 0.8571429, z: 0.0864662}
+      Foot: {x: 0.4278309, y: 0.0606061, z: 0.3325359, w: 0.523126}
+      FootEdgeYOffsets: {x: 0.0087719, y: 0.0079745}
     DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
@@ -69,26 +85,39 @@ MonoBehaviour:
   VisualId: Republic_Elliott_Level5
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

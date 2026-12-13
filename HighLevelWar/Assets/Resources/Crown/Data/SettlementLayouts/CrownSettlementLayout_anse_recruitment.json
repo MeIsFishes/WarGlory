@@ -13,6 +13,7 @@
     "x": 0.5,
     "y": 0.2
   },
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.72,"y":0.73}},{"NodeId":"hall","Position":{"x":0.27,"y":0.586}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -343,7 +344,13 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Recruitment_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","ModelSpriteKey":"Crown_Werewolf_Recruitment_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","ModelSpriteKey":"Crown_Werewolf_Recruitment_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}}
   ],
   "UnoccupiedModels": [
     {
@@ -388,6 +395,14 @@
         "y": 0.7
       },
       "ConnectExternal": false
+    },
+    {
+      "NodeId": "hall",
+      "Position": {
+        "x": 0.3,
+        "y": 0.46
+      },
+      "ConnectExternal": false
     }
   ],
   "RoadLinks": [
@@ -395,6 +410,11 @@
       "Id": "gate-yard",
       "FromNodeId": "gate",
       "ToNodeId": "yard"
+    },
+    {
+      "Id": "yard-hall",
+      "FromNodeId": "yard",
+      "ToNodeId": "hall"
     }
   ],
   "RoadPaths": []

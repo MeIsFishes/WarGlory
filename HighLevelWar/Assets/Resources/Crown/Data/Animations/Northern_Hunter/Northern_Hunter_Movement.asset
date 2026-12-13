@@ -15,7 +15,7 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_Movement
-  Script: "\u5B8C\u6574\u91CD\u7ED8\u79FB\u52A8\u53CC\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4E0E\u652F\u6491\u771F\u5B9E\u4EA4\u6362\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u957F\u5F13\u53CA\u7BAD\u888B\u968F\u80CC\u90E8\u56FA\u5B9A\uFF0C\u77ED\u65A7\u4F4E\u6301\uFF0C\u4FDD\u6301\u539F\u516C\u5171\u79FB\u52A8\u65F6\u949F\u53CA\u811A\u6B65\u4E8B\u4EF6\u3002"
+  Script: "\u5B8C\u6574\u91CD\u7ED8\u79FB\u52A8\u56DB\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4E0E\u652F\u6491\u771F\u5B9E\u4EA4\u6362\uFF0C\u6BCF\u5E270.3\u79D2\uFF1B\u957F\u5F13\u53CA\u7BAD\u888B\u968F\u80CC\u90E8\u56FA\u5B9A\uFF0C\u77ED\u65A7\u4F4E\u6301\uFF0C\u4FDD\u6301\u539F\u516C\u5171\u79FB\u52A8\u65F6\u949F\u53CA\u811A\u6B65\u4E8B\u4EF6\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_HUN_Movement_A
@@ -23,34 +23,68 @@ MonoBehaviour:
       GroundMotion: {x: 0, y: 0}
       Scale: 0.89938736
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5492887, y: 0.7881149, z: 0.06840528}
-    - SpriteKey: Crown_NOR_HUN_Movement_B
-      Offset: {x: 1.6746426, y: 1.8183697}
+      Head: {x: 0.5767078, y: 0.7665505, z: 0.0392778}
+      Foot: {x: 0.5056306, y: 0.09909911, z: 0.2454955, w: 0.7725225}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_Hunter_Movement_F2
+      Offset: {x: 1.934, y: 0.5}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.86970764
+      Scale: 0.89939
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.3884836, y: 0.7894728, z: 0.07174222}
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.5767, y: 0.767, z: 0.0393}
+      Foot: {x: 0.535, y: 0.104, z: 0.461, w: 0.607}
+      FootEdgeYOffsets: {x: 0.002, y: 0.003}
+    - SpriteKey: Crown_Northern_Hunter_Movement_F3
+      Offset: {x: 1.934, y: 0.36}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.89939
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5767, y: 0.767, z: 0.0393}
+      Foot: {x: 0.686, y: 0.109, z: 0.607, w: 0.762}
+      FootEdgeYOffsets: {x: 0.002, y: 0.003}
+    - SpriteKey: Crown_Northern_Hunter_Movement_F4
+      Offset: {x: 1.934, y: 0.5}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.89939
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5767, y: 0.767, z: 0.0393}
+      Foot: {x: 0.483, y: 0.104, z: 0.412, w: 0.555}
+      FootEdgeYOffsets: {x: 0.002, y: 0.003}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -83,6 +117,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

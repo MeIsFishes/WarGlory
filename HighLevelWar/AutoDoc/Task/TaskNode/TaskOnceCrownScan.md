@@ -8,7 +8,7 @@ TaskOnceCrownScan；HighLevelWar.TaskOnceCrownScan。
 
 只读沿单一正交方向逐格扫描，按可通行地形、显式停止地形、单位标签和队伍关系停止，将距离、终点和命中事实写入黑板。不移动、不抽随机、不设置Resolved。每次覆盖全部输出，无命中也写默认值；预览受Context.ScanPreview约束，隐藏格不会输出地形，隐藏单位不影响终点或身份。
 
-显式停止地形先于通行限制和单位判定，触发停止的地形/单位格计入Distance，End保留前一格；普通不可通行地形、边界和不可见格不计入Distance。忽略某类单位时可以穿过它继续扫描，但不保证输出终点可用于移动，位移提交仍须复核占位。
+显式停止地形先于通行限制和单位判定，触发停止的地形/单位格计入Distance，End保留前一格；普通不可通行地形和边界不计入Distance。忽略某类单位时可以穿过它继续扫描，但不保证输出终点可用于移动，位移提交仍须复核占位。
 
 OutputPrefix下输出均为double黑板族：Valid、Distance、TravelDistance、OriginX/Y、EndX/Y、DirectionX/Y、HitCellX/Y、HitId、HitEnemy、HitMatchesTags、HitTags、UnitHit、TerrainHit、Terrain、StopReason。整数事实保持int32精确范围，后续节点以double读取；HitId无命中为-1，布尔事实为0/1。TravelDistance为起点至End的距离。StopReason依次为Range=0、Boundary=1、Visibility=2、BlockedTerrain=3、Terrain=4、Unit=5、Impassable=6、InvalidOrigin=7；Terrain为当前CrownTerrain枚举值。无效路线仍成功写出Valid=0，配置无效时报错。
 

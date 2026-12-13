@@ -122,19 +122,24 @@ namespace HighLevelWar
         {
             if(definition.Headquarters)
                 return building.Owner<0?0:CrownHeadquartersCsvData.Get(state.Armies[building.Owner].Info.Faction,building.Tier).MaxDefense;
-            return string.IsNullOrEmpty(definition.SettlementTemplateId)?0:
-                DataApi.GetData<CrownSettlementTemplateCsvData>(definition.SettlementTemplateId)?.MaxDefense??0;
+            int maximum=CrownSettlementConstructionRules.Template(definition)?.MaxDefense??0;
+            foreach(var built in building.CompletedConstruction)
+                maximum=checked(maximum+(CrownSettlementConstructionRules.CompletedVisual(definition,built)?.DefenseBonus??0));
+            return maximum;
         }
 
-        internal static bool Blocks(CrownBattleState state,int owner,int index,bool knownOnly)
+        internal static void SyncMaximum(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building)
+        {
+            int maximum=ConfiguredMaximum(state,definition,building);
+            if(maximum==building.MaxDefense)return;
+            building.Defense=building.Defense>0 || building.MaxDefense==0
+                ?(int)Math.Clamp(building.Defense+(long)maximum-building.MaxDefense,0,maximum):0;
+            building.MaxDefense=maximum;
+        }
+
+        internal static bool Blocks(CrownBattleState state,int owner,int index)
         {
             var building=state.Buildings[index];
-            if(knownOnly && state.Fog && owner>=0 && owner<state.Intel.Length)
-            {
-                var intel=state.Intel[owner];
-                if(index<intel.BuildingOwners.Count && index<intel.Settlements.Count)
-                    return intel.Settlements[index].Defense>0 && CrownTeamRules.IsEnemy(state,owner,intel.BuildingOwners[index]);
-            }
             return building.Defense>0 && CrownTeamRules.IsEnemy(state,owner,building.Owner);
         }
 
@@ -142,9 +147,7 @@ namespace HighLevelWar
         {
             if(definition==null || attacker==null)return false;
             var building=CrownBoardRules.Building(state,definition.Id);
-            return building!=null && building.Defense>0 && CrownTeamRules.IsEnemy(state,attacker.Owner,building.Owner) &&
-                (!state.Fog || CrownBoardRules.CellVisible(state,attacker.Owner,definition.Anchor) ||
-                    definition.Members.Exists(cell=>CrownBoardRules.CellVisible(state,attacker.Owner,cell)));
+            return building!=null && building.Defense>0 && CrownTeamRules.IsEnemy(state,attacker.Owner,building.Owner);
         }
 
         internal static string AttackProblem(CrownBattleState state,CrownUnitState attacker,CrownCell origin,
@@ -172,7 +175,7 @@ namespace HighLevelWar
             {
                 if(pair.Value>best || pair.Value==best && (pair.Key.Y>origin.Y || pair.Key.Y==origin.Y && pair.Key.X>=origin.X) ||
                     CrownBoardRules.Footprint(attacker,pair.Key).Intersects(reserved) ||
-                    CrownBoardRules.Occupant(state,attacker,pair.Key,false,true)!=null ||
+                    CrownBoardRules.Occupant(state,attacker,pair.Key)!=null ||
                     AttackProblem(state,attacker,pair.Key,definition,attackId,out _)!=null)continue;
                 best=pair.Value;origin=pair.Key;
             }

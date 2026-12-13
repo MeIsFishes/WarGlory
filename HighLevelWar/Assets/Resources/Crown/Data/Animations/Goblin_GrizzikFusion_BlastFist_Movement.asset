@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Move_A
-      Offset: {x: -1.3660027, y: 0.13484131}
+      Offset: {x: -1.3622824, y: -0.017896}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0030192
+      Scale: 0.992989
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5080632, y: 0.8815331, z: 0.0674419}
+      Foot: {x: 0.46716103, y: 0.0031796473, z: 0.23305084, w: 0.64724576}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Move_PassingA
-      Offset: {x: -1.2530851, y: -0.39487934}
+      Offset: {x: -1.2620744, y: -0.2036422}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0301533
+      Scale: 1.0435452
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5145923, y: 0.8885017, z: 0.0698133}
+      Foot: {x: 0.4519628, y: 0.03410853, z: 0.3161157, w: 0.64049584}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Move_B
-      Offset: {x: -0.84526837, y: -0.2691653}
+      Offset: {x: -0.8558306, y: -0.0914247}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9979675
+      Scale: 1.0099431
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5191735, y: 0.8850174, z: 0.0695631}
+      Foot: {x: 0.45779914, y: 0.016025627, z: 0.23290597, w: 0.6784188}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Move_PassingB
       Offset: {x: -1.2415674, y: -0.117456436}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0344969
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5160784, y: 0.8919861, z: 0.0677175}
+      Foot: {x: 0.4835391, y: 0.02623458, z: 0.30555555, w: 0.60390943}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -95,6 +111,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -102,6 +119,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -113,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

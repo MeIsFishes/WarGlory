@@ -21,11 +21,10 @@ namespace HighLevelWar.Editor
             CrownBattleState State()
             {
                 var map=new CrownMapDefinition{Id="splash-verification",Width=20,Height=20};
-                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
                     Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1,Faction=CrownFaction.Northern}},
                         new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=2,OwnTurn=1}},
-                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 states.Add(state);return state;
             }
             CrownUnitState Unit(CrownBattleState s,string id,int owner,int x,int y)
@@ -56,9 +55,10 @@ namespace HighLevelWar.Editor
                 weapon.DamageMin=weapon.DamageMax=40;weapon.Strikes=1;
                 var skill=DataApi.GetData<CrownSkillCsvData>("mammoth-splash");
                 Check(skill!=null && skill.IsPassive && skill.PassiveTask=="CrownPassiveDamage","splash uses the unit-owned passive mount");
-                Check(weapon.BuildTask=="CrownAttackMammothSweep" &&
+                var swordAttack=DataApi.GetData<CrownAttackCsvData>("Werewolf_SwordSergeant_Wolf_Primary");
+                Check(weapon.BuildTask==swordAttack.BuildTask &&
                     TaskApi.ValidateImmediateDefinition(weapon.BuildTask,typeof(TaskContextCrownAttackBuild))==null,
-                    "half-mammoth normal attack selects its own valid build graph");
+                    "half-mammoth and sword sergeant use the same valid sweep build graph");
                 Check(TaskApi.ValidateImmediateDefinition("CrownDamageSplash",typeof(TaskContextCrownBuff))==null,"splash effect graph validates");
                 Check(ResourceApi.LoadSprite(skill.IconKey)!=null,"sweep icon resolves through the resource API");
                 void CheckFusionSplash(string recipe,bool ranged,bool expected)
@@ -100,7 +100,7 @@ namespace HighLevelWar.Editor
                 int bombMin=bomb.DamageMin,bombMax=bomb.DamageMax;
                 try
                 {
-                    CrownNavigationCache.For(blast);CrownResourceRules.Initialize(blast);CrownBoardRules.UpdateVisibility(blast);
+                    CrownNavigationCache.For(blast);CrownResourceRules.Initialize(blast);
                     CrownPresentation.Capture(battle);
                     bomb.DamageMin=bomb.DamageMax=40;
                     Strike(blast,bomber,blastTarget,attackId:bomb.Id);
@@ -252,6 +252,41 @@ namespace HighLevelWar.Editor
                     guardedSecondary.Buffs.Any(b=>b.Kind==CrownBuffKind.MeleeGuardSpent),
                     "each target resolves its own melee guard without cancelling the rest of the sweep");
 
+                void ResolveSweep(CrownBattleState arena,CrownUnitState attacker,CrownUnitState main,int targets,bool counterHit=false,int strikes=1)
+                {
+                    arena.Events.Clear();
+                    var playback=new CrownBattleComponent{State=arena,AnnouncedTurnPlayer=0,AnnouncedOwnTurn=1};
+                    CrownNavigationCache.For(arena);CrownResourceRules.Initialize(arena);
+                    var initialHp=arena.Units.ToDictionary(u=>u.Id,u=>u.Hp);
+                    int mainId=main.Id; // A lethal hit returns the unit to the pool before playback.
+                    CrownPresentation.Capture(playback);
+                    try
+                    {
+                        if(counterHit)Strike(arena,attacker,main,true);
+                        else CrownCombatRules.Resolve(arena,attacker,main,main.Cell,false);
+                        arena.Phase=CrownPhase.Presenting;arena.PhaseAfterPresentation=CrownPhase.Ready;
+                        int first=0;
+                        for(int n=0;n<strikes;n++)
+                        {
+                            var hit=arena.Events[first];
+                            var results=arena.Events.Skip(first).Take(1+hit.AreaResultCount).Where(CrownPresentation.IsDamage).ToArray();
+                            string label=attacker.UnitId+" "+hit.Kind+" "+hit.AttackPoseGroup+" strike "+(n+1);
+                            Check(hit.Target==mainId && !hit.ChainBlast && results.Select(r=>r.Target).Distinct().Count()==targets,
+                                label+" groups all sweep targets under the primary impact");
+                            int Hp(int id)=>playback.VisualUnits.Single(u=>u.Id==id).Hp;
+                            if(n==0)Check(results.All(r=>Hp(r.Target)==initialHp[r.Target]),label+" starts with pre-impact health");
+                            float impact=CrownPresentation.ImpactAt(playback,hit);
+                            CrownPresentation.Tick(playback,Math.Max(0,impact-playback.PresentationTime),false);
+                            Check(playback.PresentationIndex==first && playback.ImpactShown && playback.ScatterEventIndices.Count==0 &&
+                                results.All(r=>Hp(r.Target)==r.HpAfter),label+" updates all health on the same tick without a separate volley");
+                            first+=1+hit.AreaResultCount;
+                            if(n+1<strikes)
+                                CrownPresentation.Tick(playback,CrownPresentation.Duration(playback,hit)-playback.PresentationTime,false);
+                        }
+                    }
+                    finally{CrownPresentation.ClearAllSnapshots(playback);}
+                }
+
                 void CheckSweepDirection(CrownCell aim,CrownCell anchor,int width,int height,string group,string sprite,bool mirror)
                 {
                     var arena=State();
@@ -275,7 +310,7 @@ namespace HighLevelWar.Editor
                             sprite+" preview resolves the four expected cells and configured animation group");
                     }
                     finally{payload.Release();}
-                    CrownCombatRules.Resolve(arena,mammoth,main,main.Cell,false);
+                    ResolveSweep(arena,mammoth,main,4);
                     var hit=arena.Events.First(e=>e.Kind=="攻击" && e.Actor==mammoth.Id);
                     var burst=arena.Events.Where(e=>e.Kind=="区域伤害" && e.Actor==mammoth.Id).ToArray();
                     Check(hit.AttackPoseGroup==group && hit.AttackPoseMirror==mirror && mammoth.FacingLeft==previousFacing,
@@ -297,20 +332,74 @@ namespace HighLevelWar.Editor
                 CheckSweepDirection(new CrownCell(8,9),new CrownCell(7,9),4,1,"SweepDown","Crown_NOR_MAM_Sweep_Down",false);
                 CheckSweepDirection(new CrownCell(7,8),new CrownCell(7,9),1,4,"Primary","Crown_NOR_MAM_Sweep_Right",true);
 
+                void CheckSergeantSweep(bool wolf,int dy,string key,string sprite)
+                {
+                    var arena=State();arena.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                    var sword=Unit(arena,"Werewolf_SwordSergeant",0,8,8);
+                    if(wolf)
+                        Check(CrownActionRules.Execute(arena,new CrownAction{Kind=CrownActionKind.FactionAbility,Player=0,
+                            Unit=-1,Target=-1,Revision=arena.Revision,SkillId="full-moon"})==null,"full moon activates the sword sweep");
+                    else
+                    {
+                        var smith=Unit(arena,"Werewolf_Blacksmith",0,6,8);smith.Sp=20;
+                        Check(CrownSkillRules.Execute(arena,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Unit=smith.Id,
+                            SkillId="werewolf-fine-weapons",Target=sword.Id,Destination=sword.Cell})==null,"forging activates the sword sweep");
+                    }
+                    var main=Unit(arena,"Shared_Priest",1,8,8+dy);main.TemporaryArmor=100;
+                    Unit(arena,"Shared_Priest",1,7,8+dy);Unit(arena,"Shared_Priest",1,9,8+dy);
+                    var preview=CrownAttackData.Acquire(arena,sword,main,swordAttack.Id);
+                    try
+                    {
+                        Check(preview.Directional.TryResolve(CrownBoardRules.Footprint(sword,sword.Cell),CrownBoardRules.Footprint(main),
+                            out var area,out var poseKey,out _) && area.Anchor.Equals(new CrownCell(7,8+dy)) &&
+                            area.Width==3 && area.Height==1 && poseKey==key,sprite+" previews exactly three cells on the shared graph");
+                    }
+                    finally{preview.Release();}
+                    ResolveSweep(arena,sword,main,3);
+                    var hit=arena.Events.First(e=>e.Kind=="攻击" && e.Actor==sword.Id);
+                    Check(hit.AttackPoseGroup==key && arena.Events.Count(e=>e.Kind=="区域伤害" && e.Actor==sword.Id)==2,
+                        sprite+" matches the three-cell sweep");
+                    var battle=new CrownBattleComponent{State=arena};
+                    battle.VisualUnits.Add(sword);battle.VisualUnits.Add(main);
+                    var pose=CrownPresentation.SampleActionPose(battle,hit,sword,0);
+                    Check(CrownPresentation.PoseAttack(battle,hit) && pose.Clip.Frames[pose.Frame].SpriteKey==sprite &&
+                        ResourceApi.LoadSprite(sprite)!=null && CrownPresentation.SampleActionPose(battle,hit,sword,2).Clip.Kind==CrownAnimationKind.Idle,
+                        sprite+" plays as an attack then returns to idle");
+                    var normal=hit;normal.AttackPoseGroup=null;
+                    var fallback=CrownAnimationRules.Action(battle,normal,sword);
+                    foreach(string invalid in new[]{"MissingKey","Fatigue","Move"})
+                    {
+                        var other=hit;other.AttackPoseGroup=invalid;
+                        Check(CrownAnimationRules.Action(battle,other,sword)==fallback,sprite+" falls back for "+invalid);
+                    }
+                    battle.Animations.Clear();
+                }
+                CheckSergeantSweep(false,-1,"SweepUp","Crown_Werewolf_SwordSergeant_Forged_PrimaryB");
+                CheckSergeantSweep(false,1,"SweepDown","Crown_Werewolf_SwordSergeant_Forged_SweepDown");
+                CheckSergeantSweep(true,-1,"SweepUp","sword-sergeant-wolf-sweep-up");
+                CheckSergeantSweep(true,1,"SweepDown","sword-sergeant-wolf-sweep-down");
+
                 var edge=State();var edgeActor=Unit(edge,"Northern_HalfMammoth",0,0,2);var edgeTarget=Unit(edge,"Shared_Priest",1,0,0);
                 var edgeAttack=CrownAttackData.Acquire(edge,edgeActor,edgeTarget,weapon.Id);
                 try
                 {
                     Check(edgeAttack.Directional.TryResolve(CrownBoardRules.Footprint(edgeActor),CrownBoardRules.Footprint(edgeTarget),
                         out var edgeArea,out _,out _) && Enumerable.Range(0,4).Select(edgeArea.CellAt).Count(edge.ActiveMap.InBounds)==3,
-                        "a map-edge sweep retains the configured shape with three in-bounds preview cells");
+                        "a map-edge sweep retains the footprint span with three in-bounds preview cells");
+                    var rectangle=new CrownUnitFootprint(new CrownCell(5,7),3,2);
+                    Check(edgeAttack.Directional.TryResolve(rectangle,new CrownUnitFootprint(new CrownCell(6,5)),
+                        out var above,out _,out _) && above.Anchor.Equals(new CrownCell(4,5)) && above.Width==5 && above.Height==1,
+                        "vertical sweep extends one cell past each end of a three-cell edge");
+                    Check(edgeAttack.Directional.TryResolve(rectangle,new CrownUnitFootprint(new CrownCell(8,7)),
+                        out var right,out _,out _) && right.Anchor.Equals(new CrownCell(8,8)) && right.Width==1 && right.Height==4,
+                        "horizontal sweep extends one cell past each end of a two-cell edge");
                 }
                 finally{edgeAttack.Release();}
 
                 var counter=State();var counterActor=Unit(counter,"Northern_HalfMammoth",0,3,4);var counterPrimary=Unit(counter,"Shared_Priest",1,5,4);
                 var counterNeighbor=Unit(counter,"Shared_Priest",1,5,5);int counterHp=counterNeighbor.Hp;
                 Check(CrownBoardRules.UnitData(counterActor).CounterDamageReduction==50,"newly born mammoth gets the existing counterattack penalty");
-                Strike(counter,counterActor,counterPrimary,true);
+                ResolveSweep(counter,counterActor,counterPrimary,2,counterHit:true);
                 Check(counterHp-counterNeighbor.Hp==20,"counterattack splash uses the reduced outgoing pre-mitigation base");
 
                 var critical=State();var criticalActor=Unit(critical,"Northern_HalfMammoth",0,3,4);var criticalPrimary=Unit(critical,"Shared_Priest",1,5,4);criticalPrimary.TemporaryArmor=100;
@@ -338,13 +427,13 @@ namespace HighLevelWar.Editor
                 var multiple=State();var multiActor=Unit(multiple,"Northern_HalfMammoth",0,3,4);var multiPrimary=Unit(multiple,"Shared_Priest",1,5,4);multiPrimary.TemporaryArmor=100;
                 var multiNeighbor=Unit(multiple,"Northern_PolarBear",1,5,6);
                 int multiNeighborId=multiNeighbor.Id;
-                CrownCombatRules.Resolve(multiple,multiActor,multiPrimary,multiPrimary.Cell,false);
+                ResolveSweep(multiple,multiActor,multiPrimary,2,strikes:2);
                 Check(multiple.Events.Count(e=>e.Kind=="区域伤害" && e.Actor==multiActor.Id && e.Target==multiNeighborId)==2,"each strike of a multiple-hit ordinary attack splashes exactly once");
                 weapon.Strikes=1;
 
                 var deaths=State();var killer=Unit(deaths,"Northern_HalfMammoth",0,3,4);var victim=Unit(deaths,"Shared_Priest",1,5,4);victim.Hp=1;
                 var collateral=Unit(deaths,"Shared_Priest",1,5,5);collateral.Hp=1;int victimId=victim.Id,collateralId=collateral.Id;
-                CrownCombatRules.Resolve(deaths,killer,victim,victim.Cell,false);
+                ResolveSweep(deaths,killer,victim,2);
                 Check(deaths.Units.All(u=>u.Id!=victimId && u.Id!=collateralId) && deaths.Armies[1].Info.Lost==2 && deaths.PendingAttackDeaths.Count==0,
                     "lethal primary and splash hits share ordinary loss and deferred death settlement");
                 var recycled=ObjectPool<CrownDamageEvent>.Alloc();recycled.PreMitigationAmount=123;recycled.CollectToPool();recycled=ObjectPool<CrownDamageEvent>.Alloc();

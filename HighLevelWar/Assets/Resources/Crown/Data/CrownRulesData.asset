@@ -14,14 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LoadingType: 1
   GroupName: Crown
-  HeadquartersSupply: 14000000190000001e000000
+  HeadquartersSupply: 140000001e00000028000000
   CaptureThreshold: 3
   CapturePerFullHealth: 1
   HealAmount: 8
   VillageArmor: 2
   VillageRegeneration: 5
   ProsperityIncomePercent: 20
-  SettlementVision: 3
   RepairPercent: 20
   UpkeepHpLossPercent: 20
   ScatterCells: 5

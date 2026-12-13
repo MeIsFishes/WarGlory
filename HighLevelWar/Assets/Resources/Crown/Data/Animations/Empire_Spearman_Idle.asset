@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.493, y: 0.526, z: 0.048}
+      Foot: {x: 0.47037, y: 0.122449, z: 0.307407, w: 0.640741}
     - SpriteKey: Crown_IMP_SPR_Six_Breath
       Offset: {x: 0.75, y: 4.4}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.499, y: 0.577, z: 0.05}
+      Foot: {x: 0.481481, y: 0.138776, z: 0.3, w: 0.666667}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

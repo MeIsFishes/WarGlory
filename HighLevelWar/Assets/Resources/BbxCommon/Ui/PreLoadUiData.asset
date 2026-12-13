@@ -128,3 +128,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownMapTooltipCardController
       Value:
         UiViewPrefabPath: Crown/UI/CrownMapTooltipCard
+    - Key: HighLevelWar.CrownGlobalSkillController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownGlobalSkill

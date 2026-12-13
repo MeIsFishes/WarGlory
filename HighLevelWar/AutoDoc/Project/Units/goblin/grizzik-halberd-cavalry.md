@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_HalberdCavalry`；所属哥布林军阀召唤部队�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 13 张正式动作帧采用独立透明原图。长戟保留前刺尖端两侧的短痕，以及从高处收至下劈戟尖的长弧。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-halberd-cavalry.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_HalberdCavalry/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 只有近战攻击；不因爆破装药的外观增加远程攻击。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。

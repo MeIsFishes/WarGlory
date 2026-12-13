@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_OgreCrossbow`；所属哥布林军阀召唤部队，�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧采用独立透明原图。端弩平射仍用粗长弩矛。近战时巨弩背在身后，手持弩矛的短风贴近矛尖。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-ogre-crossbow.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_OgreCrossbow/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程命中飞行目标时均有额外伤害。

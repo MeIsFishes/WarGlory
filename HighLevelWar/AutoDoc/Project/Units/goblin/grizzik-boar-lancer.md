@@ -34,8 +34,9 @@ ID：`Goblin_GrizzikFusion_BoarLancer`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_BoarLancer_Idle`；组 `Goblin_GrizzikFusion_BoarLancer_Idle`。
 - `Goblin_GrizzikFusion_BoarLancer_Movement`；组 `Goblin_GrizzikFusion_BoarLancer_Movement`。
 - `Goblin_GrizzikFusion_BoarLancer_PrimaryAttack`；组 `Goblin_GrizzikFusion_BoarLancer_PrimaryAttack`。
+- `Goblin_GrizzikFusion_BoarLancer_Spawn`，召唤出场。
 
-包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+十三张独立姿态覆盖双普通待机、双疲劳待机、四帧换步、两次近战刺击、轻重受击和召唤出场。死亡复用重受击。
 
 ## 8. 动画剧本
 
@@ -48,3 +49,5 @@ ID：`Goblin_GrizzikFusion_BoarLancer`；所属哥布林军阀召唤部队，由
 ## 9. 配置与资源索引
 
 单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BoarLancer`，技能 `grizzik-summon-boarlancer`，召唤定义 `BoarLancer`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BoarLancer`；模型 `Goblin_GrizzikFusion_BoarLancer`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+
+[完整透明姿态原图](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/)与运行帧使用同一套帧键。骑手头部标记按每张重绘姿态的位置配准，并以正式控制器的左右朝向逐帧核对。

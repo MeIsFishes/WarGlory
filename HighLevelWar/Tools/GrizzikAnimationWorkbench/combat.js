@@ -89,6 +89,14 @@ const Combat = (() => {
     const physicalCombo = +attack.Strikes > 1 && (!attack.HitType || attack.HitType === 'Physical');
     const sample = () => minimum === maximum ? minimum : minimum + next(maximum - minimum + 1);
     const hitTarget = (index, amount) => {
+      if (attack.healing) {
+        const before = current[index];
+        const healing = Math.min(amount, before.maxHp - before.hp);
+        const after = { ...before, hp: before.hp + healing };
+        current[index] = after;
+        return { amount, healing, damage: 0, armor: 0, shieldLoss: 0, temporaryLoss: 0, hpLoss: 0,
+          before, after, reaction: 'light', index, cover: 0, manual: false };
+      }
       const terrain = Board.terrainAt(board.map, enemies[index]);
       const cover = target.footprint.every(size => size === 1) ? ({ f: 2, h: 1, m: 3 }[terrain] ?? 0) : 0;
       const before = current[index];
@@ -109,7 +117,7 @@ const Combat = (() => {
       if (physicalCombo && primary.reaction !== 'death') {
         primary.reaction = i === +attack.Strikes - 1 ? 'heavy' : 'light';
       }
-      if (options.reaction !== 'auto') { primary.reaction = options.reaction; primary.manual = true; }
+      if (!attack.healing && options.reaction !== 'auto') { primary.reaction = options.reaction; primary.manual = true; }
       const splashHits = (splash?.indices ?? []).filter(index => current[index].hp > 0)
         .map(index => hitTarget(index, (raw + bonus) * splash.multiplier));
       strikes.push([primary, ...splashHits]);

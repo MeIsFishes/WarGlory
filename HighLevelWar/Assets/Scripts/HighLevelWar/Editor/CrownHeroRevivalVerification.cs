@@ -43,7 +43,6 @@ namespace HighLevelWar.Editor
                 int slot=hero.Skills.FindIndex(x=>x.Id=="morgan-life-drain");var skill=hero.Skills[slot];skill.ReadyOwnTurn=9;hero.Skills[slot]=skill;
                 hero.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.LifeDrainProgress,Stacks=13,ExpiresOnOwnTurn=int.MaxValue});
                 hero.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.MeleeCounterRounds,ReceivedAttackRounds=1});
-                state.Intel[1].RevealedUnits.Add(id);
                 CrownAttributeRules.SetTemporary(hero,new CrownAttributeSource{Id="revival-test:permanent",Changes={
                     new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=7,Multiplier=1}}});
                 var growth=(hero.HeroLevel,hero.HeroExperience,hero.HeroUpgradePoints);
@@ -57,7 +56,7 @@ namespace HighLevelWar.Editor
                 Check(CrownHeroRules.OccupiedSlots(state,0)==2 && CrownHeroRules.OwnedOrPending(state,0,hero.UnitId) &&
                     !CrownHeroRules.OwnedOrPending(state,1,hero.UnitId) && CrownHeroRules.RecruitProblem(state,home,"Empire_George")!=null,"permanent slots, identity and owner isolation");
                 Check(CrownHeroRules.RevivalCost(state,hero)==300,"initial price");
-                Check(hero.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds) && !state.Intel[1].RevealedUnits.Contains(id),"turn use retained, previous reveal released");
+                Check(hero.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds),"turn use retained");
                 var legacy=JsonUtility.FromJson<CrownBattleState>("{\"Units\":[{\"Id\":42,\"UnitId\":\"Empire_Morgan\",\"Owner\":1,\"Hp\":10,\"HeroLevel\":2}],\"Buildings\":[]}");
                 Check(legacy.FallenHeroes.Count==0 && CrownHeroRules.HeroInSlot(legacy,1,0,out _)?.Id==42,"legacy living roster with no revival fields");
                 legacy.Units[0].CollectToPool();
@@ -165,7 +164,7 @@ namespace HighLevelWar.Editor
             map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=3,Anchor=new CrownCell(2,2)});
             map.Buildings.Add(new CrownBuildingDefinition{Id="village",Owner=0,Tier=1,Anchor=new CrownCell(8,8),Members={new CrownCell(9,8),new CrownCell(10,8)}});
             map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=1,Anchor=new CrownCell(19,16)});
-            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,Fog=false,RandomState=42,LocalMultiplayer=true};
+            var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,RandomState=42,LocalMultiplayer=true};
             for(int p=0;p<2;p++)
             {
                 var army=state.Armies[p];army.Info.Team=p;army.Info.Control=CrownPlayerControl.Local;army.Info.Faction=CrownFaction.Empire;

@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_BurstBlade`；所属哥布林军阀召唤部队，由
 
 单位头像与召唤图标使用持锤像素全身像。地图和详情使用正常待机预览。
 
+上挥保留锤头下方的短浅弧，下砸用沿外侧下落的细长弧收至锤头。两张画稿保留原有的窄橙色火苗。
+
 ## 4. 攻击与特殊行为
 
 近战可用上挥或下砸的锤击姿态，近战命中触发融合溅射。
@@ -48,3 +50,5 @@ ID：`Goblin_GrizzikFusion_BurstBlade`；所属哥布林军阀召唤部队，由
 ## 9. 配置与资源索引
 
 单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BurstBlade`，技能 `grizzik-summon-burstblade`，召唤定义 `BurstBlade`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BurstBlade_Transparent`；模型 `Goblin_GrizzikFusion_BurstBlade`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+
+[当前全动作与红青双色对照](../../../media/art/unit-redraw-20261211/goblin-fusion-burst-blade.png)由团结编辑模式下的正式动画控制器逐帧采样。每张正式画稿的生成记录见[逐帧原画和提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_BurstBlade/generation-index.json)。

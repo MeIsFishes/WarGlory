@@ -130,7 +130,7 @@ namespace HighLevelWar
                 case ECrownStrategyBranch.SquadMedical:
                     var patient=c.Friendly.Find(x=>x.Id==q.TargetUnit && x.Hp>0);
                     var target=patient?.Cell??q.Destination;
-                    var cells=CrownBoardRules.Reachable(c.State,u,out _,u.Owner,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                    var cells=CrownBoardRules.Reachable(c.State,u,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
                     var infantryG=CrownAiPlanner.InfantryGField(c.State,u.Cell);
                     CrownCell post=u.Cell;double best=double.PositiveInfinity;
                     foreach(var pair in cells)
@@ -146,7 +146,7 @@ namespace HighLevelWar
                     CrownAiStrategy.PrepareIntent(c,ECrownStrategicTask.Reinforce,stance,post,null,0,row.Priority);break;
                 case ECrownStrategyBranch.SquadTemporaryObjective:
                     var temp=CrownBoardRules.Map(c.State).Buildings.Find(b=>b.Id==q.AssemblyObjective);
-                    if(!CrownAiMobilization.Assembling(q) || temp==null || c.State.Intel[u.Owner].BuildingOwners[CrownBoardRules.Map(c.State).Buildings.IndexOf(temp)]!=-1)return false;
+                    if(!CrownAiMobilization.Assembling(q) || temp==null || CrownBoardRules.Building(c.State,temp.Id).Owner!=-1)return false;
                     CrownAiStrategy.PrepareIntent(c,ECrownStrategicTask.Capture,stance,temp.Anchor,temp.Id,0,row.Priority);break;
                 case ECrownStrategyBranch.SquadRally:
                     CrownAiStrategy.PrepareIntent(c,ECrownStrategicTask.Reinforce,stance,q.Rally,null,row.RallyRadius,row.Priority);break;
@@ -163,7 +163,7 @@ namespace HighLevelWar
                     CrownAiStrategy.PrepareIntent(c,ECrownStrategicTask.Reinforce,stance,behind,null,1,row.Priority);break;
                 case ECrownStrategyBranch.SquadAdvance:
                     var definition=CrownBoardRules.Map(c.State).Buildings.Find(b=>b.Id==q.TargetBuilding);
-                    bool friendly=definition!=null && CrownTeamRules.SameTeam(c.State,c.State.Intel[u.Owner].BuildingOwners[CrownBoardRules.Map(c.State).Buildings.IndexOf(definition)],u.Owner);
+                    bool friendly=definition!=null && CrownTeamRules.SameTeam(c.State,CrownBoardRules.Building(c.State,definition.Id).Owner,u.Owner);
                     CrownAiStrategy.PrepareIntent(c,friendly?ECrownStrategicTask.Guard:q.TargetBuilding!=null?ECrownStrategicTask.Capture:ECrownStrategicTask.Attack,
                         stance,q.Destination,q.TargetBuilding,friendly?row.CohesionRadius:q.TargetBuilding!=null?0:Math.Max(1,d.MaxRange),row.Priority);break;
                 default:return false;
@@ -196,8 +196,8 @@ namespace HighLevelWar
         ReplanReady,EnemyInMoveAttackReach,HomeExists,HomeGuard,YieldTask,SupportUnit,HasTask,
         LocalGuardTask,ObsoleteEmergencyTask,ObjectiveExists,EmergencyResponder,OtherHeadquartersContested,EmergencyWithinReach,
         SquadDefends,SquadHasFront,SquadMemberShouldFollow,SquadRetreatOrder,SquadScreenOrder,SquadMedicalOrder,
-        TaskKind,TaskPriorityAtLeast,TaskOwnerValid,HasBuildingTarget,BuildingExists,BuildingFriendly,BuildingOwned,BuildingKnown,
-        HasPartner,PartnerAlive,ReciprocalPartner,PartnerArrived,TaskArrived,AssignedThisTurn,CanCapture,WaitingExpired,TaskReachable,TaskStalled,EnemyWithinDistance,FlankRouteValid,MemberRole
+        TaskKind,TaskPriorityAtLeast,TaskOwnerValid,HasBuildingTarget,BuildingExists,BuildingFriendly,BuildingOwned,
+        HasPartner=38,PartnerAlive,ReciprocalPartner,PartnerArrived,TaskArrived,AssignedThisTurn,CanCapture,WaitingExpired,TaskReachable,TaskStalled,EnemyWithinDistance,FlankRouteValid,MemberRole
     }
     [TaskComment("读取当前单位的小队阶段或基地威胁；不派发任务")]
     public sealed class TaskConditionCrownStrategy : TaskConditionBase

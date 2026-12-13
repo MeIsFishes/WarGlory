@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5677361, y: 0.6780581, z: 0.06194593}
+      Head: {x: 0.5929811, y: 0.6585366, z: 0.0310356}
+      Foot: {x: 0.5441176, y: 0.14705884, z: 0.34243697, w: 0.7205882}
     - SpriteKey: Crown_NOR_STR_Fatigue_02
       Offset: {x: -0.877671, y: -0.01560846}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.595238, y: 0.6801774, z: 0.0631851}
+      Head: {x: 0.5777671, y: 0.6655052, z: 0.0322485}
+      Foot: {x: 0.5385417, y: 0.15416668, z: 0.32916668, w: 0.7125}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

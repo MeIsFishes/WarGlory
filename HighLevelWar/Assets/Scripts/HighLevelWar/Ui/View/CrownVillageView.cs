@@ -5,6 +5,8 @@ namespace HighLevelWar
     public sealed class CrownVillageView : UiViewBase
     {
         public CrownSpriteVisual Ground,Flag,BusyIcon;
+        public CrownSpriteVisual GroundShadow;
+        public UnityEngine.Shader ShadowBakeShader;
         public TMPro.TextMeshProUGUI Order;
         public UnityEngine.Material MatteSurface,CaptureMaterial;
         public UiVillagePips CapturePips,ProsperityPips;

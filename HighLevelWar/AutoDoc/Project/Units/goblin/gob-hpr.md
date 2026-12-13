@@ -10,7 +10,7 @@ ID：`Goblin_GoblinHighPriest`；阵营：哥布林；三本普通兵种。持�
 
 ## 3. 外观与武装
 
-草绿皮肤、赤脚、羽冠与红白羽饰；米白/红袍固定三角纹样和金扣。双手斜握一根笔直长杖，杖尾、握点和晶石杖头共线；站姿区别于萨满的佝偻抵地姿态。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套采用明显深色描边与简洁绘画明暗块，保留职业衣甲和装备识别。
+草绿皮肤、赤脚、羽冠与红白羽饰；米白/红袍固定三角纹样和金扣。双手斜握一根笔直长杖，杖尾、握点和晶石杖头共线；站姿区别于萨满的佝偻抵地姿态。 成年矮小哥布林的头部相对躯干略大，尖耳向上；羽冠和衣袍由红白大色块、浅色羽片和旧铜扣区分，袍面与杖带的红色随队伍切换。
 
 地图主体保持矮小成年哥布林体型，不计高举武器与高羽饰，保留弯背和屈膝的自然姿态；脚底对齐占地底边属性条上方的共同基线。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
 
@@ -46,11 +46,10 @@ ID：`Goblin_GoblinHighPriest`；阵营：哥布林；三本普通兵种。持�
 
 移动落脚时，从草地脚步声中随机取样。
 
-贴身普攻使用 `Goblin_GoblinHighPriest_MeleeAttack`，从两张完整的持杖击打姿态中选取一张。
+贴身普攻使用 `Goblin_GoblinHighPriest_MeleeAttack`，在斜下击和横扫两张持杖姿态中选取一张。斜下击的两道淡色窄弧向杖尖下收，横扫的两道短弧从内侧掠过杖头。
 
 俯身低头喘息，双手倚接地水晶木杖，保留羽冠、长袍、垂带与饰件；双帧胸肩自然起伏，每帧0.8秒。 每张均以本外观普通待机A核对衣装、体型、皮色、武装及深色轮廓；正式帧保留普通A倍率，以原脚底和支撑中心配准，俯身屈膝保留自然高度变化。所属阵营回合开始清除疲劳并恢复普通待机；行动、受击或施法结束按当前状态恢复。
 
-[疲劳双向对照](../../../media/art/fatigue/goblin-high-priest-fatigue-native-frames.png)及[普通、疲劳与全动作红蓝镜像](../../../media/art/fatigue/goblin-high-priest-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
 
 
 移动使用独立绘制的四张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
@@ -72,12 +71,13 @@ ID：`Goblin_GoblinHighPriest`；阵营：哥布林；三本普通兵种。持�
 
 单位：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`中的`Goblin_GoblinHighPriest`；攻击：同目录`CrownAttackCsvData.csv`中的`Goblin_GoblinHighPriest_PrimaryAttack`；默认模型：`CrownUnitModelCsvData.csv`中的`Goblin_GoblinHighPriest`，Priority=0，VisualId=`Goblin_GoblinHighPriest`。阵营名册为`CrownFactionCsvData.csv`的Goblin行。名称与说明在`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`和`Loc_en_US.csv`。
 
-正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_GoblinHighPriest`，预览键`Crown_GOB_HPR_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-HPR/`。精度映射：`ArtSources/Animations/manifest.json`。
+正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_GoblinHighPriest`，全身预览键 `Crown_IdlePreview_Goblin_GoblinHighPriest`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-HPR/`。精度映射：`ArtSources/Animations/manifest.json`。
 
 移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/`，与同外观其他动作共用模型布局和运行精度流程。
 
 
-四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Goblin_GoblinHighPriest](../../../media/art/unit-four-frame-movement/goblin-goblinhighpriest.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Fatigue.asset)。完整原图与运行图沿本外观FlatFrames/Fatigue子目录在Originals/Resources镜像保存，当前作者参数保存在正式资产。[成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-infantry-casters-prompts.json)。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Fatigue.asset)。完整原图与运行图沿本外观FlatFrames/Fatigue子目录在Originals/Resources镜像保存，当前作者参数保存在正式资产。
+
+[当前全动作与红青双色对照](../../../media/art/unit-redraw-20261211/goblin-high-priest.png)由团结编辑模式下的正式动画控制器逐帧采样。每张正式画稿的生成记录见[逐帧原画和提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GoblinHighPriest/generation-index.json)。

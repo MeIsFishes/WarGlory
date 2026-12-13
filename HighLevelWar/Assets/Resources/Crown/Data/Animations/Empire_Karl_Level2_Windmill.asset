@@ -26,6 +26,7 @@ MonoBehaviour:
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -33,10 +34,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.51, y: 0.464, z: 0.03}
+      Foot: {x: 0.503704, y: 0.179592, z: 0.42963, w: 0.57037}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_01_Right_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -44,10 +49,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.488, y: 0.47, z: 0.03}
+      Foot: {x: 0.5009259, y: 0.17592593, z: 0.4185185, w: 0.5833333}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_02_UpperRight
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -55,10 +64,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.534, y: 0.452, z: 0.03}
+      Foot: {x: 0.6328704, y: 0.17685185, z: 0.34814814, w: 0.95185184}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_02_UpperRight_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -66,10 +79,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.462, y: 0.46, z: 0.03}
+      Foot: {x: 0.49861112, y: 0.17592593, z: 0.41759259, w: 0.5796296}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_03_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -77,10 +94,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.484, y: 0.442, z: 0.03}
+      Foot: {x: 0.503704, y: 0.179592, z: 0.403704, w: 0.607407}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_03_Up_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -88,10 +109,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.502, y: 0.49, z: 0.03}
+      Foot: {x: 0.4875, y: 0.17685185, z: 0.40555555, w: 0.5694444}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_04_UpperLeft
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -99,10 +124,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.45, y: 0.436, z: 0.03}
+      Foot: {x: 0.5, y: 0.183673, z: 0.385185, w: 0.633333}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_04_UpperLeft_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -110,10 +139,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.538, y: 0.462, z: 0.03}
+      Foot: {x: 0.5013889, y: 0.17592593, z: 0.42037037, w: 0.5824074}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_05_Left
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -121,10 +154,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.49, y: 0.464, z: 0.03}
+      Foot: {x: 0.5, y: 0.183673, z: 0.42963, w: 0.574074}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_05_Left_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -132,10 +169,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.512, y: 0.47, z: 0.03}
+      Foot: {x: 0.49953705, y: 0.17592593, z: 0.41759259, w: 0.58148146}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_06_LowerLeft
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.5239087
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -143,10 +184,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.476, y: 0.454, z: 0.03}
+      Foot: {x: 0.511111, y: 0.22449, z: 0.414815, w: 0.596296}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_06_LowerLeft_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -154,10 +199,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.514, y: 0.434, z: 0.03}
+      Foot: {x: 0.507407, y: 0.183673, z: 0.403704, w: 0.6}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_07_Down
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.74161
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -165,10 +214,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5, y: 0.468, z: 0.024}
+      Foot: {x: 0.33854166, y: 0.18888888, z: 0.26319444, w: 0.56458336}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_07_Down_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -176,10 +229,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5, y: 0.47, z: 0.03}
+      Foot: {x: 0.49027777, y: 0.17685185, z: 0.40185186, w: 0.5787037}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_08_LowerRight
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.5239087
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -187,10 +244,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.53, y: 0.446, z: 0.03}
+      Foot: {x: 0.496296, y: 0.228571, z: 0.407407, w: 0.585185}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_Windmill_08_LowerRight_Up
       Offset: {x: -1.4375, y: 1.5600482}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3062075
+      RasterPadding: 0
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -198,6 +259,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.49, y: 0.452, z: 0.03}
+      Foot: {x: 0.488889, y: 0.179592, z: 0.381481, w: 0.592593}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.5
     Events: []
     Dependencies: []
@@ -205,26 +269,39 @@ MonoBehaviour:
   VisualId: Empire_Karl_Level2
   ConditionTask: CrownAnimationAlways
   Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationWindmillPresentation
   PresentationTaskParameters: Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.22;Echo.FromAlpha,float,0.5;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.5
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

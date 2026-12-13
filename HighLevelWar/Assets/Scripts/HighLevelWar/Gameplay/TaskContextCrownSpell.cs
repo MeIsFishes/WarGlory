@@ -64,8 +64,7 @@ namespace HighLevelWar
                 int fewestSelections = int.MaxValue;
                 foreach (var unit in context.State.Units)
                 {
-                    if (unit.Hp <= 0 || !square.Overlaps(CrownBoardRules.Footprint(unit)) ||
-                        !CrownBoardRules.UnitVisible(context.State, context.Unit.Owner, unit)) continue;
+                    if (unit.Hp <= 0 || !square.Overlaps(CrownBoardRules.Footprint(unit))) continue;
                     bool eligible = spread
                         ? CrownTeamRules.SameTeam(context.State, context.Unit.Owner, unit.Owner)
                         : CrownTeamRules.IsEnemy(context.State, context.Unit.Owner, unit.Owner);

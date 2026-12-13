@@ -20,7 +20,7 @@ namespace HighLevelWar.Editor
             {
                 MapId = "geori-verification",
                 ActiveMap = new CrownMapDefinition { Id = "geori-verification", Width = 24, Height = 24 },
-                CurrentPlayer = 0, Phase = CrownPhase.Ready, Fog = false, RandomState = 42
+                CurrentPlayer = 0, Phase = CrownPhase.Ready,  RandomState = 42
             };
             try
             {

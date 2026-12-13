@@ -24,11 +24,11 @@ TaskContextCrownAnimationEvent；HighLevelWar.TaskContextCrownAnimationEvent。�
 - AttackHoldSeconds，float，本次姿态保持输入；可空，默认0表示使用图中末击保持；非末击为攻击间隔，显式姿态为声明时间，回池清零。
 - ReactionDuration，float，受击整段位移持续时间；条件可空，受击位移启用时必需，单击为资产时长，多击为原时长加首末实际命中跨度；回池清零。
 
-- PresentationStyle，CrownAnimationPresentationStyle，本次同步解析的候选帧、HoldSeconds持帧时间、位移、虚影及独立特效样式；可空，默认全关闭；HasFrame为true时Frame是主体选择输出，与事件输入Frame独立；Overlay保存配置引用及采样参数，不持有参与者或UI，回池清空。
+- PresentationStyle，CrownAnimationPresentationStyle，本次同步解析的候选帧、HoldSeconds持帧时间、位移、虚影及独立特效样式；可空，默认全关闭；HasFrame为true时Frame是主体选择输出，与事件输入Frame独立；Overlay、InteractionOverlay 和 InteractionBackdrop 分别保存主体、互动方前景和互动方底层特效的配置引用及采样参数，不持有参与者或UI，回池清空。
 - CombatEvent.AimArea，RectInt，已选目标矩形的值快照；条件可空，零宽高表示原事件未声明区域，ActorToCapturedArea叠层必须为正尺寸；不引用技能查询Context或范围集合。Overlay的Placement、FadeOutSeconds分别声明喷口至该区域的布局和序列后的尾段渐隐，不修改事件中的战斗规则。
 - FirstCandidateFrame，int，合法候选区间的下界；条件可空，选帧图不可空，默认0；显式攻击或技能姿态由入口设为事件指定索引，其他情况为0。
 - LastCandidateFrame，int，合法候选区间的上界；条件可空，选帧图不可空，默认0；普通Action为列表末索引，显式姿态与下界相同，其他序列为0。空列表在运行图前拒绝；回池与下界一起清零。
-- HasOverlay，bool，本次是否已提交独立特效；可空，默认false表示未提交，true表示已有唯一输出，重复提交报错；回池清零。
+- HasOverlay，bool，本次是否已提交主体叠层，默认false表示未提交，true表示已提交，互动方两个叠层各自按对应 Animation 是否为空判断，相同输出重复提交报错；回池清零。
 - HasMotion，bool，本次是否已提交位移；可空，默认false表示未提交，true表示已有唯一输出，重复提交报错。
 - HasEcho，bool，本次是否已提交虚影；可空，默认false表示未提交，true表示已有唯一输出，重复提交报错。
 

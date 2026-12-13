@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Cook_Meal
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Cook_Meal
+  Script: "\u53A8\u5E08\u539F\u5730\u98A0\u9505\u4E24\u6B21\uFF0C\u7B2C\u4E8C\u6B21\u63A5\u4F4F\u8089\u65F6\u628A\u9505\u6536\u56DE\u8EAB\u524D\uFF0C\u6ECB\u5566\u58F0\u505C\u4E0B\u3002\u7AEF\u7A33
+    0.5 \u79D2\u540E\u518D\u62AC\u624B\u626C\u9505\uFF0C\u4F34\u968F\u629B\u63B7\u58F0\u628A\u70E4\u8089\u9001\u5411\u53CB\u519B\u3002\u8089\u7247\u6563\u5C3D\u540E\u54CD\u8D77\u6CBB\u7597\u58F0\uFF0C\u7EFF\u8272\u6CBB\u7597\u96E8\u843D\u4E0B\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: cook-human-meal
+      Offset: {x: 0.05, y: -0.16}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.492, y: 0.85, z: 0.089}
+      Foot: {x: 0.487, y: 0.0184, z: 0.302, w: 0.672}
+      FootEdgeYOffsets: {x: 0, y: 0.015}
+    - SpriteKey: cook-human-meal-dip
+      Offset: {x: 4.15, y: -0.91}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.99
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.566, y: 0.826, z: 0.096}
+      Foot: {x: 0.398, y: 0.0303, z: 0.178, w: 0.62}
+      FootEdgeYOffsets: {x: 0, y: 0.015}
+    - SpriteKey: cook-human-meal-lift
+      Offset: {x: 3.61, y: -0.75}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.1875
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.413, y: 0.861, z: 0.09}
+      Foot: {x: 0.409, y: 0.0311, z: 0.22, w: 0.6}
+      FootEdgeYOffsets: {x: 0, y: 0.014}
+    - SpriteKey: cook-human-meal-toss
+      Offset: {x: 2.21, y: -0.27}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3125
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.39, y: 0.875, z: 0.091}
+      Foot: {x: 0.439, y: 0.0207, z: 0.252, w: 0.626}
+      FootEdgeYOffsets: {x: 0, y: 0.016}
+    - SpriteKey: cook-human-meal
+      Offset: {x: 0.05, y: -0.16}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.492, y: 0.85, z: 0.089}
+      Foot: {x: 0.487, y: 0.0184, z: 0.302, w: 0.672}
+      FootEdgeYOffsets: {x: 0, y: 0.015}
+    - SpriteKey: cook-human-meal-dip
+      Offset: {x: 4.15, y: -0.91}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.99
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.566, y: 0.826, z: 0.096}
+      Foot: {x: 0.398, y: 0.0303, z: 0.178, w: 0.62}
+      FootEdgeYOffsets: {x: 0, y: 0.015}
+    - SpriteKey: cook-human-meal-lift
+      Offset: {x: 3.61, y: -0.75}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.413, y: 0.861, z: 0.09}
+      Foot: {x: 0.409, y: 0.0311, z: 0.22, w: 0.6}
+      FootEdgeYOffsets: {x: 0, y: 0.014}
+    - SpriteKey: cook-human-meal-toss
+      Offset: {x: 2.21, y: -0.27}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.39, y: 0.875, z: 0.091}
+      Foot: {x: 0.439, y: 0.0207, z: 0.252, w: 0.626}
+      FootEdgeYOffsets: {x: 0, y: 0.016}
+    - SpriteKey: cook-human-meal
+      Offset: {x: 0.05, y: -0.16}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.492, y: 0.85, z: 0.089}
+      Foot: {x: 0.487, y: 0.0184, z: 0.302, w: 0.672}
+      FootEdgeYOffsets: {x: 0, y: 0.015}
+    - SpriteKey: cook-human-meal-toss
+      Offset: {x: 2.21, y: -0.27}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.125
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.39, y: 0.875, z: 0.091}
+      Foot: {x: 0.439, y: 0.0207, z: 0.252, w: 0.626}
+      FootEdgeYOffsets: {x: 0, y: 0.016}
+    DefaultFrameSeconds: 0.25
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_CookSizzle;Audio.Volume,float,0.36
+      RandomStrings: []
+    - Frame: 9
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_BombRelease;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Werewolf_Cook_Meal
+  VisualId: Werewolf_Cook
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 28, y: 41.8}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 2.5
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 1
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Werewolf_Cook_MealFlip;Overlay.Delay,float,0.6875;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,28;Overlay.OriginOffsetY,float,39.8
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

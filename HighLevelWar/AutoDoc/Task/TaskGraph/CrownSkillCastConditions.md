@@ -4,7 +4,7 @@
 
 入口图：CrownSkillRequireWounded、CrownSkillRequireSpentAction、CrownSkillFindUnits。
 
-技能表的 CastConditionTask 启动对应行为树，绑定 TaskContextCrownSkill。当前用于判定卡尔的受伤、行动消耗及风车剑舞附近有无可见敌军。任务同步返回资格，范围预览独立读取施放格图。
+技能表的 CastConditionTask 启动对应行为树，绑定 TaskContextCrownSkill。当前用于判定卡尔的受伤、行动消耗及风车剑舞附近有无敌军。任务同步返回资格，范围预览独立读取施放格图。
 
 ## 2. 入口图与关联图
 

@@ -13,6 +13,7 @@
     "x": 0.5,
     "y": 0.2
   },
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.88,"y":0.846}},{"NodeId":"forge","Position":{"x":1,"y":0.596}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -343,7 +344,13 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Forge_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","ModelSpriteKey":"Crown_Werewolf_Forge_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","ModelSpriteKey":"Crown_Werewolf_Forge_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}}
   ],
   "UnoccupiedModels": [
     {
@@ -388,6 +395,14 @@
         "y": 0.7
       },
       "ConnectExternal": false
+    },
+    {
+      "NodeId": "forge",
+      "Position": {
+        "x": 0.89,
+        "y": 0.58
+      },
+      "ConnectExternal": false
     }
   ],
   "RoadLinks": [
@@ -395,6 +410,11 @@
       "Id": "gate-yard",
       "FromNodeId": "gate",
       "ToNodeId": "yard"
+    },
+    {
+      "Id": "yard-forge",
+      "FromNodeId": "yard",
+      "ToNodeId": "forge"
     }
   ],
   "RoadPaths": []

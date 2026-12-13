@@ -20,18 +20,18 @@ namespace HighLevelWar
                 {
                     var footprint=CrownBoardRules.Footprint(other);
                     if(other.Hp>0 && CrownTeamRules.IsEnemy(state,unit.Owner,other.Owner) &&
-                        footprint.DistanceTo(unit.Cell)<=reach+2*radius && CrownBoardRules.UnitVisible(state,unit.Owner,other))
+                        footprint.DistanceTo(unit.Cell)<=reach+2*radius)
                         enemies.Add(footprint);
                 }
                 if(enemies.Count==0)return null;
                 var map=CrownBoardRules.Map(state);
-                var reachable=CrownBoardRules.ReachableCosts(state,unit,visibilityPlayer:unit.Owner,movementBudget:unit.Moved?0:(int?)null);
+                var reachable=CrownBoardRules.ReachableCosts(state,unit,movementBudget:unit.Moved?0:(int?)null);
                 var best=(density:0d,safety:0,range:0,travel:0);
                 var origin=unit.Cell;var aim=unit.Cell;
                 foreach(var position in reachable)
                 {
                     var cell=position.Key;
-                    if(CrownBoardRules.Occupant(state,unit,cell,false,true,unit.Owner)!=null)continue;
+                    if(CrownBoardRules.Occupant(state,unit,cell)!=null)continue;
                     int safety=int.MaxValue;
                     foreach(var enemy in enemies)safety=Math.Min(safety,enemy.DistanceTo(cell));
                     for(int y=Math.Max(0,cell.Y-range.MaximumRange);y<=Math.Min(map.Height-1,cell.Y+range.MaximumRange);y++)
@@ -47,9 +47,8 @@ namespace HighLevelWar
                                 int net=0;
                                 foreach(var landing in area.HintCells)
                                 {
-                                    if(!CrownBoardRules.CellVisible(state,unit.Owner,landing)){net=0;break;}
                                     var occupant=CrownBoardRules.UnitAt(state,landing);
-                                    if(occupant==null || occupant==unit || !CrownBoardRules.UnitVisible(state,unit.Owner,occupant))continue;
+                                    if(occupant==null || occupant==unit)continue;
                                     net+=CrownTeamRules.IsEnemy(state,unit.Owner,occupant.Owner)?1:-1;
                                 }
                                 density=net/(double)Math.Max(1,area.HintCells.Count);
@@ -91,7 +90,7 @@ namespace HighLevelWar
                     var weapon=new CrownAttackProfile(CrownBoardRules.UnitData(unit),skill.AttackId);
                     foreach(var target in state.Units)
                     {
-                        if(target.Hp<=0 || !CrownBoardRules.UnitVisible(state,unit.Owner,target))continue;
+                        if(target.Hp<=0)continue;
                         if(TargetProblem(range,target,target.Cell)!=null)continue;
                         var preview=PreviewTargets(state,unit,skill,target,target.Cell);
                         try

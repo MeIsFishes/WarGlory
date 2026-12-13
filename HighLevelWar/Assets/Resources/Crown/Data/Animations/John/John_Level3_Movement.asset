@@ -15,7 +15,7 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: John_Level3_Movement
-  Script: "\u53CC\u624B\u7A33\u6301\u65B9\u9524\uFF0C\u4E24\u79CD\u4F4E\u6B65\u59FF\u6001\u4EA4\u66FF\u627F\u91CD\u3002"
+  Script: "\u53CC\u624B\u7A33\u6301\u65B9\u9524\uFF0C\u56DB\u4E2A\u4F4E\u6B65\u59FF\u6001\u4EA4\u66FF\u627F\u91CD\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_John_L3_Movement_A
@@ -23,7 +23,7 @@ MonoBehaviour:
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -31,12 +31,29 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.87, z: 0.075}
+      Foot: {x: 0.49861112, y: 0.033333335, z: 0.18055555, w: 0.81666666}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_John_L3_Movement_B
-      Offset: {x: -0.575, y: -0.25678}
+      Offset: {x: -0.5842581, y: -0.9889203}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0002227
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4902034, y: 0.8701351, z: 0.0750246}
+      Foot: {x: 0.4521531, y: 0.0446571, z: 0.3692185, w: 0.5350877}
+      FootEdgeYOffsets: {x: 0.0055821, y: 0.0063796}
+    - SpriteKey: Crown_John_Level3_Movement_F3
+      Offset: {x: -0.13, y: -0.66}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       RasterPadding: 0
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -44,7 +61,24 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.49, y: 0.87, z: 0.075}
-    DefaultFrameSeconds: 0.6
+      Foot: {x: 0.645, y: 0.042, z: 0.609, w: 0.678}
+      FootEdgeYOffsets: {x: 0.002, y: 0.003}
+    - SpriteKey: Crown_John_Level3_Movement_F4
+      Offset: {x: -0.575, y: -0.9}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.49, y: 0.87, z: 0.075}
+      Foot: {x: 0.482, y: 0.04, z: 0.395, w: 0.564}
+      FootEdgeYOffsets: {x: 0.002, y: 0.003}
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: John_Level3_Movement

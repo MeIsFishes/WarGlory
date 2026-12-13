@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.538, y: 0.647, z: 0.039}
+      Head: {x: 0.54038185, y: 0.6660403, z: 0.041339997}
+      Foot: {x: 0.50849515, y: 0.3276699, z: 0.37864077, w: 0.6518867}
     DefaultFrameSeconds: 1.2
     Events: []
     Dependencies: []
@@ -47,7 +48,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_SharedPriestHolyBolt_Arc
-    LaunchOffset: {x: 30.76076, y: 35.13057}
+    LaunchOffset: {x: 32.606403, y: 38.37783}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []

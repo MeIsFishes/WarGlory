@@ -305,7 +305,6 @@ function verifyForecasts(legal, before) {
 function verifyInitial(row, schema, zoneSize, dense) {
   const { size, center, terrain, prices, observation } = row;
   assert.equal(size, 16);
-  assert.equal(row.fog, false);
   assert.ok(['vertical', 'horizontal'].includes(row.orientation));
   assert.ok([7, 8].includes(center % size) && [7, 8].includes(Math.floor(center / size)));
   assert.equal(new Set(terrain.map(t => t.cell)).size, terrain.length);

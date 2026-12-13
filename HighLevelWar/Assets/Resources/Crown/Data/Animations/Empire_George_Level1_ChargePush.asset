@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Empire_George_Level1_Motion_Charge
-      Offset: {x: 7.348474, y: -9.270354}
+      Offset: {x: 7.348474, y: -7.31535}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1515414
       RasterPadding: 0
@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.42, y: 0.91, z: 0.06}
+      Head: {x: 0.42, y: 0.845, z: 0.06}
+      Foot: {x: 0.38264, y: 0.131, z: 0.01528, w: 0.73611}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events: []
     Dependencies: []

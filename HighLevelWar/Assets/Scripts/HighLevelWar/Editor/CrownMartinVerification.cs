@@ -32,10 +32,9 @@ namespace HighLevelWar.Editor
             try
             {
                 var map=new CrownMapDefinition{Id="martin-verification",Width=16,Height=16};
-                var state=battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,
+                var state=battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Phase=CrownPhase.Ready,
                     RandomState=12345,Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},
-                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 var actor=CrownEconomyRules.AddUnit(state,"Republic_Martin",0,new CrownCell(3,3),false);
                 var friend=CrownEconomyRules.AddUnit(state,"Republic_Elliott",0,new CrownCell(4,3),false);
                 var low=CrownEconomyRules.AddUnit(state,"Empire_PeasantLevy",0,new CrownCell(5,3),false);

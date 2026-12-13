@@ -10,7 +10,7 @@ ID：`Goblin_ArmoredGoblin`；哥布林二本普通兵种，大王寨保留招�
 
 ## 3. 外观与武装
 
-草绿皮肤，双尖耳/獠牙、铆钉铁盔与简陋铁甲，棕粗布破边、腰带与对角背带、露脚；颈部原有同形布围改为中暗红色，作为可染所属色，其他棕皮革/木材保持原色。右手单手斧（木柄、金属斧头）、左臂规整竖木板盾（金属边和中心圆脐）。斧刃方向：守势斧刃向身体前方（屏幕右），斧背向后；动作中保持同一斧头绕柄的刚性朝向，不再次反装。盾形与斧柄长度在各动作保持一致。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套采用明显深色描边与简洁绘画明暗块，保留职业衣甲和装备识别。
+草绿皮肤，双尖耳/獠牙、铆钉铁盔与简陋铁甲，棕粗布破边、腰带与对角背带、露脚；颈部原有同形布围改为中暗红色，作为可染所属色，其他棕皮革/木材保持原色。右手单手斧（木柄、金属斧头）、左臂规整竖木板盾（金属边和中心圆脐）。斧刃方向：守势斧刃向身体前方（屏幕右），斧背向后；动作中保持同一斧头绕柄的刚性朝向，不再次反装。盾形与斧柄长度在各动作保持一致。 成年矮小哥布林的头部相对躯干略大，尖耳向上；十二张姿态采用哑光铁甲、磨损木盾和带破边的粗布。围巾承担队伍色。
 
 地图主体保持矮小成年哥布林体型，不计高举武器与高羽饰，保留弯背和屈膝的自然姿态；脚底对齐占地底边属性条上方的共同基线。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
 
@@ -46,7 +46,7 @@ ID：`Goblin_ArmoredGoblin`；哥布林二本普通兵种，大王寨保留招�
 
 俯身低头喘息，持斧前臂扶腿、斧头放低，另一手扶垂落鸢盾；保留全部衣甲及原脚底支撑，双帧各0.8秒。 每张均以本外观普通待机A核对衣装、体型、皮色、武装及深色轮廓；正式帧保留普通A倍率，以原脚底和支撑中心配准，俯身屈膝保留自然高度变化。所属阵营回合开始清除疲劳并恢复普通待机；行动、受击或施法结束按当前状态恢复。
 
-[疲劳双向对照](../../../media/art/fatigue/goblin-armored-goblin-fatigue-native-frames.png)及[普通、疲劳与全动作红蓝镜像](../../../media/art/fatigue/goblin-armored-goblin-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
+[疲劳双向对照](../../../media/art/fatigue/goblin-armored-goblin-fatigue-native-frames.png)及[全部正式动作红青双向](../../../media/art/unit-redraw-20261211/armored-goblin-native.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
 
 
 移动使用独立绘制的四张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
@@ -71,4 +71,4 @@ ID：`Goblin_ArmoredGoblin`；哥布林二本普通兵种，大王寨保留招�
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Goblin_ArmoredGoblin](../../../media/art/unit-four-frame-movement/goblin-armoredgoblin.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_Fatigue.asset)。完整原图与运行图沿本外观FlatFrames/Fatigue子目录在Originals/Resources镜像保存，当前作者参数保存在正式资产。[成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-infantry-casters-prompts.json)。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_Fatigue.asset)。完整原图与运行图沿本外观FlatFrames/Fatigue子目录在Originals/Resources镜像保存，当前作者参数保存在正式资产。[十二帧原稿与提示词](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_ArmoredGoblin/generation-index.json)。

@@ -51,9 +51,17 @@
 
 默认模型是木施工架`Republic_Will_Watchtower_Site`；加固升级的施工分支使用石施工架`Republic_Will_Watchtower_SiteStone`。完成态由建造者升级组合选择，不可把默认施工架当作可射击的完成塔。
 
+木施工架使用两张独立站立图及六张独立坍塌图。四个石脚、木梁和交叉支撑按原站姿配准。坍塌先断梁，第四段在构件后方及两侧扬起灰褐色碎尘，最终落为低矮瓦砾。[正式红青双向采样](../../../media/art/unit-redraw-20261211/will-tower-wood-site.png) · [逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Republic_Will_Watchtower_Site/generation-index.json)
+
+同时带瞭望台和射击孔的木制希腊火塔保留圆形主阁楼、双层蓝瓦和三处黄铜喷口。两张待机、四张出场、四张撤离和六张坍塌各使用独立画稿，发射沿用待机首帧。坍塌尘土沿瓦砾由密转疏。[正式红青双向采样](../../../media/art/unit-redraw-20261211/will-tower-greek-fire-lookout-ports.png) · [逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Republic_Will_Watchtower_GreekFire03/generation-index.json)
+
+带射击孔的木制火枪塔保留方形主阁楼、双坡蓝瓦、两根正侧枪管和一根向右侧伸出的枪管。十六张独立画稿覆盖待机、出场、撤离和坍塌。炮口闪光与火药烟在原枪口位置配合待机塔身显示。[正式红青双向采样](../../../media/art/unit-redraw-20261211/will-tower-musket-ports.png) · [逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Republic_Will_Watchtower_Musket02/generation-index.json)
+
+木施工架和二十一套完成态的重绘对照覆盖蓝灰瓦、木梁、加固石柱、石质交叉撑和原开孔。各塔分开保持瞭望台、武器和石脚位置，站立帧使用透明底。坍塌后瓦砾与蓝旗留在原地，灰尘逐段消散。[塔型前后对照](../../../media/art/unit-redraw-20261211/will-watchtower-redraw-compare.jpg)
+
 ## 4. 攻击与特殊行为
 
-箭塔以武器基础攻击数据叠加建造者升级加成：瞭望台增加视野和射程，射击孔增加攻击次数，火枪增加伤害及射程。24种完成态外观共享箭矢、火枪、希腊火三类投射物表配置；不为每种组合复制攻击数值。默认使用箭矢；火枪与希腊火改装分别替换其当前攻击。箭矢、火枪弹和火焰使用各自弹道与命中表现，武器始终位于主阁楼，上层瞭望台不参与武器展示。每个完成态使用本模型的TowerShot候选。射击孔配置保持三连击、间隔0.2秒，最后攻击姿态保持1.2秒，只有单候选时允许重复。
+箭塔以武器基础攻击数据叠加建造者升级加成：瞭望台增加视野和射程，射击孔增加攻击次数，火枪增加伤害及射程。24种完成态外观共享箭矢、火枪、希腊火三类投射物表配置；不为每种组合复制攻击数值。默认使用箭矢；火枪与希腊火改装分别替换其当前攻击。箭矢、火枪弹和火焰使用各自弹道与命中表现，武器始终位于主阁楼，上层瞭望台不参与武器展示。每个完成态在发射时沿用本模型的普通待机塔身。火枪的炮口闪光和火药烟、希腊火的炮口火焰与飞行火束由瞭望塔着色器绘制，炮口位置与朝向分别依据各外观校准。希腊火命中使用火焰轻受击。射击孔仍按三连击、间隔0.2秒结算，末次发射沿用1.2秒动作时长。
 
 新建塔和已有塔都继承英雄的相关升级；完成时从施工架切换为对应完成模型。承受攻击时塔本体保持原位，复制待机虚影后退并渐隐；致死时移除原模型画面，播放对应木、石材质及武器外观的六帧烟尘坍塌与废墟序列，每帧0.2秒，共1.2秒。
 
@@ -71,12 +79,14 @@
 
 第3章每个完成态VisualId对应同前缀的`_Idle`、`_TowerShot`、`_Spawn`、`_Departure`与`_Death`等正式组；实际候选与条件以模型表和动画资产为准。24个完成态及木、石施工态均不配置MoveGroup或移动动画。26个外观的模型布局关闭CanTurn，保留原画初始朝向。
 
-箭塔射击候选的首帧使用 `CrownAnimationSound` 播放 `Crown_Sfx_BowRelease`。
+箭塔发射时使用 `CrownAnimationSound` 播放 `Crown_Sfx_BowRelease`。
  瞭望塔各外观具有构装体被动，不会疲劳，沿普通待机播放，不配置疲劳帧。
 
 ## 8. 动画剧本
 
-完成态的旗布在固定挂点下弯折交替，塔身、地基、屋顶与武器保持刚性。站立时使用原待机节奏，射击、出场、离场和死亡由各自正式组驱动；26行模型表HitGroup为空，受击使用待机虚影；施工态梁柱、交叉撑和石脚保持固定。所有姿态及预览保持初始方向，瞭望塔没有移动动画。
+完成态的旗布在固定挂点下弯折交替，塔身、地基、屋顶与武器保持刚性。站立时使用原待机节奏。发射组提供投射物与炮口，出场、离场和死亡由各自序列驱动；26行模型表HitGroup为空，受击使用待机虚影；施工态梁柱、交叉撑和石脚保持固定。所有姿态及预览保持初始方向，瞭望塔没有移动动画。
+
+带射击孔的希腊火塔与带瞭望台的火枪塔均以站立塔身承载炮口着色器。木塔和石施工架坍塌后以碎片、散落残骸与逐步消散的灰尘收尾。[希腊火塔](../../../media/art/unit-redraw-20261211/will-tower-greek-fire-ports.png) · [火枪塔](../../../media/art/unit-redraw-20261211/will-tower-musket-lookout.png) · [石施工架](../../../media/art/unit-redraw-20261211/will-tower-stone-scaffold.png)
 
 死亡声音：木塔及木施工架使用`Crown_Death_WoodBuilding`，石塔及石施工态使用`Crown_Death_StoneBuilding`，由模型表`DeathSoundKeys`按当前外观配置；在同一次坍塌开始后的共用时点播放一次，保留完整的落木或碎石尾音。
 
@@ -96,5 +106,7 @@
 | 喷火 VisualId | `Republic_Will_Watchtower_GreekFireShot` 及同类前缀的后缀 `01` 至 `07` |
 | 正式动画与布局 | [动画资产目录](../../../../Assets/Resources/Crown/Data/Animations)、[表现布局](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 完整主体和预览 | [塔主体](../../../../Assets/Resources/Crown/Art/Units/Additional/WillSupport)、[正式预览](../../../../Assets/Resources/Crown/Art/Units/Previews) |
+| 炮口与火束 | [着色器](../../../../Assets/Resources/Crown/Art/Effects/Crown_WatchtowerWeapon.shader)、[团结着色器采样](../../../media/art/unit-redraw-20261211/will-tower-weapon-shaders.png) |
+| 希腊火 01 外观 | 待机、出场、撤离与六帧坍塌共十六张。[逐帧重绘原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Republic_Will_Watchtower_GreekFire01/generation-index.json) |
 
 后三类外观的排列均按“瞭望台、射击孔、加固”三位组合递增；箭塔编号沿用历史稳定 ID，不按数字大小重新编号。资源由现有完整帧烘焙与 Unity 导入导出生成。

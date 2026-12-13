@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BbxCommon;
 using UnityEngine;
 namespace HighLevelWar
 {
@@ -13,9 +14,10 @@ namespace HighLevelWar
         public CrownWholeSettlementAppearance[] Models=Array.Empty<CrownWholeSettlementAppearance>();
         public CrownWholeSettlementAppearance[] UnoccupiedModels=Array.Empty<CrownWholeSettlementAppearance>();
         public CrownSettlementRoadNode[] RoadNodes=Array.Empty<CrownSettlementRoadNode>();
+        public CrownSettlementRoadVariant[] FactionRoads=Array.Empty<CrownSettlementRoadVariant>();
         public CrownSettlementRoadLink[] RoadLinks=Array.Empty<CrownSettlementRoadLink>();
         public CrownSettlementVectorPath[] RoadPaths=Array.Empty<CrownSettlementVectorPath>();
-        public CrownWholeSettlementAppearance Find(CrownFaction faction,string state,bool occupied=true,string templateId=null)
+        public CrownWholeSettlementAppearance Find(CrownFaction faction,string state,bool occupied=true,string templateId=null,string terrainState=null)
         {
             if(!occupied)
             {
@@ -23,7 +25,25 @@ namespace HighLevelWar
                 foreach(var model in UnoccupiedModels)if(model.TemplateId=="*")return model;
                 throw new ArgumentException("Missing unoccupied settlement: "+LayoutId+":"+templateId);
             }
-            foreach(var model in Models)if(model.Faction==faction&&(model.State==state||Placeholder))return model;
+            CrownWholeSettlementAppearance Match(CrownFaction owner)
+            {
+                CrownWholeSettlementAppearance standard=null;
+                foreach(var model in Models)
+                {
+                    if(model.Faction!=owner||(!Placeholder && model.State!=state))continue;
+                    if(string.IsNullOrEmpty(model.TerrainState))
+                    {
+                        if(string.IsNullOrEmpty(terrainState))return model;
+                        standard??=model;
+                    }
+                    else if(model.TerrainState==terrainState)return model;
+                }
+                return standard;
+            }
+            var match=Match(faction);
+            if(match!=null)return match;
+            var shared=DataApi.GetData<CrownFactionCsvData>((int)faction)?.SettlementAppearanceFaction;
+            if(shared.HasValue && Match(shared.Value) is { } inherited)return inherited;
             if(faction==CrownFaction.DesertNomads)return Find(CrownFaction.Empire,state);
             if(Models.Length>0)throw new ArgumentException("Missing faction settlement state: "+LayoutId+":"+faction+":"+state);
             return null;
@@ -36,9 +56,12 @@ namespace HighLevelWar
             var ids=new HashSet<string>(StringComparer.Ordinal);
             foreach(var model in Models)
             {
-                if(model==null||!ids.Add(model.Faction+":"+model.State))throw new ArgumentException("Duplicate whole settlement state: "+source);
+                if(model==null||!ids.Add(model.Faction+":"+model.State+":"+model.TerrainState))throw new ArgumentException("Duplicate whole settlement state: "+source);
                 model.Validate();
             }
+            foreach(var model in Models)
+                if(!string.IsNullOrEmpty(model.TerrainState) && !ids.Contains(model.Faction+":"+model.State+":"))
+                    throw new ArgumentException("Terrain variant without default settlement: "+model.ModelSpriteKey);
             if(UnoccupiedModels==null)throw new ArgumentException("Invalid unoccupied settlement array: "+source);
             ids.Clear();
             foreach(var model in UnoccupiedModels)
@@ -48,6 +71,18 @@ namespace HighLevelWar
             }
             ids.Clear();
             foreach(var node in RoadNodes)if(node==null||string.IsNullOrWhiteSpace(node.NodeId)||!ids.Add(node.NodeId)||!Finite(node.Position))throw new ArgumentException("Invalid road node: "+source);
+            FactionRoads??=Array.Empty<CrownSettlementRoadVariant>();
+            var variants=new HashSet<CrownFaction>();
+            foreach(var variant in FactionRoads)
+            {
+                if(variant==null||!variants.Add(variant.Faction)||!Enum.IsDefined(typeof(CrownFaction),variant.Faction)||variant.Nodes==null)
+                    throw new ArgumentException("Invalid faction road: "+source);
+                var moved=new HashSet<string>(StringComparer.Ordinal);
+                foreach(var point in variant.Nodes)
+                    if(point==null||!moved.Add(point.NodeId)||!Finite(point.Position)||point.ConnectExternal||
+                        !Array.Exists(RoadNodes,n=>n.NodeId==point.NodeId&&!n.ConnectExternal))
+                        throw new ArgumentException("Invalid interior road node: "+source);
+            }
             var edges=new HashSet<string>(StringComparer.Ordinal);
             foreach(var edge in RoadLinks)if(edge==null||string.IsNullOrWhiteSpace(edge.Id)||!edges.Add(edge.Id)||!ids.Contains(edge.FromNodeId)||!ids.Contains(edge.ToNodeId)||edge.FromNodeId==edge.ToNodeId)throw new ArgumentException("Invalid road link: "+source);
             foreach(var path in RoadPaths){if(path==null||!edges.Add(path.Id))throw new ArgumentException("Invalid road path: "+source);path.Sample();}
@@ -58,6 +93,8 @@ namespace HighLevelWar
     {
         public CrownFaction Faction;
         public string TemplateId="*";
+        public string TerrainState;
+        public bool AnnotatedGround;
         public string State="empty",ModelSpriteKey,ConstructionAnimationId,DemolitionAnimationId,CancelAnimationId;
         public bool MirrorX;
         public bool SolidAccents;
@@ -66,17 +103,29 @@ namespace HighLevelWar
         public int TintPalette=2;
         public int ConstructionTintPalette;
         public Vector2 DrawSize,DrawOffset;
+        public CrownTextureRegion ModelUv;
+        public string ShadowKey;
+        public Rect EffectiveModelUv=>ModelUv.width==0&&ModelUv.height==0?new Rect(0,0,1,1):ModelUv;
         public CrownTextureRegion ConstructionRegion=new(0,0,1,1);
         public CrownTextureRegion[] TintRegions=Array.Empty<CrownTextureRegion>();
         public void Validate()
         {
             if(!Enum.IsDefined(typeof(CrownFaction),Faction)||string.IsNullOrWhiteSpace(State)||string.IsNullOrWhiteSpace(ModelSpriteKey)||TintRegions==null||TintRegions.Length==0||TintRegions.Length>8||TintPalette<1||TintPalette>4||ConstructionTintPalette<0||ConstructionTintPalette>4||!CrownSettlementLayoutDocument.Finite(DrawSize)||!CrownSettlementLayoutDocument.Finite(DrawOffset)||DrawSize.x<0||DrawSize.y<0||(DrawSize.x>0)!=(DrawSize.y>0))throw new ArgumentException("Invalid whole settlement appearance: "+ModelSpriteKey);
             foreach(Rect r in TintRegions)if(!float.IsFinite(r.x)||!float.IsFinite(r.y)||!float.IsFinite(r.width)||!float.IsFinite(r.height)||r.x<0||r.y<0||r.width<=0||r.height<=0||r.xMax>1.00001f||r.yMax>1.00001f)throw new ArgumentException("Invalid whole settlement dye region: "+ModelSpriteKey);
+            Rect uv=EffectiveModelUv;
+            if(!float.IsFinite(uv.x)||!float.IsFinite(uv.y)||!float.IsFinite(uv.width)||!float.IsFinite(uv.height)||
+                uv.x<0||uv.y<0||uv.width<=0||uv.height<=0||uv.xMax>1.00001f||uv.yMax>1.00001f)
+                throw new ArgumentException("Invalid whole settlement source region: "+ModelSpriteKey);
             if(ConstructionFullFrame && (Rect)ConstructionRegion!=new Rect(0,0,1,1))throw new ArgumentException("A complete construction frame requires the full canvas: "+ModelSpriteKey);
         }
     }
     [Serializable] public sealed class CrownSettlementRoadNode
     { public string NodeId;public Vector2 Position;public bool ConnectExternal; }
+    [Serializable] public sealed class CrownSettlementRoadVariant
+    {
+        public CrownFaction Faction;
+        public CrownSettlementRoadNode[] Nodes;
+    }
     [Serializable] public sealed class CrownSettlementRoadLink
     { public string Id,FromNodeId,ToNodeId; }
     /// <summary>Vector road geometry. Coordinates are cells, Y down.</summary>

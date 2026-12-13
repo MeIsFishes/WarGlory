@@ -43,7 +43,8 @@ namespace HighLevelWar.Editor
             void Reject(Action action,string label)
             {bool rejected=false;try{action();}catch(InvalidOperationException){rejected=true;}Check(rejected,label);}
             var keys=new[]{"CrownAnimationSound","CrownChaosOrbCompanion","CrownChaosOrbInject","CrownChaosOrbBurstCompanion"}
-                .Concat(new[]{"Select","Confirm","Invalid","Arrow","Heal","Capture","Turn","Victory","Defeat","Move","Heavy","Magic","CaptureFlagLand"}.Select(x=>"CrownSound"+x));
+                .Concat(new[]{"Select","Confirm","Invalid","Arrow","Heal","Capture","Turn","Victory","Defeat","Move","Heavy","Magic","CaptureFlagLand"}.Select(x=>"CrownSound"+x))
+                .Append(DataApi.GetData<CrownFactionSkillCsvData>("full-moon").CastSoundTask);
             var audioKeys=new HashSet<string>();
             foreach(var key in keys)
             {
@@ -60,12 +61,17 @@ namespace HighLevelWar.Editor
                 var request=output.Requests[0];audioKeys.Add(request.key);
                 Check(request.options.GroupKey=="CrownEffects" && request.options.MaxConcurrent==0 && request.options.ConcurrencyVolumeFalloff==0,"independent voices: "+key);
                 Check(request.options.Loop==(key=="CrownChaosOrbCompanion"),"configured loop mode: "+key);
+                if(key=="CrownSoundFullMoon")Check(request.key=="Crown_MoonRise","moonrise uses the mix without unit fur");
                 if(key.StartsWith("CrownChaos"))Check(request.options.Volume==1,"baked gain is not multiplied twice: "+key);
             }
+            audioKeys.UnionWith(new[]{"Crown_MoonFall","Crown_MoonFur","Crown_MoonShed"});
             foreach(var key in audioKeys)
             {
                 Check(ResourceApi.GetAllFile(key)?.Count==1,"unique resource key: "+key);
-                Check(await ResourceApi.LoadAudio(key)!=null,"audio loads: "+key);
+                var clip=await ResourceApi.LoadAudio(key);
+                Check(clip!=null,"audio loads: "+key);
+                if(key is "Crown_MoonFur" or "Crown_MoonShed")
+                    Check(clip.channels==1 && Mathf.Abs(clip.length-3)<.05f,"three-second positional fur: "+key);
             }
             var battleOutput=new Output();
             foreach(var kind in new[]{"治疗","区域治疗","指挥能力","散射落空"})CrownAudio.PlayBattleEvent(kind,battleOutput);
@@ -129,12 +135,12 @@ namespace HighLevelWar.Editor
                 var owned=(IDictionary)type.GetField("areaCompanions",flags).GetValue(board);
                 var seen=(HashSet<(int,bool)>)type.GetField("seenAreaCompanions",flags).GetValue(board);
                 var scoped=ObjectPool<CrownAnimationCompanion>.Alloc();var orbOutput=new Output();scoped.Initialize(first,orbOutput);owned.Add((42,false),scoped);
-                for(int i=0;i<100;i++)Call("AreaCompanion",area,last,false,true);
+                for(int i=0;i<100;i++)Call("AreaCompanion",area,last,false,true,orbOutput);
                 Check(owned.Count==1 && ReferenceEquals(owned[(42,false)],scoped) && orbOutput.Requests.Count==2,"production board deduplicates redraws and upgrade");
-                Call("AreaCompanion",area,DataApi.GetData<CrownAnimationData>("Crown_ChaosOrb_5_Burst"),true,false);
+                Call("AreaCompanion",area,DataApi.GetData<CrownAnimationData>("Crown_ChaosOrb_5_Burst"),true,false,orbOutput);
                 Check(owned.Count==1 && owned.Contains((42,true)) && orbOutput.Stops.Count==2,"production burst destroys original before creating its own instance");
                 seen.Clear();Call("EndAreaCompanions");Check(owned.Count==0,"invisible or expired instances removed");
-                Call("AreaCompanion",area,first,false,false);Call("ClearAreaCompanions");
+                Call("AreaCompanion",area,first,false,false,orbOutput);Call("ClearAreaCompanions");
                 Check(owned.Count==0,"battle/board teardown clears all companions");
                 type.GetField("component",flags).SetValue(board,null);
             }

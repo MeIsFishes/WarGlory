@@ -182,7 +182,7 @@ namespace HighLevelWar
             {
                 if(target.Hp<=0 || !CrownTeamRules.SameTeam(state,source.Owner,target.Owner) ||
                     CrownHealingRules.Distance(source,source.Cell,target)>range ||
-                    target.Hp>=CrownBoardRules.UnitData(target).Hp || !CrownBoardRules.UnitVisible(state,source.Owner,target) ||
+                    target.Hp>=CrownBoardRules.UnitData(target).Hp ||
                     !context.DispatchScope.TryAffectTargetOnce(context.SourceId,target.Id))continue;
                 CrownHealingRules.ApplySingle(state,source,target,amount,regeneration:true);
             }

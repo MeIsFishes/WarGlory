@@ -475,7 +475,13 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_South_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"anse-farm","ModelSpriteKey":"Crown_Werewolf_South_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"anse-trade","ModelSpriteKey":"Crown_Werewolf_South_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18},{"x":0.14,"y":0.52,"width":0.26,"height":0.19}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_South_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"anse-farm","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_South_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}},
+    {"Faction":5,"TemplateId":"*","State":"anse-trade","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_South_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.5,"y":0.51,"width":0.1,"height":0.16},{"x":0.78,"y":0.31,"width":0.15,"height":0.18},{"x":0.14,"y":0.52,"width":0.26,"height":0.19}],"DrawSize":{"x":2.08,"y":2.08},"DrawOffset":{"x":0.5,"y":0.36}}
   ],
   "UnoccupiedModels": [
     {

@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_DNM_GHL_Move_A
-      Offset: {x: -0.40031824, y: -0.52475846}
+      Offset: {x: -0.4022666, y: -0.6358847}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.99918514
+      Scale: 0.9941892
       RasterPadding: 0.1095
       Seconds: 0.3
       SourceUv:
@@ -30,11 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5263003, y: 0.8524518, z: 0.07931686}
+      Head: {x: 0.4924713, y: 0.8569157, z: 0.0996264}
+      Foot: {x: 0.5042614, y: 0.0987013, z: 0.16761364, w: 0.8306818}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_DNM_GHL_Move_AB
-      Offset: {x: -0.324167, y: -0.8973445}
+      Offset: {x: -0.6794438, y: -0.6471376}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0263813
+      Scale: 1.0134923
       RasterPadding: 0.1082
       Seconds: 0.3
       SourceUv:
@@ -43,11 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.52420723, y: 0.8503029, z: 0.07738021}
+      Head: {x: 0.4979528, y: 0.8510497, z: 0.1003271}
+      Foot: {x: 0.5291003, y: 0.1106605, z: 0.4579549, w: 0.6002457}
+      FootEdgeYOffsets: {x: 0.0027137, y: 0.0027137}
     - SpriteKey: Crown_DNM_GHL_Move_B
-      Offset: {x: -0.40802762, y: -0.65774465}
+      Offset: {x: -0.4557825, y: -0.6511085}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0075649
+      Scale: 1.0123755
       RasterPadding: 0.1096
       Seconds: 0.3
       SourceUv:
@@ -56,11 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5262266, y: 0.85178405, z: 0.07864429}
+      Head: {x: 0.4936499, y: 0.8513988, z: 0.0976553}
+      Foot: {x: 0.6702127, y: 0.1113562, z: 0.6058853, w: 0.7345402}
+      FootEdgeYOffsets: {x: 0.0027074, y: 0.0027074}
     - SpriteKey: Crown_DNM_GHL_Move_BA
-      Offset: {x: -0.5440356, y: -1.0373894}
+      Offset: {x: -0.2120487, y: -0.8515412}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0352379
+      Scale: 1.011507
       RasterPadding: 0.1076
       Seconds: 0.3
       SourceUv:
@@ -69,7 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5281813, y: 0.85010237, z: 0.07679395}
+      Head: {x: 0.4889166, y: 0.8508499, z: 0.1004262}
+      Foot: {x: 0.4344348, y: 0.113125, z: 0.3810231, w: 0.4878466}
+      FootEdgeYOffsets: {x: 0.0027163, y: 0.0027163}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -123,6 +131,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

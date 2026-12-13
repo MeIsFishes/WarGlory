@@ -70,7 +70,7 @@ namespace HighLevelWar
                 return;
             }
             var living=state.Units.Find(unit=>unit.Id==id && unit.Hp>0 && CrownHeroRules.RosterOwner(unit)==m_HeroMenuPlayer);
-            if(living==null || !CrownBoardRules.UnitVisible(state,m_HeroMenuPlayer,living) || !CanNavigate())return;
+            if(living==null || !CanNavigate())return;
             ClearRecruitPlacement();CloseHeroMenu();
             spriteViewport.Pan=NavigationRect().center-UnitPoint(living,CrownBoardRules.Map(state))*spriteViewport.Zoom;
             ClampMap();pointerPreviewDirty=true;

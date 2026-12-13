@@ -15,9 +15,9 @@ namespace HighLevelWar
         public ECrownScanRelation Relation;
         public ECrownUnitTag Tags;
         public ECrownTagMatch TagMatch;
-        public bool VisibleOnly,ExcludeCaster;
+        public bool ExcludeCaster;
         public string OutputPrefix;
-        public enum EField { Center,CenterX,CenterY,MinimumCount,Radius,Relation,Tags,TagMatch,VisibleOnly,ExcludeCaster,OutputPrefix }
+        public enum EField { Center,CenterX,CenterY,MinimumCount,Radius,Relation,Tags,TagMatch,ExcludeCaster,OutputPrefix }
         protected override void RegisterFields()
         {
             RegisterField(EField.Center,Center,(f,c)=>Center=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownUnitSearchCenter)ReadInt(f,c):ReadEnum<ECrownUnitSearchCenter>(f,c));
@@ -28,7 +28,6 @@ namespace HighLevelWar
             RegisterField(EField.Relation,Relation,(f,c)=>Relation=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownScanRelation)ReadInt(f,c):ReadEnum<ECrownScanRelation>(f,c));
             RegisterField(EField.Tags,Tags,(f,c)=>Tags=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownUnitTag)ReadInt(f,c):ReadEnum<ECrownUnitTag>(f,c));
             RegisterField(EField.TagMatch,TagMatch,(f,c)=>TagMatch=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownTagMatch)ReadInt(f,c):ReadEnum<ECrownTagMatch>(f,c));
-            RegisterField(EField.VisibleOnly,VisibleOnly,(f,c)=>VisibleOnly=ReadBool(f,c));
             RegisterField(EField.ExcludeCaster,ExcludeCaster,(f,c)=>ExcludeCaster=ReadBool(f,c));
             RegisterField(EField.OutputPrefix,OutputPrefix,(f,c)=>OutputPrefix=ReadString(f,c));
         }
@@ -52,8 +51,7 @@ namespace HighLevelWar
                     Relation==ECrownScanRelation.Enemy && !CrownTeamRules.IsEnemy(c.State,owner,unit.Owner) ||
                     Relation==ECrownScanRelation.Friendly && !CrownTeamRules.SameTeam(c.State,owner,unit.Owner) ||
                     Tags!=ECrownUnitTag.None && !CrownScanRules.Tags(unit,Tags,TagMatch) ||
-                    !WithinRadius(center,CrownBoardRules.Footprint(unit),Radius) ||
-                    VisibleOnly && !CrownBoardRules.UnitVisible(c.State,owner,unit))continue;
+                    !WithinRadius(center,CrownBoardRules.Footprint(unit),Radius))continue;
                 if(count++==0)firstId=unit.Id;
             }
             if(!string.IsNullOrEmpty(OutputPrefix))
@@ -75,7 +73,7 @@ namespace HighLevelWar
         {
             Center=default;CenterX=CenterY=MinimumCount=0;Radius=0;
             Relation=default;Tags=default;TagMatch=default;
-            VisibleOnly=ExcludeCaster=false;OutputPrefix=null;
+            ExcludeCaster=false;OutputPrefix=null;
         }
     }
 
@@ -356,7 +354,8 @@ namespace HighLevelWar
             }
             source.Id=sourceId;source.Duration=sourceTurnStart?LocApi.GetLocText("CROWN_SKILL_UNTIL_CASTER_TURN"):LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
             CrownBuffRules.SetTimedAttributes(target,source,c.Unit.Owner,expires,sourceTurnStart);
-            if(!hitTarget)CrownSkillUtility.RequestAnimation(c);
+            if(!hitTarget && c.GetBlackBoardLongValue(InputPrefix+"SuppressAnimation")==0)
+                CrownSkillUtility.RequestAnimation(c);
             c.Resolved=true;return EOnceState.Succeeded;
         }
         private static bool WasHit(TaskContextCrownSkill c,CrownUnitState target)
@@ -405,6 +404,9 @@ namespace HighLevelWar
             int bonus=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"BarrierModifier"));
             int heal=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"TerritoryHealModifier"));
             int amount=checked((int)c.GetBlackBoardLongValue("Amount")+bonus);
+            string configuredType=CrownTaskInputs.Text(c,"BarrierType");
+            var barrierType=configuredType.Length==0?(bonus>0?CrownDamageType.Other:CrownDamageType.Magical):
+                Enum.Parse<CrownDamageType>(configuredType);
             var map=CrownBoardRules.Map(c.State);
             using var lease=UnityEngine.Pool.ListPool<(float contact,CrownUnitState ally)>.Get(out var recipients);
             foreach(var ally in c.State.Units)
@@ -423,7 +425,7 @@ namespace HighLevelWar
             {
                 CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=ally.Id,Cell=ally.Cell,
                     SubjectId=c.Skill.AnimationGroup,SpellEffect=ECrownSpellEffect.FrostWard,SpellBeat=++index,FrostWidth=radius,WardContact=contact});
-                CrownTemporaryShieldRules.Add(c.State,ally,amount,c.Skill.Id,bonus>0?CrownDamageType.Other:CrownDamageType.Magical);
+                CrownTemporaryShieldRules.Add(c.State,ally,amount,c.Skill.Id,barrierType);
                 if(heal>0 && c.State.Territory?.OwnerAt(ally.Cell)==c.Unit.Owner)
                     CrownHealingRules.ApplyArea(c.State,c.Unit.Id,ally,heal);
             }
@@ -532,7 +534,7 @@ namespace HighLevelWar
                     else
                     {
                         int distance=footprint.DistanceTo(cell);
-                        if(distance<c.MinimumRange || distance>c.MaximumRange || !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell))continue;
+                        if(distance<c.MinimumRange || distance>c.MaximumRange)continue;
                     }
                     if(!string.IsNullOrEmpty(c.Skill.SummonId) && CrownSummonRules.PlacementProblem(c.State,c.Unit,c.Skill.SummonId,cell)!=null)continue;
                     if(c.BlockedTargetTags!=0 && CrownBoardRules.UnitAt(c.State,cell) is CrownUnitState occupant &&

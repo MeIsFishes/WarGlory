@@ -90,6 +90,8 @@ namespace HighLevelWar.Editor
                     var sprite=Sprite.Create(sourceTexture,new Rect(0,0,sourceTexture.width,sourceTexture.height),Vector2.one*.5f);
                     sprite.name=frame.SpriteKey;sourceSprites.Add(sprite);
                     tile.Paint(sprite,0);tile.Animate(Vector2.zero,1,"",0);tile.Pose(sprite,frame,false);
+                    // Board shadows are composed separately. Keep their mask out of the portrait and its crop bounds.
+                    view.GroundShadow.enabled=false;
                     view.Unit.material=material;view.HitFlash.enabled=false;
                     Canvas.ForceUpdateCanvases();tile.DrawBounds.GetWorldCorners(corners);
                     Vector3 center=(corners[0]+corners[2])*.5f;float extent=Mathf.Max(corners[2].x-corners[0].x,corners[2].y-corners[0].y)+2;
@@ -126,6 +128,28 @@ namespace HighLevelWar.Editor
                         ResizeCapture(Mathf.Min(required,sourceLimit));
                     }
                     camera.transform.position=new Vector3(center.x,center.y,-10);camera.orthographicSize=extent*.5f;
+                    var foot=frame.Foot;
+                    layout.PreviewFoot=default;
+                    layout.PreviewFootEdgeYOffsets=default;
+                    if(foot.w>foot.z)
+                    {
+                        var bounds=sprite.bounds;
+                        var renderer=view.Unit.Renderer.transform;
+                        Vector3 ToPreview(Vector2 uv)
+                        {
+                            var point=(Vector2)bounds.min+Vector2.Scale(uv,bounds.size);
+                            return camera.WorldToViewportPoint(renderer.TransformPoint(point));
+                        }
+                        frame.GetFootSpan(false,out var left,out var right);
+                        var sole=ToPreview(new Vector2(foot.x,foot.y));
+                        var leftContact=ToPreview(left);
+                        var rightContact=ToPreview(right);
+                        float supportY=Mathf.Clamp01(sole.y);
+                        layout.PreviewFoot=new Vector4(Mathf.Clamp01(sole.x),supportY,
+                            Mathf.Clamp01(leftContact.x),Mathf.Clamp01(rightContact.x));
+                        layout.PreviewFootEdgeYOffsets=new Vector2(Mathf.Clamp01(leftContact.y)-supportY,
+                            Mathf.Clamp01(rightContact.y)-supportY);
+                    }
                     UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,pixels.width,pixels.height),0,0);pixels.Apply();
                     // Sprites/Default uses premultiplied output. Store straight-alpha PNG for ordinary UI Images.
                     var colors=pixels.GetPixels();int opaque=0;

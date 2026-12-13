@@ -222,27 +222,6 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
-                    "FieldName": "VisibleOnly",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "VisibleOnly"
-                },
-                "4": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
                     "FieldName": "ExcludeCaster",
                     "TypeInfo": {
                         "Default.TypeInfo": {
@@ -260,7 +239,7 @@
                     },
                     "Value": "ExcludeCaster"
                 },
-                "5": {
+                "4": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
@@ -281,7 +260,7 @@
                     },
                     "Value": "MinimumCount"
                 },
-                "6": {
+                "5": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
@@ -302,7 +281,7 @@
                     },
                     "Value": "CenterX"
                 },
-                "7": {
+                "6": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
@@ -323,7 +302,7 @@
                     },
                     "Value": "CenterY"
                 },
-                "8": {
+                "7": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
@@ -344,7 +323,7 @@
                     },
                     "Value": "Tags"
                 },
-                "9": {
+                "8": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
@@ -365,7 +344,7 @@
                     },
                     "Value": "TagMatch"
                 },
-                "10": {
+                "9": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },

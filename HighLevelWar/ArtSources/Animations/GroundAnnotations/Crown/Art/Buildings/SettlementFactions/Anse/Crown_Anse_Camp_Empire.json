@@ -1,8 +1,8 @@
 {
     "Version": 1,
-    "Width": 1328,
-    "Height": 1328,
+    "Width": 2048,
+    "Height": 2048,
     "SpriteKey": "Crown_Anse_Camp_Empire",
-    "SourceHash": "3ef11bbf3701ac3ce36a135098bb3a39f8b3e7b1012d4ced8c419bfcf4555011",
-    "RecipeHash": "372f6083fa52cf9d5e6d2d93a37fcf2b29f06650112ff910c7e04c570d09142e"
+    "SourceHash": "beab23aacda5ca0c6a26f744f9363e0a3dfeb200f875b1bf3dd238e94f545477",
+    "RecipeHash": "6deaa45b3f802492033d86889b8845dbc92b1cad05179e6a7a29f6dded1a1c51"
 }

@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    /// <summary>Capture knowledge when each event occurs; never reconstruct history from the current board.</summary>
+    /// <summary>Record event participants and action results when each event occurs.</summary>
     public static class CrownBattleLog
     {
         public sealed class Pending : PooledObject
@@ -16,13 +16,15 @@ namespace HighLevelWar
         public struct Entry
         {
             public CrownBattleEvent Event;
-            public int Visible,ActorKnown;
             public string Actor,Target;
         }
         public static void Begin(CrownBattleState s,CrownAction action)
         {
             Abort(s);s.PendingLog=ObjectPool<Pending>.Alloc();
-            s.PendingLog.Record=new CrownActionLog{Round=s.Round,Player=action.Player,Action=ActionName(action.Kind)};
+            string name=action.Kind==CrownActionKind.FactionAbility &&
+                !string.IsNullOrEmpty(action.SkillId) && DataApi.GetData<CrownFactionSkillCsvData>(action.SkillId) is {} skill
+                ?CrownLocalization.Token(skill.NameKey):ActionName(action.Kind);
+            s.PendingLog.Record=new CrownActionLog{Round=s.Round,Player=action.Player,Action=name};
             s.PendingLog.Record.Observers=new List<CrownPlayerLog>();
             for(int p=0;p<s.Armies.Length;p++)s.PendingLog.Record.Observers.Add(new CrownPlayerLog());
         }
@@ -45,42 +47,13 @@ namespace HighLevelWar
 
         internal static CrownBattleEvent Record(CrownBattleState s,CrownBattleEvent e,bool present)
         {
-            CrownBoardRules.UpdateVisibility(s);
             var pending=s.PendingLog;
             var actor=s.Units.Find(u=>u.Id==e.Actor);var target=s.Units.Find(u=>u.Id==e.Target);
             var entry=new Entry{Event=e,Actor=Name(actor),Target=Name(target)};
-            var settlement=e.Settlement==null?null:CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==e.Settlement.BuildingId);
             var firingSite=e.IsBuildingAttack?CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==e.SubjectId):null;
             if(firingSite!=null)entry.Actor=firingSite.Name?.StartsWith("CROWN_",StringComparison.Ordinal)==true
                 ?CrownLocalization.Token(firingSite.Name):firingSite.Name;
-            bool clash=e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="遭遇阻挡";
-            for(int p=0;p<s.Armies.Length;p++)
-            {
-                bool involved=clash && (actor!=null && CrownTeamRules.SameTeam(s,actor.Owner,p) || target!=null && CrownTeamRules.SameTeam(s,target.Owner,p));
-                bool actorKnown=firingSite!=null ? CrownTeamRules.SameTeam(s,p,e.Player) || CrownBoardRules.CellVisible(s,p,firingSite.Anchor) :
-                    actor!=null && CrownBoardRules.UnitVisible(s,p,actor);
-                bool targetKnown=target!=null && CrownBoardRules.UnitVisible(s,p,target);
-                bool placeVisible=CrownBoardRules.CellVisible(s,p,e.Cell) || settlement!=null && settlement.Members.Exists(c=>CrownBoardRules.CellVisible(s,p,c));
-                bool visible=involved || (clash?actorKnown && targetKnown:e.Kind=="散射落空"?actor?.Owner==p || CrownBoardRules.CellVisible(s,p,e.Cell):
-                    e.Kind=="开始研发" || e.Kind==CrownTechnologyRules.CompletedKind || e.Kind=="炼金术" || e.Kind=="掠夺"?e.Player==p:
-                    e.Kind=="村庄庆典"?e.Player==p || CrownBoardRules.CellVisible(s,p,e.Cell):
-                    e.Kind=="主城升级"?(!string.IsNullOrEmpty(e.SubjectId) && e.Player==p) || CrownBoardRules.CellVisible(s,p,e.Cell):e.Kind=="死亡" || e.Kind=="撤离" || e.Kind=="治疗"?targetKnown:actorKnown);
-                if(e.Kind is CrownMythicRitualRules.StartedKind or CrownMythicRitualRules.InterruptedKind)visible=e.Player==p || placeVisible || actorKnown;
-                if(e.Area!=null)visible=e.Player==p || placeVisible;
-                if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害")visible=targetKnown || target?.Owner==p;
-                if(e.Settlement!=null)
-                    visible=e.Player==p || (e.Kind==CrownSettlementPresentation.CompletedKind || e.Kind=="建筑拆除") && placeVisible;
-                if(e.IsSettlementDefenseAttack)
-                    visible=involved || CrownTeamRules.SameTeam(s,p,e.Player) || placeVisible;
-                // A lethal strike can remove the observer's last source of forest vision.
-                if(e.Kind=="死亡")foreach(var prior in s.Events)
-                    if(prior.Target==e.Target && (prior.Kind=="攻击" || prior.Kind=="反击" || prior.Kind=="散射" || prior.Kind=="区域伤害" || prior.Kind=="疆域伤害") && (prior.ObserverMask&(1<<p))!=0)visible=true;
-                if(visible)entry.Visible|=1<<p;
-                if(actorKnown || involved)entry.ActorKnown|=1<<p;
-                if(targetKnown || involved || e.Kind=="死亡" && visible)e.TargetMask|=1<<p;
-                if(placeVisible)e.CellMask|=1<<p;
-            }
-            e.KnowledgeCaptured=true;e.ObserverMask=entry.Visible;e.ActorMask=entry.ActorKnown;
+            e.PresentationCaptured=true;
             e.ActorFacingLeft=actor?.FacingLeft??false;e.TargetFacingLeft=target?.FacingLeft??false;
             entry.Event=e;pending?.Entries.Add(entry);
             if(present)Present(s,e);
@@ -89,12 +62,33 @@ namespace HighLevelWar
         internal static void Present(CrownBattleState state,CrownBattleEvent entry)
         {
             state.Events.Add(entry);
-            CrownPresentation.RecordKnowledge(state,entry);
+            CrownPresentation.RecordFrame(state,entry);
         }
         internal static void PresentConstructionCompletions(CrownBattleState state)
         {
             foreach(var entry in state.PendingLog.Entries)
                 if(entry.Event.Kind==CrownSettlementPresentation.CompletedKind)Present(state,entry.Event);
+        }
+        internal static void CompleteFatalFlight(CrownBattleState state,CrownAttackDeath death,CrownCell travel)
+        {
+            for(int i=state.Events.Count-1;i>=0;i--)
+            {
+                var hit=state.Events[i];
+                if(hit.Actor!=death.ActorId || hit.Target!=death.TargetId || !CrownPresentation.IsFatalImpact(hit))continue;
+                hit.FatalTravel=travel;
+                state.Events[i]=hit;
+                var entries=state.PendingLog?.Entries;
+                if(entries==null)return;
+                for(int j=entries.Count-1;j>=0;j--)
+                {
+                    var entry=entries[j];
+                    if(entry.Event.Actor!=hit.Actor || entry.Event.Target!=hit.Target || !CrownPresentation.IsFatalImpact(entry.Event))continue;
+                    entry.Event.FatalTravel=travel;
+                    entries[j]=entry;
+                    break;
+                }
+                return;
+            }
         }
         internal static void CompleteHealingImpactBatch(CrownBattleState state,int first,int pendingFirst,int firstSplash,int actor,int target,string attackId)
         {
@@ -147,6 +141,12 @@ namespace HighLevelWar
             if(logged<0)return;
             var record=entries[logged];record.Event=hit;entries[logged]=record;
         }
+        internal static bool CanRead(CrownBattleEvent entry,int player)
+        {
+            bool privateOrder=entry.Kind is "开始研发" or CrownTechnologyRules.CompletedKind or "炼金术" or "掠夺" ||
+                entry.Settlement!=null && entry.Kind is not (CrownSettlementPresentation.CompletedKind or "建筑拆除");
+            return !privateOrder || entry.Player==player;
+        }
         public static void Commit(CrownBattleState s,CrownAction action)
         {
             var pending=s.PendingLog;s.PendingLog=null;if(pending==null)return;
@@ -156,8 +156,8 @@ namespace HighLevelWar
                 var lines=record.ForPlayer(p);
                 for(int i=0;i<pending.Entries.Count;i++)
                 {
-                    var entry=pending.Entries[i];if((entry.Visible&(1<<p))==0)continue;
-                    var e=entry.Event;string actor=(entry.ActorKnown&(1<<p))!=0?entry.Actor:CrownLocalization.Token("CROWN_TEXT_0121");
+                    var entry=pending.Entries[i];var e=entry.Event;if(!CanRead(e,p))continue;
+                    string actor=entry.Actor;
                     string cell="（"+e.Cell+"）";
                     if(e.IsSettlementDefenseAttack)
                     {

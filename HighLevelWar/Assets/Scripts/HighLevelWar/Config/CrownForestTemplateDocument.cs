@@ -73,6 +73,8 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownForestPlantModel
     {
         public string Id;
+        // Flat decorations can share a grove without projecting a tree shadow.
+        public bool NoShadow;
         public CrownTextureRegion SourceUv;
         public Vector2 Size;
         // Root contact within the sprite rectangle, measured from the top left.

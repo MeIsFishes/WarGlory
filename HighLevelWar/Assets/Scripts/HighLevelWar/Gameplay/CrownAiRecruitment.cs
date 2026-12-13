@@ -141,16 +141,11 @@ namespace HighLevelWar
             if(!living)return;
             c.LivingUnits++;if(front)c.LivingFrontline++;if(d.MaxRange>1)c.LivingRanged++;
         }
-        internal static bool FullyVisible(CrownBattleState s,CrownUnitFootprint footprint)
-        {
-            for(int i=0;i<footprint.Width*footprint.Height;i++)if(!CrownBoardRules.CellVisible(s,s.CurrentPlayer,footprint.CellAt(i)))return false;
-            return true;
-        }
         private static bool Manageable(TaskContextCrownAi c,CrownBuildingState b,bool requireIdle=true)
         {
             var s=c.State;if(b.Owner!=s.CurrentPlayer || requireIdle && b.Order!=CrownOrderKind.None)return false;
             var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
-            return CrownBoardRules.CellVisible(s,s.CurrentPlayer,def.Anchor) && !def.Members.Exists(cell=>!CrownBoardRules.CellVisible(s,s.CurrentPlayer,cell)) && !c.Enemies.Exists(e=>e.Footprint.Intersects(def));
+            return !c.Enemies.Exists(e=>e.Footprint.Intersects(def));
         }
         private static bool Threatened(TaskContextCrownAi c,CrownBuildingDefinition def)
             =>CrownAiThreatPlanning.Threatened(c,def.Id);
@@ -217,7 +212,7 @@ namespace HighLevelWar
                     for(int x=Math.Max(0,front.Cell.X-2);x<=Math.Min(map.Width-1,front.Cell.X+2);x++)
                     {
                         var cell=new CrownCell(x,y);var footprint=new CrownUnitFootprint(cell,d);int distance=footprint.DistanceTo(enemy.Footprint);
-                        if(distance<d.MinRange || distance>d.MaxRange || !FullyVisible(s,footprint) || CrownBoardRules.FootprintCost(s,d,cell)<0)continue;
+                        if(distance<d.MinRange || distance>d.MaxRange || CrownBoardRules.FootprintCost(s,d,cell)<0)continue;
                         if(c.Enemies.Exists(e=>e.Footprint.Overlaps(footprint)) || c.TeamSupport.Exists(u=>u.Hp>0 && CrownBoardRules.Footprint(u).Overlaps(footprint)))continue;
                         return true;
                     }

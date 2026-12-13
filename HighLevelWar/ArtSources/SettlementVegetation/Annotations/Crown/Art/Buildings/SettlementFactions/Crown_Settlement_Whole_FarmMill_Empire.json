@@ -2,7 +2,7 @@
   "Version": 1,
   "SpriteKey": "Crown_Settlement_Whole_FarmMill_Empire",
   "Width": 1254, "Height": 1254,
-  "SourceHash": "76c4559194530185e203a00cbbb62798fb1c458171ef669d2a2cc303ad881a31",
+  "SourceHash": "42d0c06970a53fb8f43d07c8b8f8ad5ca1cc6b7a1c6a93bda02bc3fa9ee72012",
   "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
   "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
   "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmMill_Empire.png",

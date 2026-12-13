@@ -155,6 +155,11 @@ namespace HighLevelWar
                     path.EndsWith("Crown_UI_HeroExperienceTrack_Dark.png",StringComparison.Ordinal) ||
                     path.EndsWith("Crown_UI_HeroExperienceFill_Dark.png",StringComparison.Ordinal))continue;
                 var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+                if(CrownSpriteEditor.ConfigureGroundShadowSampling(importer))
+                {
+                    importer.SaveAndReimport();
+                    continue;
+                }
                 if(path.StartsWith("Assets/Resources/Crown/Art/Terrain/",StringComparison.Ordinal))
                 {
                     if(HighLevelWar.Editor.CrownTerrainAssets.ConfigureTerrainSampling(importer))importer.SaveAndReimport();

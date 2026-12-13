@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.587, y: 0.714, z: 0.096}
+      Foot: {x: 0.53995156, y: 0.11521739, z: 0.2857143, w: 0.79418886}
     - SpriteKey: Crown_REP_XMIL_TowerShield_Fatigue_02
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.577, y: 0.714, z: 0.096}
+      Foot: {x: 0.5338983, y: 0.11521739, z: 0.2857143, w: 0.78450364}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -63,6 +65,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +77,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

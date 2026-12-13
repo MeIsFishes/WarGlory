@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.514, y: 0.687, z: 0.057}
+      Foot: {x: 0.5110887, y: 0.13104841, z: 0.26612905, w: 0.6955645}
     - SpriteKey: Crown_IMP_MAG_Idle_04
       Offset: {x: 0.833186, y: 1.060964}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.514, y: 0.676, z: 0.056}
+      Foot: {x: 0.50504035, y: 0.13709679, z: 0.2620968, w: 0.69959676}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

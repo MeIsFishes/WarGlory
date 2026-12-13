@@ -8,8 +8,8 @@ namespace HighLevelWar
     public sealed class CrownSettlementVisualCsvData : CsvDataBase<CrownSettlementVisualCsvData>
     {
         public string Id, DisplayName, ModelSpriteKey, DemolitionAnimationId, UpgradeFromVisualId;
-        public string RouteId, MutexGroup;
-        public int Level;
+        public string RouteId, MutexGroup, SettlementAttackId;
+        public int Level, DefenseBonus;
         public Vector2 DrawSize;
         public override string GetDataGroup() => "Crown";
         public override string[] GetTableNames() => new[] { "CrownSettlementVisualCsvData" };
@@ -22,9 +22,12 @@ namespace HighLevelWar
             DemolitionAnimationId = GetStringFromKey(nameof(DemolitionAnimationId)); UpgradeFromVisualId = GetStringFromKey(nameof(UpgradeFromVisualId));
             RouteId = GetStringFromKey(nameof(RouteId)); MutexGroup = GetStringFromKey(nameof(MutexGroup));
             Level = ParseIntFromKey(nameof(Level));
+            SettlementAttackId=GetStringFromKey(nameof(SettlementAttackId),"");
+            if(!string.IsNullOrEmpty(GetStringFromKey(nameof(DefenseBonus),"")))
+                DefenseBonus=ParseIntFromKey(nameof(DefenseBonus));
             DrawSize = ParseVector2FromKey(nameof(DrawSize));
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(RouteId) || Level < 1 ||
-                !float.IsFinite(DrawSize.x) || !float.IsFinite(DrawSize.y) || DrawSize.x <= 0 || DrawSize.y <= 0)
+                DefenseBonus<0 || !float.IsFinite(DrawSize.x) || !float.IsFinite(DrawSize.y) || DrawSize.x <= 0 || DrawSize.y <= 0)
                 throw new ArgumentException("Invalid settlement visual: " + Id);
             DataApi.SetData(Id, this);
         }
@@ -44,6 +47,8 @@ namespace HighLevelWar
         {
             string topology = TopologyProblem();
             if (topology != null) return topology;
+            if(!string.IsNullOrEmpty(SettlementAttackId) && DataApi.GetData<CrownAttackCsvData>(SettlementAttackId)==null)
+                return LocApi.GetLocText("CROWN_CONSTRUCTION_AttackMissing",SettlementAttackId);
             if (string.IsNullOrWhiteSpace(ModelSpriteKey) || string.IsNullOrEmpty(ResourceApi.GetFile(ModelSpriteKey).Path) || ResourceApi.LoadSprite(ModelSpriteKey) == null)
                 return BbxCommon.LocApi.GetLocText("CROWN_SETTLEMENT_MissingSprite", ModelSpriteKey);
             var animation = DataApi.GetData<CrownAnimationData>(DemolitionAnimationId);

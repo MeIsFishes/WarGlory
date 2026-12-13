@@ -135,7 +135,7 @@ namespace HighLevelWar
                 c.Initialize(s);c.ApplyBlackBoardInjection(row.Blackboard);
                 // A completed move commits this turn's destination. Follow-up attacks use the current cell only.
                 var reachable=CrownBoardRules.Reachable(s,u,out var parents,movementBudget:u.Moved?0:(int?)null);
-                foreach(var cell in reachable.Keys)if(CrownBoardRules.Occupant(s,u,cell,false,true,u.Owner)==null)cells.Add(cell);
+                foreach(var cell in reachable.Keys)if(CrownBoardRules.Occupant(s,u,cell)==null)cells.Add(cell);
                 cells.Sort((a,b)=>a.Y==b.Y?a.X.CompareTo(b.X):a.Y.CompareTo(b.Y));
                 if(duty.Kind!=ECrownStrategicTask.None)CrownFrontOperations.MarchPositions(s,u,cells,approachDistances,actionPaths,marchPaths);
                 else foreach(var cell in cells){var path=CrownBoardRules.Path(s,u,cell);if(path!=null && CrownBoardRules.ValidatePath(s,u,path,cell)==null){actionPaths[cell]=path;marchPaths[cell]=path;}}
@@ -151,7 +151,7 @@ namespace HighLevelWar
                 var map=CrownBoardRules.Map(s);var distances=duty.Kind==ECrownStrategicTask.None?null:CrownAiStrategy.DistanceField(s,u);
                 var objective=map.Buildings.Find(b=>b.Id==duty.TargetBuilding);var originFootprint=CrownBoardRules.Footprint(u);
                 bool captureDuty=duty.Kind==ECrownStrategicTask.Capture && objective!=null &&
-                    s.Intel[u.Owner].BuildingOwners[map.Buildings.IndexOf(objective)]==-1;
+                    CrownBoardRules.Building(s,objective.Id).Owner==-1;
                 bool holdingCapture=captureDuty && originFootprint.Intersects(objective);
                 int objectiveDistance=duty.Kind==ECrownStrategicTask.None?int.MaxValue:originFootprint.DistanceTo(duty.Destination);
                 if(objective!=null)
@@ -173,7 +173,7 @@ namespace HighLevelWar
                 TacticalFact(c,"HoldingDuty",duty.Kind==ECrownStrategicTask.Guard && CrownAiStrategy.Arrived(s,u,u.Cell)?1:0);
                 if(!Array.Exists(data.AttackIds,id=>id==row.PrimaryAttackId))throw new InvalidOperationException("Invalid primary attack: "+u.UnitId);
                 attackIds.Add(row.PrimaryAttackId);foreach(string id in data.AttackIds)if(id!=row.PrimaryAttackId)attackIds.Add(id);
-                bool formingAssembly=duty.OperationId>0 && squad?.Phase==ECrownSquadPhase.Assembling && !duty.Reconnaissance;
+                bool formingAssembly=duty.OperationId>0 && squad?.Phase==ECrownSquadPhase.Assembling;
                 bool KeepsAssemblyProgress(CrownCell cell)=>CrownFrontOperations.AssemblyAreaContains(s,u,cell) || Goal(cell)<=bestGoal;
                 void TargetFacts(CrownUnitState target,CrownAttackProfile attack,TacticalOption best,bool disruptAssembly,bool leavesCapture)
                 {
@@ -182,7 +182,7 @@ namespace HighLevelWar
                     bool assaultingSettlement=false;var targetFootprint=CrownBoardRules.Footprint(target);
                     for(int index=0;index<map.Buildings.Count;index++)
                     {
-                        int owner=s.Intel[u.Owner].BuildingOwners[index];
+                        int owner=s.Buildings[index].Owner;
                         if((owner==-1 || CrownTeamRules.IsEnemy(s,owner,u.Owner)) && targetFootprint.Intersects(map.Buildings[index]))
                         {assaultingSettlement=true;break;}
                     }
@@ -312,7 +312,7 @@ namespace HighLevelWar
                         int moveDistance=u.Cell.Distance(option.Cell);
                         TacticalFact(c,"PositionMoveDistance",moveDistance);TacticalFact(c,"PositionProximity",1d/(1+moveDistance));
                         TacticalFact(c,"AdjacentAllies",adjacentAllies);
-                        TacticalFact(c,"Armor",CrownCombatRules.Armor(s,u,option.Cell,u.Owner));TacticalFact(c,"Damage",option.Damage);TacticalFact(c,"Healing",option.Healing);
+                        TacticalFact(c,"Armor",CrownCombatRules.Armor(s,u,option.Cell));TacticalFact(c,"Damage",option.Damage);TacticalFact(c,"Healing",option.Healing);
                         TacticalFact(c,"Survives",option.Survives?1:0);
                         TacticalFact(c,"InRange",option.InRange?1:0);
                         double positionScore=CrownAiScoring.Evaluate(c,row.PositionTask,"position",u.Id+"/"+option.Cell.X+","+option.Cell.Y,"Tactics.Score");

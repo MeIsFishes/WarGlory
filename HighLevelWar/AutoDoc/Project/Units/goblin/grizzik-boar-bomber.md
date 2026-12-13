@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_BoarBomber`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 14 张正式动作帧已在透明底上逐帧重绘。近战保留低撞短痕与挑头半月弧，远程使用原有的单手抛弹姿态。见[正式动作采样](../../../media/art/unit-redraw-20261211/grizzik-boar-bomber.png)和[逐帧原稿索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_BoarBomber/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 近战与远程分开配置；近身使用近战武装，远程使用当前发射姿态及正式弹体。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。

@@ -1,0 +1,111 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownFactionAbility",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_1",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownFactionFatigue_5",
+                    "TaskOnceCrownFactionCleanUnitSources_2",
+                    "TaskOnceCrownFactionModelState_3",
+                    "TaskOnceCrownFactionSettlementIncome_4",
+                    "TaskOnceCrownFactionTerrain_6"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionCleanUnitSources_2",
+            "Type": "HighLevelWar.TaskOnceCrownFactionCleanUnitSources",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionModelState_3",
+            "Type": "HighLevelWar.TaskOnceCrownFactionModelState",
+            "Fields": {
+                "StateKey": {
+                    "Source": "Value",
+                    "Value": ""
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionSettlementIncome_4",
+            "Type": "HighLevelWar.TaskOnceCrownFactionSettlementIncome",
+            "Fields": {
+                "Suppressed": {
+                    "Source": "Value",
+                    "Value": false
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionFatigue_5",
+            "Type": "HighLevelWar.TaskOnceCrownFactionFatigue",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownFactionTerrain_6",
+            "Type": "HighLevelWar.TaskOnceCrownFactionTerrain",
+            "Fields": {
+                "StateKey": {
+                    "Source": "Value",
+                    "Value": ""
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

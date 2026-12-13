@@ -26,11 +26,10 @@ namespace HighLevelWar.Editor
             var battle=ObjectPool<CrownBattleComponent>.Alloc();
             try
             {
-                var state=battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,
+                var state=battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,
                     Phase=CrownPhase.Ready,RandomState=4242,Armies=new[]{
                         new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},
-                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
-                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 var caster=CrownEconomyRules.AddUnit(state,"Empire_Morgan",0,new CrownCell(2,2),false);
                 var target=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(5,2),false);
                 var stats=CrownBoardRules.UnitData(caster);
@@ -124,17 +123,15 @@ namespace HighLevelWar.Editor
                     finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
                 }
                 finally{CrownPresentation.ClearAllSnapshots(battle);state.Phase=CrownPhase.Ready;}
-                Check(target.Hp==hp-5 && target.Sp==6 && caster.Hp>=23 && Progress()==1,"first tick steals HP and SP");
+                Check(target.Hp==hp-5 && target.Sp==6 && caster.Hp>=23 && Progress()==0,"nonlethal drain steals HP and SP without advancing growth");
                 caster.Channel=JsonUtility.FromJson<CrownChannelState>(JsonUtility.ToJson(caster.Channel));
-                caster.Buffs[caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress)]=
-                    JsonUtility.FromJson<CrownUnitBuff>(JsonUtility.ToJson(caster.Buffs.Find(b=>b.Kind==CrownBuffKind.LifeDrainProgress)));
                 CrownLifeDrainRules.OwnTurnEnded(state);
                 CrownEconomyRules.BeginTurn(state);
-                Check(target.Hp==hp-5 && Progress()==1 && caster.Channel.RemainingTicks==2,
-                    "serialized channel and growth resume without repeating the current tick");
+                Check(target.Hp==hp-5 && Progress()==0 && caster.Channel.RemainingTicks==2,
+                    "serialized channel resumes without repeating the current tick");
                 NextOwnTurn();
                 NextOwnTurn();
-                Check(target.Hp==hp-15 && target.Sp==0 && Progress()==3 && caster.Channel==null &&
+                Check(target.Hp==hp-15 && target.Sp==0 && Progress()==0 && caster.Channel==null &&
                     CrownBoardRules.UnitData(target).Move==move,"third tick ends channel and removes weakness");
                 Check(Cast("life-drain",target,target.Cell)!=null,"cooldown rejects premature cast");
                 while(state.Armies[0].Info.OwnTurn<5)NextOwnTurn();
@@ -142,16 +139,18 @@ namespace HighLevelWar.Editor
                 Check(Cast("life-drain",target,target.Cell)==null,"drain can be cast after cooldown");
                 NextOwnTurn();
                 Check(!state.Units.Contains(target) && caster.Channel==null && Ready("morgan-life-drain")==state.Armies[0].Info.OwnTurn-1 &&
-                    Progress()==4,"death of linked target refreshes cooldown immediately");
+                    Progress()==1,"lethal drain credits one kill and refreshes cooldown immediately");
+                caster.Buffs[caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress)]=
+                    JsonUtility.FromJson<CrownUnitBuff>(JsonUtility.ToJson(caster.Buffs.Find(b=>b.Kind==CrownBuffKind.LifeDrainProgress)));
                 var survivor=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,2),false);
                 survivor.Sp=3;
                 Check(!CrownSkillRules.HasSpResource(survivor),"test target has no SP resource");
                 Check(Cast("life-drain",survivor,survivor.Cell)==null,"new target immediately available");
                 NextOwnTurn();
                 int survivorHp=survivor.Hp;
-                Check(Progress()==5 && survivor.Sp==3,"permanent progress accumulates without affecting a target without SP");
+                Check(Progress()==1 && survivor.Sp==3,"serialized kill credit persists against a target without SP");
                 NextOwnTurn();
-                Check(survivor.Hp==survivorHp-6 && Progress()==6,"fifth tick raises subsequent drain power");
+                Check(survivor.Hp==survivorHp-5 && Progress()==1,"one kill and repeated drains still give base power");
                 survivor.Cell=new CrownCell(9,2);
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,survivor);
                 Check(caster.Channel==null && Ready("morgan-life-drain")==10 &&
@@ -187,7 +186,7 @@ namespace HighLevelWar.Editor
                 foreach(var id in new[]{"morgan-fireball","morgan-burn","morgan-lightning","morgan-thunder"})
                     Check(Ready(id)==state.Armies[0].Info.OwnTurn+3,id+" sets its own three-turn cooldown");
                 var wave=state.Events.Last(e=>e.PropagationSkillId=="morgan-burn").PropagationCells;
-                Check(wave.Length==4 && wave.Any(c=>c.Cell.Equals(new CrownCell(5,5)) && c.Depth==2 && c.VisibilityMask!=0)
+                Check(wave.Length==4 && wave.Any(c=>c.Cell.Equals(new CrownCell(5,5)) && c.Depth==2)
                     && wave.All(c=>!c.Cell.Equals(isolated.Cell)),"burn visuals include reachable empty woods at the resolved depth");
                 try
                 {
@@ -227,17 +226,28 @@ namespace HighLevelWar.Editor
                 caster.Acted=false;
                 var reserve=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(4,1),false);
                 while(state.Armies[0].Info.OwnTurn<14)NextOwnTurn();
-                int growthIndex=caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress);
-                var growth=caster.Buffs[growthIndex];growth.Stacks=24;caster.Buffs[growthIndex]=growth;
+                Check(Progress()==2,$"burn grants the second kill outside the channel, got {Progress()}");
                 Check(Cast("life-drain",reserve,reserve.Cell)==null && caster.TemporaryShield==9,"level-five barrier grants nine shield");
                 hp=reserve.Hp;
                 NextOwnTurn();
-                Check(Progress()==25 && reserve.Hp==hp-9,"last growth thresholds use the preceding strength");
+                Check(Progress()==2 && reserve.Hp==hp-6,"two kills increase drain by one");
                 NextOwnTurn();
-                Check(Progress()==25 && reserve.Hp==hp-19,"permanent growth caps at five points");
+                Check(Progress()==2 && reserve.Hp==hp-12,"the bonus persists across pulses");
                 reserve.Hp=0;
                 CrownChannelRules.Validate(state);
                 Check(caster.Channel==null && Ready("morgan-life-drain")==16,"death from outside the effect refreshes the skill");
+                void FinishEnemy(CrownUnitState attacker,int expected)
+                {
+                    var victim=CrownEconomyRules.AddUnit(state,"Empire_Archer",1,new CrownCell(2,4),false);
+                    victim.Hp=1;
+                    attacker.Acted=false;
+                    Check(CrownCombatRules.Resolve(state,attacker,victim,victim.Cell,false) && victim.Hp==0 &&
+                        Progress()==expected,$"kill by {attacker.UnitId}: expected {expected} credited, got {Progress()}");
+                }
+                var ally=CrownEconomyRules.AddUnit(state,"Empire_Archer",0,new CrownCell(0,4),false);
+                FinishEnemy(ally,2);
+                for(int kills=3;kills<=11;kills++)FinishEnemy(caster,Math.Min(10,kills));
+                caster.Acted=false;
                 var finalTarget=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(3,3),false);
                 Check(Cast("life-drain",finalTarget,finalTarget.Cell)==null,"new link for caster-death test");
                 var destination=new CrownCell(1,2);
@@ -250,6 +260,9 @@ namespace HighLevelWar.Editor
                 state.Phase=CrownPhase.Ready;
                 while(state.Armies[0].Info.OwnTurn<20)NextOwnTurn();
                 Check(Cast("life-drain",finalTarget,finalTarget.Cell)==null,"resume link after moving");
+                hp=finalTarget.Hp;
+                CrownLifeDrainRules.OwnTurnEnded(state);
+                Check(Progress()==10 && finalTarget.Hp==hp-10,"ten or more kills cap the bonus at five");
                 caster.Hp=0;
                 CrownChannelRules.Validate(state);
                 Check(!finalTarget.AttributeSources.Any(s=>s.Id.StartsWith("life-drain:",StringComparison.Ordinal)),

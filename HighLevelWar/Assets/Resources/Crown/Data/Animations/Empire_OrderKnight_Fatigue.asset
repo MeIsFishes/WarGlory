@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.42, y: 0.82, z: 0.06}
+      Foot: {x: 0.33270204, y: 0.10815601, z: 0.113636374, w: 0.61604166}
     - SpriteKey: Empire_OrderKnight_Motion_08
       Offset: {x: 7.5392265, y: -5.37036}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.39, y: 0.84, z: 0.06}
+      Foot: {x: 0.3350254, y: 0.103386834, z: 0.10786804, w: 0.5507614}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

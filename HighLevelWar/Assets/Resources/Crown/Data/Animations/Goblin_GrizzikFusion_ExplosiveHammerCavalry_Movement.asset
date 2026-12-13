@@ -20,9 +20,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_A
-      Offset: {x: -1.2441618, y: 0.15723586}
+      Offset: {x: -1.226383, y: 0.3572167}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.96474046
+      Scale: 0.9786522
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -30,10 +31,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_PassingA
-      Offset: {x: 2.453248, y: 1.9296464}
+      Head: {x: 0.4722179, y: 0.8501742, z: 0.0691667}
+      Foot: {x: 0.43560606, y: 0.031250004, z: 0.10795458, w: 0.820702}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_ExplosiveHammerCavalry_Movement_F2
+      Offset: {x: -1.2939942, y: 0.0627558}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.86862457
+      Scale: 0.9827364
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -41,10 +46,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.473829, y: 0.8496126, z: 0.0695125}
+      Foot: {x: 0.3875326, y: 0.0429688, z: 0.188151, w: 0.5891927}
+      FootEdgeYOffsets: {x: 0.0058594, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_B
-      Offset: {x: -1.2946775, y: 0.14610212}
+      Offset: {x: -1.3786476, y: -0.1723393}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9917355
+      Scale: 0.9688424
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -52,10 +61,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_PassingB
-      Offset: {x: 2.3599293, y: 1.7366515}
+      Head: {x: 0.4202626, y: 0.8846154, z: 0.0684932}
+      Foot: {x: 0.4273897, y: 0.03661972, z: 0.13235295, w: 0.7992647}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Goblin_GrizzikFusion_ExplosiveHammerCavalry_Movement_F4
+      Offset: {x: -1.4236995, y: -0.0299711}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.8576641
+      Scale: 0.9726623
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -63,6 +76,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4215827, y: 0.8840864, z: 0.0688357}
+      Foot: {x: 0.378866, y: 0.0335637, z: 0.2596649, w: 0.5006443}
+      FootEdgeYOffsets: {x: 0, y: 0.0128332}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -82,6 +98,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -89,6 +106,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -100,6 +118,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

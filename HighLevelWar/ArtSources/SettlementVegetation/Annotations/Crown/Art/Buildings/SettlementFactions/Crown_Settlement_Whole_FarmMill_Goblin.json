@@ -1,13 +1,15 @@
 {
-  "Version": 1,
-  "SpriteKey": "Crown_Settlement_Whole_FarmMill_Goblin",
-  "Width": 1254, "Height": 1254,
-  "SourceHash": "b1df3de77e2fef91e183b10ac9f709722562e28dca5b5907e2b8f78ce02c5d66",
-  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
-  "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
-  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmMill_Goblin.png",
-  "AtlasColumns": 1, "AtlasRows": 1,
-  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
-  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
-  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
+    "Version": 1,
+    "SpriteKey": "Crown_Settlement_Whole_FarmMill_Goblin",
+    "Width": 1254,
+    "Height": 1254,
+    "SourceHash": "ea22fa8e843261bf3cc3496c64a3bb9a675b3d23e76e28ddee56f892b4c8fb78",
+    "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+    "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
+    "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmMill_Goblin.png",
+    "AtlasColumns": 1,
+    "AtlasRows": 1,
+    "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+    "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+    "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
 }

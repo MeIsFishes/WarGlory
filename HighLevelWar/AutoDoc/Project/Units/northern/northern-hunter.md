@@ -10,7 +10,9 @@ ID：`Northern_Hunter`，北境之民一本步兵。披着厚实冬衣的猎人�
 
 ## 3. 外观与武装
 
-猎人与边防军共用同一套沙漠阵营风格的冬装画稿。压低绗缝布料与皮木的纹理密度，保留成簇奶油色毛边和柔和的明暗过渡。毛帽、灰蓝菱格棉衣、三枚黄铜衣扣、肩带、箭袋、腰带和窄筒靴贯穿十一张完整姿态。常规动作在离线阶段合成独立背弓，短斧加长木柄并保留宽钢刃。射击与边防军共用抬弓底图，独立短斧固定在左腰。全身预览源于普通待机 A，独立头像仍沿用当前配置。
+棉帽和绗缝外套随玩家换色，奶油色毛边、黄铜扣与钢刃保留本色。
+
+猎人与边防军沿用同款冬装。猎人的绗缝布料、毛边、皮具和木柄用哑光笔触区分，黄铜衣扣和斧刃保留集中高光。毛帽、灰蓝菱格棉衣、三枚黄铜衣扣、肩带、箭袋、腰带和窄筒靴贯穿十三张完整姿态。常规姿态整帧绘制背弓和宽钢刃短斧，射击时抬弓，短斧固定在左腰。全身预览源于普通待机 A，独立头像仍沿用当前配置。
 
 ## 4. 攻击与特殊行为
 
@@ -32,16 +34,16 @@ ID：`Northern_Hunter`，北境之民一本步兵。披着厚实冬衣的猎人�
 | --- | --- |
 | Idle | CrownAnimationNotMoving；两张待机，随机停留2～3秒 |
 | Fatigue | CrownAnimationNotMoving；疲劳时独立双帧各0.8秒 |
-| Movement | CrownAnimationMoving；双帧各0.6秒循环 |
+| Movement | CrownAnimationMoving；四帧各0.3秒循环 |
 | PrimaryAttack_Release | CrownAnimationNotMoving；单发射姿态 |
 | MeleeAttack_A（内含两张候选） | CrownAnimationNotMoving；两张独立近战候选 |
 | HitReaction_Light、HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；致死复用重受击 |
 
 ## 8. 动画剧本
 
-俯身低头，扶腿喘息并将短斧放低，背弓与箭袋保留。两张完整姿态以头肩与胸部的小幅变化表达呼吸，每帧0.8秒；逐张对照普通待机A核对衣甲、身体比例、配色和武装，正式帧偏移匹配普通待机的靴底与支撑中心，不按各帧包围框缩放。行动/受击结束按当前疲劳状态恢复待机；所属阵营回合开始清除疲劳并恢复普通待机。[疲劳与受击对照](../../../media/art/northern-shared-uniform-20261207/Northern_Hunter-native-poses.png)采用正式生产Controller的固定镜头、同尺度Edit Mode采样，非游戏截图。
+俯身低头，扶腿喘息并将短斧放低，背弓与箭袋保留。第一帧张口喘息，第二帧低头闭眼，两脚和扶膝的手保持稳定。行动/受击结束按当前疲劳状态恢复待机；所属阵营回合开始清除疲劳并恢复普通待机。[疲劳与受击对照](../../../media/art/idle-redraw-20261213/northern-hunter-native.png)采用正式生产Controller的固定镜头、同尺度Edit Mode采样，非游戏截图。
 
-待机保持双脚稳定，微调身体与持械；移动保持低膝低脚，近远腿交换前后与支撑，事件帧0/1触发脚步声。远射抬弓向斜上方拉弓，释放点对准箭尖，沿既有高弧箭投射物`Projectile_FX_Arrow_02`抵达后命中，无剑风。近战为前踏横挥与斜向下劈两种完整姿态，风痕沿实际斧刃轨迹收束，单姿态沿公共接触位移与虚影演出，结束恢复站立；轻重受击区别受力幅度，死亡沿重受击渐隐。[待机与攻击对照](../../../media/art/northern-shared-uniform-20261207/Northern_Hunter-native-poses.png)展示当前持械和背挂关系。
+待机保持双脚稳定，微调身体与持械；移动保持低膝低脚，近远腿交换前后与支撑，事件帧0/1触发脚步声。远射抬弓向斜上方拉弓，释放点对准箭尖，沿既有高弧箭投射物`Projectile_FX_Arrow_02`抵达后命中，无剑风。近战为前踏横挥与斜向下劈两种完整姿态，风痕沿实际斧刃轨迹收束，单姿态沿公共接触位移与虚影演出，结束恢复站立；轻重受击区别受力幅度，死亡沿重受击渐隐。[待机与攻击对照](../../../media/art/idle-redraw-20261213/northern-hunter-native.png)展示当前持械和背挂关系。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
@@ -51,11 +53,11 @@ ID：`Northern_Hunter`，北境之民一本步兵。披着厚实冬衣的猎人�
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_Hunter_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Northern_Hunter_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-单位、攻击、模型分别见`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`、`CrownAttackCsvData.csv`、`CrownUnitModelCsvData.csv`；名称/描述键`CROWN_UNIT_NOR_HUN_NAME/DESC`。主体预览`Crown_IdlePreview_Northern_Hunter`，独立头像`Crown_NOR_HUN_Portrait`。含疲劳在内十一张完整姿态位于`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_Hunter/`；原图镜像位于`ArtSources/Animations/Originals/`。布局由CrownPresentationData维护，正式帧使用手工人体与脚点配准。
+单位、攻击、模型分别见`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`、`CrownAttackCsvData.csv`、`CrownUnitModelCsvData.csv`；名称/描述键`CROWN_UNIT_NOR_HUN_NAME/DESC`。主体预览`Crown_IdlePreview_Northern_Hunter`，独立头像`Crown_NOR_HUN_Portrait`。含疲劳在内的十三张完整姿态位于`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_Hunter/`；原图镜像位于`ArtSources/Animations/Originals/`。布局由CrownPresentationData维护，正式帧使用手工人体与脚点配准。
 
-[当前双向与染色姿态对照](../../../media/art/northern-shared-uniform-20261207/Northern_Hunter-native-poses.png)覆盖十一张姿态，含红蓝染色和左右镜像，来自正式 Controller 的同镜头 Edit Mode 采样。[原稿与重绘提示索引](../../../../ArtSources/Animations/FrameBakeSources/northern-shared-uniform-20261207/generation-index.json)。
+[当前双向与染色姿态对照](../../../media/art/idle-redraw-20261213/northern-hunter-native.png)覆盖十三张姿态，含红青染色和左右镜像，来自正式 Controller 的同镜头 Edit Mode 采样。[原稿与重绘提示索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Northern_Hunter/generation-index.json)。
 
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Fatigue.asset)。完整源图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/，运行帧位于对应Resources镜像目录。全身Preview由本次待机A完整原图重建；地图布局、动画倍率和偏移保留，完整原图校准帽顶与落脚。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Fatigue.asset)。完整源图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/，运行帧位于对应Resources镜像目录。全身Preview由本次待机A完整原图重建；两张疲劳帧共用倍率与偏移，靴底对齐。
 
 [历史描边修正对照](../../../media/art/northern-outlines-2026-11-08/Northern_Hunter-outline-before-after.png)保留前次制作过程；当前全部姿态以本次全帧重绘对照为准。

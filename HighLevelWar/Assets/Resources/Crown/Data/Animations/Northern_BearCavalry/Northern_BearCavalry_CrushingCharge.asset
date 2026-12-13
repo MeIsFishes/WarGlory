@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 0, y: -0.6}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3
+      RasterPadding: 0
       Seconds: 0.08
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5871833, y: 0.759582, z: 0.0517652}
+      Foot: {x: 0.46189025, y: 0.09473684, z: 0.17835367, w: 0.8605691}
     - SpriteKey: Crown_NOR_BRC_CrushingCharge_02
       Offset: {x: 0, y: -0.6}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3
+      RasterPadding: 0
       Seconds: 0.08
       SourceUv:
         serializedVersion: 2
@@ -40,10 +44,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.569367, y: 0.749129, z: 0.0497295}
+      Foot: {x: 0.4496951, y: 0.15789473, z: 0.03506098, w: 0.96951216}
     - SpriteKey: Crown_NOR_BRC_CrushingCharge_03
       Offset: {x: 0, y: -0.6}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3
+      RasterPadding: 0
       Seconds: 0.08
       SourceUv:
         serializedVersion: 2
@@ -51,10 +58,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5068593, y: 0.752613, z: 0.0493773}
+      Foot: {x: 0.588, y: 0.091, z: 0.459, w: 0.714}
     - SpriteKey: Crown_NOR_BRC_CrushingCharge_04
       Offset: {x: 0, y: -0.6}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3
+      RasterPadding: 0
       Seconds: 0.08
       SourceUv:
         serializedVersion: 2
@@ -62,6 +72,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5536666, y: 0.738676, z: 0.0537947}
+      Foot: {x: 0.176, y: 0.09, z: 0.07, w: 0.287}
     DefaultFrameSeconds: 0.08
     Events: []
     Dependencies: []
@@ -73,6 +85,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -80,6 +93,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 1
@@ -91,10 +105,12 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 1, y: 1}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 0
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 1
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
   GroundTetherSpriteKey: 
   GroundTetherAttachment: {x: 0, y: 0}
   GroundTetherLinkSize: {x: 8, y: 5}

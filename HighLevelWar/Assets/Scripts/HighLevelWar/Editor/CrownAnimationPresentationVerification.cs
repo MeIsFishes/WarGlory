@@ -179,8 +179,8 @@ namespace HighLevelWar.Editor
             Check(settings.Options[3]==null && settings.transform.Find("Option3")==null,"settings has no animation mode control");
             Check(settings.Options[8]!=null && settings.Values[9]!=null,"shake and flash settings remain bound");
             Check(typeof(CrownPresentation).GetMethod(nameof(CrownPresentation.Tick)).GetParameters().Length==3,"presentation tick exposes no speed or detail argument");
-            var state=new CrownBattleState{Phase=CrownPhase.Presenting,Fog=false,CurrentPlayer=0,RandomState=1234,
-                ActiveMap=new CrownMapDefinition{Width=4,Height=4},Armies=new[]{new CrownArmyState()},Intel=new[]{new CrownIntel()}};
+            var state=new CrownBattleState{Phase=CrownPhase.Presenting,CurrentPlayer=0,RandomState=1234,
+                ActiveMap=new CrownMapDefinition{Width=4,Height=4},Armies=new[]{new CrownArmyState()}};
             var battle=new CrownBattleComponent{State=state};
             var unit=ObjectPool<CrownUnitState>.Alloc();var move=ObjectPool<CrownMoveFlight>.Alloc();
             try
@@ -262,7 +262,7 @@ namespace HighLevelWar.Editor
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
-            int checks=0,strikes=0;
+            int checks=0,strikes=0,activeSamples=0,disabledSamples=0;
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks++;}
             var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
@@ -295,26 +295,45 @@ namespace HighLevelWar.Editor
                     {
                         for(int i=1;i<=count;i++)battle.PresentationEvents.Add(new CrownBattleEvent{Kind=counter?"反击":"攻击",Actor=1,Target=2,Cell=target.Cell,HpLoss=1,HpAfter=100-i,AttackId=attackId,StrikeIndex=i,StrikeCount=count,VolleyInterval=interval});
                         var first=battle.PresentationEvents[0];CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
+                        float groupEnd=0;
+                        CrownActionPoseSample last=default;
                         for(int i=0;i<count;i++)
                         {
+                            var action=CrownAnimationRules.Action(battle,battle.PresentationEvents[i],actor);
+                            bool configured=action.PresentationInjection.Entries.Any(x=>x.Key=="Echo.Enabled" && x.LongValue!=0);
                             foreach(float local in new[]{.001f,.1f})
                             {
                                 var sample=CrownPresentation.SampleActionPose(battle,first,actor,i*interval+local);
-                                Check(sample.Event.StrikeIndex==i+1 && Mathf.Abs(sample.Seconds-local)<.0001f,"each strike restarts its local clock");
+                                string at=$"{action.Id} strike {i+1} at {local}s";
+                                Check(sample.Event.StrikeIndex==i+1 && Mathf.Abs(sample.Seconds-local)<.0001f,at+" local clock");
+                                var echo=sample.Style.Echo;
+                                Check(echo.Enabled==configured,at+" echo switch differs from action configuration");
+                                last=sample;
+                                groupEnd=Mathf.Max(groupEnd,i*interval+(configured?Mathf.Max(local,echo.Delay+echo.Duration):local));
                                 var frame=sample.Clip.Frames[sample.Frame];
                                 var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey));
+                                Check(sprite!=null,at+" missing sprite "+frame.SpriteKey);
                                 controller.SetPoseLayout(DataApi.GetData<CrownPresentationData>().Find(sample.Clip.VisualId));
                                 controller.Paint(sprite,0);controller.Animate(Vector2.zero,1,"",0);controller.Pose(sprite,frame,false);
                                 controller.Present(sample.Style,sample.Seconds,actor,target);
-                                Check(sample.Style.Echo.Sample(local,out float scale,out float alpha),"configured attack echo active on every strike");
-                                Check(view.PoseEcho.enabled && view.PoseEcho.sprite==sprite,"production echo uses this strike's sprite, including repeated tower frames");
-                                Check(Mathf.Abs(view.PoseEcho.color.a-view.Unit.color.a*alpha)<.0001f,"echo opacity restarts each strike");
-                                Check(Mathf.Abs(view.PoseEcho.rectTransform.localScale.x-view.Unit.rectTransform.localScale.x*scale)<.0001f,"echo scale restarts each strike");
-                                controller.Present(sample.Style,sample.Style.Echo.Delay+sample.Style.Echo.Duration+.001f,actor,target);
-                                Check(!view.PoseEcho.enabled && view.PoseEcho.sprite==null,"expired echo releases before next replay");
+                                bool active=configured && sample.Seconds>=echo.Delay && sample.Seconds<echo.Delay+echo.Duration;
+                                Check(echo.Sample(sample.Seconds,out float scale,out float alpha)==active,at+" echo timing");
+                                if(!active)
+                                {
+                                    if(!configured)disabledSamples++;
+                                    Check(!view.PoseEcho.enabled && view.PoseEcho.sprite==null && view.PoseEcho.material==null,at+" inactive echo retained a visual");
+                                    continue;
+                                }
+                                activeSamples++;
+                                Check(view.PoseEcho.enabled && view.PoseEcho.sprite==sprite,at+" echo sprite");
+                                Check(Mathf.Abs(view.PoseEcho.color.a-view.Unit.color.a*alpha)<.0001f,at+" echo opacity");
+                                Check(Mathf.Abs(view.PoseEcho.rectTransform.localScale.x-view.Unit.rectTransform.localScale.x*scale)<.0001f,at+" echo scale");
                             }
                             strikes++;
                         }
+                        // Advance past all strike windows only after sampling the whole volley in order.
+                        controller.Present(last.Style,groupEnd-(count-1)*interval+.001f,actor,target);
+                        Check(!view.PoseEcho.enabled && view.PoseEcho.sprite==null && view.PoseEcho.material==null,attackId+" echo not released after volley");
                         Check(battle.State.RandomState==12345,"echo sampling preserves battle RNG");
                     }
                     finally
@@ -329,7 +348,7 @@ namespace HighLevelWar.Editor
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
                 UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
             }
-            string result=$"PASS {checks} checks; {strikes} strikes; Karl levels1-5 normal/counter and all tower weapons; production controller echo restart, sprite, alpha, scale and cleanup";
+            string result=$"PASS {checks} checks, {strikes} strikes, {activeSamples} active and {disabledSamples} disabled echo samples. Karl levels 1-5 normal/counter and all tower weapons.";
             File.WriteAllText("AutoDoc/Temp/2026-11-07-multi-strike-echo-Verification.txt",result);
             return result;
         }
@@ -411,8 +430,8 @@ namespace HighLevelWar.Editor
                 foreach(int hp in new[]{110,1})
                 {
                     var map=new CrownMapDefinition{Id="multi-strike-rules",Width=12,Height=12};
-                    var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,RandomState=12345,
-                        Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,RandomState=12345,
+                        Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}}}};
                     var battle=new CrownBattleComponent{State=state};
                     try
                     {

@@ -15,38 +15,76 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_BoyarCavalry_Movement
-  Script: "\u6CE2\u8036\u94C1\u9A91\uFF1AMovement\uFF1B\u5355\u5E27\u59FF\u6001\u6CBF\u6B63\u5F0F\u8868\u73B0Task\u6F14\u51FA\uFF0C\u5B8C\u6574\u539F\u56FE\u4E0E\u5F85\u673A\u57FA\u51C6\u4FDD\u6301\u4F53\u578B\u3001\u8272\u677F\u53CA\u652F\u6491\u811A\u5E95\u4E00\u81F4\u3002"
+  Script: "\u6CE2\u8036\u94C1\u9A91\uFF1AMovement\uFF1B\u56DB\u5E27\u59FF\u6001\u6CBF\u6B63\u5F0F\u8868\u73B0Task\u6F14\u51FA\uFF0C\u5B8C\u6574\u539F\u56FE\u4E0E\u5F85\u673A\u57FA\u51C6\u4FDD\u6301\u4F53\u578B\u3001\u8272\u677F\u53CA\u652F\u6491\u811A\u5E95\u4E00\u81F4\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_BOY_Pose_03
       Offset: {x: 0, y: -0.5869219}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_NOR_BOY_Pose_04
-      Offset: {x: 0, y: -0.29346094}
+      Head: {x: 0.4669391, y: 0.749129, z: 0.0450416}
+      Foot: {x: 0.46895424, y: 0.12418301, z: 0.0980392, w: 0.77124184}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_BoyarCavalry_Movement_F2
+      Offset: {x: 0.0184383, y: -0.2636446}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.0039062
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.4666685, y: 0.7444041, z: 0.0430147}
+      Foot: {x: 0.3964567, y: 0.1228346, z: 0.188189, w: 0.6047244}
+      FootEdgeYOffsets: {x: 0.0070866, y: 0.0023622}
+    - SpriteKey: Crown_NOR_BOY_Pose_04
+      Offset: {x: 0.010669, y: -1.1836617}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.998839
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4666685, y: 0.7444041, z: 0.0430147}
+      Foot: {x: 0.4814961, y: 0.1409449, z: 0.076378, w: 0.8866142}
+      FootEdgeYOffsets: {x: 0.0102362, y: 0.0070866}
+    - SpriteKey: Crown_Northern_BoyarCavalry_Movement_F4
+      Offset: {x: -0.0714696, y: -0.3025861}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9974967
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.4684137, y: 0.7482134, z: 0.0441408}
+      Foot: {x: 0.4275591, y: 0.1212598, z: 0.1795276, w: 0.6755906}
+      FootEdgeYOffsets: {x: 0.0023622, y: 0.0047244}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -55,17 +93,39 @@ MonoBehaviour:
   VisualId: Northern_BoyarCavalry
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

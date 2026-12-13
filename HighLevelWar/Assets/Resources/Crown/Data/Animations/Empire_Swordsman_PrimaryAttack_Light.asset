@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.5, y: 0.576, z: 0.049}
+      Foot: {x: 0.40014368, y: 0.20689656, z: 0.20545977, w: 0.62212646}
     - SpriteKey: Crown_IMP_SWD_Pose_PrimaryAttack_02
       Offset: {x: 2.4341578, y: 3.9090114}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.557, y: 0.581, z: 0.06}
+      Foot: {x: 0.492593, y: 0.085714, z: 0.274074, w: 0.725926}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

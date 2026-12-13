@@ -10,7 +10,7 @@ ID：`Goblin_ArmoredBoarRider`；阵营：哥布林；三本普通兵种。高�
 
 ## 3. 外观与武装
 
-草绿哥布林赤脚坐简鞍，无镫；残破红褐衣服、粗铁盔和零散甲片。身侧直背宽前端斜切刀尖砍刀，另一手握破木条圆盾背把。棕黑野猪额头一片铁片，四足步态与骑手随鞍动作组成完整单体。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套采用明显深色描边与简洁绘画明暗块，保留职业衣甲和装备识别。 野猪鬃毛以整簇色块表现，保留鞍具、额甲、獠牙和四蹄。
+草绿哥布林赤脚坐简鞍，无镫；残破红褐衣服、粗铁盔和零散甲片。身侧直背宽前端斜切刀尖砍刀，另一手握破木条圆盾背把。棕黑野猪额头一片铁片，四足步态与骑手随鞍动作组成完整单体。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套动作采用哑光锻铁、风化木盾和有磨损的皮具。野猪背鬃成簇，棕毛沿躯干与四肢分层，赤脚自然垂在鞍带旁。围巾承担主要队伍色。
 
 骑手与野猪按哥布林骑乘主体尺度共同登记，保留骑乘姿态与坐骑体量；蹄底对齐占地底边属性条上方的共同基线。骑手、坐骑与武器在原帧中整体缩小，透明留白保留落脚位置；各动作共用现有模型布局。
 
@@ -58,7 +58,7 @@ ID：`Goblin_ArmoredBoarRider`；阵营：哥布林；三本普通兵种。高�
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_ArmoredBoarRider_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_ArmoredBoarRider_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-疲劳正式资产：[Goblin_ArmoredBoarRider_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_Fatigue.asset)；[疲劳A/B双向](../../../media/art/fatigue/goblin-armored-boar-rider-fatigue-native-frames.png)、[普通/疲劳及全动作红蓝双向](../../../media/art/fatigue/goblin-armored-boar-rider-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。完整原图与运行图分别位于本外观FlatFrames的Fatigue子目录，选稿和提示词见[制作记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-specialists-prompts.json)。
+疲劳正式资产：[Goblin_ArmoredBoarRider_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_Fatigue.asset)；[疲劳A/B双向](../../../media/art/fatigue/goblin-armored-boar-rider-fatigue-native-frames.png)、[十二张正式动作红青双向](../../../media/art/unit-redraw-20261211/armored-boar-rider-native.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。完整原图与运行图分别位于本外观FlatFrames的Fatigue子目录，本外观选稿和提示词见[十二张逐帧制作记录](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_ArmoredBoarRider/generation-index.json)。
 
 单位：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`中的`Goblin_ArmoredBoarRider`；攻击：同目录`CrownAttackCsvData.csv`中的`Goblin_ArmoredBoarRider_PrimaryAttack`；默认模型：`CrownUnitModelCsvData.csv`中的`Goblin_ArmoredBoarRider`，Priority=0，VisualId=`Goblin_ArmoredBoarRider`。阵营名册为`CrownFactionCsvData.csv`的Goblin行。名称与说明在`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`和`Loc_en_US.csv`。
 

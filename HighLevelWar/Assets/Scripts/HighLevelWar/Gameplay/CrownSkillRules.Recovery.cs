@@ -163,9 +163,13 @@ namespace HighLevelWar
             if(c.Event!=CrownCombatEventKind.DamageCompleted || damage==null || damage.Actor!=c.Unit ||
                 damage.Target==null || damage.PreMitigationAmount<=0 || string.IsNullOrEmpty(damage.AttackId))return EOnceState.Succeeded;
             if(!CrownTaskInputs.MatchesAttack(c,damage.AttackId))return EOnceState.Succeeded;
+            string attackId=CrownTaskInputs.Text(c,"AttackId");
+            if(attackId.Length>0 && attackId!=damage.AttackId)return EOnceState.Succeeded;
             var area=damage.DirectionalArea;
             if(UseAttackArea && area.Width==0)return EOnceState.Succeeded;
             bool chainBlast=c.GetBlackBoardLongValue("ChainBlast")!=0;
+            bool behind=c.GetBlackBoardLongValue("BehindPrimary")!=0;
+            bool fan=c.GetBlackBoardLongValue("FanBehindPrimary")!=0;
             var primary=CrownBoardRules.Footprint(damage.Target);
             var actor=CrownBoardRules.Footprint(c.Unit);
             var center=primary.CellAt(0);int nearest=actor.DistanceTo(center);
@@ -176,6 +180,13 @@ namespace HighLevelWar
                 if(distance<nearest){center=cell;nearest=distance;}
             }
             decimal amount=damage.PreMitigationAmount*(decimal)Multiplier;
+            var direction=CrownSkillAreaRules.Cardinal(c.Unit.Cell,center);
+            var exit=primary.Anchor;
+            if(direction.X>0)exit=new CrownCell(primary.Right,center.Y);
+            else if(direction.X<0)exit=new CrownCell(primary.Anchor.X,center.Y);
+            else if(direction.Y>0)exit=new CrownCell(center.X,primary.Bottom);
+            else exit=new CrownCell(center.X,primary.Top);
+            var beyond=new CrownCell(exit.X+direction.X,exit.Y+direction.Y);
             int firstSplash=c.State.Events.Count;
             // Iterate units rather than occupied cells so large secondary targets are hit only once.
             foreach(var target in c.State.Units)
@@ -183,7 +194,18 @@ namespace HighLevelWar
                 if(target==damage.Target || target==c.Unit || target.Hp<=0 ||
                     !chainBlast && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
                 var footprint=CrownBoardRules.Footprint(target);
-                if(UseAttackArea ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
+                if(behind || fan)
+                {
+                    bool next=footprint.DistanceTo(beyond)==0;
+                    if(fan)
+                    {
+                        var left=new CrownCell(beyond.X-direction.Y,beyond.Y+direction.X);
+                        var right=new CrownCell(beyond.X+direction.Y,beyond.Y-direction.X);
+                        next|=footprint.DistanceTo(left)==0 || footprint.DistanceTo(right)==0;
+                    }
+                    if(!next)continue;
+                }
+                else if(UseAttackArea ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
                 var payload=CrownAttackData.Acquire(c.State,c.Unit,target,damage.AttackId);
                 try
                 {

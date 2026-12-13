@@ -53,7 +53,7 @@ namespace HighLevelWar
         private void AdvanceSettlementAudio(CrownBattleComponent source,CrownBattleEvent entry,float seconds,IFrameAnimationAudioOutput output)
         {
             if(source?.State==null || source!=component || source.PresentationBlocked && output!=null)return;
-            if(!CrownSettlementPresentation.IsAnimated(entry) || !SettlementEventVisible(entry,CrownObserver.Player(source.State)))
+            if(!CrownSettlementPresentation.IsAnimated(entry) || !CrownBattleLog.CanRead(entry,CrownObserver.Player(source.State)))
             {ResetSettlementAudio(false);return;}
             if(settlementSoundRevision!=source.State.Revision || settlementSoundEvent!=source.PresentationIndex)
             {
@@ -89,7 +89,7 @@ namespace HighLevelWar
 
         private void ReleaseSettlementParts()
         {
-            ResetSettlementAudio(true);
+            settlementWaves.Clear();ResetSettlementAudio(true);
             m_View.SettlementParts.ClearItems();settlementDrawings.Clear();
             settlementResources?.Dispose();settlementResources=null;
             settlementClips.Clear();settlementModels.Clear();settlementTransitions.Clear();
@@ -130,20 +130,55 @@ namespace HighLevelWar
                 " models="+settlementModels.Count+" transitions="+settlementTransitions.Count+" draws="+draws);
         }
 
-        private bool SettlementEventVisible(CrownBattleEvent entry,int observer) => entry.KnowledgeCaptured
-            ? (entry.ObserverMask & entry.CellMask & (1<<observer))!=0
-            : CrownBoardRules.CellVisible(component.State,observer,entry.Cell);
+        private readonly List<(CrownVillageController View,CrownFactionTerrainLayout.TerrainWave Wave,
+            float Arrival,Sprite Target)> settlementWaves=new();
+
+        private void TickSettlementWaves()
+        {
+            for(int i=settlementWaves.Count-1;i>=0;i--)
+            {
+                var item=settlementWaves[i];
+                float t=(item.Wave.Time-item.Arrival)/CrownFactionTerrainLayout.TerrainWave.CellSeconds;
+                if(t<=0 && item.Wave.Active)continue;
+                if(t<1 && item.Wave.Active){item.View.BlendTerrainModel(item.Target,t);continue;}
+                item.View.WholeModel(item.Target);
+                settlementWaves.RemoveAt(i);
+            }
+        }
+
+        private void DrawTerrainModel(CrownVillageController view,CrownBuildingDefinition site,int owner,
+            CrownSettlementLayoutCsvData layout,CrownWholeSettlementAppearance appearance,string fallback=null)
+        {
+            var target=ResourceApi.LoadSprite(appearance?.ModelSpriteKey??fallback);
+            var wave=component.Terrain.Factions.Wave(owner);
+            if(appearance!=null && wave?.Active==true)
+            {
+                float arrival=wave.Arrival(site.Centroid);
+                if(wave.Time<arrival+CrownFactionTerrainLayout.TerrainWave.CellSeconds)
+                {
+                    var from=layout.Document.Find(appearance.Faction,appearance.State,true,site.TemplateId,wave.From);
+                    if(from!=null && from.ModelSpriteKey!=appearance.ModelSpriteKey)
+                    {
+                        view.WholeModel(ResourceApi.LoadSprite(from.ModelSpriteKey));
+                        settlementWaves.Add((view,wave,arrival,target));
+                        return;
+                    }
+                }
+            }
+            view.WholeModel(target);
+        }
 
         private void DrawSettlementParts()
         {
+            settlementWaves.Clear();
             var state=component?.State;
             if(state==null)return;
             var map=CrownBoardRules.Map(state);int observer=CrownObserver.Player(state);
             bool presenting=state.Phase==CrownPhase.Presenting;
-            var shown=presenting && component.VisualSnapshot && component.VisualKnowledge!=null?component.VisualKnowledge.State:state;
+            var shown=presenting && component.VisualSnapshot && component.VisualFrame!=null?component.VisualFrame.State:state;
             bool hasEvent=presenting && !component.TurnBannerPending && component.PresentationIndex<component.PresentationEvents.Count;
             var entry=hasEvent?component.PresentationEvents[component.PresentationIndex]:default;
-            bool animate=hasEvent && CrownSettlementPresentation.IsAnimated(entry) && SettlementEventVisible(entry,observer);
+            bool animate=hasEvent && CrownSettlementPresentation.IsAnimated(entry) && CrownBattleLog.CanRead(entry,observer);
             var catalog=DataApi.GetData<CrownMapCatalogData>();
             foreach(var village in villageDrawings)
             {
@@ -151,37 +186,38 @@ namespace HighLevelWar
                 var model=catalog.Template(village.TemplateId);
                 var layout=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId);
                 if(layout==null||!definition.Headquarters&&!string.IsNullOrEmpty(definition.SettlementTemplateId)&&CrownSettlementConstructionRules.Template(definition)?.BuildLimit>0)continue;
-                var intel=observer>=0&&observer<shown.Intel.Length?shown.Intel[observer]:null;
-                int owner=intel!=null&&index<intel.BuildingOwners.Count?intel.BuildingOwners[index]:-2;
+                var building=shown.Buildings[index];
+                int owner=building.Owner;
                 var faction=owner>=0?shown.Armies[owner].Info.Faction:CrownFaction.Empire;
-                int tier=definition.Headquarters&&intel!=null&&index<intel.HeadquartersTiers.Count?Mathf.Max(1,intel.HeadquartersTiers[index]):1;
-                bool upgrading=definition.Headquarters&&hasEvent&&entry.Kind=="主城升级"&&entry.Cell.Equals(definition.Anchor)&&SettlementEventVisible(entry,observer);
+                int tier=definition.Headquarters?Mathf.Max(1,building.Tier):1;
+                bool upgrading=definition.Headquarters&&hasEvent&&entry.Kind=="主城升级"&&entry.Cell.Equals(definition.Anchor)&&CrownBattleLog.CanRead(entry,observer);
                 if(upgrading)tier=entry.HpAfter;
                 if(definition.Headquarters)model=catalog.HeadquartersTemplate(faction,tier);
-                var appearance=layout.Document.Find(faction,definition.Headquarters?"tier-"+tier:"empty",owner>=0,definition.TemplateId);
+                var appearance=layout.Document.Find(faction,definition.Headquarters?"tier-"+tier:"empty",owner>=0,definition.TemplateId,
+                    owner>=0?CrownFactionAbilityRules.TerrainState(shown.Armies[owner]):null);
                 if(appearance==null)continue;
                 village.Controller.WholeAppearance(layout,model,appearance,MapPoint(definition.Anchor,map));
                 var clip=upgrading?CrownWholeSettlementRules.HeadquartersClip(state,entry):null;
                 if(clip!=null&&component.PresentationTime<clip.Duration)village.Controller.WholeFrame(clip,component.PresentationTime);
-                else village.Controller.WholeModel(ResourceApi.LoadSprite(appearance.ModelSpriteKey));
+                else DrawTerrainModel(village.Controller,definition,owner,layout,appearance);
             }
             foreach(var drawing in settlementDrawings)
             {
                 var definition=map.Buildings[drawing.BuildingIndex];
-                var empty=CrownSettlementModels.Require(definition.SettlementTemplateId,Array.Empty<string>());
                 var layout=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId);
-                var observed=observer>=0&&observer<shown.Intel.Length?shown.Intel[observer]:null;
-                int owner=observed!=null&&drawing.BuildingIndex<observed.BuildingOwners.Count?observed.BuildingOwners[drawing.BuildingIndex]:-2;
+                var building=shown.Buildings[drawing.BuildingIndex];
+                int owner=building.Owner;
                 var faction=owner>=0?shown.Armies[owner].Info.Faction:CrownFaction.Empire;
                 var spatialTemplate=catalog.Template(definition.TemplateId);
                 var anchor=MapPoint(definition.Anchor,map);
                 CrownWholeSettlementAppearance AppearanceFor(CrownSettlementModelCsvData whole)
-                    =>layout?.Document.Find(faction,CrownWholeSettlementRules.State(whole.StageVisualIds),owner>=0,definition.TemplateId);
+                    =>layout?.Document.Find(faction,CrownWholeSettlementRules.State(whole.StageVisualIds),owner>=0,definition.TemplateId,
+                        owner>=0?CrownFactionAbilityRules.TerrainState(shown.Armies[owner]):null);
                 void DrawModel(CrownSettlementModelCsvData whole)
                 {
                     var appearance=AppearanceFor(whole);
                     if(layout!=null)drawing.Village.WholeAppearance(layout,spatialTemplate,appearance,anchor);
-                    drawing.Village.WholeModel(ResourceApi.LoadSprite(appearance?.ModelSpriteKey??whole.ModelSpriteKey));
+                    DrawTerrainModel(drawing.Village,definition,owner,layout,appearance,whole.ModelSpriteKey);
                 }
                 if(animate && entry.Settlement.BuildingId==definition.Id)
                 {
@@ -196,16 +232,8 @@ namespace HighLevelWar
                     continue;
                 }
                 drawing.Controller.Conceal();
-                if(observed==null)
-                {
-                    DrawModel(empty);
-                    continue;
-                }
-                var intel=observed;
-                var knowledge=drawing.BuildingIndex<intel.Settlements.Count && drawing.BuildingIndex<intel.BuildingOwners.Count &&
-                    intel.BuildingOwners[drawing.BuildingIndex]!=-2?intel.Settlements[drawing.BuildingIndex]:null;
-                var model=knowledge==null?empty:CrownSettlementModels.Known(definition,knowledge.Completed);
-                if(presenting && knowledge!=null)
+                var model=CrownSettlementModels.Known(definition,building.CompletedConstruction);
+                if(presenting)
                 {
                     // Turn-start rules have already committed construction. Keep its old model
                     // on screen until the completion at the end of this track takes over.
@@ -215,7 +243,7 @@ namespace HighLevelWar
                         var pending=events[i];
                         if(pending.Kind!=CrownSettlementPresentation.CompletedKind)break;
                         if(pending.Settlement?.BuildingId!=definition.Id || pending.Player!=owner ||
-                            !SettlementEventVisible(pending,observer))continue;
+                            !CrownBattleLog.CanRead(pending,observer))continue;
                         if(model.Id==CrownSettlementModels.Snapshot(definition.SettlementTemplateId,pending.Settlement.After).Id)
                             model=CrownSettlementModels.Snapshot(definition.SettlementTemplateId,pending.Settlement.Before);
                         break;
@@ -225,6 +253,7 @@ namespace HighLevelWar
                 // A queued choice keeps the existing compound visible. Construction
                 // artwork starts only when the presentation event actually plays.
             }
+            TickSettlementWaves();
         }
 
     }

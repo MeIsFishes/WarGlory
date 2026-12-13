@@ -3,7 +3,7 @@
  "SpriteKey": "Crown_Settlement_WholeBuild_Farm_Mill_Empire",
  "Width": 5016,
  "Height": 2508,
- "SourceHash": "63b5970608b7eff55dd450a65c44ffe3755ecf72132e943d9d0c9a056ba2f460",
+ "SourceHash": "16664c737378e9672d19f2241573fd68d24438c466c4ff8b31705ba7af9c92fb",
  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
  "LayoutHash": "28af0f6f15f450c00e5d1aec9bb4843ae30ced9e1f948ab843654485943b96be",
  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Empire.png",

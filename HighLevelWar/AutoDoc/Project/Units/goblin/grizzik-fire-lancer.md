@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_FireLancer`；所属哥布林军阀召唤部队，由
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+地图模型的 13 张正式动作帧已在透明底上逐帧重绘。直刺保留枪尖小白楔，上挑保留随枪尖抬起的象牙白弧。见[正式动作采样](../../../media/art/unit-redraw-20261211/grizzik-fire-lancer.png)和[逐帧原稿索引](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_FireLancer/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 只有近战攻击；不因爆破装药的外观增加远程攻击。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。

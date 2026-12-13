@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059cb5f306331fa4292498b351ac4571, type: 3}
+  m_Name: DesertVsWerewolf
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: GameStageEditorEntries
+  m_DisplayName: "\u6C99\u6F20 vs \u72FC\u4EBA"
+  Startup:
+    MapId: forest-ridges
+    Players:
+    - Control: 0
+      RoleId: 
+      AiResourceLevel: 0
+      LastLocalFaction: 4
+      HasLocalFaction: 1
+      Faction: 4
+      ColorRgb: 14003523
+      Team: 1
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: DesertNomads_Tribesman
+        X: 1
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_DesertArcher
+        X: 2
+        Y: 3
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_CamelRider
+        X: 0
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Rattlesnake
+        X: 4
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Ghulam
+        X: 1
+        Y: 3
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_HeavyCamelRider
+        X: 3
+        Y: 3
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_CamelArcher
+        X: 1
+        Y: 5
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Scorpion
+        X: 2
+        Y: 2
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Mamluk
+        X: 2
+        Y: 6
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_DismountedMamluk
+        X: 5
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_KingCobra
+        X: 0
+        Y: 3
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Vulture
+        X: 4
+        Y: 3
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    - Control: 0
+      RoleId: 
+      AiResourceLevel: 0
+      LastLocalFaction: 5
+      HasLocalFaction: 1
+      Faction: 5
+      ColorRgb: 4816333
+      Team: 2
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: Werewolf_Trebuchet
+        X: 18
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Farmer
+        X: 22
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Hunter
+        X: 19
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Carpenter
+        X: 21
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Nun
+        X: 19
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_SwordSergeant
+        X: 20
+        Y: 10
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_SpearSergeant
+        X: 20
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_GunnerSergeant
+        X: 17
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Pigeon
+        X: 23
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Blacksmith
+        X: 18
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_MarketVendor
+        X: 22
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Cook
+        X: 18
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Innkeeper
+        X: 22
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    LeftFaction: 0
+    LeftColorRgb: 0
+    RightColorRgb: 0
+    FirstPlayer: 0
+    HumanPlayer: 0
+    LocalMultiplayer: 1
+    AiEnabled: 0
+    SpawnMapUnits: 0
+    FullTechnology: 0
+    Seed: 20260913
+  FullTechnology: 1

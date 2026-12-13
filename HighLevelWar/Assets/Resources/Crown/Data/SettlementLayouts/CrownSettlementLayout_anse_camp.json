@@ -2,7 +2,7 @@
   "Version": 2,
   "LayoutId": "anse-camp",
   "Placeholder": false,
-  "SharedGrassEdges": true,
+  "SharedGrassEdges": false,
   "UseSharedTransitions": false,
   "RoadWidth": 0.24,
   "DrawSize": {
@@ -10,26 +10,24 @@
     "y": 6.6
   },
   "DrawOffset": {
-    "x": 0.5248494,
-    "y": 2.52484941
+    "x": 0.5,
+    "y": 2.5
   },
   "Models": [
     {
       "Faction": 0,
       "TemplateId": "anse-mercenary-cross-20",
       "State": "empty",
-      "ModelSpriteKey": "Crown_Anse_Camp_Empire",
-      "ConstructionAnimationId": "",
-      "ConstructionFullFrame": false,
-      "SolidAccents": false,
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire_Weathered",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Empire_0",
       "TintPalette": 2,
       "ConstructionTintPalette": 2,
-      "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
-      },
       "TintRegions": [
         {
           "x": 0,
@@ -37,24 +35,86 @@
           "width": 1,
           "height": 1
         }
-      ]
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-1",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire_Weathered",
+      "ModelUv": {
+        "x": 0.50390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Empire_1",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-2",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire_Weathered",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.00390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Empire_2",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
     },
     {
       "Faction": 1,
       "TemplateId": "anse-mercenary-cross-20",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Camp_Republic",
-      "ConstructionAnimationId": "",
-      "ConstructionFullFrame": false,
-      "SolidAccents": false,
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Republic_0",
       "TintPalette": 2,
       "ConstructionTintPalette": 2,
-      "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
-      },
       "TintRegions": [
         {
           "x": 0,
@@ -62,24 +122,86 @@
           "width": 1,
           "height": 1
         }
-      ]
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-1",
+      "ModelSpriteKey": "Crown_Anse_Camp_Republic",
+      "ModelUv": {
+        "x": 0.50390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Republic_1",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-2",
+      "ModelSpriteKey": "Crown_Anse_Camp_Republic",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.00390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Republic_2",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
     },
     {
       "Faction": 2,
       "TemplateId": "anse-mercenary-cross-20",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Camp_Goblin",
-      "ConstructionAnimationId": "",
-      "ConstructionFullFrame": false,
-      "SolidAccents": false,
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Goblin_0",
       "TintPalette": 2,
       "ConstructionTintPalette": 2,
-      "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
-      },
       "TintRegions": [
         {
           "x": 0,
@@ -87,24 +209,86 @@
           "width": 1,
           "height": 1
         }
-      ]
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-1",
+      "ModelSpriteKey": "Crown_Anse_Camp_Goblin",
+      "ModelUv": {
+        "x": 0.50390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Goblin_1",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-2",
+      "ModelSpriteKey": "Crown_Anse_Camp_Goblin",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.00390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Goblin_2",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
     },
     {
       "Faction": 3,
       "TemplateId": "anse-mercenary-cross-20",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Camp_Empire",
-      "ConstructionAnimationId": "",
-      "ConstructionFullFrame": false,
-      "SolidAccents": false,
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Northern_0",
       "TintPalette": 2,
       "ConstructionTintPalette": 2,
-      "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
-      },
       "TintRegions": [
         {
           "x": 0,
@@ -112,18 +296,165 @@
           "width": 1,
           "height": 1
         }
-      ]
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-1",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire",
+      "ModelUv": {
+        "x": 0.50390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Northern_1",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-2",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.00390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_Northern_2",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
     },
     {
       "Faction": 4,
       "TemplateId": "anse-mercenary-cross-20",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Camp_DesertNomads",
-      "MirrorX": false,
-      "SolidAccents": false,
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_DesertNomads_0",
       "TintPalette": 2,
-      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-1",
+      "ModelSpriteKey": "Crown_Anse_Camp_DesertNomads",
+      "ModelUv": {
+        "x": 0.50390625,
+        "y": 0.50390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_DesertNomads_1",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "anse-town-2",
+      "ModelSpriteKey": "Crown_Anse_Camp_DesertNomads",
+      "ModelUv": {
+        "x": 0.00390625,
+        "y": 0.00390625,
+        "width": 0.4921875,
+        "height": 0.4921875
+      },
+      "ShadowKey": "Crown_Anse_Town_DesertNomads_2",
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_CentralTown_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0,"y":0.28,"width":0.14,"height":0.5},{"x":0.86,"y":0.28,"width":0.14,"height":0.5},{"x":0.3,"y":0.77,"width":0.42,"height":0.2},{"x":0.39,"y":0,"width":0.22,"height":0.19},{"x":0.58,"y":0.49,"width":0.25,"height":0.14},{"x":0.27,"y":0.33,"width":0.14,"height":0.12}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}},
+    {"Faction":5,"TemplateId":"*","State":"anse-town-1","ModelSpriteKey":"Crown_Werewolf_CentralTown_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.04,"y":0.6,"width":0.04,"height":0.08},{"x":0.92,"y":0.6,"width":0.04,"height":0.08},{"x":0.04,"y":0.3,"width":0.04,"height":0.07},{"x":0.92,"y":0.3,"width":0.04,"height":0.07},{"x":0.47,"y":0.83,"width":0.06,"height":0.1},{"x":0.47,"y":0.1,"width":0.06,"height":0.06},{"x":0.47,"y":0.41,"width":0.06,"height":0.05},{"x":0.39,"y":0.77,"width":0.22,"height":0.04}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}},
+    {"Faction":5,"TemplateId":"*","State":"anse-town-2","ModelSpriteKey":"Crown_Werewolf_CentralTown_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.04,"y":0.56,"width":0.04,"height":0.09},{"x":0.92,"y":0.56,"width":0.04,"height":0.09},{"x":0.04,"y":0.25,"width":0.04,"height":0.09},{"x":0.92,"y":0.25,"width":0.04,"height":0.09},{"x":0.3,"y":0.02,"width":0.07,"height":0.14},{"x":0.63,"y":0.02,"width":0.07,"height":0.14},{"x":0.35,"y":0.76,"width":0.3,"height":0.11},{"x":0.47,"y":0.39,"width":0.06,"height":0.06}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CentralTown_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0,"y":0.28,"width":0.14,"height":0.5},{"x":0.86,"y":0.28,"width":0.14,"height":0.5},{"x":0.3,"y":0.77,"width":0.42,"height":0.2},{"x":0.39,"y":0,"width":0.22,"height":0.19},{"x":0.58,"y":0.49,"width":0.25,"height":0.14},{"x":0.27,"y":0.33,"width":0.14,"height":0.12}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}},
+    {"Faction":5,"TemplateId":"*","State":"anse-town-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CentralTown_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.04,"y":0.6,"width":0.04,"height":0.08},{"x":0.92,"y":0.6,"width":0.04,"height":0.08},{"x":0.04,"y":0.3,"width":0.04,"height":0.07},{"x":0.92,"y":0.3,"width":0.04,"height":0.07},{"x":0.47,"y":0.83,"width":0.06,"height":0.1},{"x":0.47,"y":0.1,"width":0.06,"height":0.06},{"x":0.47,"y":0.41,"width":0.06,"height":0.05},{"x":0.39,"y":0.77,"width":0.22,"height":0.04}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}},
+    {"Faction":5,"TemplateId":"*","State":"anse-town-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_CentralTown_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.04,"y":0.56,"width":0.04,"height":0.09},{"x":0.92,"y":0.56,"width":0.04,"height":0.09},{"x":0.04,"y":0.25,"width":0.04,"height":0.09},{"x":0.92,"y":0.25,"width":0.04,"height":0.09},{"x":0.3,"y":0.02,"width":0.07,"height":0.14},{"x":0.63,"y":0.02,"width":0.07,"height":0.14},{"x":0.35,"y":0.76,"width":0.3,"height":0.11},{"x":0.47,"y":0.39,"width":0.06,"height":0.06}],"DrawSize":{"x":5.98,"y":5.98},"DrawOffset":{"x":0.5,"y":2.5}}
   ],
   "UnoccupiedModels": [
     {
@@ -149,18 +480,11 @@
           "width": 1,
           "height": 1
         }
-      ]
+      ],
+      "ShadowKey": "Crown_Anse_Town_Neutral_0"
     }
   ],
   "RoadNodes": [
-    {
-      "NodeId": "center",
-      "Position": {
-        "x": 0.5,
-        "y": 2.5
-      },
-      "ConnectExternal": false
-    },
     {
       "NodeId": "north",
       "Position": {
@@ -192,28 +516,366 @@
         "y": 2.5
       },
       "ConnectExternal": true
+    },
+    {
+      "NodeId": "north-throat",
+      "Position": {
+        "x": 0.5,
+        "y": 0.322
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-throat",
+      "Position": {
+        "x": 3.338,
+        "y": 2.5
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "south-throat",
+      "Position": {
+        "x": 0.5,
+        "y": 4.678
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-throat",
+      "Position": {
+        "x": -2.338,
+        "y": 2.5
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "north-plaza",
+      "Position": {
+        "x": 0.5,
+        "y": 2.0908
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "south-plaza",
+      "Position": {
+        "x": 0.5,
+        "y": 3.7078
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-plaza",
+      "Position": {
+        "x": 1.226,
+        "y": 2.995
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-plaza",
+      "Position": {
+        "x": -0.193,
+        "y": 2.995
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-statue-lane-bend-1",
+      "Position": {
+        "x": 0.1304,
+        "y": 2.236
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-statue-lane-bend-2",
+      "Position": {
+        "x": -0.0874,
+        "y": 2.5396
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-statue-lane-bend-3",
+      "Position": {
+        "x": -0.193,
+        "y": 2.8102
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-statue-lane-bend-5",
+      "Position": {
+        "x": -0.1138,
+        "y": 3.2788
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-statue-lane-bend-6",
+      "Position": {
+        "x": 0.137,
+        "y": 3.523
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-statue-lane-bend-1",
+      "Position": {
+        "x": 0.8828,
+        "y": 2.269
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-statue-lane-bend-2",
+      "Position": {
+        "x": 1.094,
+        "y": 2.533
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-statue-lane-bend-3",
+      "Position": {
+        "x": 1.2194,
+        "y": 2.797
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-statue-lane-bend-5",
+      "Position": {
+        "x": 1.1336,
+        "y": 3.2722
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-statue-lane-bend-6",
+      "Position": {
+        "x": 0.863,
+        "y": 3.5494
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-workshops-bend-2",
+      "Position": {
+        "x": -1.9882,
+        "y": 2.7046
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-workshops-bend-3",
+      "Position": {
+        "x": -1.579,
+        "y": 2.7706
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-workshops-bend-4",
+      "Position": {
+        "x": -1.15,
+        "y": 2.8102
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "west-workshops-bend-5",
+      "Position": {
+        "x": -0.754,
+        "y": 2.9818
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-workshops-bend-2",
+      "Position": {
+        "x": 2.9882,
+        "y": 2.7046
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-workshops-bend-3",
+      "Position": {
+        "x": 2.5724,
+        "y": 2.7574
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-workshops-bend-4",
+      "Position": {
+        "x": 2.1434,
+        "y": 2.8036
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east-workshops-bend-5",
+      "Position": {
+        "x": 1.688,
+        "y": 2.9818
+      },
+      "ConnectExternal": false
     }
   ],
   "RoadLinks": [
     {
-      "Id": "center-north",
-      "FromNodeId": "center",
-      "ToNodeId": "north"
+      "Id": "hall-street-1",
+      "FromNodeId": "north",
+      "ToNodeId": "north-throat"
     },
     {
-      "Id": "center-east",
-      "FromNodeId": "center",
-      "ToNodeId": "east"
+      "Id": "hall-street-2",
+      "FromNodeId": "north-throat",
+      "ToNodeId": "north-plaza"
     },
     {
-      "Id": "center-south",
-      "FromNodeId": "center",
-      "ToNodeId": "south"
+      "Id": "market-street-1",
+      "FromNodeId": "south",
+      "ToNodeId": "south-throat"
     },
     {
-      "Id": "center-west",
-      "FromNodeId": "center",
-      "ToNodeId": "west"
+      "Id": "market-street-2",
+      "FromNodeId": "south-throat",
+      "ToNodeId": "south-plaza"
+    },
+    {
+      "Id": "west-statue-lane-1",
+      "FromNodeId": "north-plaza",
+      "ToNodeId": "west-statue-lane-bend-1"
+    },
+    {
+      "Id": "west-statue-lane-2",
+      "FromNodeId": "west-statue-lane-bend-1",
+      "ToNodeId": "west-statue-lane-bend-2"
+    },
+    {
+      "Id": "west-statue-lane-3",
+      "FromNodeId": "west-statue-lane-bend-2",
+      "ToNodeId": "west-statue-lane-bend-3"
+    },
+    {
+      "Id": "west-statue-lane-4",
+      "FromNodeId": "west-statue-lane-bend-3",
+      "ToNodeId": "west-plaza"
+    },
+    {
+      "Id": "west-statue-lane-5",
+      "FromNodeId": "west-plaza",
+      "ToNodeId": "west-statue-lane-bend-5"
+    },
+    {
+      "Id": "west-statue-lane-6",
+      "FromNodeId": "west-statue-lane-bend-5",
+      "ToNodeId": "west-statue-lane-bend-6"
+    },
+    {
+      "Id": "west-statue-lane-7",
+      "FromNodeId": "west-statue-lane-bend-6",
+      "ToNodeId": "south-plaza"
+    },
+    {
+      "Id": "east-statue-lane-1",
+      "FromNodeId": "north-plaza",
+      "ToNodeId": "east-statue-lane-bend-1"
+    },
+    {
+      "Id": "east-statue-lane-2",
+      "FromNodeId": "east-statue-lane-bend-1",
+      "ToNodeId": "east-statue-lane-bend-2"
+    },
+    {
+      "Id": "east-statue-lane-3",
+      "FromNodeId": "east-statue-lane-bend-2",
+      "ToNodeId": "east-statue-lane-bend-3"
+    },
+    {
+      "Id": "east-statue-lane-4",
+      "FromNodeId": "east-statue-lane-bend-3",
+      "ToNodeId": "east-plaza"
+    },
+    {
+      "Id": "east-statue-lane-5",
+      "FromNodeId": "east-plaza",
+      "ToNodeId": "east-statue-lane-bend-5"
+    },
+    {
+      "Id": "east-statue-lane-6",
+      "FromNodeId": "east-statue-lane-bend-5",
+      "ToNodeId": "east-statue-lane-bend-6"
+    },
+    {
+      "Id": "east-statue-lane-7",
+      "FromNodeId": "east-statue-lane-bend-6",
+      "ToNodeId": "south-plaza"
+    },
+    {
+      "Id": "west-workshops-1",
+      "FromNodeId": "west",
+      "ToNodeId": "west-throat"
+    },
+    {
+      "Id": "west-workshops-2",
+      "FromNodeId": "west-throat",
+      "ToNodeId": "west-workshops-bend-2"
+    },
+    {
+      "Id": "west-workshops-3",
+      "FromNodeId": "west-workshops-bend-2",
+      "ToNodeId": "west-workshops-bend-3"
+    },
+    {
+      "Id": "west-workshops-4",
+      "FromNodeId": "west-workshops-bend-3",
+      "ToNodeId": "west-workshops-bend-4"
+    },
+    {
+      "Id": "west-workshops-5",
+      "FromNodeId": "west-workshops-bend-4",
+      "ToNodeId": "west-workshops-bend-5"
+    },
+    {
+      "Id": "west-workshops-6",
+      "FromNodeId": "west-workshops-bend-5",
+      "ToNodeId": "west-plaza"
+    },
+    {
+      "Id": "east-workshops-1",
+      "FromNodeId": "east",
+      "ToNodeId": "east-throat"
+    },
+    {
+      "Id": "east-workshops-2",
+      "FromNodeId": "east-throat",
+      "ToNodeId": "east-workshops-bend-2"
+    },
+    {
+      "Id": "east-workshops-3",
+      "FromNodeId": "east-workshops-bend-2",
+      "ToNodeId": "east-workshops-bend-3"
+    },
+    {
+      "Id": "east-workshops-4",
+      "FromNodeId": "east-workshops-bend-3",
+      "ToNodeId": "east-workshops-bend-4"
+    },
+    {
+      "Id": "east-workshops-5",
+      "FromNodeId": "east-workshops-bend-4",
+      "ToNodeId": "east-workshops-bend-5"
+    },
+    {
+      "Id": "east-workshops-6",
+      "FromNodeId": "east-workshops-bend-5",
+      "ToNodeId": "east-plaza"
     }
   ],
   "RoadPaths": []

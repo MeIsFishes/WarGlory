@@ -10,7 +10,7 @@ ID：`Goblin_GrizzikFusion_OgreLongClub`；所属哥布林军阀召唤部队，�
 
 ## 3. 外观与武装
 
-食人魔胸前系简易铁护胸，一块尚未食用的厚肉披在肩上；狼牙长棒的粗大棒头包有铁箍和铁钉。近战可双手直刺或双手下砸。
+食人魔系有锤打纹理的铁护胸，肩上一块厚切猪肉保留肉纤维与脂肪边。粗木棒包铁箍和铁钉。双手直刺用短风痕，下砸用沿棒头的白色长弧。肩肉保持原色，围巾与腰布随队伍换色。[红蓝双向动作](../../../media/art/unit-redraw-20261213/ogre-long-club.png) · [逐帧制作记录](../../../../ArtSources/Animations/FrameBakeSources/UnitFrameRedraw20261213/generation-index.json)
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 

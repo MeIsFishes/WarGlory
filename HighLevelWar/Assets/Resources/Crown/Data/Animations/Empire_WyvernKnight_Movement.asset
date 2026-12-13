@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.53889, y: 0.53333, z: 0.02222}
+      Head: {x: 0.5764205, y: 0.5248295, z: 0.0170455}
+      Foot: {x: 0.508475, y: 0.352542, z: 0.466102, w: 0.54661}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_05
       Offset: {x: -2.2419348, y: 2.557285}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.55556, y: 0.53333, z: 0.02222}
+      Head: {x: 0.5805682, y: 0.523125, z: 0.0170455}
+      Foot: {x: 0.516949, y: 0.361017, z: 0.487288, w: 0.555085}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0
@@ -79,6 +83,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -8,7 +8,7 @@ namespace HighLevelWar
     public static partial class CrownBoardRules
     {
         /// <summary>One A* implementation for ordinary and static multi-endpoint queries.
-        /// Added entry costs affect G only. Static queries never inspect units or fog.</summary>
+        /// Added entry costs affect G only. Static queries never inspect units.</summary>
         public static List<CrownCell> PathAStarQuery(CrownBattleState s,ICrownUnitStats data,
             IReadOnlyList<CrownCell> starts,IReadOnlyList<CrownCell> goals,int budget=int.MaxValue,
             CrownUnitState unit=null,ISet<CrownCell> reserved=null,bool nearestReachable=false,
@@ -31,7 +31,7 @@ namespace HighLevelWar
             var open=SimplePool<List<CrownCell>>.Alloc();var sources=SimplePool<HashSet<CrownCell>>.Alloc();
             int Distance(CrownCell cell){int d=int.MaxValue;foreach(var goal in goals)d=Math.Min(d,cell.Distance(goal));return d;}
             bool canTraverse=!ignoreUnitOccupancy && unit!=null && CanTraverseEnemyUnits(UnitData(unit));
-            bool Occupied(CrownCell cell,bool transit)=>unit!=null && SettlementEntryProblem(s,unit.Owner,query.At(cell),knownOnly:true)!=null || !ignoreUnitOccupancy && (!transit || !canTraverse) && Occupant(s,unit,cell,transit,true)!=null;
+            bool Occupied(CrownCell cell,bool transit)=>unit!=null && SettlementEntryProblem(s,unit.Owner,query.At(cell))!=null || !ignoreUnitOccupancy && (!transit || !canTraverse) && Occupant(s,unit,cell,transit)!=null;
             bool Free(CrownCell cell)=>nav.Cost(query,cell)>=0 && !query.At(cell).Intersects(reserved) && !Occupied(cell,false);
             try
             {

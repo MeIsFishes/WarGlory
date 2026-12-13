@@ -34,8 +34,9 @@ ID：`Goblin_GrizzikFusion_BoarSwordsman`；所属哥布林军阀召唤部队，
 - `Goblin_GrizzikFusion_BoarSwordsman_Idle`；组 `Goblin_GrizzikFusion_BoarSwordsman_Idle`。
 - `Goblin_GrizzikFusion_BoarSwordsman_Movement`；组 `Goblin_GrizzikFusion_BoarSwordsman_Movement`。
 - `Goblin_GrizzikFusion_BoarSwordsman_PrimaryAttack`；组 `Goblin_GrizzikFusion_BoarSwordsman_PrimaryAttack`。
+- `Goblin_GrizzikFusion_BoarSwordsman_Spawn`，召唤出场。
 
-包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+十三张独立姿态覆盖双普通待机、双疲劳待机、四帧换步、上挑和下劈、轻重受击及召唤出场。死亡复用重受击。
 
 ## 8. 动画剧本
 
@@ -48,3 +49,5 @@ ID：`Goblin_GrizzikFusion_BoarSwordsman`；所属哥布林军阀召唤部队，
 ## 9. 配置与资源索引
 
 单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BoarSwordsman`，技能 `grizzik-summon-boarswordsman`，召唤定义 `BoarSwordsman`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BoarSwordsman`；模型 `Goblin_GrizzikFusion_BoarSwordsman`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+
+[完整透明姿态原图](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/)与运行帧使用同一套帧键。骑手头部标记按各重绘姿态配准，并以正式控制器的左右朝向逐帧核对。

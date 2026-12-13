@@ -10,4 +10,4 @@ TaskOnceCrownLifeDrain；HighLevelWar.TaskOnceCrownLifeDrain。
 
 ## 3. 字段列表
 
-无自定义图字段。Duration 和 BreakDistance 由效果黑板提供；同一效果黑板的 DrainAmount、GrowthInterval、GrowthCap 由权威状态在结算时读取。
+无自定义图字段。Duration 和 BreakDistance 由效果黑板提供；DrainAmount 指定单次基础汲取量，GrowthInterval 指定每提高 1 点所需的个人敌军击杀数，GrowthCap 指定永久加成上限。

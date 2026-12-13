@@ -171,7 +171,7 @@ namespace HighLevelWar
         {
             if(component?.State==null || component.State.Phase!=CrownPhase.Ready)return;
             var unit=component.State.Units.Find(u=>u.Id==selected);
-            if(unit==null || !CrownBoardRules.UnitVisible(component.State,CrownObserver.Player(component.State),unit))return;
+            if(unit==null)return;
             int unitId=unit.Id;
             if(index==2)
             {

@@ -69,14 +69,14 @@ namespace HighLevelWar
         {
             if(component?.State==null || component.State.Phase==CrownPhase.Finished){ClearAreaCompanions();return;}
             seenAreaCompanions.Clear();
-            var state=component.VisualSnapshot?component.VisualKnowledge.State:component.State;var map=CrownBoardRules.Map(state);
+            var state=component.VisualSnapshot?component.VisualFrame.State:component.State;var map=CrownBoardRules.Map(state);
             int observer=CrownObserver.Player(component.State),count=0;
             CrownBattleEvent? current=!component.TurnBannerPending && component.State.Phase==CrownPhase.Presenting && component.PresentationIndex<component.PresentationEvents.Count?component.PresentationEvents[component.PresentationIndex]:null;
             var concurrent=current.HasValue?CrownDelayedAreaPresentation.ConcurrentInjection(component,current.Value):null;
             bool castingInjection=concurrent.HasValue && current.Value.Kind=="技能动画";
             if(castingInjection)current=concurrent;
             foreach(var area in state.DelayedAreas)
-                if(CrownBoardRules.CellVisible(state,observer,area.Cell) && !(current.HasValue && current.Value.Area?.Id==area.Id))
+                if(!(current.HasValue && current.Value.Area?.Id==area.Id))
                 {
                     AreaCompanion(area,AreaAnimation(area),false);
                     AreaItem(count++).Orb(area,MapPoint(area.Cell,map),Time.unscaledTime);
@@ -91,14 +91,13 @@ namespace HighLevelWar
                 {
                     var style=component.Animations.AreaBurst(component,e);
                     float burstTime=component.PresentationTime-CrownDelayedAreaPresentation.CameraSeconds(component);
-                    bool visible=e.KnowledgeCaptured?(e.CellMask&(1<<observer))!=0:CrownBoardRules.CellVisible(state,observer,area.Cell);
                     bool ready=component.Animations.PrepareCurrent(component,e);
-                    if(visible && (burstTime<0 || !ready))
+                    if((burstTime<0 || !ready))
                     {
                         AreaCompanion(area,AreaAnimation(area),false);
                         AreaItem(count++).Orb(area,MapPoint(area.Cell,map),Time.unscaledTime);
                     }
-                    else if(ready && visible && style.UsesChaosOrb && burstTime<style.Duration)
+                    else if(ready && style.UsesChaosOrb && burstTime<style.Duration)
                     {
                         StopAreaCompanion((area.Id,false));
                         if(burstTime>=CrownDelayedAreaPresentation.ChaosRelease)
@@ -112,13 +111,13 @@ namespace HighLevelWar
                         }
                         RenderChaosBurst(area,map,burstTime,ref count);
                     }
-                    else if(ready && visible && !style.UsesChaosOrb && style.Overlay.Sample(burstTime,out _))
+                    else if(ready && !style.UsesChaosOrb && style.Overlay.Sample(burstTime,out _))
                     {
                         AreaCompanion(area,style.Overlay.Animation,true);
                         AreaItem(count++).Burst(style.Overlay,MapPoint(area.Cell,map),burstTime,area);
                     }
                 }
-                else if(CrownBoardRules.CellVisible(state,observer,area.Cell))
+                else
                 {
                     bool ready=!injecting || component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]);
                     AreaCompanion(area,AreaAnimation(area),false,injecting && ready);
@@ -145,13 +144,14 @@ namespace HighLevelWar
             }
             if(!component.PresentationBlocked)surfaceClock+=Mathf.Clamp(Time.unscaledDeltaTime,0,.1f);
             revealingRituals.Clear();
+            RenderPotionStock(current,ref count);
             RenderCombatSurfaces(state,map,observer,ref count);
             for(int i=0;i<state.Buildings.Count;i++)
             {
                 var order=state.Buildings[i];
                 if(order.Order!=CrownOrderKind.Ritual)continue;
                 var home=map.Buildings[i];
-                if(revealingRituals.Contains(home.Anchor) || !CrownBoardRules.CellVisible(state,observer,home.Anchor))continue;
+                if(revealingRituals.Contains(home.Anchor))continue;
                 DrawRitualRing(map,home.Anchor,surfaceClock,1,ref count);
             }
 
@@ -168,7 +168,7 @@ namespace HighLevelWar
             for(int i=count;i<m_View.AreaEffects.ItemWrapper.Count;i++)m_View.AreaEffects.GetItem<CrownAreaEffectController>(i).Hide();
         }
 
-        internal static int DefenseFireStage(CrownSettlementKnowledge defense)
+        internal static int DefenseFireStage(CrownBuildingState defense)
         {
             if(defense is not { MaxDefense: >0 })return 0;
             if(defense.Defense<=0)return 2;
@@ -177,16 +177,15 @@ namespace HighLevelWar
 
         private void RenderSettlementDefenseFires(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
         {
-            var knowledge=state.Intel[observer].Settlements;
+            var buildings=state.Buildings;
             foreach(var drawing in villageDrawings)
             {
                 int index=drawing.BuildingIndex;
-                if(index>=knowledge.Count)continue;
-                int stage=DefenseFireStage(knowledge[index]);
+                if(index>=buildings.Count)continue;
+                int stage=DefenseFireStage(buildings[index]);
                 if(stage==0)continue;
                 var site=map.Buildings[index];
-                if(!IsVisibleSettlement(state,observer,site) ||
-                    !drawing.Controller.TryGetDefenseFireModel(out var sprite,out var uv,out float facing))continue;
+                if(!drawing.Controller.TryGetDefenseFireModel(out var sprite,out var uv,out float facing))continue;
 
                 var material=CrownUnitController.ElementalSurface;
                 if(material==null || !material.shader.isSupported)return;
@@ -200,14 +199,6 @@ namespace HighLevelWar
                     spellScale:new Vector2(texture.width,texture.height),
                     spellFrame:sprite,sortOrder:drawing.DrawOrder+1);
             }
-        }
-
-        private static bool IsVisibleSettlement(CrownBattleState state,int observer,CrownBuildingDefinition site)
-        {
-            if(CrownBoardRules.CellVisible(state,observer,site.Anchor))return true;
-            foreach(var cell in site.Members)
-                if(CrownBoardRules.CellVisible(state,observer,cell))return true;
-            return false;
         }
 
         private Material ritualRing,roarRefraction,dewHealingSurface;
@@ -230,11 +221,10 @@ namespace HighLevelWar
         }
         private void RenderMythicEntrance(CrownMapDefinition map,int observer,CrownBattleEvent entry,ref int count)
         {
-            if((entry.ObserverMask&(1<<observer))==0)return;
             var row=DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId);
             if(row==null)return;
             var actor=component.VisualUnits.Find(u=>u.Id==entry.Actor);
-            if(actor==null || !component.VisualVisible[observer].Contains(actor.Id))return;
+            if(actor==null)return;
             var clip=CrownAnimationRules.SummonEntrance(component,entry,actor);
             if(clip==null || clip.Frames.Length<2)return;
             float seconds=component.PresentationTime;
@@ -281,6 +271,7 @@ namespace HighLevelWar
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var hit=component.PresentationEvents[index];
+            if(hit.Delivery!=CrownDelivery.None){RenderDelivery(hit,map,ref count);return;}
             if(!string.IsNullOrEmpty(hit.DewHealingStyleId))
             {
                 RenderDewHealing(hit,observer,ref count);
@@ -289,12 +280,9 @@ namespace HighLevelWar
             if(hit.Kind==CrownMythicRitualRules.InterruptedKind)
             {
                 revealingRituals.Add(hit.Cell);
-                if((hit.ObserverMask&(1<<observer))!=0)
-                {
-                    if(!lastRitualEmission.TryGetValue(hit.Cell,out float frozen))
-                        lastRitualEmission[hit.Cell]=frozen=surfaceClock;
-                    DrawRitualRing(map,hit.Cell,frozen,1,ref count,component.PresentationTime);
-                }
+                if(!lastRitualEmission.TryGetValue(hit.Cell,out float frozen))
+                    lastRitualEmission[hit.Cell]=frozen=surfaceClock;
+                DrawRitualRing(map,hit.Cell,frozen,1,ref count,component.PresentationTime);
                 return;
             }
             if(hit.Kind=="召唤" && hit.Spawn!=null && !string.IsNullOrEmpty(hit.SubjectId))
@@ -311,7 +299,6 @@ namespace HighLevelWar
 
         private void RenderDewHealing(CrownBattleEvent hit,int observer,ref int count)
         {
-            if(!component.VisualVisible[observer].Contains(hit.Target))return;
             var drawing=UnitDrawing(hit.Target);
             if(drawing==null || !drawing.DewAnchors(out var head,out var foot))return;
             float elapsed=component.PresentationTime;
@@ -337,8 +324,7 @@ namespace HighLevelWar
         }
         private void RenderFireblastCells(CrownBattleEvent hit,float elapsed,CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
         {
-            if(!CrownPresentation.IsCenteredFireblast(hit) ||
-                (hit.KnowledgeCaptured && (hit.ObserverMask&(1<<observer))==0))return;
+            if(!CrownPresentation.IsCenteredFireblast(hit))return;
             if(elapsed<0 || elapsed>=CrownPresentation.FireblastEffectSeconds)return;
             var target=component.VisualUnits.Find(unit=>unit.Id==hit.Target);
             var material=CrownUnitController.ElementalSurface;
@@ -347,20 +333,15 @@ namespace HighLevelWar
             for(int i=0;i<footprint.Width*footprint.Height;i++)
             {
                 var cell=footprint.CellAt(i);
-                if(!CrownBoardRules.CellVisible(state,observer,cell))continue;
                 AreaItem(count++).Surface(material,MapPoint(cell,map),Vector2.one*48,0,
                     new Vector4(1+elapsed/CrownPresentation.FireblastEffectSeconds,footprint.Center.x-cell.X,
                         cell.Y-footprint.Center.y,CrownPreferences.Current.Flash),ground:true);
             }
         }
 
-        private static bool SpellActorVisible(CrownBattleEvent beat,int observer)
-            =>!beat.KnowledgeCaptured || (beat.ActorMask&(1<<observer))!=0;
-        private static bool SpellTargetVisible(CrownBattleEvent beat,int observer)
-            =>!beat.KnowledgeCaptured || (beat.TargetMask&(1<<observer))!=0;
         private bool SpellFacingLeft(CrownBattleEvent beat,CrownUnitState actor,CrownMapDefinition map,int observer)
         {
-            var target=SpellTargetVisible(beat,observer)?component.VisualUnits.Find(unit=>unit.Id==beat.Target):null;
+            var target=component.VisualUnits.Find(unit=>unit.Id==beat.Target);
             if(target==null || target==actor)return beat.ActorFacingLeft;
             if(beat.SpellEffect==ECrownSpellEffect.FrostWard)return beat.ActorFacingLeft;
             float delta=UnitPoint(target,map,beat.Cell).x-UnitPoint(actor,map).x;
@@ -372,7 +353,7 @@ namespace HighLevelWar
             float seconds=component.PresentationTime;
             int start=component.PresentationIndex,end=CrownPresentation.SpellEnd(component,first);
             var actor=component.VisualUnits.Find(unit=>unit.Id==first.Actor);
-            var casting=SpellActorVisible(first,observer)?UnitDrawing(first.Actor):null;
+            var casting=UnitDrawing(first.Actor);
             var art=DataApi.GetData<CrownPresentationData>();
             var latest=default(CrownBattleEvent);
             var previous=default(CrownBattleEvent);
@@ -386,19 +367,17 @@ namespace HighLevelWar
                 var beat=component.PresentationEvents[i];
                 float age=seconds-CrownPresentation.SpellBeatStart(beat);
                 float hitAge=seconds-CrownPresentation.SpellImpact(beat);
-                bool seesActor=SpellActorVisible(beat,observer),seesTarget=SpellTargetVisible(beat,observer);
                 uint cue=1u<<(beat.SpellBeat-1);
                 bool frost=beat.SpellEffect is ECrownSpellEffect.FrostNova or ECrownSpellEffect.Frostfall;
                 bool ward=beat.SpellEffect==ECrownSpellEffect.FrostWard;
-                if(ward && beat.SpellBeat==1 && age>=TaskOnceCrownSkillAreaBarrier.WardRelease && !component.PresentationBlocked && (seesActor || seesTarget) && (CombatCursor.SpellReleaseCues&1)==0)
+                if(ward && beat.SpellBeat==1 && age>=TaskOnceCrownSkillAreaBarrier.WardRelease && !component.PresentationBlocked && (CombatCursor.SpellReleaseCues&1)==0)
                 {CombatCursor.SpellReleaseCues|=1;PlayAnimationAudio("Crown_Sophia_Ward",1);}
-                if(beat.SpellEffect!=ECrownSpellEffect.ForestFire && age>=0 && casting!=null && seesActor && (!(ward || frost) || beat.SpellBeat==1))
+                if(beat.SpellEffect!=ECrownSpellEffect.ForestFire && age>=0 && casting!=null && (!(ward || frost) || beat.SpellBeat==1))
                 {
                     if(latest.SpellBeat==0)latest=beat;
                     else if(previous.SpellBeat==0)previous=beat;
                 }
                 if(beat.SpellEffect!=ECrownSpellEffect.ForestFire && !ward && (frost?hitAge>=0:age>=CrownPresentation.SpellRelease) && !component.PresentationBlocked &&
-                    (seesActor || seesTarget && beat.SpellEffect!=ECrownSpellEffect.Ignite || frost && (beat.CellMask&(1<<observer))!=0) &&
                     (CombatCursor.SpellReleaseCues&cue)==0)
                 {
                     CombatCursor.SpellReleaseCues|=cue;
@@ -410,7 +389,6 @@ namespace HighLevelWar
                     for(int j=resultEnd-1;j>i;j--)
                     {
                         var result=component.PresentationEvents[j];
-                        if(result.KnowledgeCaptured && (result.ObserverMask&(1<<observer))==0)continue;
                         if(CrownPresentation.IsCenteredFireblast(result) && result.HpLoss+result.ShieldLoss+result.TemporaryShieldLoss>0 &&
                             !component.PresentationBlocked && CombatCursor.ElementalSoundHits.Add((result.Target,beat.SpellBeat)))
                         {
@@ -477,13 +455,11 @@ namespace HighLevelWar
                 }
                 if(beat.SpellEffect is ECrownSpellEffect.FrostNova or ECrownSpellEffect.Frostfall)
                 {
-                    if(!beat.KnowledgeCaptured || (beat.CellMask&(1<<observer))!=0)
-                        RenderFrostSpell(beat,map,material,hitAge,ref count);
-                    if(beat.SpellEffect==ECrownSpellEffect.Frostfall && beat.SpellBeat==1 && SpellActorVisible(beat,observer))
+                    RenderFrostSpell(beat,map,material,hitAge,ref count);
+                    if(beat.SpellEffect==ECrownSpellEffect.Frostfall && beat.SpellBeat==1)
                         RenderFrostStaff(beat,map,observer,material,ref count);
                     continue;
                 }
-                if(!SpellTargetVisible(beat,observer))continue;
                 var target=component.VisualUnits.Find(unit=>unit.Id==beat.Target);
                 var drawing=UnitDrawing(beat.Target);
                 if(target==null || drawing==null)continue;
@@ -498,7 +474,7 @@ namespace HighLevelWar
                     AreaItem(count++).Surface(material,anchor+Vector2.up*(height*.5f),new Vector2(size.x*1.28f,height),0,
                         new Vector4(-1,hitAge/CrownPresentation.BloodlustEffectSeconds,depth/height,flash));
                 }
-                if(beat.SpellEffect!=ECrownSpellEffect.Ignite || !SpellActorVisible(beat,observer) ||
+                if(beat.SpellEffect!=ECrownSpellEffect.Ignite ||
                     hitAge>=0 || hitAge<-(CrownPresentation.IgniteFlight+.15f))continue;
                 var caster=UnitDrawing(beat.Actor);
                 var source=component.VisualUnits.Find(unit=>unit.Id==beat.Actor);
@@ -508,7 +484,7 @@ namespace HighLevelWar
                 var sprite=Sprite(pose.SpriteKey);
                 if(sprite==null)continue;
                 bool left=SpellFacingLeft(beat,source,map,observer);
-                var origin=caster.SpellReleasePoint(sprite,pose,left);
+                var origin=caster.SpellFramePoint(sprite,pose,left,clip.SpellFocusPoint);
                 var contact=drawing.SpellGeometryCenter;
                 float progress=1+hitAge/CrownPresentation.IgniteFlight;
                 if(progress<0)
@@ -564,7 +540,7 @@ namespace HighLevelWar
             Material material,float hitAge,ref int count)
         {
             var recipient=UnitDrawing(beat.Target);
-            if(hitAge>=0 && hitAge<.58f && SpellTargetVisible(beat,observer) && recipient!=null &&
+            if(hitAge>=0 && hitAge<.58f && recipient!=null &&
                 recipient.SpellBodySurface(out var frame,out var rect,out bool mirrored))
                 AreaItem(count++).Surface(material,rect.center,rect.size,0,new Vector4(-11,hitAge/.58f,mirrored?-1:1,0),spellFrame:frame);
             if(beat.SpellBeat!=1)return;
@@ -575,7 +551,7 @@ namespace HighLevelWar
             if(time<TaskOnceCrownSkillAreaBarrier.WardSettle)
             {
                 var caster=UnitDrawing(beat.Actor);
-                if(caster==null || !SpellActorVisible(beat,observer))return;
+                if(caster==null)return;
                 var clip=component.Animations.Event(component,beat.SubjectId,CrownBoardRules.UnitData(actor).VisualId,beat);
                 var pose=clip.Frames[0];
                 var sprite=Sprite(pose.SpriteKey);
@@ -593,7 +569,7 @@ namespace HighLevelWar
                 for(int dx=-radius+Mathf.Abs(dy);dx<=radius-Mathf.Abs(dy);dx++)
                 {
                     var cell=new CrownCell(actor.Cell.X+dx,actor.Cell.Y+dy);
-                    if(cell.X<0 || cell.Y<0 || cell.X>=map.Width || cell.Y>=map.Height || !CrownBoardRules.CellVisible(state,observer,cell))continue;
+                    if(cell.X<0 || cell.Y<0 || cell.X>=map.Width || cell.Y>=map.Height)continue;
                     AreaItem(count++).Surface(material,MapPoint(cell,map),Vector2.one*48,0,new Vector4(-10,phase,0,0),ground:true,
                         spellLayout:new Vector4(dx/axes.x,-dy/axes.y,.5f/axes.x,.5f/axes.y),spellScale:Vector2.one);
                 }
@@ -642,7 +618,7 @@ namespace HighLevelWar
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var entry=component.PresentationEvents[index];
-            if(!entry.ChainBlast || entry.KnowledgeCaptured && (entry.ObserverMask&(1<<observer))==0)return;
+            if(!entry.ChainBlast)return;
             float elapsed=component.PresentationTime-CrownPresentation.ImpactAt(component,entry);
             if(elapsed<0)return;
             var track=component.Playback;
@@ -658,13 +634,12 @@ namespace HighLevelWar
                 var pulse=track.BlastPulses[i];
                 float age=elapsed-pulse.Time;
                 if(age<0)continue;
-                bool visible=pulse.Cell.Equals(entry.ChainBlastCenter) || CrownBoardRules.CellVisible(state,observer,pulse.Cell);
-                if(visible && age<pulse.Duration)
+                if(age<pulse.Duration)
                     AreaItem(count++).ChainBlast(center+pulse.Offset*48,48*1.55f*pulse.Size,age/pulse.Duration,pulse.Variation);
                 uint bit=1u<<i;
                 if(component.PresentationBlocked || (track.BlastAudioMask&bit)!=0)continue;
                 track.BlastAudioMask|=bit;
-                if(!visible || age>=pulse.Duration)continue;
+                if(age>=pulse.Duration)continue;
                 var sound=AudioPlayOptions.Default;
                 sound.GroupKey="Combat";
                 sound.Volume=.52f*(.65f+.35f*pulse.Size);
@@ -699,7 +674,6 @@ namespace HighLevelWar
             if(elapsed>=end || style.Material==null)return;
             foreach(var cell in cells)
             {
-                if((cell.VisibilityMask&(1<<observer))==0)continue;
                 float ignition=cell.Depth*style.SecondsPerLayer;
                 if(elapsed<ignition)continue;
                 float phase=Mathf.InverseLerp(ignition,end,elapsed);
@@ -714,9 +688,9 @@ namespace HighLevelWar
             foreach(var caster in state.Units)
             {
                 var channel=caster.Channel;
-                if(channel==null || caster.Hp<=0 || !CrownBoardRules.UnitVisible(state,observer,caster))continue;
+                if(channel==null || caster.Hp<=0)continue;
                 var target=state.Units.Find(unit=>unit.Id==channel.TargetUnitId);
-                if(target==null || target.Hp<=0 || !CrownBoardRules.UnitVisible(state,observer,target))continue;
+                if(target==null || target.Hp<=0)continue;
                 foreach(var style in styles)
                 {
                     if(style.SkillId!=channel.SkillId || style.Material==null)continue;
@@ -756,11 +730,11 @@ namespace HighLevelWar
         }
         private void DrawInspectedArea(CrownMapDefinition map)
         {
-            var state=component.VisualSnapshot?component.VisualKnowledge.State:component.State;
+            var state=component.VisualSnapshot?component.VisualFrame.State:component.State;
             var area=infoCell.HasValue?CrownDelayedAreaRules.At(state,infoCell.Value):null;
-            if(area==null || !CrownBoardRules.CellVisible(state,CrownObserver.Player(component.State),area.Cell))return;
+            if(area==null)return;
             var cells=SimplePool<System.Collections.Generic.List<CrownCell>>.Alloc();cells.Clear();
-            try{CrownDelayedAreaRules.Cells(map,area.Cell,area.Spec,area.Injections,cells);foreach(var cell in cells)if(CrownBoardRules.CellVisible(state,CrownObserver.Player(component.State),cell))PaintTarget(map,cell,1,new Color(.65f,.3f,.9f,.35f));}
+            try{CrownDelayedAreaRules.Cells(map,area.Cell,area.Spec,area.Injections,cells);foreach(var cell in cells)PaintTarget(map,cell,1,new Color(.65f,.3f,.9f,.35f));}
             finally{cells.Clear();cells.CollectToPool();}
         }
     }

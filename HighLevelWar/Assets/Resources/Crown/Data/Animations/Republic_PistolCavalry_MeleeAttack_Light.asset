@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.505, y: 0.743, z: 0.051}
+      Foot: {x: 0.267, y: 0.07, z: 0.238, w: 0.31}
     - SpriteKey: Crown_REP_PCV_Pose_MeleeAttack_02
       Offset: {x: 0.5306686, y: -1.239861}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.6, y: 0.81, z: 0.052}
+      Foot: {x: 0.754, y: 0.042, z: 0.711, w: 0.799}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

@@ -19,6 +19,8 @@
 
 **`OpenUiController<T>(parent, show)`**（Pre-load 路径）通过 **`PreLoadUiData`** 解析 Prefab，逻辑同上。
 
+控制器的打开查询、回收和复用按具体 Controller 类型 ID 登记。多个 Controller 使用同一种 View 类型时各自保有独立类型 ID。
+
 **保障**：新建路径上 **`Init` 必定先于首次 `Open`**；从池取出时**只走 `Open`**，与基类注释一致：**`Init` 每实例一次**，**`Close` 后进池**，下次只有 **`Open`**。
 
 ## 3. Init / Open / Show：底层顺序与「谁保证」

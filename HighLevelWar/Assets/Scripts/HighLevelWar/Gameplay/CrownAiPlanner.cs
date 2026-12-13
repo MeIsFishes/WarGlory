@@ -14,7 +14,7 @@ namespace HighLevelWar
         public int CompletionTurns,ThreatArrivalTurns;
         public float Combat,Defense,BaseScore,CaptureBonus,Total;
     }
-    /// <summary>Chooses ordinary commands using visible enemies and last-known ownership. Never samples combat RNG.</summary>
+    /// <summary>Chooses ordinary commands using battlefield units and settlement ownership. Never samples combat RNG.</summary>
     public static class CrownAiPlanner
     {
         public const string DecisionTaskKey="AiFiveLayerDecision";
@@ -70,7 +70,7 @@ namespace HighLevelWar
             foreach(var unit in s.Units)
             {
                 if(unit.Owner==s.CurrentPlayer)context.Friendly.Add(unit);
-                if(unit.Hp>0 && CrownTeamRules.SameTeam(s,unit.Owner,s.CurrentPlayer) && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,unit))context.TeamSupport.Add(unit);
+                if(unit.Hp>0 && CrownTeamRules.SameTeam(s,unit.Owner,s.CurrentPlayer))context.TeamSupport.Add(unit);
             }
         }
         internal static bool TryBranch(TaskContextCrownAi context,CrownAiBranch branch)
@@ -105,9 +105,8 @@ namespace HighLevelWar
             {
                 if(b.Owner!=p || b.Order!=CrownOrderKind.Recruit || b.Remaining!=0)continue;
                 var def=map.Buildings.Find(x=>x.Id==b.Id);
-                if(!CrownBoardRules.CellVisible(s,p,def.Anchor) || def.Members.Exists(c=>!CrownBoardRules.CellVisible(s,p,c)) || enemies.Exists(u=>u.Footprint.Intersects(def)))continue;
-                if(CrownEconomyRules.DeploymentCell(s,b,out var cell,true) &&
-                    CrownAiRecruitment.FullyVisible(s,new CrownUnitFootprint(cell,DataApi.GetData<CrownUnitCsvData>(b.UnitId))))
+                if(enemies.Exists(u=>u.Footprint.Intersects(def)))continue;
+                if(CrownEconomyRules.DeploymentCell(s,b,out var cell))
                 {
                     var action=New(CrownActionKind.Deploy);action.Building=b.Id;action.Destination=cell;return action;
                 }

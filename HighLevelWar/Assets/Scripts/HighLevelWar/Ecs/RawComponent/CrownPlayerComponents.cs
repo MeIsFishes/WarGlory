@@ -20,11 +20,29 @@ namespace HighLevelWar
         public List<CrownVillageIncomeSource> VillageIncomeSources=new();
         [NonSerialized] public readonly ListenableVariable<CrownResourceTotals> Resources=new(default);
     }
+    [Serializable] public struct CrownFactionSkillState
+    {
+        public string Id,ModelState,TerrainState;
+        public int EndsOwnTurn,ReadyOwnTurn,TargetId;
+        public ECrownSkillTarget TargetType;
+        public CrownCell Cell;
+        public bool SuppressesIncome,LockUnitOrdersDuringTransition;
+    }
     [Serializable] public sealed class CrownPlayerProgression
     {
         public List<CrownAttributeSource> AttributeSources=new();
         public List<string> CompletedTechnologies=new();
         public CrownResearchState Research;
+        public List<CrownFactionSkillState> GlobalSkills=new();
+        public string AbilityModelState
+        {
+            get
+            {
+                for(int i=GlobalSkills.Count-1;i>=0;i--)
+                    if(!string.IsNullOrEmpty(GlobalSkills[i].ModelState))return GlobalSkills[i].ModelState;
+                return null;
+            }
+        }
         [NonSerialized] public Dictionary<string,CrownUnitStats> AttributeCache;
     }
     [Serializable] public sealed class CrownPlayerAi
@@ -57,11 +75,6 @@ namespace HighLevelWar
     public sealed class CrownPlayerAiComponent : EcsRawComponent
     {
         public CrownPlayerAi Data;
-        protected override void OnComponentCollect(){Data=null;}
-    }
-    public sealed class CrownPlayerIntelComponent : EcsRawComponent
-    {
-        public CrownIntel Data;
         protected override void OnComponentCollect(){Data=null;}
     }
     public sealed class CrownPlayerUnitsComponent : EcsRawComponent

@@ -39,7 +39,7 @@ namespace HighLevelWar
                     if(new CrownUnitFootprint(cell,data).DistanceTo(goal)>radius || nav.Cost(data,cell)<0)continue;
                     // Static reachability establishes a berth independently of current occupants.
                     if(!CrownBoardRules.MeasureBStar(s,u,u.Cell,cell,out _,ignoreUnitOccupancy:true))continue;anyLegal=true;
-                    if(CrownBoardRules.Occupant(s,u,cell,false,true,u.Owner)==null){anyFree=true;break;}
+                    if(CrownBoardRules.Occupant(s,u,cell)==null){anyFree=true;break;}
                 }
                 if(anyFree || !anyLegal){duty.AlternativeWaypoint=null;route.Blocked=!anyLegal;break;}
                 if(!CrownBoardRules.MeasureBStar(s,u,u.Cell,goal,out var alternative,nearestReachable:true,footprintRange:true)){route.Blocked=true;break;}
@@ -53,7 +53,7 @@ namespace HighLevelWar
         {
             var duty=u.Strategy;var policy=Policy(s,u.Owner);radius=0;
             var batch=s.Armies[u.Owner].Ai.AiCampaign?.Operations.Find(b=>b.Id==duty.OperationId);
-            if(batch?.Phase==ECrownOperationPhase.Assembling && !duty.Reconnaissance){radius=policy.AssemblyRadius;return duty.Destination;}
+            if(batch?.Phase==ECrownOperationPhase.Assembling){radius=policy.AssemblyRadius;return duty.Destination;}
             if(duty.AlternativeWaypoint.HasValue)return duty.AlternativeWaypoint.Value;
             if(duty.WaypointIndex<duty.Waypoints.Count){radius=policy.WaypointArrivalRadius;return duty.Waypoints[duty.WaypointIndex];}
             var target=Building(s,duty.TargetBuilding);
@@ -107,7 +107,7 @@ namespace HighLevelWar
         {
             if(u.Strategy.OperationId==0)return false;
             var batch=s.Armies[u.Owner].Ai.AiCampaign?.Operations.Find(b=>b.Id==u.Strategy.OperationId);
-            return batch?.Phase==ECrownOperationPhase.Assembling && !u.Strategy.Reconnaissance &&
+            return batch?.Phase==ECrownOperationPhase.Assembling &&
                 CrownFrontTopology.Gap(CrownBoardRules.Footprint(u,cell),Building(s,batch.Source))<=Policy(s,u.Owner).AssemblyRadius;
         }
     }

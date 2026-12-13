@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.542, y: 0.551, z: 0.05}
+      Foot: {x: 0.451852, y: 0.126531, z: 0.325926, w: 0.588889}
     - SpriteKey: Crown_IMP_SWD_Fatigue_02
       Offset: {x: 2.62, y: 4.7}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.53, y: 0.568, z: 0.05}
+      Foot: {x: 0.459259, y: 0.122449, z: 0.311111, w: 0.607407}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

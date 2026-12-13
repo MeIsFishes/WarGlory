@@ -28,7 +28,7 @@ namespace HighLevelWar
                 foreach(var candidate in cells)
                 {
                     var footprint=CrownBoardRules.Footprint(unit,candidate.Key);
-                    if(footprint.Intersects(reserved) || CrownBoardRules.Occupant(s,unit,candidate.Key,false,true)!=null)continue;
+                    if(footprint.Intersects(reserved) || CrownBoardRules.Occupant(s,unit,candidate.Key)!=null)continue;
                     float next=(footprint.Center-goalCenter.Value).sqrMagnitude;
                     if(next>distance || next==distance && (candidate.Value>cost || candidate.Value==cost &&
                         (candidate.Key.Y>best.Y || candidate.Key.Y==best.Y && candidate.Key.X>=best.X)))continue;
@@ -45,7 +45,6 @@ namespace HighLevelWar
         public static void Build(CrownBattleComponent battle,IReadOnlyList<int> units,CrownCell goal,List<CrownUnitOrderPlan> plans,string attackId=null,Vector2? goalCenter=null)
         {
             Clear(plans);var state=battle.State;var target=CrownBoardRules.UnitAt(state,goal);
-            if(target!=null && !CrownBoardRules.UnitVisible(state,state.CurrentPlayer,target))target=null;
             var building=CrownBoardRules.BuildingAt(state,goal);
             var reserved=SimplePool<HashSet<CrownCell>>.Alloc();reserved.Clear();
             try

@@ -49,7 +49,11 @@ namespace HighLevelWar
         {
             skillBarSkills.Clear();activeSkillIds.Clear();passiveSkillCount=0;
             if(unit==null)return;
-            foreach(var owned in unit.Skills)skillBarSkills.Add(DataApi.GetData<CrownSkillCsvData>(owned.Id));
+            foreach(var owned in unit.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                if(CrownSkillRules.MatchesModel(unit,skill))skillBarSkills.Add(skill);
+            }
             // Stable partition of the UI snapshot; never mutate the authoritative skill list.
             for(int i=0;i<skillBarSkills.Count;i++)
                 if(skillBarSkills[i].IsPassive)
@@ -76,7 +80,7 @@ namespace HighLevelWar
             foreach(var anchor in distances.Keys)
             {
                 var footprint=shape.At(anchor);
-                bool occupied=footprint.InBounds(map)?previewOccupancy.Blocks(footprint,false):CrownBoardRules.Occupant(state,unit,anchor,false,true)!=null;
+                bool occupied=footprint.InBounds(map)?previewOccupancy.Blocks(footprint,false):CrownBoardRules.Occupant(state,unit,anchor)!=null;
                 if(occupied)continue;
                 previewLandings.Add(anchor);
                 if(anchor.Equals(unit.Cell))continue;
@@ -125,7 +129,6 @@ namespace HighLevelWar
         {
             if(component?.State==null)return;
             var state=component.State;var hover=infoCell.HasValue?CrownBoardRules.UnitAt(state,infoCell.Value):null;
-            if(hover!=null && !CrownBoardRules.UnitVisible(state,CrownObserver.Player(state),hover))hover=null;
             foregroundCandidates.Clear();foreach(int id in unitForeground.Keys)foregroundCandidates.Add(id);
             foreach(int id in selectedUnits)foregroundCandidates.Add(id);
             foreach(var move in component.Movements)foregroundCandidates.Add(move.Action.Unit);
@@ -217,10 +220,10 @@ namespace HighLevelWar
         {
             var state=component?.State;
             if(string.IsNullOrEmpty(unitId) || state==null || state.Phase!=CrownPhase.Ready || state.Winner!=-2 ||
-                component.TurnBannerPending || component.Commands.Count>0 || !CrownObserver.CanControl(state))return;
+                component.UnitOrdersLocked || component.TurnBannerPending || component.Commands.Count>0 || !CrownObserver.CanControl(state))return;
             var unit=CrownAttributeRules.ForPlayer(state,state.CurrentPlayer,unitId);
             if(unit==null)return;
-            ClearRecruitPlacement();
+            ClearRecruitPlacement();globalSkill=null;
             recruitUnit=unitId;
             recruitSite=buildingId;
             revivalUnitId=fallenId;
@@ -349,6 +352,7 @@ namespace HighLevelWar
         private void ResetInteraction()
         {
             ApplySelectionHudColors(HudRelation.Default);
+            globalSkill=displayedGlobalSkill=null;globalCells.Clear();
             ClearRecruitPlacement();
             pointerHoverDelay.Reset();pointerMoveGoal=null;pointerPreviewDirty=true;
             ReorderSkillBar(null);skillHotkeyFrame=skillHotkeyIndex=-1;
@@ -367,7 +371,7 @@ namespace HighLevelWar
         private void PointerDown(PointerEventData data)
         {
             if(!CanNavigate())return;
-            if(data.button==PointerEventData.InputButton.Left && recruitUnit==null){leftHeld=true;leftPress=data.position;leftTime=Time.unscaledTime;boxing=false;}
+            if(!component.UnitOrdersLocked && data.button==PointerEventData.InputButton.Left && recruitUnit==null && globalSkill==null){leftHeld=true;leftPress=data.position;leftTime=Time.unscaledTime;boxing=false;}
             if(data.button==PointerEventData.InputButton.Right){rightHeld=true;rightPress=lastPan=data.position;rightTime=Time.unscaledTime;rightPanned=false;}
         }
         private void PointerUp(PointerEventData data)
@@ -459,7 +463,7 @@ namespace HighLevelWar
             var rect=Rect.MinMaxRect(Mathf.Min(leftPress.x,end.x),Mathf.Min(leftPress.y,end.y),Mathf.Max(leftPress.x,end.x),Mathf.Max(leftPress.y,end.y));
             foreach(var unit in s.Units)
             {
-                if(unit.Hp<=0 || unit.Owner!=s.CurrentPlayer || !CrownBoardRules.UnitVisible(s,s.CurrentPlayer,unit))continue;
+                if(unit.Hp<=0 || unit.Owner!=s.CurrentPlayer)continue;
                 var screen=spriteViewport.MapToScreen(MapPoint(unit.Cell,CrownBoardRules.Map(s)));
                 if(rect.Contains(screen))selectedUnits.Add(unit.Id);
             }
@@ -484,7 +488,7 @@ namespace HighLevelWar
                     if(problem!=null){ShowSkillProblem(problem);return;}
                     if(CrownMythicRitualRules.BlocksEntry(component.State,moving.Owner,CrownSkillRelocationRules.Destination(moving,cell)))
                     {ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);return;}
-                    if(!CrownSkillRelocationRules.IsDestination(component.State,unit,moving,cell,relocationRange))
+                    if(!CrownSkillRelocationRules.IsDestination(component.State,unit,moving,cell,relocationRange,skill))
                     {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_RELOCATION_INVALID"));return;}
                     QueueSkill(skill,moving.Id,cell);return;
                 }
@@ -497,7 +501,7 @@ namespace HighLevelWar
                 }
                 if(relocationRange>0)
                 {
-                    using var landings=CrownSkillRelocationRules.Destinations(component.State,unit,target,relocationRange).GetEnumerator();
+                    using var landings=CrownSkillRelocationRules.Destinations(component.State,unit,target,relocationRange,skill).GetEnumerator();
                     if(!landings.MoveNext()){ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_RELOCATION_INVALID"));return;}
                     relocationTarget=target.Id;hovered=null;
                     PostBattleMessage(LocApi.GetLocText("CROWN_SKILL_RELOCATION_CHOOSE"));Refresh();return;
@@ -521,6 +525,81 @@ namespace HighLevelWar
                 component.QueueUnitIntent(new CrownAction{Kind=plan.Kind,Player=component.State.CurrentPlayer,Revision=component.State.Revision,Unit=plan.Unit,Target=plan.Target,Building=plan.Building,Destination=plan.Destination,Path=new List<CrownCell>(plan.Path),AttackId=null});
             CrownGroupOrderRules.Clear(orderPlans);hovered=null;Refresh();CrownAudio.Play("Confirm");
         }
+        private CrownFactionSkillCsvData globalSkill,displayedGlobalSkill;
+        private readonly List<CrownCell> globalCells=new();
+        private bool globalReady;
+        private bool CanCastGlobal()=>CanAct() && component.State.Phase==CrownPhase.Ready &&
+            !pending.HasValue && component.Commands.Count==0 && component.Movements.Count==0;
+
+        private void LayoutGlobalSkills(float width)
+        {
+            var list=m_View.GlobalSkills;
+            int count=list.ItemWrapper.Count;
+            var row=(RectTransform)list.transform;
+            float span=count*CrownGlobalSkillView.Stride;
+            row.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,span);
+            float scale=count==0?1:Mathf.Min(1,Mathf.Max(1,width-32)/span);
+            row.localScale=Vector3.one*scale;
+            float offset=count==0?0:row.rect.height*scale+PlayerNoticeExitOffset;
+            ((RectTransform)m_View.PlayerNoticeCanvas.transform).anchoredPosition=playerNoticeHome-Vector2.up*offset;
+        }
+
+        private void RefreshGlobalSkills(CrownBattleState state)
+        {
+            var army=state.Armies[CrownObserver.CanControl(state)?state.CurrentPlayer:CrownObserver.Player(state)];
+            var ids=CrownFactionCsvData.Get(army.Info.Faction).GlobalSkillIds;
+            var list=m_View.GlobalSkills;
+            displayedGlobalSkill=globalSkill;
+            globalReady=CanCastGlobal();
+            if(ids.Length>0 && !list.gameObject.activeSelf)list.gameObject.SetActive(true);
+            if(list.ItemWrapper.Count!=ids.Length)
+            {
+                list.ModifyCount<CrownGlobalSkillController>(ids.Length);
+                LayoutGlobalSkills(((RectTransform)transform).rect.width);
+            }
+            if(ids.Length==0){list.gameObject.SetActive(false);return;}
+            for(int i=0;i<ids.Length;i++)
+            {
+                var data=DataApi.GetData<CrownFactionSkillCsvData>(ids[i]);
+                float center=(i-(ids.Length-1)*.5f)*CrownGlobalSkillView.Stride;
+                list.GetItem<CrownGlobalSkillController>(i).Bind(army,data,center,globalSkill==data,globalReady,SelectGlobalSkill);
+            }
+        }
+
+        private void SelectGlobalSkill(CrownFactionSkillCsvData skill)
+        {
+            if(!CanCastGlobal() || !CanNavigate())return;
+            if(globalSkill==skill){CancelSkillSelection();return;}
+            var s=component.State;
+            string problem=CrownFactionAbilityRules.Problem(s.Armies[s.CurrentPlayer],skill.Id);
+            if(problem!=null){ShowSkillProblem(problem);return;}
+            var type=CrownFactionAbilityRules.QueryCells(s,s.CurrentPlayer,skill,globalCells);
+            if((type==ECrownSkillTarget.Enemy || type==ECrownSkillTarget.Friendly) && globalCells.Count==0)
+            {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET"));return;}
+            CloseHeroMenu();CloseToolDropdown();ClearRecruitPlacement();ClearSelection();
+            globalSkill=skill;
+            if(type==ECrownSkillTarget.Instant)CastGlobalSkill(default);
+            else
+            {
+                ShowPlayerNotice(type==ECrownSkillTarget.Cell?"CROWN_GLOBAL_PICK_CELL":
+                    type==ECrownSkillTarget.Enemy?"CROWN_GLOBAL_PICK_ENEMY":"CROWN_GLOBAL_PICK_FRIENDLY");
+                RefreshBoard(selectionOnly:true);
+            }
+        }
+
+        private void CastGlobalSkill(CrownCell cell)
+        {
+            if(!CanCastGlobal())return;
+            var s=component.State;
+            var type=CrownFactionAbilityRules.QueryCells(s,s.CurrentPlayer,globalSkill,globalCells,cell);
+            if(type!=ECrownSkillTarget.Instant && !globalCells.Contains(cell))
+            {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET"));return;}
+            var target=type==ECrownSkillTarget.Enemy || type==ECrownSkillTarget.Friendly?CrownBoardRules.UnitAt(s,cell):null;
+            component.Commands.Enqueue(new CrownAction{Kind=CrownActionKind.FactionAbility,Player=s.CurrentPlayer,
+                Revision=s.Revision,SequentialIntent=true,SkillId=globalSkill.Id,Unit=-1,Destination=cell,Target=target?.Id??-1});
+            globalSkill=null;hovered=null;Refresh();CrownAudio.Play("Confirm");
+        }
+
         private void SelectSkill(string id)
         {
             if(!CanAct() || selectedUnits.Count!=1)return;
@@ -540,8 +619,8 @@ namespace HighLevelWar
         }
         private bool CancelSkillSelection()
         {
-            if(selectedSkill==null)return false;
-            selectedSkill=null;relocationTarget=-1;tossSide=-1;hovered=null;RefreshBoard(selectionOnly:true);
+            if(selectedSkill==null && globalSkill==null)return false;
+            globalSkill=null;selectedSkill=null;relocationTarget=-1;tossSide=-1;hovered=null;RefreshBoard(selectionOnly:true);
             return true;
         }
         private void QueueSkill(CrownSkillCsvData skill,int target,CrownCell cell)
@@ -564,10 +643,8 @@ namespace HighLevelWar
             string action=LocApi.GetLocText(skill.FreeAttackActionOnSelf?"CROWN_SKILL_SELF_FREE_ATTACK":
                 skill.UsesAttackAction?"CROWN_SKILL_USES_ATTACK":"CROWN_SKILL_FREE_ATTACK");
             string status=CrownSkillRules.IsInstant(component.State,unit,skill)?
-                LocApi.GetLocText("CROWN_SKILL_INSTANT_STATUS",CrownSkillRules.Cost(unit,skill),turns,action):
-                LocApi.GetLocText("CROWN_SKILL_STATUS",CrownSkillRules.Cost(unit,skill),turns,CrownSkillRules.MaximumRange(component.State,unit,skill),action);
-            if(skill.GoldCost>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_GOLD_COST",skill.GoldCost);
-            if(skill.FoodCost>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_FOOD_COST",skill.FoodCost);
+                LocApi.GetLocText("CROWN_SKILL_INSTANT_STATUS",turns,action):
+                LocApi.GetLocText("CROWN_SKILL_STATUS",turns,CrownSkillRules.MaximumRange(component.State,unit,skill),action);
             int duration=CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id);
             if(duration>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_DURATION",duration);
             return status;
@@ -619,7 +696,6 @@ namespace HighLevelWar
         private void RefreshCombatHover()
         {
             var s=component?.State;var unit=s?.Units.Find(x=>x.Id==selected);var target=s!=null && infoCell.HasValue?CrownBoardRules.UnitAt(s,infoCell.Value):null;
-            if(target!=null && !CrownBoardRules.UnitVisible(s,CrownObserver.Player(s),target))target=null;
             if(s!=null)
             {
                 s.AttackPreviewCache??=ObjectPool<CrownAttackDataCache>.Alloc();
@@ -720,6 +796,15 @@ namespace HighLevelWar
         private void RenderGroupAndSkillHints(CrownMapDefinition map)
         {
             if(RenderRecruitHints(map))return;
+            if(globalSkill!=null)
+            {
+                var s=component.State;
+                var type=CrownFactionAbilityRules.QueryCells(s,s.CurrentPlayer,globalSkill,globalCells,hovered);
+                var tint=type==ECrownSkillTarget.Enemy?new Color(1,.35f,.25f,.48f):new Color(.35f,.87f,1,.5f);
+                foreach(var point in globalCells)
+                    PaintTarget(map,point,hovered.HasValue && hovered.Value.Equals(point)?6:1,tint);
+                return;
+            }
             DrawInspectedArea(map);
             var production=UiApi.GetUiController<CrownProductionController>();
             if(production.TryRitualFootprint(out var birth))
@@ -730,15 +815,15 @@ namespace HighLevelWar
             if(selectedUnits.Count==1)
             {
                 var state=component.State;var caster=state.Units.Find(x=>x.Id==selected);
-                if(caster?.Channel?.Kind==ECrownChannelKind.Prayer && CrownBoardRules.UnitVisible(state,CrownObserver.Player(state),caster))
+                if(caster?.Channel?.Kind==ECrownChannelKind.Prayer)
                 {
                     var target=state.Units.Find(x=>x.Id==caster.Channel.TargetUnitId);
                     var color=new Color(1,.88f,.43f,.35f);
                     var origin=CrownBoardRules.Footprint(caster);
                     int range=CrownChannelRules.PrayerRange(caster,caster.Channel.AttackId);
                     for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
-                    {var cell=new CrownCell(x,y);if(origin.DistanceTo(cell)<=range && CrownBoardRules.CellVisible(state,CrownObserver.Player(state),cell))PaintTarget(map,cell,1,color);}
-                    if(target!=null && CrownBoardRules.UnitVisible(state,CrownObserver.Player(state),target))
+                    {var cell=new CrownCell(x,y);if(origin.DistanceTo(cell)<=range)PaintTarget(map,cell,1,color);}
+                    if(target!=null)
                     {
                         var anchor=target.Cell;PaintTarget(map,anchor,1,color);
                         if(caster!=target)
@@ -764,12 +849,12 @@ namespace HighLevelWar
                 {
                     var moving=component.State.Units.Find(x=>x.Id==relocationTarget);
                     var color=new Color(.4f,.85f,1,.5f);
-                    foreach(var cell in CrownSkillRelocationRules.Destinations(component.State,unit,moving,relocationRange))
+                    foreach(var cell in CrownSkillRelocationRules.Destinations(component.State,unit,moving,relocationRange,skill))
                     {
                         var center=CrownSkillRelocationRules.Destination(moving,cell).Center;
                         PaintTarget(map,cell,1,color,new Vector2(center.x-cell.X,cell.Y-center.y)*48);
                     }
-                    if(aim.HasValue && CrownSkillRelocationRules.IsDestination(component.State,unit,moving,aim.Value,relocationRange))
+                    if(aim.HasValue && CrownSkillRelocationRules.IsDestination(component.State,unit,moving,aim.Value,relocationRange,skill))
                     {
                         var area=CrownSkillRelocationRules.Destination(moving,aim.Value);
                         for(int i=0;i<area.Width*area.Height;i++)

@@ -45,8 +45,7 @@ namespace HighLevelWar
             m_View.AttributeValues[3].text=stats.Armor.ToString();
             m_View.AttributeValues[4].text=stats.Move.ToString();
             m_View.AttributeValues[5].text=CrownUiText.Range(stats);
-            m_View.AttributeValues[6].text=stats.Vision.ToString();
-            m_View.AttributeValues[7].text=stats.Strikes.ToString();
+            m_View.AttributeValues[6].text=stats.Strikes.ToString();
             m_View.AttributeLabels[7].gameObject.SetActive(stats.Strikes!=1);
             m_View.AttributeValues[7].gameObject.SetActive(stats.Strikes!=1);
             m_View.AttributeIcons[7].gameObject.SetActive(stats.Strikes!=1);

@@ -5,11 +5,12 @@ using UnityEngine;
 
 namespace HighLevelWar
 {
-    /// <summary>Map-owned derived influence texture and GPU palette; authoritative owners stay in battle/intel.</summary>
+    /// <summary>Map-owned derived influence texture and GPU palette; settlement ownership stays in the battle state.</summary>
     public sealed class CrownFactionTerrainLayout : IDisposable
     {
         private const int PackedFactionCount=4;
-        private const int ExtraFactionIndex=(int)CrownFaction.DesertNomads;
+        // The border plane contributes two more channels to the shared shader palette.
+        private const int FactionCount=PackedFactionCount+2;
         private const int TerrainCount=8;
         private const int ExtraWeightPlane=2;
         private readonly CrownMapDefinition map;
@@ -23,9 +24,9 @@ namespace HighLevelWar
         private readonly int[] previewOwners;
         private int influenceRevision=-1;
         private Texture2D borders,fromBorders,toBorders;
-        private readonly Vector4[] edgeStyles=new Vector4[ExtraFactionIndex+1];
+        private readonly Vector4[] edgeStyles=new Vector4[FactionCount];
         private Vector4 borderLayers=new(-1,-1,-1,-1);
-        private float extraBorderLayer=-1;
+        private Vector4 extraBorderLayers=new(-1,-1,-1,-1);
         private Vector4 neutralEdgeStyle;
         private int neutralBorderLayer=-1;
         private CrownFactionTerrainDocument neutralDocument;
@@ -37,9 +38,55 @@ namespace HighLevelWar
         private readonly bool[] transitioning;
         private readonly int[] changedCells;
         private readonly List<int> activeTransitions=new();
-        private int observerPlayer=int.MinValue;
+        // Tint is applied after the cached surface blend. Its faster clock never holds up a capture.
+        private readonly Color[] playerTints=new Color[CrownSetupRules.MaximumPlayers];
+        private readonly TerrainWave[] waves=new TerrainWave[CrownSetupRules.MaximumPlayers];
+        internal int StartedWaves {get;private set;}
+        public bool UnitOrdersLocked {get;private set;}
+        internal TerrainWave Wave(int player)=>player>=0 && player<waves.Length?waves[player]:null;
+
+        // The front travels across the whole board, including neutral cells and units outside friendly territory.
+        internal sealed class TerrainWave
+        {
+            internal const float CellSeconds=1f/2.5f,FormSeconds=1.5f;
+            internal Vector2 Origin;
+            internal string From,To;
+            internal float Radius,Time,End;
+            internal bool LockSource,Locked;
+            internal bool Active=>Time<End;
+            internal bool Returning=>string.IsNullOrEmpty(To);
+            internal float Arrival(Vector2 position)
+            {
+                float distance=Vector2.Distance(position,Origin);
+                return (Returning?Mathf.Max(0,Radius-distance):distance)*CellSeconds;
+            }
+            internal float FirstArrival(CrownUnitFootprint area)
+            {
+                float first=float.MaxValue;
+                for(int i=0;i<area.Width*area.Height;i++)
+                {
+                    var cell=area.CellAt(i);
+                    first=Mathf.Min(first,Arrival(new Vector2(cell.X,cell.Y)));
+                }
+                return first;
+            }
+        }
+        private readonly List<int> tintCells=new();
+        private struct TintTransition
+        {
+            public Color From,To;
+            public float Time,Duration;
+            public bool Active;
+        }
+        private TintTransition[] tintTransitions;
+        private Color32[] tintPixels;
+        private Texture2D tintTexture;
+        public int TintRevision {get;private set;}
+        internal Color DrawingTint(CrownCell cell)=>tintPixels==null?Color.white:
+            (Color)tintPixels[(map.Height-1-cell.Y)*map.Width+cell.X];
+        internal Texture TintTexture=>tintTexture!=null?tintTexture:Texture2D.whiteTexture;
+
         private bool liveInitialized;
-        private bool fogEnabled;
         public bool IsTransitioning=>activeTransitions.Count>0;
         public float TransitionRemainingSeconds
         {
@@ -53,10 +100,19 @@ namespace HighLevelWar
         }
         private readonly Vector4[] layers=new Vector4[TerrainCount*2];
         private readonly Vector4[] fieldScales=new Vector4[TerrainCount*2];
-        private readonly float[] meadowSuppression=new float[ExtraFactionIndex+2];
-        private readonly Vector4[] roadStyles=new Vector4[ExtraFactionIndex+2];
-        private readonly Vector4[] roadCompaction=new Vector4[ExtraFactionIndex+2];
-        private readonly float[] sandVerge=new float[ExtraFactionIndex+2];
+        private readonly float[] meadowSuppression=new float[FactionCount+1];
+        private readonly Vector4[] roadStyles=new Vector4[FactionCount+1];
+        private readonly float[] smoothRoadOutline=new float[FactionCount+1];
+        private readonly Vector4[] roadCompaction=new Vector4[FactionCount+1];
+        private readonly Vector4[] roadDetails=new Vector4[FactionCount+1];
+        private readonly Vector4[] laneDetails=new Vector4[FactionCount+1];
+        private readonly Vector4[] roadTextureDirections=new Vector4[FactionCount+1];
+        private readonly Vector4[] surfacePaint=new Vector4[FactionCount+1];
+        private readonly Vector4[] surfaceAccents=new Vector4[FactionCount+1];
+        private readonly Vector4[] centerPigment=new Vector4[FactionCount+1];
+        private readonly Vector4[] centerStrip=new Vector4[FactionCount+1];
+        private readonly Vector4[] paintSources=new Vector4[FactionCount+1];
+        private readonly Vector4[] roadRibbons=new Vector4[FactionCount+1];
         private Texture2D cells;
         private Texture2D fromCells,toCells;
         private Color32[] targetPixels;
@@ -69,11 +125,12 @@ namespace HighLevelWar
         {
             int pixel=(map.Height-1-cell.Y)*map.Width+cell.X;
             Color weights=pixels[pixel];
-            float extra=borderPixels[ExtraWeightPlane*ownership.Length+pixel].g;
-            float weight=(mask&1)!=0?Mathf.Max(0,1-weights.r-weights.g-weights.b-weights.a-extra):0;
+            Color extra=borderPixels[ExtraWeightPlane*ownership.Length+pixel];
+            float weight=(mask&1)!=0?Mathf.Max(0,1-weights.r-weights.g-weights.b-weights.a-extra.g-extra.b):0;
             for(int i=0;i<PackedFactionCount;i++)
                 if((mask&(2<<i))!=0)weight+=weights[i];
-            if((mask&(2<<ExtraFactionIndex))!=0)weight+=extra;
+            for(int i=PackedFactionCount;i<FactionCount;i++)
+                if((mask&(2<<i))!=0)weight+=extra[i-PackedFactionCount+1];
             return Mathf.Clamp01(weight);
         }
         public CrownFaction PreviewFaction(int owner)
@@ -96,9 +153,10 @@ namespace HighLevelWar
                 {name="Crown faction influence",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
             borders=new Texture2D(map.Width,map.Height*3,TextureFormat.RGBAFloat,false,true)
                 {name="Crown player territory edges",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
-            Update(null,-1);
+            Array.Fill(playerTints,Color.white);
+            Update(null);
         }
-        public void Update(CrownBattleState state,int observer=-1,bool animate=false)
+        public void Update(CrownBattleState state,bool animate=false)
         {
             CrownFactionInfluence influence;
             if(state==null)
@@ -125,11 +183,11 @@ namespace HighLevelWar
             else
             {
                 if(state.Territory==null)throw new InvalidOperationException("Territory must be prepared before rendering");
-                influence=state.Territory.InfluenceFor(observer,state.Fog);
-                bool observerChanged=state.Fog!=fogEnabled || state.Fog && observerPlayer!=observer;
-                bool snap=!animate || !liveInitialized || observerChanged;
-                bool changed=!initialized || !liveInitialized || observerChanged || (!animate && IsTransitioning);
-                if(influenceRevision!=influence.Revision || observerChanged || !liveInitialized)
+                influence=state.Territory.FactionInfluence;
+                bool snap=!animate || !liveInitialized;
+                UpdateTints(state,influence,snap);
+                bool changed=!initialized || !liveInitialized || (!animate && IsTransitioning);
+                if(influenceRevision!=influence.Revision || !liveInitialized)
                 {BuildInfluenceTexture(influence.PlayerWeights,influence.Cells);influenceRevision=influence.Revision;
                     for(int p=0;p<8;p++){var group=playerFactions[p/4];group[p%4]=p<state.Armies.Length?TerrainStyleIndex(state.Armies[p].Info.Faction):-1;playerFactions[p/4]=group;}}
                 for(int i=0;i<factions.Length;i++)
@@ -163,7 +221,7 @@ namespace HighLevelWar
                     transitionStep[i]=Mathf.FloorToInt(DistanceToSource(i,influence,influence.TransitionBuildingId)/CrownPresentation.TerritoryStepCells);
                 }
                 if(snap){activeTransitions.Clear();Array.Clear(transitioning,0,transitioning.Length);}
-                liveInitialized=true;fogEnabled=state.Fog;observerPlayer=observer;initialized=true;Revision++;
+                liveInitialized=true;initialized=true;Revision++;
                 Upload();return;
             }
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
@@ -175,7 +233,7 @@ namespace HighLevelWar
             Array.Copy(borderTargets,borderCommitted,borderCommitted.Length);
             Upload();initialized=true;Revision++;
         }
-        // The final plane holds neutral's score in R and the extra faction's object weight in G.
+        // The final plane holds neutral's score in R and the two extra faction weights in G/B.
         private void BuildInfluenceTexture(float[] weights,int[] cellFactions)
         {
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
@@ -189,7 +247,8 @@ namespace HighLevelWar
                 }
                 int extra=ExtraWeightPlane*ownership.Length+pixel;
                 var finalPlane=borderTargets[extra];
-                finalPlane.g=cellFactions[cell]==ExtraFactionIndex?1:0;
+                for(int faction=PackedFactionCount;faction<FactionCount;faction++)
+                    finalPlane[faction-PackedFactionCount+1]=cellFactions[cell]==faction?1:0;
                 borderTargets[extra]=finalPlane;
             }
         }
@@ -198,7 +257,7 @@ namespace HighLevelWar
             for(int group=0;group<3;group++){int b=group*ownership.Length+pixel;if(borderCommitted[b]!=borderTargets[b])return false;}
             return true;
         }
-        private static int TerrainStyleIndex(CrownFaction faction)=>(int)faction<=ExtraFactionIndex?(int)faction:-1;
+        private static int TerrainStyleIndex(CrownFaction faction)=>(uint)faction<FactionCount?(int)faction:-1;
 
         // The first four faction channels occupy the original ownership texture.
         private static Color Weights(int faction)=>faction==0?new Color(1,0,0,0):faction==1?new Color(0,1,0,0):faction==2?new Color(0,0,1,0):faction==3?new Color(0,0,0,1):Color.clear;
@@ -215,9 +274,110 @@ namespace HighLevelWar
                 foreach(var building in map.Buildings)nearest=Mathf.Min(nearest,Vector2.Distance(new Vector2(cell.X,cell.Y),building.Centroid));
             return nearest==float.MaxValue?0:nearest;
         }
+        private void UpdateTints(CrownBattleState state,CrownFactionInfluence influence,bool snap)
+        {
+            int changedPlayers=0;
+            for(int p=0;p<state.Armies.Length;p++)
+            {
+                var army=state.Armies[p];
+                var source=CrownFactionAbilityRules.TerrainSource(army);
+                string terrain=source.TerrainState;
+                Color next=terrain==null?Color.white:CrownFactionCsvData.Get(army.Info.Faction).TerrainDocument.TerrainTint(terrain);
+                var wave=waves[p];
+                if(terrain==wave?.To && next==playerTints[p])continue;
+                wave??=waves[p]=new TerrainWave();
+                wave.From=wave.To;wave.To=terrain;
+                wave.Locked=wave.LockSource || source.LockUnitOrdersDuringTransition;
+                wave.LockSource=source.LockUnitOrdersDuringTransition;
+                playerTints[p]=next;
+                changedPlayers|=1<<p;
+                // On maps without a headquarters, use the first owned site.
+                wave.Origin=new Vector2(map.Width-1,map.Height-1)*.5f;
+                for(int b=map.Buildings.Count-1;b>=0;b--)
+                {
+                    if(influence.BuildingOwners[b]!=p)continue;
+                    wave.Origin=map.Buildings[b].Centroid;
+                    if(map.Buildings[b].Headquarters)break;
+                }
+                wave.Radius=new Vector2(Mathf.Max(wave.Origin.x,map.Width-1-wave.Origin.x),
+                    Mathf.Max(wave.Origin.y,map.Height-1-wave.Origin.y)).magnitude;
+                wave.End=(wave.Radius+1)*TerrainWave.CellSeconds;
+                wave.Time=snap?wave.End:0;
+            }
+            StartedWaves=snap?0:changedPlayers;
+            if(changedPlayers!=0)AdvanceWaves(0,snap);
+            if(changedPlayers==0 && (tintPixels==null || influenceRevision==influence.Revision))
+            {
+                if(snap)TickTints(0,true);
+                return;
+            }
+            if(tintPixels==null)
+            {
+                tintPixels=new Color32[ownership.Length];
+                Array.Fill(tintPixels,(Color32)Color.white);
+                tintTransitions=new TintTransition[ownership.Length];
+                for(int i=0;i<tintTransitions.Length;i++)tintTransitions[i].To=Color.white;
+                tintTexture=new Texture2D(map.Width,map.Height,TextureFormat.RGBA32,false,true)
+                    {name="Crown terrain tint",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
+                tintTexture.SetPixels32(tintPixels);tintTexture.Apply(false,false);
+            }
+            for(int i=0;i<ownership.Length;i++)
+            {
+                int p=influence.PlayerCells[i];
+                Color next=p<0?Color.white:playerTints[p];
+                int x=i%map.Width,y=i/map.Width,pixel=(map.Height-1-y)*map.Width+x;
+                ref var fade=ref tintTransitions[pixel];
+                if(fade.To==next)continue;
+                if(!fade.Active)tintCells.Add(pixel);
+                fade.Active=true;fade.From=tintPixels[pixel];fade.To=next;
+                if(p>=0 && (changedPlayers & (1<<p))!=0)
+                {
+                    fade.Time=-waves[p].Arrival(new Vector2(x,y));
+                    fade.Duration=TerrainWave.CellSeconds;
+                }
+                else
+                {
+                    // During an ordinary capture match the existing ownership rings.
+                    fade.Duration=CrownPresentation.TerritoryStepSeconds;
+                    fade.Time=-Mathf.Floor(DistanceToSource(i,influence,influence.TransitionBuildingId)/CrownPresentation.TerritoryStepCells)*fade.Duration;
+                }
+            }
+            if(snap)TickTints(0,true);
+        }
+
+        private void AdvanceWaves(float seconds,bool finish)
+        {
+            UnitOrdersLocked=false;
+            foreach(var wave in waves)
+            {
+                if(wave==null || !wave.Active)continue;
+                wave.Time=finish?wave.End:wave.Time+Mathf.Max(0,seconds);
+                UnitOrdersLocked|=wave.Active && wave.Locked;
+            }
+        }
+
+        private bool TickTints(float seconds,bool finish)
+        {
+            AdvanceWaves(seconds,finish);
+            if(tintCells.Count==0)return false;
+            for(int n=tintCells.Count-1;n>=0;n--)
+            {
+                int pixel=tintCells[n];
+                ref var fade=ref tintTransitions[pixel];
+                fade.Time+=Mathf.Max(0,seconds);
+                float t=finish?1:Mathf.Clamp01(fade.Time/fade.Duration);
+                tintPixels[pixel]=Color.Lerp(fade.From,fade.To,Mathf.SmoothStep(0,1,t));
+                if(t<1)continue;
+                fade.Active=false;tintCells[n]=tintCells[tintCells.Count-1];tintCells.RemoveAt(tintCells.Count-1);
+            }
+            tintTexture.SetPixels32(tintPixels);tintTexture.Apply(false,false);TintRevision++;
+            return true;
+        }
+
         public bool TickTransition(float seconds,bool finish=false)
         {
-            if(!IsTransitioning)return false;
+            bool tinted=TickTints(seconds,finish);
+            if(!IsTransitioning)return tinted;
             float stepSeconds=CrownPresentation.TerritoryStepSeconds;
             for(int n=activeTransitions.Count-1;n>=0;n--)
             {
@@ -260,6 +420,7 @@ namespace HighLevelWar
         public void Bind(Material material)
         {
             if(textures==null)BuildPalette();
+            material.SetTexture("_TerrainTint",TintTexture);
             material.SetTexture("_GroundTex",neutralTextures[(int)CrownTerrain.Plain]);
             material.SetTexture("_RoadDirtTex",neutralTextures[(int)CrownTerrain.Road]);
             material.SetTexture("_RockTex",neutralTextures[(int)CrownTerrain.Hill]);
@@ -271,13 +432,22 @@ namespace HighLevelWar
             material.SetVectorArray("_FactionFieldScales",fieldScales);
             material.SetFloatArray("_FactionMeadowSuppression",meadowSuppression);
             material.SetVectorArray("_FactionRoadStyles",roadStyles);
+            material.SetFloatArray("_FactionSmoothRoadOutline",smoothRoadOutline);
             material.SetVectorArray("_FactionRoadCompaction",roadCompaction);
-            material.SetFloatArray("_FactionSandVerge",sandVerge);
+            material.SetVectorArray("_FactionRoadDetails",roadDetails);
+            material.SetVectorArray("_FactionLaneDetails",laneDetails);
+            material.SetVectorArray("_FactionRoadTextureDirections",roadTextureDirections);
+            material.SetVectorArray("_SurfacePaint",surfacePaint);
+            material.SetVectorArray("_SurfaceAccents",surfaceAccents);
+            material.SetVectorArray("_CenterPigment",centerPigment);
+            material.SetVectorArray("_CenterStrip",centerStrip);
+            material.SetVectorArray("_PaintSources",paintSources);
+            material.SetVectorArray("_RoadRibbons",roadRibbons);
             material.SetFloatArray("_NeutralTerrainLayers",neutralLayers);
             material.SetFloat("_FactionTextureEdge",textures.width);
             material.SetTexture("_BorderCells",borders);material.SetVectorArray("_FactionEdgeStyles",edgeStyles);
             material.SetVector("_FactionBorderLayers",borderLayers);material.SetVectorArray("_PlayerFactions",playerFactions);
-            material.SetFloat("_ExtraFactionBorderLayer",extraBorderLayer);
+            material.SetVector("_ExtraFactionBorderLayers",extraBorderLayers);
             material.SetVector("_NeutralEdgeStyle",neutralEdgeStyle);material.SetFloat("_NeutralBorderLayer",neutralBorderLayer);
         }
         public CrownFactionTerrainTexture ResolveTexture(CrownTerrain type,CrownFaction? faction=null)
@@ -289,6 +459,11 @@ namespace HighLevelWar
                 neutralDocument=JsonUtility.FromJson<CrownFactionTerrainDocument>(text.text);neutralDocument.Validate("Neutral");
             }
             return faction.HasValue?CrownFactionCsvData.Get(faction.Value).TerrainDocument.ResolveTexture(type,neutralDocument):neutralDocument.ResolveTexture(type);
+        }
+        private void SetBorderLayer(int faction,float layer)
+        {
+            if(faction<PackedFactionCount)borderLayers[faction]=layer;
+            else extraBorderLayers[faction-PackedFactionCount]=layer;
         }
         private void BuildPalette()
         {
@@ -308,14 +483,17 @@ namespace HighLevelWar
                     if(layer<0){layer=keys.Count;keys.Add(entry.SpriteKey);sources.Add(sprite.texture);}
                     neutralLayers[(int)type]=layer;
                 }
-                for(int faction=0;faction<=ExtraFactionIndex;faction++)
+                for(int faction=0;faction<FactionCount;faction++)
                 {
                     var style=CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument;
                     edgeStyles[faction]=new Vector4(style.BorderWidth,style.BorderOpacity,0,style.SnowCover);
                     meadowSuppression[faction]=style.SuppressMeadow || style.RoadStyle?.SandVerge>0?1:0;
                     roadStyles[faction]=style.RoadStyle?.Parameters??CrownFactionRoadStyle.DefaultParameters;
+                    smoothRoadOutline[faction]=style.RoadStyle?.SmoothOutline==true?1:0;
                     roadCompaction[faction]=style.RoadStyle?.CompactionParameters??Vector4.zero;
-                    sandVerge[faction]=style.RoadStyle?.SandVerge??0;
+                    roadDetails[faction]=style.RoadStyle?.SurfaceDetails??Vector4.zero;
+                    laneDetails[faction]=style.RoadStyle?.LaneDetails??Vector4.zero;
+                    roadTextureDirections[faction]=style.RoadStyle?.RoadTextureDirection??Vector4.zero;
                     if(!string.IsNullOrEmpty(style.BorderSpriteKey))
                     {
                         int borderLayer=keys.IndexOf(style.BorderSpriteKey);
@@ -325,8 +503,7 @@ namespace HighLevelWar
                             if(border==null)throw new ArgumentException("Missing border texture: "+style.BorderSpriteKey);
                             borderLayer=keys.Count;keys.Add(style.BorderSpriteKey);sources.Add(border.texture);
                         }
-                        if(faction==ExtraFactionIndex)extraBorderLayer=borderLayer;
-                        else borderLayers[faction]=borderLayer;
+                        SetBorderLayer(faction,borderLayer);
                     }
                     foreach(var replacement in style.Textures)
                     {
@@ -346,10 +523,13 @@ namespace HighLevelWar
                     }
                 }
                 var neutral=neutralDocument;
-                roadStyles[ExtraFactionIndex+1]=neutral.RoadStyle?.Parameters??CrownFactionRoadStyle.DefaultParameters;
-                roadCompaction[ExtraFactionIndex+1]=neutral.RoadStyle?.CompactionParameters??Vector4.zero;
-                sandVerge[ExtraFactionIndex+1]=neutral.RoadStyle?.SandVerge??0;
-                meadowSuppression[ExtraFactionIndex+1]=neutral.SuppressMeadow || sandVerge[ExtraFactionIndex+1]>0?1:0;
+                roadStyles[FactionCount]=neutral.RoadStyle?.Parameters??CrownFactionRoadStyle.DefaultParameters;
+                smoothRoadOutline[FactionCount]=neutral.RoadStyle?.SmoothOutline==true?1:0;
+                roadCompaction[FactionCount]=neutral.RoadStyle?.CompactionParameters??Vector4.zero;
+                roadDetails[FactionCount]=neutral.RoadStyle?.SurfaceDetails??Vector4.zero;
+                laneDetails[FactionCount]=neutral.RoadStyle?.LaneDetails??Vector4.zero;
+                roadTextureDirections[FactionCount]=neutral.RoadStyle?.RoadTextureDirection??Vector4.zero;
+                meadowSuppression[FactionCount]=neutral.SuppressMeadow || roadDetails[FactionCount].x>0?1:0;
                 neutralEdgeStyle=new Vector4(neutral.BorderWidth,neutral.BorderOpacity,0,neutral.SnowCover);
                 neutralBorderLayer=-1;
                 if(!string.IsNullOrEmpty(neutral.BorderSpriteKey))
@@ -362,10 +542,34 @@ namespace HighLevelWar
                 for(int faction=0;faction<edgeStyles.Length;faction++)
                     if(string.IsNullOrEmpty(CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument.BorderSpriteKey))
                     {
-                        if(faction==ExtraFactionIndex)extraBorderLayer=neutralBorderLayer;
-                        else borderLayers[faction]=neutralBorderLayer;
+                        SetBorderLayer(faction,neutralBorderLayer);
                         edgeStyles[faction]=neutralEdgeStyle;
                     }
+                for(int faction=0;faction<=FactionCount;faction++)
+                {
+                    var document=faction==FactionCount?neutral:CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument;
+                    var paint=document.RoadStyle?.SurfacePaint;
+                    if(paint==null)continue;
+                    surfacePaint[faction]=new Vector4(paint.CenterStrength,paint.CenterChips,paint.RoadTextureRetention,paint.SlopeStrength);
+                    surfaceAccents[faction]=new Vector4(paint.CoolCenter,paint.FineGravel,paint.TurfShoulderTint,paint.RoadsideSlope);
+                    var tint=paint.CenterTint==Vector3.zero?Vector3.one:paint.CenterTint;
+                    centerPigment[faction]=new Vector4(tint.x,tint.y,tint.z,paint.CenterRelief);
+                    centerStrip[faction]=new Vector4(paint.CenterWidth,paint.CenterAlongScale>0?paint.CenterAlongScale:1,
+                        paint.CenterAcrossScale>0?paint.CenterAcrossScale:1,paint.ShoulderScatter);
+                    var road=document.ResolveTexture(CrownTerrain.Road,neutral);
+                    var plain=document.ResolveTexture(CrownTerrain.Plain,neutral);
+                    paintSources[faction]=new Vector4(keys.IndexOf(road.SpriteKey),road.FieldScale,keys.IndexOf(plain.SpriteKey),plain.FieldScale);
+                    if(paint.RoadRibbonStrength<=0)continue;
+                    int layer=keys.IndexOf(paint.RoadRibbonSpriteKey);
+                    if(layer<0)
+                    {
+                        var sprite=ResourceApi.LoadSprite(paint.RoadRibbonSpriteKey);
+                        if(sprite==null)throw new ArgumentException("Missing painted road ribbon: "+paint.RoadRibbonSpriteKey);
+                        layer=keys.Count;keys.Add(paint.RoadRibbonSpriteKey);sources.Add(sprite.texture);
+                    }
+                    var ribbon=sources[layer];
+                    roadRibbons[faction]=new Vector4(layer,1/paint.RoadRibbonLength,paint.RoadRibbonStrength,(float)ribbon.height/ribbon.width);
+                }
                 // One shared sampler for all overrides keeps the existing terrain shader within its sampler budget.
                 int edge=4;foreach(var source in sources)edge=Math.Max(edge,Math.Max(source.width,source.height));
                 textures=new Texture2DArray(edge,edge,Math.Max(1,sources.Count),TextureFormat.RGBA32,true,false)
@@ -389,7 +593,7 @@ namespace HighLevelWar
         }
         private static void Destroy(UnityEngine.Object value)
         {if(value==null)return;if(Application.isPlaying)UnityEngine.Object.Destroy(value);else UnityEngine.Object.DestroyImmediate(value);}
-        public void Dispose(){Destroy(cells);Destroy(textures);Destroy(fromCells);Destroy(toCells);Destroy(borders);Destroy(fromBorders);Destroy(toBorders);cells=fromCells=toCells=borders=fromBorders=toBorders=null;textures=null;targetPixels=null;}
+        public void Dispose(){Destroy(tintTexture);Destroy(cells);Destroy(textures);Destroy(fromCells);Destroy(toCells);Destroy(borders);Destroy(fromBorders);Destroy(toBorders);cells=fromCells=toCells=borders=fromBorders=toBorders=null;textures=null;targetPixels=null;}
     }
 }
 

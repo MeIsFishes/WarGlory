@@ -1,10 +1,42 @@
 {
     "Version": 1,
     "Faction": "Northern",
-    "BorderWidth": 0.4000000059604645,
-    "BorderOpacity": 0.8500000238418579,
+    "BorderWidth": 0.31,
+    "BorderOpacity": 0.68,
     "SnowCover": 1.0,
     "BorderSpriteKey": "Crown_Terrain_Border_Northern",
+    "RoadStyle": {
+        "SurfacePaint": {
+            "RoadRibbonSpriteKey": "Crown_Terrain_Faction_Northern_TawnyRoad",
+            "RoadRibbonLength": 4.6,
+            "RoadRibbonStrength": 0.95,
+            "CoolCenter": 1,
+            "FineGravel": 0.14,
+            "CenterStrength": 0.77,
+            "CenterRelief": 0.53,
+            "CenterTint": {
+                "x": 0.91,
+                "y": 0.968,
+                "z": 1.09
+            },
+            "CenterWidth": 0.215,
+            "CenterAlongScale": 1.19,
+            "CenterAcrossScale": 1.12,
+            "ShoulderScatter": 1
+        },
+        "MaxWidth": 0.47,
+        "TransitionLength": 2.2,
+        "EdgeVariation": 0.045,
+        "EdgeFeather": 0.43,
+        "CenterWearStrength": 0.53,
+        "TextureAlignment": 0.54,
+        "TextureHeading": 13,
+        "CenterlineStrength": 0.96,
+        "SideTrailWidth": 0.70,
+        "CurveDrift": 0.10,
+        "ShoulderBreakup": 0.53,
+        "SmoothTurnPairs": 0.98
+    },
     "Forest": {
         "Version": 2,
         "AtlasSpriteKey": "Crown_ForestTemplates_Northern",
@@ -13,7 +45,7 @@
         "Templates": [
             {
                 "Id": "snow-grove-01",
-                "Weight": 1.0,
+                "Weight": 1.38,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -62,7 +94,7 @@
             },
             {
                 "Id": "snow-grove-02",
-                "Weight": 1.0,
+                "Weight": 0.78,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -174,7 +206,7 @@
             },
             {
                 "Id": "snow-grove-04",
-                "Weight": 1.0,
+                "Weight": 0.7,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.75,
@@ -237,7 +269,7 @@
             },
             {
                 "Id": "snow-grove-05",
-                "Weight": 1.0,
+                "Weight": 0.72,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.0,
@@ -300,7 +332,7 @@
             },
             {
                 "Id": "snow-grove-06",
-                "Weight": 1.0,
+                "Weight": 1.36,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.25,
@@ -349,7 +381,7 @@
             },
             {
                 "Id": "snow-grove-07",
-                "Weight": 1.0,
+                "Weight": 1.45,
                 "AllowBoundary": true,
                 "SourceUv": {
                     "x": 0.5,
@@ -732,7 +764,7 @@
         "Version": 1,
         "AtlasSpriteKey": "Crown_MeadowTemplates_Northern",
         "OutlinePixels": 0.0,
-        "EmptyProbability": 0.7,
+        "EmptyProbability": 0.84,
         "Templates": [
             {
                 "Id": "meadow-01",
@@ -1156,12 +1188,12 @@
         {
             "Terrain": "Plain",
             "SpriteKey": "Crown_Terrain_Faction_Northern_Snow",
-            "FieldScale": 4.0
+            "FieldScale": 1.95
         },
         {
             "Terrain": "Road",
-            "SpriteKey": "Crown_Terrain_Faction_Empire_RoadLight",
-            "FieldScale": 1.0
+            "SpriteKey": "Crown_Terrain_Faction_Northern_RoadGrit",
+            "FieldScale": 1.92
         }
     ]
 }

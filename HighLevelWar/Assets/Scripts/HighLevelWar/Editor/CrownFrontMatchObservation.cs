@@ -65,13 +65,13 @@ namespace HighLevelWar.Editor
         private void ObserveNeutral(CrownBattleState state,int player)
         {
             var army=state.Armies[player];var map=state.ActiveMap;
-            int Known(string target){int index=map.Buildings.FindIndex(b=>b.Id==target);return index<0?-2:state.Intel[player].BuildingOwners[index];}
+            int Owner(string target)=>CrownBoardRules.Building(state,target)?.Owner??-2;
             foreach(var unit in state.Units)
             {
                 if(unit.Owner!=player)continue;
-                string current=unit.Hp>0 && unit.Strategy.Kind==ECrownStrategicTask.Capture && Known(unit.Strategy.TargetBuilding)==-1?unit.Strategy.TargetBuilding:null;
+                string current=unit.Hp>0 && unit.Strategy.Kind==ECrownStrategicTask.Capture && Owner(unit.Strategy.TargetBuilding)==-1?unit.Strategy.TargetBuilding:null;
                 captureTargets.TryGetValue(unit.Id,out string previous);
-                if(previous!=null && unit.Hp>0 && Known(previous)==-1)
+                if(previous!=null && unit.Hp>0 && Owner(previous)==-1)
                 {
                     neutralStats.CommitmentChecks++;
                     if(current!=previous)neutralStats.UnexpectedReassignments++;
@@ -80,7 +80,7 @@ namespace HighLevelWar.Editor
                 {
                     if(current!=null)neutralStats.Assignments++;
                     neutral.WriteLine(JsonUtility.ToJson(new CaptureChange{Round=state.Round,Player=player,Unit=unit.Id,Previous=previous,Current=current,
-                        Alive=unit.Hp>0,PreviousKnownOwner=previous==null?-2:Known(previous),Task=unit.Strategy.Kind.ToString(),Target=unit.Strategy.TargetBuilding}));
+                        Alive=unit.Hp>0,PreviousKnownOwner=previous==null?-2:Owner(previous),Task=unit.Strategy.Kind.ToString(),Target=unit.Strategy.TargetBuilding}));
                 }
                 if(current==null)captureTargets.Remove(unit.Id);else captureTargets[unit.Id]=current;
             }
@@ -88,7 +88,7 @@ namespace HighLevelWar.Editor
             neutralTurns[player]=army.Info.OwnTurn;
             foreach(var site in map.Buildings)
             {
-                if(Known(site.Id)!=-1)continue;
+                if(Owner(site.Id)!=-1)continue;
                 bool front=(bool)frontNeutral.Invoke(null,new object[]{state,site});
                 var point=army.Ai.AiPlan.Points.Points.Find(pt=>pt.Id=="N:"+site.Id);
                 if(point==null)continue;
@@ -98,7 +98,7 @@ namespace HighLevelWar.Editor
                     if(unit.Owner==player && unit.Hp>0 && unit.Strategy.Kind==ECrownStrategicTask.Capture && unit.Strategy.TargetBuilding==site.Id)
                     {assigned++;if(CrownBoardRules.Footprint(unit).Intersects(site))resident++;}
                 neutral.WriteLine(JsonUtility.ToJson(new NeutralObjective{Round=state.Round,Player=player,Turn=army.Info.OwnTurn,Target=site.Id,Front=front,
-                    Desired=point.Desired,Assigned=assigned,Resident=resident,KnownEnemySites=map.Buildings.FindAll(b=>Known(b.Id)>=0 && CrownTeamRules.IsEnemy(state,player,Known(b.Id))).Count}));
+                    Desired=point.Desired,Assigned=assigned,Resident=resident,KnownEnemySites=map.Buildings.FindAll(b=>Owner(b.Id)>=0 && CrownTeamRules.IsEnemy(state,player,Owner(b.Id))).Count}));
                 if(front && point.Desired<175 || !front && point.Desired!=0)neutralStats.InvalidRequirements++;
             }
         }

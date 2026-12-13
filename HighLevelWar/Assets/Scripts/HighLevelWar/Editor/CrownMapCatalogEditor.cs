@@ -33,7 +33,7 @@ namespace HighLevelWar.Editor
                 if(hash!=unitHash || unitData.Count==0){unitData=CrownMapAuthoringValidation.ReadUnits();unitHash=hash;}
             }
             var catalog=(CrownMapCatalogData)target;
-            if(GUILayout.Button("编辑村庄 / 大本营路径标记"))CrownBuildingRoadEditor.Open(catalog);
+            if(GUILayout.Button("编辑据点道路和阴影标注"))CrownBuildingRoadEditor.Open(catalog);
             if(catalog.Maps.Count==0){EditorGUILayout.HelpBox("当前配置中没有地图。",MessageType.Info);return;}
             mapIndex=Mathf.Clamp(mapIndex,0,catalog.Maps.Count-1);
             mapIndex=EditorGUILayout.Popup("地图",mapIndex,catalog.Maps.ConvertAll(m=>m.Name).ToArray());var map=catalog.Maps[mapIndex];

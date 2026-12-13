@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.557, y: 0.7, z: 0.06}
+      Foot: {x: 0.49211714, y: 0.10360361, z: 0.20495497, w: 0.88288283}
     - SpriteKey: Crown_IMP_BOW_Single_MeleeAttack_02
       Offset: {x: 1.56, y: -1.9900002}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.543, y: 0.629, z: 0.045}
+      Foot: {x: 0.48352712, y: 0.17635658, z: 0.28294572, w: 0.7887597}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

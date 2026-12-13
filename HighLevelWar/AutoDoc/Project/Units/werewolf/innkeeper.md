@@ -1,0 +1,40 @@
+# 酒馆老板
+
+## 1. 基本信息与一句话描述
+
+ID 为 Werewolf_Innkeeper。狼人阵营兵种。扛桶的酒馆老板会给友军壮胆。
+
+## 2. 单位定位
+
+唯一的近战与近距离友军支援单位。
+
+## 3. 外观与武装
+
+人形肩扛酒桶，狼形用桶盖和断桌腿。
+
+## 4. 攻击与特殊行为
+
+人形为附近友军提供临时护盾。狼形视为持盾，感知友军击杀并叠加下一击加成。
+
+## 5. 天生技能
+
+- 行当竞争（werewolf-innkeeper-price）。本单位在场时，另外三个唯一单位各增加 200 黄金生产成本。
+- 烈酒壮胆（werewolf-spirits）。消耗 20 SP，为周围 2 格内友军获得 10 点临时护盾。
+- 庆功宴（werewolf-feast）。范围 3 格内友军击杀敌军时，你与其下一击攻击力 +30%，持续最多 1 回合，可叠加。
+
+## 6. 可获得技能
+
+无。
+
+## 7. 动画清单
+
+- Werewolf_Innkeeper · Werewolf_Innkeeper_Idle（CrownAnimationNotMoving）、Werewolf_Innkeeper_Move（CrownAnimationMoving）、Werewolf_Innkeeper_Hit_Light（CrownAnimationLightHit）、Werewolf_Innkeeper_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Innkeeper_Primary（CrownAnimationNotMoving）、Werewolf_Innkeeper_Fatigue（CrownAnimationNotMoving）、Werewolf_Innkeeper_Spirits（CrownAnimationNotMoving）。
+- Werewolf_Innkeeper_Wolf · Werewolf_Innkeeper_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Innkeeper_Wolf_Move（CrownAnimationMoving）、Werewolf_Innkeeper_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Innkeeper_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Innkeeper_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Innkeeper_Wolf_Fatigue（CrownAnimationNotMoving）。
+
+## 8. 动画剧本
+
+待机的两张姿态按配置间隔交替。移动使用四张姿态，每帧 0.3 秒。 轻伤与重伤使用各自姿态，致死沿用重受击姿态。行动选择当前外观的姿态，近战按接触时间结算，使用投射物的动作在发射后由投射流程处理命中。
+
+## 9. 配置与资源索引
+
+单位、攻击、模型及技能表位于 Assets/Resources/Crown/Data/。显示名称及描述键为 CROWN_WEREWOLF_INNKEEPER_NAME 与 CROWN_WEREWOLF_INNKEEPER_DESC。征募头像键为 Crown_Avatar_Werewolf_Innkeeper_Transparent。动作使用 CrownAnimationData 资产，地图与全身预览共用 CrownPresentationData 中的外观布局。

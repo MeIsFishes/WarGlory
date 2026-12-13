@@ -31,6 +31,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.652, y: 0.5, z: 0.067}
+      Foot: {x: 0.627119, y: 0.109212, z: 0.525424, w: 0.70339}
+      FootEdgeYOffsets: {x: -0.0022120029, y: 0.016787998}
     - SpriteKey: Crown_FALCON_Idle_03
       Offset: {x: 2.3548307, y: 1.2525755}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.648, y: 0.533, z: 0.064}
+      Foot: {x: 0.622881, y: 0.130677, z: 0.542373, w: 0.690678}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.25
     Events: []
     Dependencies: []

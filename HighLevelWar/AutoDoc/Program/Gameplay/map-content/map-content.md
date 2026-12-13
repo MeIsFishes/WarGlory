@@ -18,7 +18,7 @@
 
 `CrownSettlementTemplateCsvData.RecruitmentEnabled`是据点生产资格的布尔配置，安塞列岛全部据点模板启用；生产资格不读取普通据点等级。`CrownMapCatalogData`提供地图、逻辑占地和原有模型尺寸、偏移；建设路线仍由`CrownSettlementTemplateCsvData`和`CrownSettlementVisualCsvData`定义，规范状态及过渡继续使用`CrownSettlementModelCsvData`、`CrownSettlementTransitionCsvData`。
 
-`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用五阵营的完整状态图。沙漠游牧民与北境村庄的东向布局通过MirrorX复用西向模型。出生土堡统一使用中立与五阵营模型，总部使用对应阵营等级图，中央营地的北境归属复用帝国十字图。林岭左下、右上的长形村庄布局共同登记沙漠游牧民的 `empty`、`granary`、`market` 三张整图，各自沿原模板放置。普通据点使用通用烟雾和锤击效果，在演出中切换整图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
+`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用六阵营的完整状态图。沙漠游牧民、北境与狼人村庄的东向布局通过MirrorX复用西向模型。出生土堡统一使用中立与六阵营模型，总部使用对应阵营等级图，中央城镇沿用稳定的地图实例与空间身份，`Models` 登记六阵营各三阶，图集用 `ModelUv` 选取整座城镇，狼人使用各阶段独立整图。通过 `UnoccupiedModels` 绑定中立整图。按 `ShadowKey` 或精灵名查找独立的墙脚、建筑与雕像基座阴影标注。中央城镇的 `RoadNodes` 与 `RoadLinks` 维护四门接入和绕雕像的两侧车道，图集透明区域显示地图道路。林岭左下、右上的长形村庄布局共同登记沙漠游牧民的 `empty`、`granary`、`market` 三张整图，各自沿原模板放置。普通据点使用通用烟雾和锤击效果，在演出中切换整图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
 
 | 字段 | 语义 |
 | --- | --- |
@@ -43,7 +43,7 @@
 
 `RoadNodes.Position`使用锚点相对格坐标，X向右、Y向下；只有`ConnectExternal=true`的节点允许外接。`RoadLinks`显式引用节点名。`RoadPaths`以`Start/Commands/Closed/Width`描述矢量线，`L/Q/C`为直线、二次和三次贝塞尔；矢量线自身不创建出口，零出口合法。节点与曲线共同进入既有道路纹理，配置不改变逻辑占地或寻路。
 
-`CrownBuildingRoadLayout`将所有建筑逻辑占地标记为无地图道路，不依赖模型是否配置内部道路；规则地图保持原值。外部道路查询与`Crown_RoadField.cginc`的密度、宽路和末端计算共同排除这些格子，建筑地面材质也绑定相同派生纹理；占地内只按布局节点与矢量路径绘制道路，不在路面融合后隐藏原地图道路。
+`CrownBuildingRoadLayout`在有布局路径的建筑占地内屏蔽格网道路，院内使用节点和矢量线。带地面透出区域且没有布局路径的旧模型可以露出下方的格网道路。建筑地面标注控制透明区域，地形材质绘制该区域内的完整道路。
 
 既有`_BuildingRoads`派生纹理的R保存原覆盖场，G保存占地，B保存以格为单位的有符号边缘距离带，A保存院内到地图道路的样式权重。接入段的半径与样式权重共用按路径长度计算的平滑插值，并在外部道路覆盖段内完成匹配；目标路宽既可宽于也可窄于院门，短连接限制变化斜率。内部链接与矢量线使用院内样式，桥头使用地图样式。交汇处在距离带上执行原闭运算并同步原覆盖场，保留可供路肩起伏的范围，不增加纹理或序列化配置。
 
@@ -51,7 +51,7 @@
 
 `CrownBuildingRoadLayout`把建筑旁连续道路按接触面分组，每组只生成一次外接。对角相邻的两个接触格，仅在所有建筑占地外存在连接两者的道路或桥梁拐角格时合并；拐角是平地或被建筑占用时仍分开，避免连续支路绕村庄重复接入。
 
-外接出口应落在实际院门或其外侧延长线上，院内链接穿过门洞；安塞征募所按前侧右门开口接出。`CrownBuildingRoadLayout`从相邻连续路面推导局部横截面，多格路沿入口投向路面中心线，单格和多格道路的连接半径均从门口原宽平滑过渡到收边后的路宽。外接段先沿院内链接的出口方向伸出，再避开本建筑主体，靠边保留窄通道以适配临岸入口；落脚处沿可用外部道路向前延伸，再将接头作为内部折点用二次贝塞尔曲线倒角，逐渐转入外部道路方向。延伸段须全部位于建筑占地外的道路或桥梁，空间不足时保留原接入；倒角沿可通行地面采样，空间不足时缩小弧线，不改变规则地形。
+外接出口落在实际院门或其外侧延长线上，院内链接穿过门洞。安塞征募所沿前侧右门接入营房，铸剑所接向炉房，医馆和铸甲匠通过门内节点续接诊疗入口与工棚。四类布局的地表标注使帝国和中立院心透出原地表，内路由 `RoadNodes/RoadLinks` 转成派生道路段。`CrownBuildingRoadLayout`从相邻连续路面推导局部横截面，多格路沿入口投向路面中心线，单格和多格道路的连接半径均从门口原宽平滑过渡到收边后的路宽。外接段先沿院内链接的出口方向伸出，再避开本建筑主体，靠边保留窄通道以适配临岸入口；落脚处沿可用外部道路向前延伸，再将接头作为内部折点用二次贝塞尔曲线倒角，逐渐转入外部道路方向。延伸段须全部位于建筑占地外的道路或桥梁，空间不足时保留原接入；倒角沿可通行地面采样，空间不足时缩小弧线，不改变规则地形。
 
 地表与建筑地面共用`Crown_RoadField.cginc`。普通单格路沿既有密度阈值；仅有两个垂直方向道路邻居的单格转角在格内平滑混入四分之一圆弧。格边沿用相邻格共享的道路密度，圆弧权重随宽路影响增加而减弱，再统一应用阈值、噪声与羽化。`wideRoadAmount`遍历平滑核能够覆盖当前位置的所有相邻完整道路块，不以当前位置所属格是否为道路或宽路作为裁剪条件，连续推导宽路强度并提高边缘阈值，使多格道路的外缘约收至边界单元格内40%，保留地图空间噪声。不同宽度通过同一密度场渐变，不按单元格矩形裁边；桥面几何仍沿原分支。
 
@@ -65,44 +65,67 @@
 
 `CrownFactionCsvData.TerrainJsonKey`将每个阵营关联到`Data/FactionTerrain/`下的独立JSON，`CrownFactionTerrainDocument`经ResourceApi读取并校验身份、版本、类型唯一性和资源键。`CrownFactionTerrain_Neutral`的`Textures`必须覆盖完整地形枚举；阵营`Textures`只列出专属覆盖，`ResolveTexture`对省略项返回同地形的中立配置，包含其采样密度。已配置但缺失的资源报错。地形类型和移动规则保持原值。
 
-帝国Plain显式引用原Quiet绿色草地，默认材质的_GroundTex引用中立草地；共和国与哥布林各有专属草地。森林不再经Textures映射单棵树图集，由 Forest 配置模型与格内固定摆位。所有贴图经ResourceApi读取并导入为单Sprite，原图、运行图及导出记录由现有CrownAnimationResolutionAssets维护。
+帝国使用专属 Plain 与 Road 底纹。`RoadStyle` 沿现有道路场提供轻量地表混合、路肩起伏及跨归属渐变，`BorderSpriteKey` 则提供疆域草沿。地表绑定从中立配置读取 Plain 和 Road，分别用于 `_GroundTex` 和 `_RoadDirtTex`。中立土路使用专属底纹，路肩和跨归属渐变由同一套 `RoadStyle` 控制。共和国与哥布林各有专属草地。森林不再经Textures映射单棵树图集，由 Forest 配置模型与格内固定摆位。所有贴图经ResourceApi读取并导入为单Sprite，原图、运行图及导出记录由现有CrownAnimationResolutionAssets维护。
 
-无阵营边界同样读取`CrownFactionTerrain_Neutral`；阵营省略边界纹理时使用中立边界及其样式。`CrownFactionTerrainLayout.BuildPalette/Bind`仅为阵营 `Textures` 显式列出的地形绑定覆盖图层。省略项保留原地形颜色，交界处仅按已配置阵营的权重混合。中立材质和边界仍使用既有纹理数组，并显式绑定阵营映射、采样密度、玩家阵营及中立图层数组。森林由完整树群模板提供UV和对应阵营Atlas；中立树群Atlas读取中立地形表，阵营省略Forest模板时使用该中立模板。配置中的阵营Forest纹理若与自身模板不符则校验失败，避免只替换图集却丢失模板UV。中立仍是四阵营权重之外的余量，不新增阵营枚举或玩法归属状态。
+无阵营边界同样读取`CrownFactionTerrain_Neutral`；阵营省略边界纹理时使用中立边界及其样式。`CrownFactionTerrainLayout.BuildPalette/Bind`仅为阵营 `Textures` 显式列出的地形绑定覆盖图层。省略项保留原地形颜色，交界处仅按已配置阵营的权重混合。中立材质和边界仍使用既有纹理数组，并显式绑定阵营映射、采样密度、玩家阵营及中立图层数组。森林由完整树群模板提供UV和对应阵营Atlas；中立树群Atlas读取中立地形表，阵营省略Forest模板时使用该中立模板。配置中的阵营Forest纹理若与自身模板不符则校验失败，避免只替换图集却丢失模板UV。中立取全部阵营外观权重的余量。
 
 `CrownTerrainLayout.BindRocks`在复制地形材质后显式调用原`Factions.Bind`上传数组，再启用独立地貌分支；战场初次绘制、数据刷新和疆域渐变均使用此入口。SpriteRenderer路径不依赖材质复制隐式传递数组。`factionObject`先按地形读取中立图层，再应用对应阵营图层，山丘与山地保留各自图集UV。
 
-当前完整对照如下；相同资源键表示共享中立版本，北境道路是显式复用帝国浅土路。山丘、山地分别取岩体图集下排、上排，森林使用完整模板图集。
+当前完整对照如下；相同资源键表示共享中立版本，北境道路继续显式引用原浅土路资源键。山丘、山地分别取岩体图集下排、上排，森林使用完整模板图集。
 
-| 地形 | Neutral | Empire | Republic | Goblin | Northern |
-| --- | --- | --- | --- | --- | --- |
-| Plain | Crown_Terrain_Neutral_Grass | Crown_Terrain_Plain_Quiet | Crown_Terrain_Faction_Republic_Grass | Crown_Terrain_Faction_Goblin_Grass | Crown_Terrain_Faction_Northern_Snow |
-| Road | Crown_Terrain_Road | Crown_Terrain_Faction_Empire_RoadLight | Crown_Terrain_Faction_Republic_RoadBrick | Crown_Terrain_Faction_Goblin_RoadDark | Crown_Terrain_Faction_Empire_RoadLight |
-| Forest | Crown_ForestTemplates_Neutral | Crown_ForestTemplates_Empire | Crown_ForestTemplates_Republic | Crown_ForestTemplates_Goblin | Crown_ForestTemplates_Northern |
-| Hill | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas |
-| Mountain | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas | Crown_Terrain_RockAtlas |
-| Shoal | Crown_Terrain_Shoal | Crown_Terrain_Shoal | Crown_Terrain_Shoal | Crown_Terrain_Shoal | Crown_Terrain_Shoal |
-| Water | Crown_Terrain_Water | Crown_Terrain_Water | Crown_Terrain_Water | Crown_Terrain_Water | Crown_Terrain_Water |
-| Bridge | Crown_Terrain_Bridge | Crown_Terrain_Bridge | Crown_Terrain_Bridge | Crown_Terrain_Bridge | Crown_Terrain_Bridge |
+| 地形 | Neutral | Empire | Republic | Goblin | Northern | DesertNomads | Werewolf |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Plain | Crown_Terrain_Neutral_Grass | Crown_Terrain_Faction_Empire_Grass | Crown_Terrain_Faction_Republic_Grass | Crown_Terrain_Faction_Goblin_Meadow | Crown_Terrain_Faction_Northern_Snow | Crown_Terrain_Faction_DesertNomads_Sand | Crown_Terrain_Faction_Werewolf_Grass |
+| Road | Crown_Terrain_Faction_Neutral_PackedRoad | Crown_Terrain_Faction_Empire_RoadEarth | Crown_Terrain_Faction_Republic_RoadSetts | Crown_Terrain_Faction_Goblin_RoadGravel | Crown_Terrain_Faction_Northern_RoadGrit | Crown_Terrain_Faction_DesertNomads_RoadSand | Crown_Terrain_Faction_Werewolf_RoadClay |
+| Forest | Crown_ForestTemplates_Neutral | Crown_ForestTemplates_Empire | Crown_ForestTemplates_Republic | Crown_ForestTemplates_Goblin | Crown_ForestTemplates_Northern | Crown_ForestTemplates_DesertNomads | Crown_ForestTemplates_Werewolf |
+| Hill | Crown_Terrain_RockAtlas | 中立 | 中立 | 中立 | 中立 | 中立 | 中立 |
+| Mountain | Crown_Terrain_RockAtlas | 中立 | 中立 | 中立 | 中立 | 中立 | 中立 |
+| Shoal | Crown_Terrain_Shoal | 中立 | 中立 | 中立 | 中立 | 中立 | 中立 |
+| Water | Crown_Terrain_Water | 中立 | 中立 | 中立 | 中立 | 中立 | 中立 |
+| Bridge | Crown_Terrain_Bridge | 中立 | 中立 | 中立 | 中立 | 中立 | 中立 |
 
 | 阵营地表字段 | 语义 |
 | --- | --- |
 | Version / Faction | JSON格式版本及阵营身份 |
+| Variants | 可选地形配色。Key 在阵营内唯一，Tint 为不改变透明度的 RGB 乘色。空键恢复原色 |
 | BorderSpriteKey / BorderWidth / BorderOpacity | 本阵营独立边界纹理键、地图空间边缘宽度及混合强度；阵营省略纹理时使用中立边界及样式 |
 | SnowCover | 雪地起伏、路肩雪脊、路缘薄雪与岸边积雪的表现强度 |
 | Meadow / MeadowTemplates | 可选草地上层模板集合，复用树林数据格式。省略时回退到中立；`Meadow.EmptyProbability = 1` 可只配置留空概率，整块平地省略草饰，道路草沿随该阵营权重衰减 |
 | RoadDecorations | 可选的独立道路装饰集合，共用地表模板格式。每个合格路格按 `EmptyProbability` 决定是否留空，再从非空模板选一组。模板 `RoadsideOffset` 控制装饰沿路肩偏移的格距 |
 | RoadStyle.MaxWidth / RoadStyle.WideMaxWidth | 普通单格路、并排宽路的可选视觉宽度上限，单位为地图格。零沿用原道路阈值，交叉和桥头保留原拓扑与接入形状 |
 | RoadStyle.TransitionLength | 两种道路样式跨疆域的完整过渡距离，单位为地图格。双方取较长的过渡距离并以疆域线为中心。启用道路视觉覆盖时，省略该值使用默认过渡 |
+| RoadStyle.SmoothOutline | 启用时，主路和院门接路按确定的路形与柔边绘制，取消轮廓噪声、随机偏移和路肩扰动。按两侧道路样式权重渐变，缺省沿用原样式。 |
 | RoadStyle.WheelRuts | 从零到一控制可选的车轮压痕。零关闭压痕，沙漠游牧民窄砂径使用此设置 |
-| RoadStyle.GroundCompaction | 可选的压实地表权重。沙漠道路借此沿用 Plain 的颜色和纹理，院落仍可使用 Road 底纹 |
+| RoadStyle.GroundCompaction | 可选的压实地表权重，控制道路底纹与 Plain 的混合。帝国和中立土路少量混入相邻地表，沙漠小径以砂面为主，院落可继续使用 Road 底纹 |
 | RoadStyle.EdgeWidth / RoadStyle.EdgeDepth | 压实小径单侧坡面的视觉宽度与凹陷深度，均以地图格为单位。较小深度保留砂面软边和磨损变化，同时沿道路覆盖场构成浅坡；坡面在桥头衰减 |
 | RoadStyle.EdgeVariation / RoadStyle.SandVerge | 路缘地图空间扰动幅度和断续积沙强度。沙沿取代该阵营的草沿，并随道路材质和宽度在阵营交界渐变 |
+| RoadStyle.DirectionalWear | 可选的路面材质顺向拉伸强度。省略或设为零时按原地图坐标采样，启用时随阵营权重混合 |
+| RoadStyle.EdgeFeather | 可选的路缘羽化强度。在现有道路覆盖场的基础过渡带上增加断续柔边，省略或设为零时沿用原路缘。地图路面与据点路径共用此项，桥头渐弱 |
+| RoadStyle.CenterlineStrength | 可选的单线路中心线成形强度。省略或设为零时沿用原有道路密度轮廓；启用时从共边接点量取中心线距离来形成路面和路肩。据点原有矢量接路在外侧逐渐匹配单线路宽和柔边，并排宽路和桥面沿原路径处理 |
+| RoadStyle.SideTrailWidth | 中心线模式中无外部落点的支路相对主路的宽度。省略或设为零时保持原宽度。桥头、地图外缘、据点接路和并排行车道按主路处理 |
+| RoadStyle.CurveDrift / SmoothTurnPairs | 中心线模式中的低频位置偏移幅度和转弯平顺强度。平顺覆盖相邻反向弯、隔有短直段的反向弯和有直路接入的独立转角。偏移在据点接点和桥头衰减，曲段两端接回直路 |
+| RoadStyle.ShoulderBreakup | 中心线及据点外接段路肩的局部进退强度。大片裸土与较细的地面颗粒沿原覆盖场交替显露，省略或设为零时沿用原路肩扰动 |
+| RoadStyle.TextureAlignment / RoadStyle.TextureHeading | 控制阵营专属 Road 底纹在连续地表上的贴合强度和源笔触角。源图角度从向右逆时针量取。贴图沿现有地图道路方向及据点接路的切向采样，在急转、分岔、桥头和水面减弱。未设置贴合强度时继续按原方式采样 |
+| RoadStyle.SurfacePaint.CenterStrength / CenterWidth | 路心贴图强度及半宽（地图格）。宽度为零覆盖行车面，有限半宽渐隐到两侧。路心贴图可单独启用，两侧阵营分别采样自己的 Road。 |
+| RoadStyle.SurfacePaint.RoadRibbonSpriteKey / RoadRibbonLength / RoadRibbonStrength | 可选的横跨两侧路肩的长条贴图、纵向重复长度（地图格）和叠加权重（0–1）。图像长边沿路，路心位于高度的 1/2，两侧手绘路缘约在 1/4、3/4；剩余部分用于过渡到平地。着色器使用四个固定的地图方向和平行排布的纹理样本。每幅样本按标准路宽取样，道路方向与到路心的距离仅决定样本的混合权重。窄支路裁减可见范围，保持样本的石粒尺寸。支路尽头和交汇中心逐步显露底层路面。院落、桥面及并排宽路收回到原有材质。缺省权重为零。 |
+| RoadStyle.SurfacePaint.CenterAlongScale / CenterAcrossScale | 源图以横向作为行进方向。分别调整纵向与横跨路面的采样密度，缺省沿用本阵营 Road 的原生密度。 |
+| RoadStyle.SurfacePaint.CenterTint / CenterRelief / CenterChips | 路心贴图的 RGB 倍率、相对局部底色的明暗增强和独立碎屑强度。缺省色为原色。 |
+| RoadStyle.SurfacePaint.RoadTextureRetention / FineGravel / CoolCenter | 压实地表中保留 Road 底纹的比例、沿路细砾强度与中心冷色提亮。 |
+| RoadStyle.SurfacePaint.TurfShoulderTint / ShoulderScatter | TurfShoulderTint 控制草沿显色。启用道路长条的草沿使用固定在地图上的叶簇；普通草沿读取所属阵营边缘画。ShoulderScatter 控制本地地表颜色向路内散布。沙沿断面采用边缘画，雪沿采用雪地底纹。 |
+| RoadStyle.SurfacePaint.SlopeStrength / RoadsideSlope | 分别控制开阔地的手绘风纹和道路外侧堆坡。前者采样当前阵营 Plain，后者由连续道路密度场定位。 |
+| RoadStyle.CenterWearStrength | 使用道路中心距离限制压实纹范围，用局部切向拉伸磨损颗粒和底纹。支持默认道路轮廓、中心线成形与并排宽路。路口、桥头和据点接入处使效果减弱，路面覆盖沿用原有逻辑。省略或为零时关闭 |
+
+各阵营在地表 JSON 启用中心线和短支路收窄，并按地表材质调整转弯平顺强度。`CrownTerrainAdapter` 标记相邻的反向弯、隔有短直段的反向弯，以及可向相邻直路展开的独立转角。只有一侧允许展开的转角只延长该侧，另一侧的切线接回原格边。`Crown_RoadField.cginc` 在弯段所经的格子里共用距离场与切向。较长的反向弯以共用三次曲线采样，干燥道路在原动态拓扑纹理中使用低值标记，水域继续读取原湿润阈值。桥头、院落落点和并排宽路沿原接入处理。
+
+阵营路面使用独立的手绘底纹。道路采样由 `Crown_FactionTerrain.cginc` 在每个纹理补丁中先按实际道路切向旋转 UV，然后读取底纹。接近无向切线的角度折返点时平滑合并两侧取样。道路补丁加强主样本的权重再归一化，保留柔和的拼接和可辨的细砾、泥片、砖缝。共和国以单格圆弧和切向采样铺砖，路心压实强度为零。自然路面的压实笔触取自道路中心距，笔触的深浅和断续在地图坐标中采样。帝国、哥布林和北境在路面覆盖范围内混合方向性细砾，北境按离路心的距离混合浅暖赭色。启用中心贴图的阵营以有符号路心距离横跨笔触，沿地图两个固定方向分段采样本阵营的 Road；缺少专属贴图时解析中立地表。砂片及短缝来自同一张底图，通过粗 Mip 估算局部底色，增强可见尺度下的片面明暗。两组采样按局部道路切线衔接，在路口和桥头淡出。砂坡以地图坐标贯穿相邻格，并通过连续道路密度场在路旁形成缓坡。压实底纹与砂面的混合权重单独作用于路面颜色。路面颜色可在绘制时向路缘外扩，外层地表再按路缘距离遮住部分底料。
 | Forest、Meadow 与 RoadDecorations 的 EmptyProbability | 模板层的空位概率，空位在约束求解前固定。组内权重只决定非空格使用哪一种装饰 |
 | Forest | 完整树林模板集合；省略或空集合时使用中立模板 |
 | Textures.Terrain / SpriteKey | 连续地表覆盖类型与唯一资源键 |
 | Textures.FieldScale | 地图坐标采样密度，校验有限值和安全范围；图集类型保持默认密度 |
 
-CrownForestTemplateDocument 校验各阵营和中立的 Forest 数据。当前配置使用 Version 2。每套有 16 个乔木模型，哥布林额外有两种灌木。Models 提供每个模型的 SourceUv、固定 Size 和局部接地 Root。Templates 的 Plants 只提供模型索引与格内 Root。Version 1 的整格模板字段继续由原路径读取，草地装饰使用原有配置格式。
+CrownForestTemplateDocument 校验各阵营和中立的 Forest 数据。当前配置使用 Version 2。模型数量由各图集配置决定，乔木、灌木和林间贴地装饰共用模型列表。Models 提供每个模型的 SourceUv、固定 Size 和局部接地 Root。Templates 的 Plants 提供模型索引与格内 Root。可选字段 `Models.NoShadow` 默认为关闭。启用后，该模型仍按落点参与排序，`CrownTileController` 在首次绑定、复用和淡入淡出时都关闭它的投影。Version 1 的整格模板字段继续由原路径读取，草地装饰使用原有配置格式。
+
+树林图集的地表衔接使用据点的灰度标注流程。`CrownAnimationResolutionAssets.Start` 从地形配置识别中立和阵营的森林图集，查找 `ArtSources/Animations/GroundAnnotations/` 下与原图同路径的 PNG 和 JSON。两者都缺省时保留原图。可用 `GenerateSettlementGroundAnnotations` 创建全黑底稿，不对树木自动筛色。提供标注后按源图哈希、尺寸与标注信息校验，按灰度衰减原图 Alpha，再导出。标注哈希参与增量导出，运行时不额外采样遮罩。
 
 | 模板字段 | 语义 |
 | --- | --- |
@@ -114,12 +137,25 @@ CrownForestTemplateDocument 校验各阵营和中立的 Forest 数据。当前�
 | AllowBoundary | 暴露任一非森林邻格或地图外缘时是否可选 |
 | RequiredCells | 指定Offset处必须匹配Terrain；所有条件同时成立，越界视为不满足 |
 
-大橡树组合模板以AllowBoundary=false限定在林地内部；RequiredCells可表达其他邻格地形条件。树的数量、大小、果实、灌木和根部错落已经画入模板，不保留逐树尺寸、间距、脚点禁区、配对规则或生成组件配置。
+大橡树、狼人三株垂柳和沙漠绿洲组合用 `AllowBoundary=false` 限定在林地内部。`RequiredCells` 可表达其他邻格地形条件。绿洲额外要求四个斜角均为森林，合格时按既有权重和共边排重规则与其他模板一起选取。水面使用独立的无投影模型，同组椰枣树照常投影。该格的地形仍为 Forest。单株模板由 `Plants` 决定树木数量和相对位置。狼人的 `Forest.OutlinePixels` 以图集像素指定单株外描边宽度，`CrownForestLayout` 将它传给森林合成材质，预览与战场单株绘制共用该设置。
+
+CrownFactionTerrainLayout 从展示快照的 GlobalSkills 取各玩家最近的非空 TerrainState，按 PlayerCells 的玩家归属确定目标色。变体切换以该玩家大本营的占地中心为原点，按格心直线距离除以固定格速计算延迟。没有大本营时使用首个己方据点。普通占领产生的配色变化随原有占领环推进。截断时以当前显示色续接，跳过表现时直接到达目标。
+
+地表与岩体通过 _TerrainTint 采样格点色，独立树木按所属格设置整株颜色并保留原有透明度。地表缓存及占领过渡的源图保持原色，昼夜切换不重新生成树群或重烘地表。
+
 ### 北境阵营配置
 
 CrownFaction.Northern稳定序号3，阵营CSV关联独立地表JSON；总部CSV有三级专属模板/模型/升级动画，SettlementLayout索引显式提供三条hq-northern通配映射。普通据点布局包含Northern状态；林岭的forest_village_north、forest_village_south及forest_farm分别引用独立北境完成模型和建设动画，其余普通布局仍可复用Empire公共资产。Village调色盘4只针对蓝旗布，保留圆顶本色；完整升级端点按各自模型appearance与SourceUV配置。
 
-CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道余量；shader对四通道归一化并保留中立贡献。玩家疆域仍使用玩家数，与阵营影响区分。该状态纹理为派生展示数据，不能据此改写地形、归属或随机数。
+`CrownFactionTerrainLayout` 在原归属纹理 RGBA 保存前四个阵营的物件权重，沙漠游牧民与狼人分别使用影响纹理第三组的 G、B 通道；中立使用阵营权重余量。玩家分值仍独立保存在影响纹理各玩家通道，第三组 R 保留中立分值。
+
+`Crown_RoadField.cginc` 从道路邻接、转角弧线和据点路径法线推导局部轴向，`Crown_FactionTerrain.cginc` 和原道路采样以各自采样补丁为中心沿该轴拉伸已绘纹理，在分岔中心衰减。`CenterlineStrength` 启用时，共边路段在格边中心相接，直路由线段通过格心、弯路由圆弧与邻格切线相接，T 字支路靠近路口时收窄。单线轮廓取距中心线的道路半宽，并叠加相同的路肩扰动和柔边。`CrownBuildingRoadLayout` 继续根据院门和布局节点建立内部及外接矢量路径，节点连线采用 RoadWidth，矢量线各自采用 Width，单位为地图格。派生纹理保存轴向双角、半宽和到中心线的距离。院内、院门、外接段和格网道路使用相同的路面、路心与路肩着色，外接段从布局半宽渐变到地图半宽。建筑显示模型变化会一起更新路径覆盖和方向纹理。并排宽路和桥梁的接入沿用现有合并路径。`CrownFactionTerrainLayout.Bind` 将形状、材质方向和路缘参数按阵营道路权重混合，任一阵营或中立可分别启用。编辑器通过 `_PreviewCell.z` 显示中心线或道路覆盖诊断，普通预览和战场保持关闭。
+
+`CrownTerrainAdapter` 在原地形拓扑纹理的道路空闲色标中保存尽端支路和可配对转弯标记。支路沿路格追踪至分岔，每处分岔保留至少两条主臂；桥头、地图外缘、据点邻路与并排行车道作为受保护的连接。互相匹配的两个反向弯合成一段平顺曲线，短支路在弧形主路处渐入。地表形态由 `CrownFactionTerrainLayout.Bind` 按阵营配置混合，沿原距离覆盖生成路肩。
+
+狼人阵营稳定 ID 为 `Werewolf`，独立地形 JSON 绑定 `Plain`、`Road`、`Forest` 和道路配置。`Meadow.EmptyProbability = 1` 关闭平地草饰及中立回退，路肩从道路覆盖场与地表底纹过渡。狼人专属底纹启用笔触贴合和中央磨纹。`CrownFactionTerrainLayout` 上传阵营路纹方向和磨纹强度，`Crown_TerrainSurface` 使用已有道路方向采样底纹，使用道路中心距离绘制磨纹。两者在道路覆盖求解之后应用。狼人总部使用独立等级、空间模板、日间静态图和升级动画。`CrownFactionAbilityRules.TerrainState` 按所属军队读取当前地形状态。布局按阵营、建设状态和可选的 `TerrainState` 选图，`FullMoon` 使用月夜图和月夜动画。无匹配状态时使用默认图，空置时按 `UnoccupiedModels` 选图。战场、建设卡片与升级面板使用同一规则。棋盘用 CrownFactionTerrainLayout.TerrainWave 计算大本营中心到各格的直线距离，撤销时用最远角格距离减去该距离。月圆扩散与收缩的速度均为每秒 2.5 格，每格耗时 0.4 秒。据点按占地中心估算到达时刻，使用同一配准下的昼夜贴图渐变，地表着色仍按玩家归属裁切。
+
+`FactionRoads` 按节点名覆盖指定阵营的内部路径坐标，保持对外接点和连接关系。`CrownBuildingRoadLayout.UpdateOwners` 在归属变化时切换缓存的道路模型，昼夜共用路径。`AnnotatedGround` 允许同一布局下的独立外观和升级帧参与原图地面标注导出。
 
 ### 沙漠游牧民总部配置
 
@@ -185,7 +221,7 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 实际疆域由对局 singleton 的 `State.Territory` 按玩家槽位记录，并同步到各玩家 Entity 的疆域组件，同阵营玩家独立。阵营地表是独立外观投影：阵营JSON提供覆盖纹理，`CrownTerritoryListener` 在据点变化时标记最大影响范围，播放列表完成后经 `CrownTerritoryRules.FlushDirty` 局部提交阵营影响，`CrownFactionTerrainLayout.Update/Bind` 消费已提交数据，沿原地形Shader的阵营权重播放外扩渐变；传播统一读取CrownPresentation.TerritorySecondsPerCell，正式配置、默认值和无配置回退保持一致。旧序列化字段TerritoryTransitionSeconds通过FormerlySerializedAs迁移。Update先将实际变化单元格标记到复用缓冲，再确定来源中心并计算各标记格的距离；未标记格保持原样。TickTransition累计实际秒数，以格中心到源据点中心的欧氏距离乘每格耗时作为到达延迟，再在一个格距离的波前宽度内对各格阵营权重做SmoothStep混合；不按本批最远距离归一化，因此范围不同仍保持固定格速。TransitionRemainingSeconds按实际未完成格计算剩余耗时。占领旗帜落地后先让棋盘消费疆域更新，再等待Factions.IsTransitioning结束；等待不向后续事件积累时间，跳过仍直接完成。战场整图的 `MapTerrain` 使用 Controller 持有的运行时地形材质，整图渐变开始时保留旧缓存并生成目标缓存，动画期间只按动态权重推导的进度混合两端，保留原地面纹理，结束后直接使用目标缓存。临时源缓存沿RenderTexture池分配/归还；带作者装饰的逐格地图沿原直接采样路径。占领时旗帜落地即提交传入据点的周边范围并清除对应脏标记，入口及快照规则见[玩家实体与疆域](../player-territory/player-territory.md)。单据点贡献由扩散半径减最近占地距离再加单位贡献组成，普通据点范围随繁荣扩大并含满繁荣奖励；总部不依赖繁荣即使用完整范围。地表先按玩家独立竞争，再将获胜玩家映射到阵营纹理；仅同一玩家的据点贡献叠加，同阵营玩家不合并，总分同分时比较最近贡献据点，仍相同时按玩家槽位稳定顺序。中立村庄以固定基础范围作为中立竞争项参与计算，胜出时显示默认地表；未知据点独立编码并排除，不与中立混同，不消耗战斗随机数。
 
-战场更新使用表现帧保存的外观投影或当前已提交的观察者投影，视野更新事件沿观察者Intel中的归属/繁荣刷新输入，迷雾外的未知变化不会进入派生贴图。预览和地图编辑器使用已配置归属，并按同拥有者总部模板推导阵营。道路、拓扑、地形规则及建筑权威状态没有第二份副本。
+战场按已提交的据点归属与繁荣度更新地形外观，演出期间使用表现帧中的疆域快照。预览和地图编辑器使用已配置归属，并按同拥有者总部模板推导阵营。道路、拓扑、地形规则及建筑权威状态没有第二份副本。
 
 疆域竞争同时生成各玩家独立影响强度，按当前观察者已提交知识保存于PlayerWeights；八个玩家与中立强度分组打包到线性浮点纹理。Shader在格内连续插值，比较最强两方定位等影响轮廓，以差值梯度推导边界距离、转向与各侧占比，不再沿单元格边描线。地表在分界处按像素足迹抗锯齿，不以噪声扰动疆域形状。CrownFactionTerrainLayout持有当前、渐变来源和目标影响场，边界变化也触发原地表版本；同阵营占领只改变边界时仍沿同一外扩节奏渐变。Shader沿边界横截面与稳定地图坐标采样各阵营独立纹理，用平移补丁衔接纵向重复，并避让道路、水面和桥面。北境雪脊横截面内厚外薄，道路密度决定雪肩截面及朝向，地图空间光向保持固定。专用纹理经原ResourceApi和调色板加载，共用既有采样器，不生成逐格装饰对象。
 
@@ -193,18 +229,18 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 连续地表的`Textures.FieldScale`由`CrownFactionTerrainLayout.Bind`传入`_FactionFieldScales`，原`factionField`以各阵营密度缩放地图坐标及连续梯度，再选择Mip和混合材质。共和国Road配置更密的采样，道路与院落统一显示更小石砖；其他阵营沿原密度。此配置不改变道路几何、桥面或图集UV。
 
-`CrownFactionTerrain_DesertNomads`提供独立的 Plain、Road、Border、Forest、Meadow 和 RoadDecorations 资源。平地砂石与风积沙通过 Meadow 模板稳定选取，`CrownForestLayout`以同一套选择和合成处理道路上的仙人掌与砂石。地表模板缓存按格类型参与渲染，平地装饰位于路面层下方，路格装饰在道路材质之后合成。占地、桥格和水面不参与道路装饰选择，选取使用地图坐标而不消耗战斗随机数。连续材质和边缘使用公用纹理数组中的专属图层。原归属纹理 RGBA 承载前四个阵营的物件权重，第五个阵营使用原影响纹理第三组 G 通道，中立权重用剩余量计算。静态布局和疆域变化通过`CrownFactionTerrainLayout`上传，原过渡缓存与树林脚点沿相同的波前规则更新。阵营 JSON 由`CrownFactionCsvData.TerrainDocument`加载。
+`CrownFactionTerrain_DesertNomads`提供独立的 Plain、Road、Border、Forest、Meadow 和 RoadDecorations 资源。平地砂石与风积沙通过 Meadow 模板稳定选取，`CrownForestLayout`以同一套选择和合成处理道路上的仙人掌与砂石。地表模板缓存按格类型参与渲染，平地装饰位于路面层下方，路格装饰在道路材质之后合成。占地、桥格和水面不参与道路装饰选择，选取使用地图坐标而不消耗战斗随机数。连续材质和边缘使用公用纹理数组中的专属图层。静态布局和疆域变化通过`CrownFactionTerrainLayout`上传，原过渡缓存与树林脚点沿相同的波前规则更新。阵营 JSON 由`CrownFactionCsvData.TerrainDocument`加载。
 
-`CrownFactionTerrainLayout.Bind`将可选道路样式交给`Crown_TerrainSurface`。着色器利用疆域分值的差及梯度求交界距离，在地图空间插值两侧道路样式。`Crown_RoadField.cginc`从道路密度场计算覆盖和坡面轮廓，地图道路与据点接路共用同一软边规则。平缓的压实砂道随地表噪声改变羽化宽度与磨损程度，以周围砂面的采样及更淡风纹表现路心。砂尘和薄雪共用道路覆盖值与稳定的路缘斑块采样。薄雪还用合成覆盖值的地图空间梯度估计到道路轮廓的距离，为收窄和接路处保留一层可羽化的薄雪。效果由阵营雪量控制，以雪地和原雪脊材质着色，向路心及水边衰减，桥面保留后续分层。启用压痕时，材质可沿道路方向叠加车辙，并在交叉和桥梁接入段衰减。地图编辑器按道路格编辑路网，视觉边缘在阵营道路配置中编辑。道路占格、院门、桥面与寻路由各自原配置控制。
+`CrownFactionTerrainLayout.Bind`将可选道路样式交给`Crown_TerrainSurface`。着色器利用疆域分值的差及梯度求交界距离，在地图空间插值两侧道路样式。`Crown_RoadField.cginc`从道路密度场计算覆盖和坡面轮廓，地图道路与据点接路共用同一软边规则。地形材质按路缘有符号距离叠加阵营纹理，沿两个固定地图方向采样，由平滑的路缘法线混合。砂沿沿此法线区分积沙顶面、断面和投影，细草和小石按固定地图位置及根部到路缘的距离绘制。沙漠路旁的成组装饰沿用地表模板缓存，双向直角弯在两条接入臂中选取一处，依据圆弧向格边中点收束的位置向外放置，脚点随模板可见范围限制在所属格内。北境在普通道路旁混入地图坐标下的雪地底纹，弯道外侧根据相邻接入臂形成带蓝灰背阴和浅色脊顶的积雪；帝国的路缘草簇复用草地图集，由 RoadDecorations 放置；哥布林用原画中的含砾土面与草地衔接，狼人按已绑定的边缘纹理绘制草沿。岸边沿原水域积雪场着色。适用的草地也沿路肩少量露出碎草。地图编辑器按道路格编辑路网，视觉边缘在阵营道路配置中编辑。道路占格、院门、桥面与寻路由各自原配置控制。
 
 森林沿原CrownForestLayout.Generate/Prepare选择整格模板、绘制透明缓存，再由CrownBoardController.Refresh交给战场独立森林层。地图拓扑建立时记录真实共边外缘；按观察者已知阵营选择集合，以稳定地图哈希和权重排序候选，通过迭代回溯满足共边模板ID不重复及各模板条件。对角不排重；没有可满足的组合或超出搜索预算时明确报错，不以重复或破坏条件降级。
 
 CrownForestLayout 每格选一个模板，按模型接地点与格内 Root 的差值定位独立四边形。模型 UV 按可见轮廓和透明留边对齐运行纹理像素。在地图最外缘，预览和战场共用的布局将越界四边形整体向内平移，同步更新绘制脚点，使用原来的模型尺寸。树林按格行、根部纵坐标和逆向横坐标依次合成，靠下及同高靠左的树后绘制。相邻图集与描边参数合批，原 SimplePool、材质缓存、网格和 CommandBuffer 生命周期保持。旧整格模板继续以 DrawingRect 与 ContentBounds 计算原来的范围。
 
-战场关闭地表的树林与岩体贡献，使用现有 Tiles 池分别绘制单株与透明岩体。CrownBoardController 在已有行级深度间隔内建立每行的 SortingGroup，组内保持树根深度顺序，组外仍由同排单位盖过树林，下排树林盖过上排单位。树木按所属格跟随阵营淡入淡出，相同模型和绘制范围合并权重。岩体、据点、迷雾和交互前景沿用既有绘制路径。地图预览使用相同的模型排序合成缓存。
+战场关闭地表的树林与岩体贡献，使用现有 Tiles 池分别绘制单株与透明岩体。CrownBoardController 在已有行级深度间隔内建立每行的 SortingGroup，组内保持树根深度顺序，组外仍由同排单位盖过树林，下排树林盖过上排单位。树木按所属格跟随阵营淡入淡出，相同模型和绘制范围合并权重。岩体、据点和交互前景沿用既有绘制路径。地图预览使用相同的模型排序合成缓存。
 
 CrownForestCompositionVerification.Run覆盖模型数量、固定尺寸与根部贴地、逐树深度顺序、ResourceApi 加载和每森林格唯一模板、共边排重、内部模板、通用邻格条件、孤格/窄带/孔洞/地图边缘、确定性、无变化缓存复用、归属变化刷新、GPU表面重建及实际地图，并读取实际合成像素和导出预览。
-`CrownFactionTerrainVerification.Run`覆盖半径、占地距离、叠加、同分、回退、易主/繁荣、迷雾和缓存复用，检查旧JSON的默认采样密度、非法密度及图集限制，并核对材质实际绑定；同时导出普通与最高倍率的实际材质交界图。据点全状态与施工帧沿原CrownWholeSettlementVerification验证，背景同步为相应阵营地表。
+`CrownFactionTerrainVerification.Run`覆盖半径、占地距离、叠加、同分、回退、易主与繁荣以及缓存复用，检查旧JSON的默认采样密度、非法密度及图集限制，并核对材质实际绑定；同时导出普通与最高倍率的实际材质交界图。据点全状态与施工帧沿原CrownWholeSettlementVerification验证，背景同步为相应阵营地表。
 
 安塞列岛地图与加成据点：
 
@@ -212,7 +248,7 @@ CrownForestCompositionVerification.Run覆盖模型数量、固定尺寸与根部
 
 四角主岛的普通村庄位于大本营向外角及向地图中央的两个对角岛缘，布局按四岛镜像配置。`Map`提供相应的两侧初始部署位置；`RelocateContent`按拥有者及该拥有者的单位列表顺序应用布局坐标，保留原单位身份、拥有者、生命与护盾，数量与作者布局不符时拒绝重建，避免遗漏或覆盖额外单位。
 
-四个模板各有empty/一阶/二阶模型、两条Build、两条Cancel、四条Demolish（包括施工中易主）。Build、Cancel、Demolish均通过同一烟雾转场。各布局配置对应的中立UnoccupiedModels。既有阵营使用Frame_01/05/09作为部分完整状态端点。沙漠游牧民在各布局直接登记空置、一阶和二阶完整 SpriteKey，沿用通用烟雾、锤击和原有状态边。中央营地和出生土堡读取其沙漠游牧民空置外观。
+四个模板各有empty/一阶/二阶模型、两条Build、两条Cancel、四条Demolish（包括施工中易主）。Build、Cancel、Demolish均通过同一烟雾转场。各布局配置对应的中立UnoccupiedModels。既有阵营使用Frame_01/05/09作为部分完整状态端点。沙漠游牧民在各布局直接登记空置、一阶和二阶完整 SpriteKey，沿用通用烟雾、锤击和原有状态边。出生土堡读取其沙漠游牧民空置外观。中央城镇按本地已完成阶段选取对应整图，使用局部产出效果、城防上限加成及阶段防御箭矢。占领或兴盛耗尽触发原有的建筑清空时，城镇城防上限随之回到基础值。
 
 新资源使用现有CrownAnimationResolutionAssets原图、逐图标注和导出管线；通用CrownSpriteAtlasComponents.Register只按显式像素landmark平移图像，不修改动画参数。基础产出沿实例配置读取，升级不增加基础产出，建设与升阶在提交当回合立即完成，升阶不检查总部等级。建设完成演出排在当前播放列表末尾，用结算时的知识掩码和前后模型快照播放，保持当前镜头。
 

@@ -26,7 +26,7 @@ namespace HighLevelWar
             UnitKey = attribute switch
             {
                 ECrownAttribute.Move or ECrownAttribute.MinRange or ECrownAttribute.MaxRange or
-                    ECrownAttribute.HealRange or ECrownAttribute.Vision => "CROWN_CONSTRUCTION_UnitCells",
+                    ECrownAttribute.HealRange => "CROWN_CONSTRUCTION_UnitCells",
                 ECrownAttribute.Food or ECrownAttribute.Gold or ECrownAttribute.Supply => "CROWN_CONSTRUCTION_UnitResource",
                 ECrownAttribute.Strikes or ECrownAttribute.ScatterCount or ECrownAttribute.ProductionCount => "CROWN_CONSTRUCTION_UnitCount",
                 _ => "CROWN_CONSTRUCTION_UnitPoints"

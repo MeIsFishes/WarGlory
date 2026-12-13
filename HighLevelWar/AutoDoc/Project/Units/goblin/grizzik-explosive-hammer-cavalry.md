@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_ExplosiveHammerCavalry`；所属哥布林军阀召唤
 
 单位头像和召唤图标以正常持锤姿态绘制。地图和详情使用正常待机预览。
 
+地图模型的 13 张正式动作帧采用独立透明原图。圆鼓锤面保留原孔位。前击喷焰沿锤面轴线向前，斜砸喷焰随锤头向下。见[红青双向控制器采样](../../../media/art/unit-redraw-20261211/grizzik-explosive-hammer-cavalry.png)和[逐帧绘制原稿](../../../../ArtSources/Animations/Work/UnitFrameRedraw20261211/Goblin_GrizzikFusion_ExplosiveHammerCavalry/generation-index.json)。
+
 ## 4. 攻击与特殊行为
 
 只有近战攻击；不因爆破装药的外观增加远程攻击。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。

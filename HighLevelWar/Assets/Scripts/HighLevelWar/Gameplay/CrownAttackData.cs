@@ -41,13 +41,13 @@ namespace HighLevelWar
     }
     public readonly struct CrownDirectionalAttack
     {
-        public readonly int Width,Depth;
+        public readonly int Depth;
         private readonly string up,down,side;
         private readonly bool mirrorLeft;
-        public bool Enabled=>Width>0;
+        public bool Enabled=>Depth>0;
 
-        public CrownDirectionalAttack(int width,int depth,string up,string down,string side,bool mirrorLeft)
-        {Width=width;Depth=depth;this.up=up;this.down=down;this.side=side;this.mirrorLeft=mirrorLeft;}
+        public CrownDirectionalAttack(int depth,string up,string down,string side,bool mirrorLeft)
+        {Depth=depth;this.up=up;this.down=down;this.side=side;this.mirrorLeft=mirrorLeft;}
 
         public bool TryResolve(CrownUnitFootprint origin,CrownUnitFootprint target,
             out CrownUnitFootprint area,out string group,out bool mirror)
@@ -59,7 +59,9 @@ namespace HighLevelWar
             int direction=spansX && target.Bottom<origin.Top?0:spansY && target.Anchor.X>origin.Right?1:
                 spansX && target.Top>origin.Bottom?2:spansY && target.Right<origin.Anchor.X?3:-1;
             if(direction<0)return false;
-            area=CrownSkillAreaRules.Side(origin,direction,Width,Depth);
+            // Cover the attacking edge and one extra cell beyond each end.
+            int edgeLength=direction is 0 or 2?origin.Width:origin.Height;
+            area=CrownSkillAreaRules.Side(origin,direction,edgeLength+2,Depth);
             group=direction==0?up:direction==2?down:side;
             mirror=direction==3 && mirrorLeft;
             return true;
@@ -332,7 +334,9 @@ namespace HighLevelWar
                 if(wasAlive && target.Hp<=0)
                 {
                     if(target.Owner>=0)state.Armies[target.Owner].Info.Lost++;
-                    var death=new CrownAttackDeath{ActorId=attacker.Id,ActorOwner=attacker.Owner,TargetId=target.Id,TargetOwner=target.Owner,Tags=TargetTags};
+                    var death=new CrownAttackDeath{ActorId=attacker.Id,ActorOwner=attacker.Owner,TargetId=target.Id,
+                        TargetOwner=target.Owner,Tags=TargetTags,ActorCell=attacker.Cell,TargetCell=target.Cell,
+                        TargetMaxHp=CrownBoardRules.UnitData(target).Hp,DirectAttack=true};
                     context.Deaths.Add(death);state.PendingAttackDeaths.Add(death);
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});CrownFormationRules.Refresh(state);
                 }

@@ -85,21 +85,20 @@ namespace HighLevelWar
         const double MinimumCapturePower = 175;
         static CrownAiPointSettings Settings(CrownBattleState s) => CrownSetupRules.Role(s.Armies[s.CurrentPlayer].Info.RoleId).StrategicPoints;
         static int Index(CrownBattleState s, CrownCell c) => c.Y * s.ActiveMap.Width + c.X;
-        static int Owner(CrownBattleState s, int p, string id)
+        static int Owner(CrownBattleState s, string id)
         {
-            int index = s.ActiveMap.Buildings.FindIndex(x => x.Id == id);
-            return index >= 0 && index < s.Intel[p].BuildingOwners.Count ? s.Intel[p].BuildingOwners[index] : -2;
+            return CrownBoardRules.Building(s,id)?.Owner ?? -2;
         }
 
-        static bool Enemy(CrownBattleState s, int p, CrownUnitState u) => u.Hp > 0 && CrownTeamRules.IsEnemy(s, p, u.Owner) && CrownBoardRules.UnitVisible(s, p, u);
+        static bool Enemy(CrownBattleState s, int p, CrownUnitState u) => u.Hp > 0 && CrownTeamRules.IsEnemy(s, p, u.Owner);
         static double Power(CrownBattleState s, CrownUnitState u) => CrownCombatPowerRules.Evaluate(CrownBoardRules.UnitData(u), u.Hp, checked(u.Shield + u.TemporaryShield), CrownCombatRules.Armor(s, u));
-        static bool NearbyNeutral(CrownBattleState s, CrownBuildingDefinition site) => Owner(s, s.CurrentPlayer, site.Id) == -1 &&
+        static bool NearbyNeutral(CrownBattleState s, CrownBuildingDefinition site) => Owner(s, site.Id) == -1 &&
             CrownNavigationCache.For(s).NearestBuildingDistance(s, s.ActiveMap.Buildings.IndexOf(site), s.CurrentPlayer) <= Settings(s).LocalRadius;
 
         internal static bool FrontNeutral(CrownBattleState s, CrownBuildingDefinition site)
         {
             int player = s.CurrentPlayer;
-            if (Owner(s, player, site.Id) != -1)
+            if (Owner(s, site.Id) != -1)
                 return false;
             var nav = CrownNavigationCache.For(s);
             int target = s.ActiveMap.Buildings.IndexOf(site);
@@ -180,7 +179,7 @@ namespace HighLevelWar
 
         static bool RearNeutralCovered(CrownBattleState s, CrownAiStrategicPoint point, int except = 0)
         {
-            if (point?.Target == null || Owner(s, s.CurrentPlayer, point.Target) != -1)return false;
+            if (point?.Target == null || Owner(s, point.Target) != -1)return false;
             var site = s.ActiveMap.Buildings.Find(b => b.Id == point.Target);
             return !FrontNeutral(s, site) && s.Units.Any(u => u.Id != except && u.Owner == s.CurrentPlayer && u.Hp > 0 &&
                 u.Strategy.Kind == ECrownStrategicTask.Capture && u.Strategy.TargetBuilding == site.Id);
@@ -193,7 +192,7 @@ namespace HighLevelWar
             {
                 if (u.Hp <= 0)
                     continue;
-                if (u.Owner == -1 && CrownBoardRules.UnitVisible(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= 1)
+                if (u.Owner == -1 && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= 1)
                     guards += Power(s, u);
                 else if (u.Owner == s.CurrentPlayer && u.Strategy.Kind == ECrownStrategicTask.Capture && u.Strategy.TargetBuilding == site.Id)
                     sent += Power(s, u);
@@ -255,7 +254,7 @@ namespace HighLevelWar
             if (!pt.Id.StartsWith("N:", StringComparison.Ordinal))
                 return false;
             var site = s.ActiveMap.Buildings.Find(x => x.Id == pt.Target);
-            if (site == null || Owner(s, s.CurrentPlayer, site.Id) != -1)
+            if (site == null || Owner(s, site.Id) != -1)
                 return false;
             RefreshNeutralPoint(s, pt);
             NeutralPower(s, site, out _, out double sent);
@@ -477,13 +476,13 @@ namespace HighLevelWar
                 foreach (var u in friends)
                 {
                     var member = Memory(br, u.Id);
-                    if (member.Neutral != null && Owner(s, p, member.Neutral) != -1)
+                    if (member.Neutral != null && Owner(s, member.Neutral) != -1)
                         member.Neutral = null;
                     if (member.Neutral == null && u.Strategy.Kind == ECrownStrategicTask.Capture &&
-                        Owner(s, p, u.Strategy.TargetBuilding) == -1)
+                        Owner(s, u.Strategy.TargetBuilding) == -1)
                         member.Neutral = u.Strategy.TargetBuilding;
                 }
-                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, p, x.Id) == p && (x.Headquarters || s.Units.Any(u => Enemy(s, p, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), x) <= 5))))
+                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, x.Id) == p && (x.Headquarters || s.Units.Any(u => Enemy(s, p, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), x) <= 5))))
                 {
                     var guard = friends.Where(u => !guards.Contains(u.Id) && Memory(br, u.Id).Neutral == null && CrownBoardRules.UnitData(u).MinRange <= 1 && u.CaptureProgress == 0).OrderBy(u => CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site)).FirstOrDefault();
                     if (guard != null)
@@ -499,7 +498,7 @@ namespace HighLevelWar
                     var m = Memory(br, u.Id);
                     if (m.Neutral == null)
                         continue;
-                    if (Owner(s, p, m.Neutral) != -1)
+                    if (Owner(s, m.Neutral) != -1)
                     {
                         m.Neutral = null;
                         continue;
@@ -510,7 +509,7 @@ namespace HighLevelWar
                         Duty(s, u, s.ActiveMap.Buildings.Find(x => x.Id == m.Neutral).Anchor, m.Neutral, ECrownStrategicTask.Capture, 0);
                 }
 
-                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, p, x.Id) == -1 && !used.Contains(x.Id)).OrderBy(x => CrownNavigationCache.For(s).NearestBuildingDistance(s, s.ActiveMap.Buildings.IndexOf(x), p)))
+                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, x.Id) == -1 && !used.Contains(x.Id)).OrderBy(x => CrownNavigationCache.For(s).NearestBuildingDistance(s, s.ActiveMap.Buildings.IndexOf(x), p)))
                 {
                     if (used.Count >= Settings(s).NeutralSlots)
                         break;
@@ -618,9 +617,9 @@ namespace HighLevelWar
             }
 
             m.PointId = pt.Id;
-            if (pt.Target != null && Owner(s, u.Owner, pt.Target) == -1)
+            if (pt.Target != null && Owner(s, pt.Target) == -1)
                 m.Neutral = pt.Target;
-            if (pt.Target != null && Owner(s, u.Owner, pt.Target) != -1 && CrownBoardRules.Footprint(u).DistanceTo(pt.Cell) > 2 && pt.Friendly < pt.Desired * Settings(s).StageRatio)
+            if (pt.Target != null && Owner(s, pt.Target) != -1 && CrownBoardRules.Footprint(u).DistanceTo(pt.Cell) > 2 && pt.Friendly < pt.Desired * Settings(s).StageRatio)
             {
                 var path = CrownBoardRules.PathAStarQuery(s, CrownBoardRules.UnitData(u), new[] { u.Cell }, new[] { pt.Cell });
                 if (path != null && path.Count > 0)
@@ -636,7 +635,7 @@ namespace HighLevelWar
         static void Duty(CrownBattleState s, CrownUnitState u, CrownCell cell, string target, ECrownStrategicTask kind, int radius)
         {
             var d = u.Strategy;
-            int priority = target != null && Owner(s, u.Owner, target) == -1 ? 45 : kind == ECrownStrategicTask.Guard ? 50 : 35;
+            int priority = target != null && Owner(s, target) == -1 ? 45 : kind == ECrownStrategicTask.Guard ? 50 : 35;
             if (d.Destination.Equals(cell) && d.TargetBuilding == target && d.Kind == kind)
             {
                 d.Priority = priority;
@@ -873,7 +872,7 @@ namespace HighLevelWar
                     if (definition.Headquarters || definition.SettlementMenu?.Routes == null) continue;
                     var site = CrownBoardRules.Building(s, definition.Id);
                     if (site == null || site.Owner != player || site.Order == CrownOrderKind.Construction ||
-                        !CrownSettlementConstructionRules.HasConstructionProsperity(site)) continue;
+                        !CrownSettlementConstructionRules.HasConstructionProsperity(s,site)) continue;
                     foreach (var route in definition.SettlementMenu.Routes)
                     foreach (var stage in route.Stages)
                     {
@@ -888,7 +887,7 @@ namespace HighLevelWar
                             continue;
                         }
 
-                        var holding = CrownActionRules.NextHolding(s, definition, player, s.Fog);
+                        var holding = CrownActionRules.NextHolding(s, definition, player);
                         if (holding.Owner != player || holding.ClearConstruction) continue;
                         var before = CrownEconomyRules.BuildingIncomeWithStages(s, player, definition, site.Tier, holding.Prosperity, site.CompletedConstruction);
                         projected.Clear();
@@ -1055,7 +1054,7 @@ namespace HighLevelWar
             {
                 for (int i = 0; i < m.Buildings.Count; i++)
                 {
-                    int owner = s.Intel[p].BuildingOwners[i];
+                    int owner = s.Buildings[i].Owner;
                     known.Add(owner);
                     if (owner == p)
                     {
@@ -1124,7 +1123,7 @@ namespace HighLevelWar
                 var forecast = CrownEconomyRules.PreviewNextTurn(s, p);
                 double fill = (double)CrownEconomyRules.SupplyUsed(s, p) / Math.Max(1, CrownEconomyRules.SupplyCapacity(s, p));
                 bool enough = fill > .60 && forecast.IncomeFood > forecast.RepairFood && forecast.IncomeGold >= forecast.RepairGold+forecast.UpkeepGold && astate.Economy.Food >= 60;
-                bool dangerous = s.Units.Any(u => Enemy(s, p, u) && m.Buildings.Any(b => b.Headquarters && Owner(s, p, b.Id) == p && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), b) <= 5));
+                bool dangerous = s.Units.Any(u => Enemy(s, p, u) && m.Buildings.Any(b => b.Headquarters && Owner(s, b.Id) == p && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), b) <= 5));
                 br.Attack = enough && !dangerous || br.Attack && !dangerous && fill > .42 && astate.Info.OwnTurn - br.AttackSince < 8;
                 if (br.Attack)
                 {
@@ -1149,7 +1148,7 @@ namespace HighLevelWar
                 if (Settings(s).MultiRoute && br.Attack)
                     AddRoutePoints(s, br);
                 foreach (var site in m.Buildings)
-                    if (NearbyNeutral(s, site) || Owner(s, p, site.Id) == -1 && br.Members.Any(member => member.Neutral == site.Id))
+                    if (NearbyNeutral(s, site) || Owner(s, site.Id) == -1 && br.Members.Any(member => member.Neutral == site.Id))
                         EnsureNeutralPoint(s, br, site);
                 foreach (var pt in br.Points)
                 {
@@ -1164,7 +1163,7 @@ namespace HighLevelWar
                         double weight = LocalWeight(d, Settings(s));
                         if (weight <= 0)
                             continue;
-                        if (CrownTeamRules.SameTeam(s, p, u.Owner) && (u.Owner == p || CrownBoardRules.UnitVisible(s, p, u)))
+                        if (CrownTeamRules.SameTeam(s, p, u.Owner))
                             pt.Friendly += Power(s, u) * weight;
                         else if (Enemy(s, p, u))
                             pt.Enemy += Power(s, u) * weight;
@@ -1232,7 +1231,7 @@ namespace HighLevelWar
             {
                 foreach (var site in m.Buildings)
                 {
-                    int owner = Owner(s, p, site.Id);
+                    int owner = Owner(s, site.Id);
                     if (owner < 0 || !CrownTeamRules.IsEnemy(s, p, owner))
                         continue;
                     double distance = double.MaxValue;
@@ -1240,7 +1239,7 @@ namespace HighLevelWar
                         distance = Math.Min(distance, nav.BuildingField(m.Buildings.IndexOf(site))[Index(s, pt.Cell)]);
                     if (distance >= int.MaxValue)
                         continue;
-                    var income = CrownEconomyRules.KnownBuildingIncome(s, p, site);
+                    var income = CrownEconomyRules.DisplayedBuildingIncome(s, p, site);
                     double score = (site.Headquarters ? 100 : 30) + income.Food * .3 + income.Gold * .6 + income.Tribute*.6 - distance * .7;
                     if (br.Objective == site.Id)
                         score += 50;
@@ -1407,7 +1406,7 @@ namespace HighLevelWar
             {
                 for (int i = 0; i < m.Buildings.Count; i++)
                 {
-                    int region = br.IslandByCell[Index(s, m.Buildings[i].Anchor)], owner = s.Intel[p].BuildingOwners[i];
+                    int region = br.IslandByCell[Index(s, m.Buildings[i].Anchor)], owner = s.Buildings[i].Owner;
                     if (region < 0)
                         continue;
                     if (owner == p)
@@ -1432,7 +1431,7 @@ namespace HighLevelWar
                         candidates.Clear();
                         foreach (var site in m.Buildings)
                         {
-                            int owner = Owner(s, p, site.Id);
+                            int owner = Owner(s, site.Id);
                             if (br.IslandByCell[Index(s, site.Anchor)] == to && owner != p && (owner == -1 || owner >= 0 && CrownTeamRules.IsEnemy(s, p, owner)))
                                 candidates.Add(site);
                         }
@@ -1440,7 +1439,7 @@ namespace HighLevelWar
                         var target = candidates.OrderBy(site =>
                         {
                             int ix = m.Buildings.IndexOf(site), g = CrownNavigationCache.For(s).BuildingField(ix)[Index(s, shore)];
-                            int owner = s.Intel[p].BuildingOwners[ix];
+                            int owner = s.Buildings[ix].Owner;
                             return g + (owner >= 0 ? -4 : 0);
                         }).FirstOrDefault();
                         if (target == null)

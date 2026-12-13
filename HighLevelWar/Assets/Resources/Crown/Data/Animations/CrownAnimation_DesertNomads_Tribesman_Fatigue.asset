@@ -30,7 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.62935406, y: 0.8782134, z: 0.08483183}
+      Head: {x: 0.6127081, y: 0.8013937, z: 0.040844}
+      Foot: {x: 0.4925816, y: 0.077151336, z: 0.2255193, w: 0.801187}
     - SpriteKey: Crown_DNM_TRB_Fatigue_B
       Offset: {x: -0.34808403, y: -0.6876139}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6047068, y: 0.8834358, z: 0.08286631}
+      Head: {x: 0.596445, y: 0.8083624, z: 0.0414265}
+      Foot: {x: 0.4809384, y: 0.079178914, z: 0.22580646, w: 0.7947214}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -75,6 +77,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -17,7 +17,7 @@ namespace HighLevelWar
             {
                 if(!previewFromIcon && tossSide>=0 && side!=tossSide)continue;
                 var grab=CrownSkillAreaRules.Side(origin,side,2,1);
-                for(int i=0;i<grab.Width*grab.Height;i++)if(map.InBounds(grab.CellAt(i)) && CrownBoardRules.CellVisible(component.State,observer,grab.CellAt(i)))
+                for(int i=0;i<grab.Width*grab.Height;i++)if(map.InBounds(grab.CellAt(i)))
                 {
                     PaintTarget(map,grab.CellAt(i),1,new Color(1,.72f,.18f,.45f));
                 }
@@ -35,9 +35,9 @@ namespace HighLevelWar
                     for(int i=0;i<from.Width*from.Height;i++)
                     {
                         var source=from.CellAt(i);var dest=landing.CellAt(i);
-                        if(map.InBounds(source) && CrownBoardRules.CellVisible(component.State,observer,source))
+                        if(map.InBounds(source))
                             PaintTarget(map,source,1,new Color(.85f,.5f,1,.6f));
-                        if(map.InBounds(dest) && CrownBoardRules.CellVisible(component.State,observer,dest))
+                        if(map.InBounds(dest))
                             PaintTarget(map,dest,error==null?1:6,error==null?new Color(.3f,1,.6f,.6f):new Color(1,.3f,.25f,.6f));
                     }
                 }
@@ -48,7 +48,7 @@ namespace HighLevelWar
         {
             var actor=component.VisualUnits.Find(u=>u.Id==header.Actor);
             float seconds=component.PresentationTime;
-            if(actor!=null && component.VisualVisible[observer].Contains(actor.Id) && UnitDrawing(actor.Id) is { } drawing)
+            if(actor!=null && UnitDrawing(actor.Id) is { } drawing)
             {
                 var clip=component.Animations.Event(component,header.SubjectId,CrownBoardRules.UnitData(actor).VisualId,header);
                 if(seconds<clip.Duration)
@@ -73,7 +73,7 @@ namespace HighLevelWar
                 var flight=component.PresentationEvents[i];
                 if(!flight.HasDisplacement || flight.Kind!=CrownSkillTossRules.FlightKind)continue;
                 var victim=component.VisualUnits.Find(u=>u.Id==flight.Target);
-                if(victim==null || !component.VisualVisible[observer].Contains(victim.Id) || !animatedTargets.Add(victim.Id))continue;
+                if(victim==null || !animatedTargets.Add(victim.Id))continue;
                 int cursor=-1;
                 DrawEventTarget(flight,actor,victim,seconds,header.AreaFlightSeconds,0,art,map,ref cursor);
             }

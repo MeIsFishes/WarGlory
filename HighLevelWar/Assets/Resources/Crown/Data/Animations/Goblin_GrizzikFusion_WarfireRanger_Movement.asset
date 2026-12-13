@@ -15,7 +15,7 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_WarfireRanger_Movement
-  Script: "\u6218\u706B\u6E38\u4FA0\uFF1A\u8FD1\u4FA7\u957F\u76F4\u5251\uFF0C\u8FDC\u4FA7\u53CC\u8F6F\u7EF3\u8FDE\u63A5\u88C5\u5F39\u76AE\u515C\uFF0C\u8170\u6302\u4E24\u5F39\u3001\u53CC\u6302\u7A7A\u9798\u3002\u666E\u901A\u53CC\u547C\u5438\u3001\u75B2\u52B3\u4FEF\u8EAB\uFF1B\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3002\u8FD1\u6218\u4E0A\u6311\u4F4E\u5230\u9AD8/\u4E0B\u5288\u9AD8\u5230\u4F4E\uFF0C\u5E73\u6ED1\u767D\u84DD\u98CE\u6536\u5F53\u524D\u5251\u5C16\uFF1B\u6295\u5F39\u524D\u8FDC\u4FA7\u80A9\u81C2\u81EA\u7136\u5916\u4E3E\u3001\u8098\u8155\u8FDE\u7EED\uFF0C\u8FD1\u624B\u4FDD\u7559\u957F\u5251\uFF0C\u65E0\u5F13\u7BAD\u3002\u8F7B\u91CD\u540E\u4EF0\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002
+  Script: "\u6218\u706B\u6E38\u4FA0\uFF1A\u8FD1\u4FA7\u957F\u76F4\u5251\uFF0C\u8FDC\u4FA7\u53CC\u8F6F\u7EF3\u8FDE\u63A5\u88C5\u5F39\u76AE\u515C\uFF0C\u8170\u6302\u4E24\u5F39\u3001\u53CC\u6302\u7A7A\u9798\u3002\u666E\u901A\u53CC\u547C\u5438\u3001\u75B2\u52B3\u4FEF\u8EAB\uFF1B\u56DB\u76F8\u4F4E\u6B65\u771F\u5B9E\u6362\u817F\u54040.3\u79D2\u3002\u8FD1\u6218\u4E0A\u6311\u4F4E\u5230\u9AD8/\u4E0B\u5288\u9AD8\u5230\u4F4E\uFF0C\u5E73\u6ED1\u767D\u84DD\u98CE\u6536\u5F53\u524D\u5251\u5C16\uFF1B\u6295\u5F39\u524D\u8FDC\u4FA7\u80A9\u81C2\u81EA\u7136\u5916\u4E3E\u3001\u8098\u8155\u8FDE\u7EED\uFF0C\u8FD1\u624B\u4FDD\u7559\u957F\u5251\uFF0C\u65E0\u5F13\u7BAD\u3002\u8F7B\u91CD\u540E\u4EF0\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002
     \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
@@ -23,6 +23,7 @@ MonoBehaviour:
       Offset: {x: 0.067452, y: -1.297485}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.180143
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -30,10 +31,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5139415, y: 0.804878, z: 0.0981964}
+      Foot: {x: 0.5105105, y: 0.10714288, z: 0.20420422, w: 0.7927928}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_WarfireRanger_Move_PassingA
-      Offset: {x: 2.748647, y: -1.257085}
+      Offset: {x: 2.5054173, y: -0.7411697}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.173174
+      Scale: 1.1677552
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -41,10 +46,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4482023, y: 0.8030547, z: 0.1020449}
+      Foot: {x: 0.4924937, y: 0.0945122, z: 0.410342, w: 0.5746455}
+      FootEdgeYOffsets: {x: 0.0083841, y: 0.0106707}
     - SpriteKey: Crown_GOB_GrizzikFusion_WarfireRanger_Move_B
-      Offset: {x: -0.177784, y: -1.091254}
+      Offset: {x: -0.175717, y: -1.124643}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.177811
+      Scale: 1.1736871
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -52,10 +61,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.518766, y: 0.803354, z: 0.098118}
+      Foot: {x: 0.686405, y: 0.106707, z: 0.625521, w: 0.747289}
+      FootEdgeYOffsets: {x: 0.003049, y: 0.003049}
     - SpriteKey: Crown_GOB_GrizzikFusion_WarfireRanger_Move_PassingB
-      Offset: {x: 2.833833, y: -1.133119}
+      Offset: {x: 0.397979, y: -1.0196}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.175488
+      Scale: 1.1817836
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -63,6 +76,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.507089, y: 0.804878, z: 0.097446}
+      Foot: {x: 0.444954, y: 0.10747, z: 0.372811, w: 0.517098}
+      FootEdgeYOffsets: {x: 0.003049, y: 0.003049}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -96,6 +112,7 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
@@ -103,6 +120,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -114,6 +132,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

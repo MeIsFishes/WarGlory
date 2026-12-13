@@ -48,13 +48,13 @@ namespace HighLevelWar
                         foreach(var building in CrownBoardRules.Map(c.State).Buildings)
                         {
                             int index=CrownBoardRules.Map(c.State).Buildings.IndexOf(building);
-                            if(c.State.Intel[c.State.CurrentPlayer].BuildingOwners[index]!=c.State.CurrentPlayer || !CrownBoardRules.CellVisible(c.State,c.State.CurrentPlayer,building.Anchor))continue;
+                            if(c.State.Buildings[index].Owner!=c.State.CurrentPlayer)continue;
                             if(building.Anchor.Distance(toward)<defended.Distance(toward))defended=building.Anchor;
                         }
                     bool assembling=CrownAiMobilization.Assembling(q);
                     if(assembling)defended=q.Rally;
                     var ideal=assembling?q.Rally:new CrownCell(defended.X+fx*policy.CenterOffset,defended.Y+fy*policy.CenterOffset);
-                    var reachable=CrownBoardRules.Reachable(c.State,leader,out _,leader.Owner,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                    var reachable=CrownBoardRules.Reachable(c.State,leader,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
                     var leaderG=CrownAiPlanner.InfantryGField(c.State,leader.Cell);
                     CrownCell center=leader.Cell;long best=long.MaxValue;bool found=false;
                     // Prefer distinct squad sectors; only relax spacing when terrain leaves no alternative.
@@ -75,7 +75,7 @@ namespace HighLevelWar
                     {
                         bool support=(u.SquadRole&policy.RearRoles)!=0;
                         var slot=new CrownCell(center.X-(support?fx*policy.RearOffset:0),center.Y-(support?fy*policy.RearOffset:0));
-                        var cells=u==leader?reachable:CrownBoardRules.Reachable(c.State,u,out _,u.Owner,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                        var cells=u==leader?reachable:CrownBoardRules.Reachable(c.State,u,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
                         var memberG=u==leader?leaderG:CrownAiPlanner.InfantryGField(c.State,u.Cell);
                         CrownCell selected=u.Cell;best=long.MaxValue;bool hasPost=false;
                         foreach(var pair in cells)
@@ -100,7 +100,7 @@ namespace HighLevelWar
         internal static bool Available(TaskContextCrownAi c,CrownUnitState u,CrownCell cell)
         {
             var d=CrownBoardRules.UnitData(u);var footprint=CrownBoardRules.Footprint(u,cell);
-            if(!CrownAiRecruitment.FullyVisible(c.State,footprint) || CrownBoardRules.FootprintCost(c.State,d,cell)<0)return false;
+            if(CrownBoardRules.FootprintCost(c.State,d,cell)<0)return false;
             foreach(var building in CrownBoardRules.Map(c.State).Buildings)
                 if(footprint.Intersects(building))return false;
             foreach(var other in c.TeamSupport)

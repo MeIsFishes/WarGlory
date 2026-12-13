@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.56667, y: 0.51111, z: 0.02222}
+      Head: {x: 0.5848295, y: 0.5184659, z: 0.0170455}
+      Foot: {x: 0.5, y: 0.361017, z: 0.457627, w: 0.538136}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_IMP_WYV_Fatigue_02
       Offset: {x: -0.19, y: 1.01}
       GroundMotion: {x: 0, y: 0}
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.53333, y: 0.50556, z: 0.02778}
+      Head: {x: 0.5907386, y: 0.5510227, z: 0.0170455}
+      Foot: {x: 0.508475, y: 0.361017, z: 0.466102, w: 0.54661}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []
@@ -75,6 +79,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.567, y: 0.629, z: 0.052}
+      Foot: {x: 0.4971591, y: 0.14015153, z: 0.2632576, w: 0.71816415}
     - SpriteKey: Crown_IMP_BOW_Fatigue_02
       Offset: {x: -0.11, y: 0.87}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.557, y: 0.643, z: 0.052}
+      Foot: {x: 0.4971591, y: 0.1439394, z: 0.25946972, w: 0.717803}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

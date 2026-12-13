@@ -13,6 +13,7 @@
     "x": 0.5,
     "y": 0.20000000298023224
   },
+  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.623,"y":0.507}}]}],
   "Models": [
     {
       "Faction": 0,
@@ -475,7 +476,13 @@
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
-    }
+    },
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_West_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}},
+    {"Faction":5,"TemplateId":"*","State":"anse-farm","ModelSpriteKey":"Crown_Werewolf_West_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}},
+    {"Faction":5,"TemplateId":"*","State":"anse-trade","ModelSpriteKey":"Crown_Werewolf_West_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13},{"x":0.51,"y":0.29,"width":0.32,"height":0.18}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_West_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}},
+    {"Faction":5,"TemplateId":"*","State":"anse-farm","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_West_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}},
+    {"Faction":5,"TemplateId":"*","State":"anse-trade","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_West_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.21,"y":0.53,"width":0.25,"height":0.17},{"x":0.48,"y":0.08,"width":0.18,"height":0.16},{"x":0.28,"y":0.28,"width":0.13,"height":0.13},{"x":0.51,"y":0.29,"width":0.32,"height":0.18}],"MirrorX":true,"DrawSize":{"x":2.36,"y":2.36},"DrawOffset":{"x":0.52,"y":0.31}}
   ],
   "UnoccupiedModels": [
     {

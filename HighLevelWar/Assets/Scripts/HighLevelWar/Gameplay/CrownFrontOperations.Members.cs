@@ -8,7 +8,7 @@ namespace HighLevelWar
     {
         private static void TemplateAvailability(TaskContextCrownAi c,CrownAiSquadData template,CrownOperationRoute route,string source,string target,CrownOperationProposal prefix=null)
         {
-            Fact(c,"IsNeutral",KnownOwner(c.State,c.State.CurrentPlayer,target)==-1?1:0);
+            Fact(c,"IsNeutral",Owner(c.State,target)==-1?1:0);
             Fact(c,"TemplateNeutralOnly",template.NeutralOnly?1:0);
             Fact(c,"TemplateScoreBias",template.ScoreBias);
             var requests=prefix==null?new List<(CrownSquadState squad,CrownOperationRoute route,string source)>():MemberRequests(prefix);

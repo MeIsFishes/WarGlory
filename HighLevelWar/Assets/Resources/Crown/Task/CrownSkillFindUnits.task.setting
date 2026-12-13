@@ -34,10 +34,6 @@
           "Source": "Blackboard",
           "Value": "Relation"
         },
-        "VisibleOnly": {
-          "Source": "Blackboard",
-          "Value": "VisibleOnly"
-        },
         "ExcludeCaster": {
           "Source": "Blackboard",
           "Value": "ExcludeCaster"

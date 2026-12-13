@@ -2,13 +2,13 @@
 
 ## 1. Task图集概览
 
-入口图：CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSoundSelect、CrownSoundConfirm、CrownSoundInvalid、CrownSoundArrow、CrownSoundHeal、CrownSoundCapture、CrownSoundTurn、CrownSoundVictory、CrownSoundDefeat、CrownSoundMove、CrownSoundHeavy、CrownSoundMagic、CrownSoundCaptureFlagLand。
+入口图：CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSoundSelect、CrownSoundConfirm、CrownSoundInvalid、CrownSoundArrow、CrownSoundHeal、CrownSoundCapture、CrownSoundTurn、CrownSoundVictory、CrownSoundDefeat、CrownSoundMove、CrownSoundHeavy、CrownSoundMagic、CrownSoundCaptureFlagLand、CrownSoundFullMoon。
 
 配置位于 `Assets/Resources/Crown/Task/<TaskKey>.json`，均绑定 TaskContextCrownAnimationEvent。混沌球、注入及爆炸、普通提示与战斗兜底声音使用同一个已有音效节点，资源和播放选项由图内常量声明。图同步结束，声音继续由实例或调用方声音作用域持有。BGM 使用原音频系统入口。
 
 ## 2. 入口图与关联图
 
-以下各图均为独立入口，驱动类型为行为树，节点结构为 Root（BbxCommon.TaskBtRoot）→Play（BbxCommon.TaskOnceFrameAnimationSound）；配置路径均为 `Assets/Resources/Crown/Task/<TaskKey>.json`。字段 Key、Volume、Loop、Pitch、PanStereo、Priority、GroupKey、ConcurrencyKey、MaxConcurrent、ConcurrencyVolumeFalloff 全部来自 Value；未读取 Blackboard，无关联图。
+以下各图均为独立入口，驱动类型为行为树，节点结构为 Root（BbxCommon.TaskBtRoot）→Play（BbxCommon.TaskOnceFrameAnimationSound）；配置路径均为 `Assets/Resources/Crown/Task/<TaskKey>.json`。字段 Key、Volume、Loop、Pitch、PanStereo、Priority、GroupKey 及旧图的并发字段全部来自 Value；未读取 Blackboard，无关联图。
 
 | 入口 Task 图 | Key 的固定值 | 触发和声音所有权 |
 | --- | --- | --- |
@@ -26,5 +26,6 @@
 | CrownSoundDefeat | Crown_Sfx_Defeat | 失败反馈，生命周期沿前端声音分组。 |
 | CrownSoundMove | footstep_grass_000 | 已配置移动提示入口，生命周期沿前端声音分组。 |
 | CrownSoundHeavy | impactWood_heavy_000 | 散射落空兜底，事件映射由 BattleSounds 配置，声音归棋盘反应作用域。 |
+| CrownSoundFullMoon | Crown_MoonRise | 全局技能成功命令读取 CastSoundTask 后触发，包含狼嚎、寒风和低鸣。单次居中播放，音高保持原速，音量 0.82，优先级 128，归入 CrownEffects。 |
 | CrownSoundMagic | impactGlass_heavy_000 | 指挥能力兜底，事件映射由 BattleSounds 配置，声音归棋盘反应作用域。 |
 | CrownSoundCaptureFlagLand | impactWood_heavy_000 | CaptureFlagLandSoundTask 配置的落旗声，声音归旗帜表现作用域。 |

@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.552, y: 0.79, z: 0.057}
+      Foot: {x: 0.49885583, y: 0.05000005, z: 0.06636155, w: 0.84668195}
     - SpriteKey: Crown_REP_PCV_Fatigue_02
       Offset: {x: 1.2800233, y: -2.6426227}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.552, y: 0.79, z: 0.057}
+      Foot: {x: 0.5057208, y: 0.045833338, z: 0.06407322, w: 0.85583526}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

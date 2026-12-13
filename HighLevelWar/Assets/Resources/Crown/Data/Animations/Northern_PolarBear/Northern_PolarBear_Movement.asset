@@ -22,31 +22,69 @@ MonoBehaviour:
       Offset: {x: 0, y: -0.82616}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.88
-      Seconds: 0.6
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_NOR_PBR_Move_02
-      Offset: {x: 0, y: -0.7498}
+      Head: {x: 0.855814, y: 0.777003, z: 0.067442}
+      Foot: {x: 0.474, y: 0.145, z: 0.05, w: 0.897}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_PolarBear_Movement_F2
+      Offset: {x: -0.5133647, y: -0.4680414}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.88
-      Seconds: 0.6
+      Scale: 0.8783303
+      RasterPadding: 0
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+      Head: {x: 0.8605883, y: 0.7571529, z: 0.0598985}
+      Foot: {x: 0.4323308, y: 0.1348315, z: 0.1390977, w: 0.7255639}
+      FootEdgeYOffsets: {x: 0.0224719, y: 0}
+    - SpriteKey: Crown_NOR_PBR_Move_02
+      Offset: {x: 0.082801, y: -0.9624496}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8750526
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.8534295, y: 0.773239, z: 0.0673286}
+      Foot: {x: 0.4755639, y: 0.1468927, z: 0.0676692, w: 0.8834586}
+      FootEdgeYOffsets: {x: 0.0282486, y: 0}
+    - SpriteKey: Crown_Northern_PolarBear_Movement_F4
+      Offset: {x: 1.0933819, y: -1.5308913}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8550409
+      RasterPadding: 0
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.8295589, y: 0.759133, z: 0.0638144}
+      Foot: {x: 0.4041353, y: 0.1685393, z: 0.1954887, w: 0.612782}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
@@ -55,17 +93,39 @@ MonoBehaviour:
   VisualId: Northern_PolarBear
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

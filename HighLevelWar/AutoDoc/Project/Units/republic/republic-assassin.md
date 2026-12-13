@@ -10,7 +10,7 @@
 
 ## 3. 外观与武装
 
-成年人的修长头身比，遮面面具只露出眼部，配深色兜帽长风衣，下摆延伸至靴口，开衩保留迈步与踢腿轮廓。蓝色腰带承担玩家阵营染色；棕色皮手套、皮靴与钢灰双匕首保持本色。双手均反手握持匕首，刀刃从小指侧伸出，刀柄尾部位于拇指侧；所有姿态保持同一握法。待机半蹲、略向前倾，一手持刀在前，另一手持刀在后；双待机只作小幅肩胸变化。画面使用同类步兵的深描边与简洁明暗块，独立头肩胸像不采用写实皮肤纹理。
+成年人的修长头身比，遮面面具只露出眼部，配深色兜帽长风衣，下摆延伸至靴口，开衩保留迈步与踢腿轮廓。蓝色腰带承担玩家阵营染色；棕色皮手套、皮靴与钢灰双匕首保持本色。双手均反手握持匕首，刀刃从小指侧伸出，刀柄尾部位于拇指侧；所有姿态保持同一握法。待机半蹲、略向前倾，一手持刀在前，另一手持刀在后；双待机只作小幅肩胸变化。全部动作使用煤灰色哑光织物、带细缝线的棕色皮革包边和银灰刀刃，保留独立头像的既有画法。
 
 ## 4. 攻击与特殊行为
 
@@ -40,13 +40,13 @@
 
 ## 8. 动画剧本
 
-疲劳时低头屈膝喘息，保持蒙面，反握双匕首低垂于腿外侧。独立双帧以头肩与胸部的小幅变化表达喘息，逐张沿普通待机A核对服装、体型、配色和装备；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-assassin-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/republic-assassin/republic-assassin-registered-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，含左右镜像及红蓝染色。 每帧0.8秒，正式帧偏移匹配普通待机支撑基线，不按每帧包围框缩放。
+疲劳时低头屈膝喘息，保持蒙面，反握双匕首低垂于腿外侧。独立双帧以头肩与胸部的小幅变化表达喘息，逐张沿普通待机A核对服装、体型、配色和装备；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[十四张正式姿态对照](../../../media/art/republic-assassin/assassin-20261212-native.png)为固定镜头的生产 Controller 采样，前两列是疲劳双帧，四行分别展示蓝队和红队的左右朝向。 每帧0.8秒，正式帧偏移匹配普通待机支撑基线，不按每帧包围框缩放。
 
 普通待机：身体伏低并灵活前倾，前手抬至肩侧反握刀尖朝下，后手低于腰侧横向持刀朝后；双帧沿共用待机时钟交替，保持腰带、武器及站距一致。移动依次为 A 近脚落地、B 近脚承重且远脚离地、C 远脚落地、D 远脚承重且近脚离地。两臂随步态反向摆动，匕首沿各自虎口和腕部方向握持。每帧 0.3 秒，A 和 C 播放落脚音，沿移动表现时钟连续循环，停止后回待机。
 
 普通攻击：由当前模型的Primary映射至四候选攻击组，选中姿态在零时刻即时命中。戳刺反握向右前方送刀；反身刺转为身体朝左、背对右侧敌人，反手向身后右侧刺出；扎刺举臂将反握刀尖向下扎入；背身高踢将躯干转离敌人，后腿抬至头部高度向右后方踢击，双刀仍收持在身侧。沿 `CrownAnimationActionPresentation` 的Motion/Echo呈现位移与扩散虚影，声音取近战刀刃声；每击复用既有候选抽选与攻击节奏，结束回当前待机。
 
-四攻击图均带银蓝风痕：戳刺与反身刺沿刀尖刺出方向形成短风痕，扎刺沿举刀向下的路径形成弧线，背身高踢沿抬腿路径形成弧形风痕。风痕避开手掌与刀柄，双刀保持直柄直刃。
+[手部对照](../../../media/art/republic-assassin/assassin-20261212-hands.png)按画面左右分列。前刺可见掌侧及拇指，背身反刺的右臂抬起，露出手背和柄尾。扎刺的银灰细风痕从举起的手外侧向下收至刀尖，背身高踢的弧形风痕沿脚尖上扬。
 
 轻受击：双前臂在胸前交叉，双手靠近肩侧、反握双匕首交叉格挡；这只是受击姿态，不新增格挡效果。重受击：肩胸后仰、面朝上，双膝保留支撑，双刀仍保留。两者沿 `CrownAnimationHitPresentation` 使用同帧虚影与受击声；致死直接复用重受击及渐隐，再沿原生命周期清理。
 
@@ -58,10 +58,10 @@
 
 - 单位、攻击、模型、阵营、技能：`Assets/Resources/Crown/Data/` 下的 `CrownUnitCsvData.csv`、`CrownAttackCsvData.csv`、`CrownUnitModelCsvData.csv`、`CrownFactionCsvData.csv`、`CrownSkillCsvData.csv`。
 - 布局：`CrownPresentationData.asset` 中的 `Republic_Assassin`。
-- 运行姿态：`Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Assassin/Crown_REP_ASN_*.png`；完整原图按同路径镜像存于 `ArtSources/Animations/Originals/`。四张移动帧的[整帧重绘提示词及步态草图](../../../../ArtSources/Animations/FrameBakeSources/republic-assassin-walk-four-frame-2026-11-20/prompts.json)随源图归档。
+- 运行姿态：`Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Assassin/Crown_REP_ASN_*.png`；完整原图按同路径镜像存于 `ArtSources/Animations/Originals/`。十四张姿态的[整帧重绘提示词](../../../../ArtSources/Animations/FrameBakeSources/UnitFrameRedraw20261212/generation-index.json)随源图归档。
 - 头像：`Crown_REP_ASN_Portrait`；地图全身预览及移动终点虚影：`Crown_IdlePreview_Republic_Assassin`；被动图标：`Crown_Skill_Backstab`、`Crown_Skill_DoubleStrike`。
 - 本地化：`Assets/Resources/Crown/Localization/Loc_zh_CN.csv` 与 `Loc_en_US.csv` 中的 `CROWN_UNIT_REP_ASN_*`、`CROWN_ATTACK_REP_ASN_DAGGERS` 和两个被动技能键。
 - AI：`Assets/Resources/Crown/AI/republic-consul/` 的 roster/tactics。
 - 画风与固定尺度对照见 [兵种美术文档](../../../Art/Modules/units/units.md)。
 
-疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_Assassin_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-ASN-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整生成记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/flying-mounts-guard-assassin-prompts.json)保留八帧最终提示词、引用原图及修正来源。
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_Assassin_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-ASN-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[生成记录](../../../../ArtSources/Animations/FrameBakeSources/UnitFrameRedraw20261212/generation-index.json)包括两张疲劳原图的路径和提示词。

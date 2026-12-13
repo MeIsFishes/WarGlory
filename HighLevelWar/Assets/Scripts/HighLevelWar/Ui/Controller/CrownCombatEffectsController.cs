@@ -12,7 +12,7 @@ namespace HighLevelWar
         public sealed class Cursor
         {
             public int SoundedRevision=-1,SoundedEvent=-1,ReactionRevision=-1,ReactionEvent=-1;
-            public int ReactionFrame=-1,ActionSoundFrame=-1,ImpactSoundFrame=-1,OverlaySoundFrame=-1,ActionPoseStrike=-1;
+            public int ReactionFrame=-1,ActionSoundFrame=-1,ImpactSoundFrame=-1,OverlaySoundFrame=-1,InteractionOverlayFrame=-1,BackdropFrame=-1,ActionPoseStrike=-1;
             public int FocusedRevision=-1,FocusedEvent=-1;
             public float FocusStartTime;
             public uint SpellReleaseCues;
@@ -29,7 +29,7 @@ namespace HighLevelWar
                 foreach(var sound in ReactionSounds)AudioApi.Stop(sound);ReactionSounds.Clear();
                 AreaReactionFrames.Clear();
                 DeathSoundUnits.Clear();ElementalSoundHits.Clear();ImpactTaskTargets.Clear();
-                SoundedRevision=SoundedEvent=ReactionRevision=ReactionEvent=ReactionFrame=ActionSoundFrame=ImpactSoundFrame=OverlaySoundFrame=ActionPoseStrike=FocusedRevision=FocusedEvent=-1;
+                SoundedRevision=SoundedEvent=ReactionRevision=ReactionEvent=ReactionFrame=ActionSoundFrame=ImpactSoundFrame=OverlaySoundFrame=InteractionOverlayFrame=BackdropFrame=ActionPoseStrike=FocusedRevision=FocusedEvent=-1;
                 FocusStartTime=0;SpellReleaseCues=0;FrostGround=null;System.Array.Clear(ScatterImpactPlayed,0,ScatterImpactPlayed.Length);
                 for(int i=0;i<ScatterReactionFrames.Length;i++)ScatterReactionFrames[i]=-1;
             }

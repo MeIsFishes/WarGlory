@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.45, y: 0.74, z: 0.05}
+      Foot: {x: 0.48267326, y: 0.046666663, z: 0.00990101, w: 0.8688119}
     - SpriteKey: Empire_George_Level5_George_L5_Idle_B
       Offset: {x: 2.7376764, y: 4.3816466}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.44, y: 0.69, z: 0.05}
+      Foot: {x: 0.40749416, y: 0.0016025626, z: 0.009367673, w: 0.7626979}
     DefaultFrameSeconds: 2.5
     Events: []
     Dependencies: []

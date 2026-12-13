@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.58333, y: 0.58889, z: 0.03889}
+      Head: {x: 0.547962, y: 0.6119565, z: 0.03889}
+      Foot: {x: 0.41508153, y: 0.11684784, z: 0.02717392, w: 0.84655434}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_Morgan_L5_Drain_B
       Offset: {x: -0.22041102, y: -4.3584733}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.57222, y: 0.77778, z: 0.03889}
+      Foot: {x: 0.5125, y: 0.042105254, z: 0.0631579, w: 0.9473684}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.5
     Events: []
     Dependencies: []
@@ -64,7 +68,7 @@ MonoBehaviour:
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins:
-    - {x: 43.87, y: 41.29}
+    - {x: 41.188934, y: 40.72025}
     - {x: 43.87, y: 42.58}
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
@@ -77,6 +81,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

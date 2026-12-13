@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_PEG_Pose_PrimaryAttack_01
-      Offset: {x: 0.74153066, y: -0.30108362}
+      Offset: {x: 1.44, y: 0.24}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2933235
+      Scale: 1.656
       RasterPadding: 0
       Seconds: 1.2
       SourceUv:
@@ -31,10 +31,12 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.552, y: 0.571, z: 0.035}
+      Foot: {x: 0.491525, y: 0.191674, z: 0.271186, w: 0.690678}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_REP_PEG_Pose_PrimaryAttack_02
-      Offset: {x: 0.74153066, y: 2.5454662}
+      Offset: {x: 1.21, y: 2.88}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2933235
+      Scale: 1.642
       RasterPadding: 0
       Seconds: 1.2
       SourceUv:
@@ -43,7 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.552, y: 0.481, z: 0.035}
+      Head: {x: 0.6427083, y: 0.4645833, z: 0.035}
+      Foot: {x: 0.449153, y: 0.255234, z: 0.29661, w: 0.622881}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0

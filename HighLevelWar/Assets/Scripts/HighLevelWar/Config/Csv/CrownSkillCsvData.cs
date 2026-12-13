@@ -12,6 +12,7 @@ namespace HighLevelWar
         public CrownDelayedAreaSpec DelayedArea;
         public string Id,NameKey,DescriptionKey,IconKey,CastCellTask,TargetTask,EffectTask,AttackId,AnimationGroup;
         public string RequiredBuff,SummonId,SpCostModifier;
+        public string[] ModelIds=Array.Empty<string>();
         public string ChannelTask,ChannelAnimationGroup;
         public string ChannelStartAudioKey;
         public float ChannelStartAudioVolume=1;
@@ -39,6 +40,7 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=GetStringFromKey(nameof(Id));NameKey=GetStringFromKey(nameof(NameKey));DescriptionKey=GetStringFromKey(nameof(DescriptionKey));
+            ModelIds=GetStringFromKey(nameof(ModelIds),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
             Activation=ParseEnumFromKey<ECrownSkillActivation>(nameof(Activation),ECrownSkillActivation.Active);
             PassiveTask=GetStringFromKey(nameof(PassiveTask),"");
             LevelChangedTask=GetStringFromKey(nameof(LevelChangedTask),"");

@@ -34,8 +34,8 @@ namespace HighLevelWar.Editor
                 if(LocApi.GetLanguageList().Count==0)new LocLanguageCsvData().ReadFromString("LocLanguageList",File.ReadAllText("Assets/Resources/Crown/Localization/LocLanguageList.csv"));
                 LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
                 var map=new CrownMapDefinition{Id="preview-c-verification",Width=12,Height=12};
-                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,Fog=false,RandomState=71231,
-                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,CurrentPlayer=0,RandomState=71231,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 var actor=CrownEconomyRules.AddUnit(battle.State,"Empire_Archer",0,new CrownCell(3,5),false);
                 var target=CrownEconomyRules.AddUnit(battle.State,"Empire_Spearman",1,new CrownCell(4,5),false);
                 root=new GameObject("C combat preview verification",typeof(RectTransform),typeof(Canvas));((RectTransform)root.transform).sizeDelta=new Vector2(720,850);

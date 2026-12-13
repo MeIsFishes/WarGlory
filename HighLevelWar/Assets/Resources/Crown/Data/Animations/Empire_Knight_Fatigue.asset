@@ -31,6 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.516, y: 0.648, z: 0.06}
+      Foot: {x: 0.474, y: 0.08, z: 0.295, w: 0.65}
     - SpriteKey: Crown_IMP_KNT_Fatigue_02
       Offset: {x: 2.522991, y: -0.28254598}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +45,7 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0.518, y: 0.654, z: 0.06}
+      Foot: {x: 0.48, y: 0.086, z: 0.294, w: 0.664}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []

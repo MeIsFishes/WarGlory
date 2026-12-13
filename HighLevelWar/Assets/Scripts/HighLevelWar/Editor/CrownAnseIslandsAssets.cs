@@ -79,13 +79,38 @@ namespace HighLevelWar.Editor
         }
         private static void AddCampTemplate(CrownMapCatalogData catalog)
         {
-            var t=new CrownBuildingTemplate{Id="anse-mercenary-cross-20",Name="雇佣兵营地 · 双格十字",SpriteKey="Crown_Anse_Mercenary",
+            var t=new CrownBuildingTemplate{Id="anse-mercenary-cross-20",Name="安塞中央城镇 · 双格十字",SpriteKey="Crown_Anse_Mercenary",
                 UseMapGround=true,ModelSize=Vector2.one*6.6f,ModelOffset=new Vector2(.5f,2.5f)};
             // Anchor is the west-most cell of the top arm; centre is (.5,2.5).
             for(int y=0;y<6;y++)for(int x=-2;x<4;x++)
                 if(x>=0 && x<=1 || y>=2 && y<=3)t.Footprint.Add(new CrownCell(x,y));
             t.OwnershipTintRegions.Add(new Rect(.30f,.46f,.40f,.44f));
             t.Validate();catalog.BuildingTemplates.RemoveAll(old=>old.Id==t.Id);catalog.BuildingTemplates.Add(t);
+        }
+
+        public static void ConfigureCentralTown(CrownBuildingDefinition town)
+        {
+            town.Name="CROWN_ANSE_TEMPLATE_anse-mercenary";
+            town.Food=40;town.Gold=20;
+            var route=new CrownSettlementRouteDefinition{Id="anse-town"};
+            route.Stages.Add(Stage(1,"", "anse-town-2"));
+            route.Stages.Add(Stage(2,"anse-town-1", ""));
+            town.SettlementMenu=new CrownSettlementMenuDefinition{MaxRoutes=1,Routes=new(){route}};
+
+            CrownSettlementStageDefinition Stage(int level,string previous,string next)
+            {
+                string key="anse-town-"+level;
+                string name="CROWN_ANSE_TOWN_UPGRADE_"+level;
+                return new CrownSettlementStageDefinition
+                {
+                    Id=key,VisualId=key,Level=level,Name=name,Description=name+"_DESC",PreviousStageId=previous,NextStageId=next,
+                    Effects=new()
+                    {
+                        new(){Id=key+"-food",Kind=ECrownSettlementEffectKind.Resource,Resource=ECrownSettlementResource.Food,Amount=30*level},
+                        new(){Id=key+"-gold",Kind=ECrownSettlementEffectKind.Resource,Resource=ECrownSettlementResource.Gold,Amount=15*level}
+                    }
+                };
+            }
         }
         public static CrownMapDefinition Map(CrownMapCatalogData catalog)
         {
@@ -129,7 +154,8 @@ namespace HighLevelWar.Editor
             Bonus(Place(map,catalog,"bonus-east-south","CROWN_ANSE_BONUS_EastSouth","anse-hospital-4","anse-hospital",42,27,20,10),"hospital",ECrownUnitBonusKind.Health);
             Bonus(Place(map,catalog,"bonus-south-west","CROWN_ANSE_BONUS_SouthWest","anse-armorer-4","anse-armorer",21,42,20,10),"armorer",ECrownUnitBonusKind.Armor);
             Bonus(Place(map,catalog,"bonus-south-east","CROWN_ANSE_BONUS_SouthEast","anse-armorer-4","anse-armorer",27,42,20,10),"armorer",ECrownUnitBonusKind.Armor);
-            Place(map,catalog,"mercenary-camp","雇佣兵营地","anse-mercenary-cross-20","anse-mercenary",24,22,40,15);
+            Place(map,catalog,"mercenary-camp","CROWN_ANSE_TEMPLATE_anse-mercenary","anse-mercenary-cross-20","anse-mercenary",24,22,40,20);
+            ConfigureCentralTown(map.Buildings.Find(building=>building.Id=="mercenary-camp"));
             var source=catalog.Maps.Find(m=>m.Id==map.Id);
             if(source!=null)map=RelocateContent(source,map);
             PaintWoodland(map,terrain);

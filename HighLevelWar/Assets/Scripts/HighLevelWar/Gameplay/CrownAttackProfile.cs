@@ -166,7 +166,7 @@ namespace HighLevelWar
                 int minRange=attack.MinRange,maxRange=attack.MaxRange;
                 foreach(var origin in origins)
                 {
-                    if(checkOccupancy && CrownBoardRules.Occupant(state,unit,origin,false,true)!=null)continue;
+                    if(checkOccupancy && CrownBoardRules.Occupant(state,unit,origin)!=null)continue;
                     var footprint=shape.At(origin);
                     for(int y=(int)Math.Max(0,(long)footprint.Top-maxRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+maxRange);y++)
                     for(int x=(int)Math.Max(0,(long)origin.X-maxRange);x<=Math.Min(map.Width-1,(long)footprint.Right+maxRange);x++)

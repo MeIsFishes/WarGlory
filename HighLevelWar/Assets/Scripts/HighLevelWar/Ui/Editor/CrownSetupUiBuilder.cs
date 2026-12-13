@@ -62,10 +62,8 @@ namespace HighLevelWar
             rules.rectTransform.anchorMax=new Vector2(1,.5f);
             rules.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(rulesPath);
             rules.type=Image.Type.Sliced;rules.pixelsPerUnitMultiplier=4;
-            var fogLabel=CrownUiEditor.Text("FogLabel",rules.transform,"CROWN_TEXT_0948",-410,40,130,38,22);fogLabel.color=CrownUiEditor.Ink;
-            v.Fog=CrownChoiceUiEditor.Choice("Fog",rules.transform,-188,40,260);
-            var firstLabel=CrownUiEditor.Text("FirstLabel",rules.transform,"CROWN_TEXT_0949",142,40,90,38,22);firstLabel.color=CrownUiEditor.Ink;
-            v.First=CrownChoiceUiEditor.Choice("First",rules.transform,360,40,260);
+            var firstLabel=CrownUiEditor.Text("FirstLabel",rules.transform,"CROWN_TEXT_0949",-103,40,90,38,22);firstLabel.color=CrownUiEditor.Ink;
+            v.First=CrownChoiceUiEditor.Choice("First",rules.transform,115,40,260);
             RectTransform errors;v.ErrorScroll=CrownChoiceUiEditor.Scroll("Validation",rules.transform,0,-40,1100,84,out errors);
             v.Error=CrownUiEditor.Text("Error",errors,"",0,-42,1100,84,22);v.Error.color=CrownUiEditor.Ink;
             v.Error.rectTransform.anchorMin=v.Error.rectTransform.anchorMax=new Vector2(.5f,1);

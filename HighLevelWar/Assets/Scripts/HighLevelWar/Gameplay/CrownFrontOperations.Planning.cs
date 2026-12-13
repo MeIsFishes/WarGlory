@@ -82,7 +82,7 @@ namespace HighLevelWar
         }
         internal static void RefreshMarchRoutes(CrownBattleState s,int player,CrownAiFrontPolicyData policy)
         {
-            var topology=s.FrontTopology;int revision=s.Intel[player].OwnershipRevision;
+            var topology=s.FrontTopology;int revision=s.OwnershipRevision;
             if(topology.MarchOwnershipRevisions.TryGetValue(player,out int previous) && previous==revision)return;
             var timer=System.Diagnostics.Stopwatch.StartNew();
             var keys=new List<(int player,string source,string target)>();
@@ -90,10 +90,10 @@ namespace HighLevelWar
             foreach(var key in keys)topology.MarchRoutes.Remove(key);
             foreach(var source in CrownBoardRules.Map(s).Buildings)
             {
-                if(KnownOwner(s,player,source.Id)!=player)continue;
+                if(Owner(s,source.Id)!=player)continue;
                 foreach(var target in CrownBoardRules.Map(s).Buildings)
                 {
-                    int owner=KnownOwner(s,player,target.Id);
+                    int owner=Owner(s,target.Id);
                     if(owner< -1 || CrownTeamRules.SameTeam(s,owner,player))continue;
                     topology.MarchRoutes[(player,source.Id,target.Id)]=BuildMarchRoutes(s,player,policy,source.Id,target.Id);
                 }
@@ -114,7 +114,7 @@ namespace HighLevelWar
                 // Known hostile occupied sites may be bypassed but never traversed as friendly transit.
                 foreach(var b in CrownBoardRules.Map(s).Buildings)
                 {
-                    if(b.Id==source || b.Id==target || CrownTeamRules.SameTeam(s,KnownOwner(s,player,b.Id),player))continue;
+                    if(b.Id==source || b.Id==target || CrownTeamRules.SameTeam(s,Owner(s,b.Id),player))continue;
                     excluded.Add(b.Anchor);foreach(var cell in b.Members)excluded.Add(cell);
                 }
                 var starts=CrownFrontTopology.Endpoints(s,Building(s,source));var goals=CrownFrontTopology.Endpoints(s,Building(s,target));
@@ -166,7 +166,7 @@ namespace HighLevelWar
         }
         private static bool KnownEnemyPlayer(CrownBattleState s,int player,string target)
         {
-            int owner=KnownOwner(s,player,target);
+            int owner=Owner(s,target);
             return owner>=0 && CrownTeamRules.IsEnemy(s,owner,player);
         }
         internal static int GDistance(CrownBattleState s,int player,string source,string target)
@@ -201,7 +201,7 @@ namespace HighLevelWar
                 int nearest=int.MaxValue,farthest=0;
                 foreach(var definition in CrownBoardRules.Map(s).Buildings)
                 {
-                    if(KnownOwner(s,player,definition.Id)!=player || !CrownEconomyRules.RecruitmentEnabled(definition))continue;
+                    if(Owner(s,definition.Id)!=player || !CrownEconomyRules.RecruitmentEnabled(definition))continue;
                     int distance=GDistance(s,player,definition.Id,batch.Source);if(distance==int.MaxValue)continue;
                     sites.Add((definition.Id,distance));nearest=Math.Min(nearest,distance);farthest=Math.Max(farthest,distance);
                 }
@@ -254,15 +254,15 @@ namespace HighLevelWar
             var result=new List<TargetOption>();var targets=new HashSet<string>();var sources=new HashSet<string>();
             foreach(var front in campaign.ObservedFronts)
             {
-                if(!front.Unknown)targets.Add(front.Target);
+                targets.Add(front.Target);
                 if(!AssignedToAnotherFront(s,player,front.Source))sources.Add(front.Source);
             }
             var orderedTargets=new List<string>(targets);orderedTargets.Sort(StringComparer.Ordinal);
             var orderedSources=new List<string>(sources);orderedSources.Sort(StringComparer.Ordinal);
             foreach(string target in orderedTargets)
             {
-                if(KnownOwner(s,player,target)< -1 || CrownTeamRules.SameTeam(s,KnownOwner(s,player,target),player))continue;
-                var income=CrownEconomyRules.KnownBuildingIncome(s,player,Building(s,target));
+                if(Owner(s,target)< -1 || CrownTeamRules.SameTeam(s,Owner(s,target),player))continue;
+                var income=CrownEconomyRules.DisplayedBuildingIncome(s,player,Building(s,target));
                 Fact(c,"FoodProduction",income.Food);Fact(c,"GoldProduction",income.Gold);Fact(c,"UpgradePotential",s.FrontTopology.UpgradePotential[target]);
                 double value=CrownAiScoring.Evaluate(c,policy.ValueTask,"point-value",target,"Front.Value");
                 foreach(string source in orderedSources)
@@ -300,18 +300,16 @@ namespace HighLevelWar
             var value=candidates.Find(o=>o.Target==target).Value;int ownHome=int.MaxValue,enemyHome=int.MaxValue;
             foreach(var b in CrownBoardRules.Map(s).Buildings)if(b.Headquarters)
             {
-                int owner=KnownOwner(s,player,b.Id),g=GDistance(s,player,b.Id,target);
+                int owner=Owner(s,b.Id),g=GDistance(s,player,b.Id,target);
                 if(owner==player)ownHome=Math.Min(ownHome,g);else if(CrownTeamRules.IsEnemy(s,owner,player))enemyHome=Math.Min(enemyHome,g);
             }
-            bool neutralTarget=KnownOwner(s,player,target)==-1,guardKnown=false;
-            long committed=0;double deployedPower=0,guardPower=0;int guardRevision=-1;
+            bool neutralTarget=Owner(s,target)==-1;
+            long committed=0;double deployedPower=0;
             foreach(var batch in campaign.Operations)
             {
                 if(!batch.Active || batch.Target!=target)continue;
                 foreach(var route in batch.Routes)committed+=route.PlannedPopulation;
                 if(!neutralTarget)continue;
-                if(batch.GuardKnown && batch.GuardObservedRevision>=guardRevision)
-                {guardKnown=true;guardPower=batch.ObservedGuardPower;guardRevision=batch.GuardObservedRevision;}
                 if(batch.Phase!=ECrownOperationPhase.Attacking)continue;
                 foreach(var route in batch.Routes)
                 {
@@ -324,10 +322,10 @@ namespace HighLevelWar
                 }
             }
             foreach(var batch in proposal.Batches)if(batch.Target==target)foreach(var route in batch.Routes)committed+=route.PlannedPopulation;
-            Fact(c,"NeutralCommittedPower",deployedPower);Fact(c,"NeutralGuardPower",guardPower);Fact(c,"NeutralGuardKnown",guardKnown?1:0);
+            Fact(c,"NeutralCommittedPower",deployedPower);Fact(c,"NeutralGuardPower",neutralTarget?GuardPower(c,Building(s,target),Policy(s,player).AssemblyRadius):0);
             Fact(c,"HomeKnown",ownHome<int.MaxValue && enemyHome<int.MaxValue?1:0);
             Fact(c,"HomeDistanceAdvantage",ownHome<int.MaxValue && enemyHome<int.MaxValue?(long)enemyHome-ownHome:0);
-            Fact(c,"OwnNeutralSecured",CrownBoardRules.Map(s).Buildings.Exists(b=>b.Owner==-1 && KnownOwner(s,player,b.Id)==player)?1:0);
+            Fact(c,"OwnNeutralSecured",CrownBoardRules.Map(s).Buildings.Exists(b=>b.Owner==-1 && Owner(s,b.Id)==player)?1:0);
             double distanceCells=distance/c.GetBlackBoardDoubleValue("Front.Fact.InfantryPlainG");
             Fact(c,"NeutralDistanceReward",neutralTarget?Math.Max(0,
                 c.GetBlackBoardDoubleValue("Front.Config.NeutralDistanceBonus")-
@@ -385,7 +383,7 @@ namespace HighLevelWar
                     selected=CrownAiScoring.Choose(c,scores,ids,"operation-template",policy.TemplateTemperature,ref random,minimum:policy.MinimumScore,retention:policy.CandidateRetention);
                     if(selected<0)continue;var composition=eligible[selected];
                     int routeMax=(int)Math.Min(composition.routes.Count,remaining/composition.minimum);scores.Clear();ids.Clear();
-                    Fact(c,"IsNeutral",KnownOwner(s,player,chosen.Target)==-1?1:0);Fact(c,"OwnTurn",army.Info.OwnTurn);
+                    Fact(c,"IsNeutral",Owner(s,chosen.Target)==-1?1:0);Fact(c,"OwnTurn",army.Info.OwnTurn);
                     for(int r=1;r<=routeMax;r++)
                     {
                         if(!CanFundNew(c,proposal,composition.template,composition.routes,r,chosen.Source))break;
@@ -436,12 +434,12 @@ namespace HighLevelWar
             foreach(var old in campaign.Operations)if(old.Active)targets.Add(old.Target);
             foreach(var batch in proposal.Batches)
             {
-                if(KnownOwner(s,s.CurrentPlayer,batch.Source)!=s.CurrentPlayer || CrownTeamRules.SameTeam(s,KnownOwner(s,s.CurrentPlayer,batch.Target),s.CurrentPlayer))return false;
-                if(!campaign.ObservedFronts.Exists(f=>!f.Unknown && f.Target==batch.Target) || !IsFront(s,s.CurrentPlayer,batch.Source) || AssignedToAnotherFront(s,s.CurrentPlayer,batch.Source,proposal,batch) ||
+                if(Owner(s,batch.Source)!=s.CurrentPlayer || CrownTeamRules.SameTeam(s,Owner(s,batch.Target),s.CurrentPlayer))return false;
+                if(!campaign.ObservedFronts.Exists(f=>f.Target==batch.Target) || !IsFront(s,s.CurrentPlayer,batch.Source) || AssignedToAnotherFront(s,s.CurrentPlayer,batch.Source,proposal,batch) ||
                     !batch.ProductionAssigned || batch.ProductionBuildings==null || batch.ProductionBuildings.Count==0)return false;
                 var producers=new HashSet<string>();
                 foreach(string id in batch.ProductionBuildings)
-                    if(!producers.Add(id) || KnownOwner(s,s.CurrentPlayer,id)!=s.CurrentPlayer || !CrownEconomyRules.RecruitmentEnabled(Building(s,id)) || GDistance(s,s.CurrentPlayer,id,batch.Source)==int.MaxValue ||
+                    if(!producers.Add(id) || Owner(s,id)!=s.CurrentPlayer || !CrownEconomyRules.RecruitmentEnabled(Building(s,id)) || GDistance(s,s.CurrentPlayer,id,batch.Source)==int.MaxValue ||
                         AssignedToAnotherFront(s,s.CurrentPlayer,id,proposal,batch))return false;
                 targets.Add(batch.Target);
                 foreach(var route in batch.Routes)

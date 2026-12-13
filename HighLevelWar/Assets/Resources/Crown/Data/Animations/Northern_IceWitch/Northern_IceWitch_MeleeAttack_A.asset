@@ -30,7 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0, y: 0, z: 0}
+      Head: {x: 0.425, y: 0.765, z: 0.07}
+      Foot: {x: 0.440741, y: 0.146939, z: 0.181481, w: 0.685185}
+      FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: Crown_Northern_IceWitch_MeleeAttack_02
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
@@ -44,6 +46,8 @@ MonoBehaviour:
         width: 1
         height: 1
       Head: {x: 0, y: 0, z: 0}
+      Foot: {x: 0.440741, y: 0.126531, z: 0.181481, w: 0.718519}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -85,6 +89,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

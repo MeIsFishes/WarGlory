@@ -30,7 +30,14 @@ namespace HighLevelWar
             return null;
         }
 
-        internal static bool HasConstructionProsperity(CrownBuildingState building)=>building.Prosperity>0;
+        internal static bool HasConstructionProsperity(CrownBattleState state,CrownBuildingState building)
+            =>building.Prosperity>0 || Template(Definition(state,building))?.UpgradeWithoutProsperity==true;
+
+        internal static CrownSettlementVisualCsvData CompletedVisual(CrownBuildingDefinition definition,CrownSettlementBuiltStage built)
+        {
+            var stage=Stage(definition,built.StageId,out _);
+            return stage==null?null:DataApi.GetData<CrownSettlementVisualCsvData>(stage.VisualId);
+        }
 
         public static int ReservedBuilds(CrownBuildingState building)=>building?.Order==CrownOrderKind.Construction?1:0;
 
@@ -136,7 +143,7 @@ namespace HighLevelWar
             {errors.Add(BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_NotOwner"));return errors;}
             if(state.Phase!=CrownPhase.Ready || state.Winner!=-2 || state.Armies[building.Owner].Info.Defeated)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0005"));return errors;}
-            if(!HasConstructionProsperity(building))
+            if(!HasConstructionProsperity(state,building))
             {errors.Add(LocApi.GetLocText("CROWN_CONSTRUCTION_NoProsperity"));return errors;}
             if(building.Order==CrownOrderKind.Construction)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0185"));return errors;}
@@ -223,6 +230,7 @@ namespace HighLevelWar
                 CrownSettlementEffectRules.ReplaceBuildingSources(state,building,definition,replacement);
                 building.CompletedConstruction.Clear();building.CompletedConstruction.AddRange(replacement);
                 building.UsedBuilds++;
+                CrownSettlementDefenseRules.SyncMaximum(state,definition,building);
                 Record(state,definition,building,snapshot,CrownSettlementPresentation.CompletedKind,afterTurnEvents);
                 CrownResourceRules.Changed(state);
             }
