@@ -13,5 +13,5 @@
 - json 路径为 `Assets/Resources/Crown/Task/CrownSkillKnighthood.json`。
 - 驱动类型为行为树。
 - Root 是 `BbxCommon.TaskBtRoot`，Tasks 连接 Apply。Apply 是 `HighLevelWar.TaskOnceCrownSkillKnighthood`。
-- Apply 从 Context 读取目标和施法者，从技能 EffectBlackboard 读取 TargetUnitId 与 Changes。乔治已学升级来自施法者实例。
+- Apply 从 Context 读取目标和施法者，CastEffectBlackboard 提供 TargetUnitId，EffectBlackboard 提供 Changes 与 UpgradePrefix。遍历施法者已学升级的 TaskBlackboard，按前缀合并 Changes、ShareDefense、ShareRollRules、ArmMagic。
 - 图同步完成。

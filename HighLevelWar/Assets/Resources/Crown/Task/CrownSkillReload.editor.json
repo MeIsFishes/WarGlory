@@ -172,13 +172,13 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "AttackBlocked"
+                    "Value": "RequiredBuff"
                 }
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownSkillReload",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownSkillReload",
     "m_BindingContextType": "TaskContextCrownSkill"
 }

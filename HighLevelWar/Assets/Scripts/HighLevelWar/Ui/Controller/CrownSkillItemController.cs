@@ -8,6 +8,7 @@ namespace HighLevelWar
     {
         private CrownSkillCsvData data;
         private CrownUnitState caster;
+        private CrownBattleState battle;
         private Action<string> select;
         private Func<string> status;
         private Action<string,bool> hoverChanged;
@@ -25,16 +26,17 @@ namespace HighLevelWar
             m_View.Hover.AddCallback(EUiEvent.Hover,_=>
             {
                 if(data!=null)UiApi.GetUiController<CrownAttributeTooltipController>().Open(m_View.Icon.rectTransform,data.DisplayName,
-                    ()=>data==null?null:CrownSkillRules.Description(data,m_UnitId)+"\n\n"+status?.Invoke(),skill:data,caster:caster);
+                    ()=>data==null?null:(caster==null?CrownSkillRules.Description(data,m_UnitId):
+                        CrownSkillRules.DescriptionFor(data,CrownBoardRules.UnitData(caster),battle,caster.Owner))+"\n\n"+status?.Invoke(),skill:data,caster:caster);
             });
             m_View.Hover.AddCallback(EUiEvent.PointerExit,_=>EndHover());
         }
         private void EndHover()
         {if(hovering)hoverChanged?.Invoke(data?.Id,false);hovering=false;UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.Icon.rectTransform);}
-        public void Bind(CrownSkillCsvData skill,int index,bool chosen,Action<string> click,Func<string> readStatus,bool unavailable,Action<string,bool> onHover,int effectiveCost=-1,string unitId=null,int durationTurns=0,string hotkey=null,float groupOffset=0,CrownUnitState owner=null)
+        public void Bind(CrownSkillCsvData skill,int index,bool chosen,Action<string> click,Func<string> readStatus,bool unavailable,Action<string,bool> onHover,int effectiveCost=-1,string unitId=null,int durationTurns=0,string hotkey=null,float groupOffset=0,CrownUnitState owner=null,CrownBattleState state=null)
         {
             if(data?.Id!=skill.Id || caster!=owner)EndHover();
-            caster=owner;
+            caster=owner;battle=state;
             data=skill;select=click;status=readStatus;hoverChanged=onHover;
             m_UnitId=unitId;
             m_View.DurationBackground.gameObject.SetActive(durationTurns>0);m_View.DurationText.text=durationTurns>0?LocApi.GetLocText("CROWN_SKILL_DURATION_BADGE",durationTurns):string.Empty;
@@ -74,7 +76,7 @@ namespace HighLevelWar
             duration.anchoredPosition=position;
         }
         protected override void OnUiClose()
-        {EndHover();data=null;caster=null;select=null;status=null;hoverChanged=null;m_UnitId=null;m_View.Icon.texture=null;m_View.Icon.uvRect=new Rect(0,0,1,1);m_View.Icon.material=null;m_View.DurationBackground.gameObject.SetActive(false);m_View.DurationText.text=string.Empty;m_View.Hotkey.text=string.Empty;m_View.Hotkey.gameObject.SetActive(false);}
+        {EndHover();data=null;caster=null;battle=null;select=null;status=null;hoverChanged=null;m_UnitId=null;m_View.Icon.texture=null;m_View.Icon.uvRect=new Rect(0,0,1,1);m_View.Icon.material=null;m_View.DurationBackground.gameObject.SetActive(false);m_View.DurationText.text=string.Empty;m_View.Hotkey.text=string.Empty;m_View.Hotkey.gameObject.SetActive(false);}
         protected override void OnUiHide(){EndHover();}
     }
 }

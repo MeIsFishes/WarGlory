@@ -6,10 +6,12 @@
 
 ## 2. 节点功能
 
-在DeathsSettled事件按存活主体本人击杀、非中立敌对死者去重发奖：SelfHeal固定回复本人；AllyAura捕获中心曼哈顿范围内其他同队活单位名单，即时回复并添加下一所属回合基础伤害Buff。同名同一期不叠加，名单不随移动变更。无合格死者仍成功；错误事件或非法参数抛错，不创建异步任务。
+在 DeathsSettled 事件按死亡筛选与死者 ID 去重发奖：SelfHeal固定回复本人；AllyAura捕获中心曼哈顿范围内其他同队活单位名单，即时回复并添加下一所属回合基础伤害Buff。同名同一期不叠加，名单不随移动变更。无合格死者仍成功；错误事件或非法参数抛错，不创建异步任务。
 
 ## 3. 字段列表
 
+- DeathFilter，CrownKillRewardDeathFilter，可空。默认 OwnEnemyKill 要求本人击杀敌军，AnyWithinRadius 检查死者占地到受益者的距离。
+- DeathRadius，int，范围模式使用的非负半径，默认零，仅包含距离为零的死者，负值拒绝。
 - Operation，CrownKillRewardOperation，奖励类型；不可空，默认SelfHeal，SelfHeal回复本人，AllyAura捕获队友并发奖。
 - SelfHeal，int，本人回复量；条件可空，AllyAura不使用，默认0，非负，0不回复，负值抛错。
 - AllyRadius，int，队友基础半径；条件可空，SelfHeal不使用，默认0，非负，0仅匹配同位置其他单位，负值抛错。

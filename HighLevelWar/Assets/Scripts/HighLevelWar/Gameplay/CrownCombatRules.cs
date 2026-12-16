@@ -318,7 +318,7 @@ namespace HighLevelWar
             if(target==null || target.Hp<=0 || !CrownTeamRules.IsEnemy(s,target.Owner,a.Owner))return "CROWN_TEXT_0165";
             return null;
         }
-        private sealed class PreviewSnapshot : PooledObject
+        internal sealed class PreviewSnapshot : PooledObject
         {
             internal readonly CrownBattleState State=new();
             internal void Read(CrownBattleState source)

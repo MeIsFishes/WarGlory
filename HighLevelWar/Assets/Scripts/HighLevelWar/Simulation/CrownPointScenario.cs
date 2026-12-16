@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    internal sealed class CrownPointScenario : IMessageListener<int>
+    internal sealed partial class CrownPointScenario : IMessageListener<int>
     {
         internal const int Size=16, MinimumArmy=1500, MaximumArmy=2000, MaximumDifference=100;
         internal const int MinRangedPercent=30, MaxRangedPercent=60;
@@ -18,7 +18,12 @@ namespace HighLevelWar
             "Republic_WarhammerInfantry","Republic_Ballista","Empire_PeasantLevy",
             "Empire_Archer","Empire_ScoutCavalry","Empire_Knight"
         };
-        internal readonly CrownAiTacticsDocument Tactics;
+        private readonly CrownAiTacticsDocument Tactics;
+        private readonly CrownAiTacticsDocument expansionTactics;
+        // Either side may deploy the same unit. Training uses the same document for both.
+        internal CrownAiTacticsDocument TacticsFor(int owner)=>owner==0?expansionTactics:Tactics;
+        internal bool IsExpansion {get;}
+        internal HashSet<int> RefreshedHunters {get;private set;}
         internal readonly CrownAiFrontPolicyData FrontParameters;
         internal readonly Dictionary<string,int> Prices=new();
         internal readonly int[] InitialValues=new int[2];
@@ -55,6 +60,7 @@ namespace HighLevelWar
             // Only the numerical front parameters are loaded. No army is bound to a role.
             Tactics=CrownAiJson.Load<CrownAiTacticsDocument>(TacticsKey);
             Tactics.Initialize();
+            expansionTactics=Tactics;
             FrontParameters=DataApi.GetData<CrownAiFrontPolicyData>(FrontKey) ??
                 throw new InvalidOperationException("Missing point scenario front parameters");
             foreach(string id in Roster)
@@ -240,7 +246,7 @@ namespace HighLevelWar
                 var cell=queue.Dequeue();
                 int axis=Vertical?cell.Y:cell.X;
                 if(axis<3)bands[LowSide].Add(cell);
-                if(axis>=Size-3)bands[1-LowSide].Add(cell);
+                if(axis>=(Vertical?map.Height:map.Width)-3)bands[1-LowSide].Add(cell);
                 Visit(cell.X-1,cell.Y);Visit(cell.X+1,cell.Y);Visit(cell.X,cell.Y-1);Visit(cell.X,cell.Y+1);
             }
             return bands;

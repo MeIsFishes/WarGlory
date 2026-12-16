@@ -51,7 +51,7 @@ namespace HighLevelWar
             bool research=!string.IsNullOrEmpty(technologyId);
             if(research && (targetTier!=0 || !string.IsNullOrEmpty(prerequisite)))return false;
             var technology=research?DataApi.GetData<CrownTechnologyCsvData>(technologyId):null;
-            if(research && (technology==null || technology.Faction!=a.Info.Faction || technology.Placeholder || CrownTechnologyRules.Completed(a,technologyId)))return false;
+            if(research && (technology==null || !technology.SupportsFaction(a.Info.Faction) || technology.Placeholder || CrownTechnologyRules.Completed(a,technologyId)))return false;
             if(!research && (targetTier<=home.Tier || targetTier>role.MaxBaseTier || targetTier>3))return false;
             int tier=research?technology.Tier:targetTier;
             if(tier>role.MaxBaseTier)return false;
@@ -68,7 +68,7 @@ namespace HighLevelWar
             if(!research && !string.IsNullOrEmpty(prerequisite))
             {
                 var pre=DataApi.GetData<CrownTechnologyCsvData>(prerequisite);
-                if(pre==null || pre.Tier>home.Tier || pre.Faction!=a.Info.Faction || pre.Placeholder)return false;
+                if(pre==null || pre.Tier>home.Tier || !pre.SupportsFaction(a.Info.Faction) || pre.Placeholder)return false;
                 AddTechnology(pre);
             }
             for(int i=home.Tier+(home.Order==CrownOrderKind.Upgrade?1:0);i<tier;i++)

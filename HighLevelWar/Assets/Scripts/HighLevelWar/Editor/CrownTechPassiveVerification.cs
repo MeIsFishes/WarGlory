@@ -23,12 +23,54 @@ namespace HighLevelWar.Editor
                 if(LocApi.GetLanguageList().Count==0)new LocLanguageCsvData().ReadFromString("LocLanguageList",File.ReadAllText("Assets/Resources/Crown/Localization/LocLanguageList.csv"));
                 LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
                 CrownSummonRules.ValidateCatalog();
+                CrownTechnologyRules.ValidateCatalog();
+                foreach(var role in CrownSetupRules.SelectableRoles())
+                    Check(CrownAiRecruitment.ResearchProblem(role)==null,"valid research order for "+role.Id);
+                var shared=DataApi.GetEnumerator<CrownTechnologyCsvData>().Where(t=>t.Factions.Length>1).ToArray();
+                Check(shared.Length>0,"shared research is registered");
+                foreach(var tech in shared)
+                {
+                    foreach(var faction in new[]{CrownFaction.Empire,CrownFaction.Republic,CrownFaction.Northern,CrownFaction.DesertNomads})
+                        Check(CrownTechnologyRules.Catalog(faction).Single(t=>t.Id==tech.Id)==tech &&
+                            CrownTechnologyController.Buildings(faction).Contains(tech.Building(faction)),tech.Id+" placement for "+faction);
+                    Check(!tech.SupportsFaction(CrownFaction.Werewolf),"independent werewolf research for "+tech.Id);
+                }
+                {
+                    var map=new CrownMapDefinition{Id="trade-test",Width=12,Height=12};
+                    var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,
+                        Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Werewolf,Control=CrownPlayerControl.Local,Team=0}},
+                            new CrownArmyState{Info={Faction=CrownFaction.Werewolf,Control=CrownPlayerControl.Local,Team=1}}}};
+                    states.Add(state);
+                    string[] trades={"Werewolf_Blacksmith","Werewolf_MarketVendor","Werewolf_Cook","Werewolf_Innkeeper"};
+                    var skill=DataApi.GetData<CrownSkillCsvData>("werewolf-trade-competition");
+                    int extra=(int)skill.PassiveBlackboard.GetLong("Gold");
+                    void Prices(int count)
+                    {
+                        foreach(var id in trades)
+                        {
+                            var unit=DataApi.GetData<CrownUnitCsvData>(id);
+                            Check(unit.Unique && CrownAttributeRules.ForPlayer(state,0,id).Gold==unit.Gold+count*extra &&
+                                CrownAttributeRules.ForPlayer(state,1,id).Gold==unit.Gold,id+" owner-only surcharge x"+count);
+                        }
+                        Check(CrownAttributeRules.ForPlayer(state,0,"Werewolf_Farmer").Gold==DataApi.GetData<CrownUnitCsvData>("Werewolf_Farmer").Gold,
+                            "unrelated profession unaffected");
+                    }
+                    Prices(0);
+                    for(int i=0;i<trades.Length;i++)
+                    {
+                        var worker=CrownEconomyRules.AddUnit(state,trades[i],0,new CrownCell(i+1,1),false);
+                        CrownSkillRules.Grant(worker,skill.Id);
+                        Prices(i+1);
+                    }
+                    CrownUnitChanges.ChangeOwner(state,state.Units[0],-1);
+                    Prices(3);
+                }
                 var cases=new[]{
                     ("empire-sniping","Empire_LongbowGuard","Empire_LongbowGuard_PrimaryAttack",ECrownUnitTag.ShieldBearer,0),
                     ("empire-barbs","Empire_Spearman","Empire_Spearman_PrimaryAttack",ECrownUnitTag.CavalryOrFlying,3),
-                    ("empire-aerial-combat","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.CavalryOrFlying,3),
-                    ("empire-dive","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.ArchersOrMages,3),
-                    ("republic-armor-shred","Republic_WarhammerInfantry","Republic_WarhammerInfantry_PrimaryAttack",ECrownUnitTag.Armored,0),
+                    ("empire-aerial-combat","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.CavalryOrFlying,6),
+                    ("empire-dive","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.ArchersOrMages,6),
+                    ("republic-armor-shred","Republic_WarhammerInfantry","Republic_WarhammerInfantry_PrimaryAttack",ECrownUnitTag.Infantry,0),
                     ("republic-anti-magic-training","Empire_WyvernKnight","Empire_WyvernKnight_SwordAttack",ECrownUnitTag.Mage,3),
                     ("republic-close-shot","Republic_PistolCavalry","Republic_PistolCavalry_PrimaryAttack",ECrownUnitTag.Cavalry,0),
                     ("republic-trampling","Republic_PistolCavalry","Republic_PistolCavalry_Sabre",ECrownUnitTag.Infantry,0)};
@@ -39,12 +81,14 @@ namespace HighLevelWar.Editor
                     var map=new CrownMapDefinition{Id="tech-passive-test",Width=12,Height=12};
                     map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(10,10)});
                     var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=9876,
-                        Armies=new[]{new CrownArmyState{Info={Faction=tech.Faction,Control=CrownPlayerControl.Local,OwnTurn=1,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,OwnTurn=1,Team=1}}}};
+                        Armies=new[]{new CrownArmyState{Info={Faction=tech.Factions[0],Control=CrownPlayerControl.Local,OwnTurn=1,Team=0}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,OwnTurn=1,Team=1}}}};
                     states.Add(state);
                     var actor=CrownEconomyRules.AddUnit(state,spec.Item2,0,new CrownCell(2,2),false);
                     var enemy=CrownEconomyRules.AddUnit(state,spec.Item2,1,new CrownCell(4,2),false);
                     var before=new CrownAttackProfile(CrownBoardRules.UnitData(actor),spec.Item3);
                     int baseBonus=before.BonusForTag(spec.Item4);
+                    if(tech.Id=="republic-armor-shred")
+                        Check(CrownAttackRollRules.Resolve(before,CrownBoardRules.UnitData(enemy)).Advantage==0,"hammer locked against heavy armor");
                     Check(!actor.Skills.Any(x=>x.Id==sid),tech.Id+" locked before research");
                     uint rng=state.RandomState;int events=state.Events.Count;
                     var source=tech.Source();
@@ -56,6 +100,22 @@ namespace HighLevelWar.Editor
                     Check(actor.AttributeSources.Count(x=>x.Id==sourceId)==1 && !state.Armies[0].Progression.AttributeSources.Any(x=>x.RollRules.Length>0 || x.Changes.Any(c=>c.Attribute.ToString().StartsWith("Anti"))),tech.Id+" owns one instance factor and no global duplicate");
                     var profile=new CrownAttackProfile(CrownBoardRules.UnitData(actor),spec.Item3);
                     Check(profile.BonusForTag(spec.Item4)==baseBonus+spec.Item5,tech.Id+" preserves conditional damage bonus");
+                    if(tech.Id=="republic-armor-shred")
+                    {
+                        var light=DataApi.GetData<CrownUnitCsvData>("Empire_Swordsman");
+                        var heavy=CrownBoardRules.UnitData(enemy);
+                        var view=CrownAttackRollRules.Snapshot(profile);
+                        Check(view.Resolve(light.Tags,targetBaseArmor:4).Advantage==0 && view.Resolve(heavy.Tags,targetBaseArmor:5).Advantage==1,
+                            "hammer observation uses base armor even without shield tags");
+                        var data=CrownAttackData.Create(profile,light,12);
+                        try
+                        {
+                            Check(data.RollInfo.Advantage==0 && !data.Factors.Any(f=>f.SourceId==sourceId),"effective armor 12 does not qualify a shield bearer with base armor 4");
+                            data.Build(profile,heavy,1);
+                            Check(data.RollInfo.Advantage==1 && data.Factors.Any(f=>f.SourceId==sourceId && data.FactorApplies(f)),"effective armor 1 preserves the bonus against base armor 5");
+                        }
+                        finally{data.CollectToPool();}
+                    }
                     if(tech.Id=="republic-anti-magic-training")
                         Check(CrownIncomingDamageListeners.Reduction(ECrownAttackTag.Magical,profile.Unit)==50 && CrownIncomingDamageListeners.Reduction(ECrownAttackTag.Physical,profile.Unit)==0,"anti-magic retains its separate magical reduction");
                     if(spec.Item5==0)

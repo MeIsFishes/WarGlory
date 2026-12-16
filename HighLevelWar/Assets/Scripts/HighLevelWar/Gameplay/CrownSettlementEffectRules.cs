@@ -95,7 +95,8 @@ namespace HighLevelWar
                     throw Error("CROWN_CONSTRUCTION_EffectFilter", effectId);
         }
 
-        public static CrownAttributeSource BuildSource(CrownSettlementEffectDefinition effect, string sourceId, string description)
+        public static CrownAttributeSource BuildSource(CrownSettlementEffectDefinition effect, string sourceId, string description,
+            ECrownUnitBonusKind bonusKind = ECrownUnitBonusKind.None)
         {
             Validate(effect);
             if (effect.Kind != ECrownSettlementEffectKind.Attribute) throw Error("CROWN_CONSTRUCTION_EffectValue", effect.Id);
@@ -103,6 +104,9 @@ namespace HighLevelWar
             var source = new CrownAttributeSource
             {
                 Id = sourceId, Description = description, Layer = ECrownAttributeLayer.Settlement,
+                // The whole army receives the source. Only ordinary damage attacks consume the forge bonus.
+                AttackExcludedTags = bonusKind == ECrownUnitBonusKind.Attack
+                    ? ECrownAttackTag.Healing | ECrownAttackTag.Skill : ECrownAttackTag.None,
                 AllTags = filter.AllTags, AnyTags = filter.AnyTags, ExcludedTags = filter.ExcludedTags,
                 IncludedUnitIds = filter.IncludedUnitIds == null ? Array.Empty<string>() : (string[])filter.IncludedUnitIds.Clone(),
                 ExcludedUnitIds = filter.ExcludedUnitIds == null ? Array.Empty<string>() : (string[])filter.ExcludedUnitIds.Clone()
@@ -136,14 +140,15 @@ namespace HighLevelWar
                 ECrownAttribute.ScatterCount => scatter,
                 ECrownAttribute.DamageMin or ECrownAttribute.DamageMax or ECrownAttribute.Strikes or
                 ECrownAttribute.MinRange or ECrownAttribute.MaxRange or
-                ECrownAttribute.AntiArmor or ECrownAttribute.AntiCavalryOrFlying or ECrownAttribute.AntiArcher or
+                ECrownAttribute.ArmorPenetration or ECrownAttribute.AntiCavalryOrFlying or ECrownAttribute.AntiArcher or
                 ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage => attack,
                 _ => true
             };
             return supported ? null : BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_EffectNotApplicable", unit.DisplayName, CrownAttributeRules.AttributeName(attribute));
         }
 
-        public static void ValidateStage(CrownSettlementStageDefinition stage, IEnumerable<ICrownUnitStats> candidates = null)
+        public static void ValidateStage(CrownSettlementStageDefinition stage, IEnumerable<ICrownUnitStats> candidates = null,
+            ECrownUnitBonusKind bonusKind = ECrownUnitBonusKind.None)
         {
             if (stage?.Effects == null) throw Error("CROWN_CONSTRUCTION_EffectMissing");
             var sources = SimplePool<List<CrownAttributeSource>>.Alloc();
@@ -161,7 +166,7 @@ namespace HighLevelWar
                         else gold = checked(gold + (int)effect.Amount);
                         if (food > int.MaxValue || gold > int.MaxValue) throw Error("CROWN_CONSTRUCTION_IncomeOverflow", stage.Name);
                     }
-                    else sources.Add(BuildSource(effect, "validation:" + effect.Id, null));
+                    else sources.Add(BuildSource(effect, "validation:" + effect.Id, null, bonusKind));
                 }
                 if (sources.Count == 0) return;
                 var matched = new bool[sources.Count];
@@ -213,10 +218,8 @@ namespace HighLevelWar
                 foreach(var effect in stage.Effects)
                     if(effect.Kind==ECrownSettlementEffectKind.Attribute)
                     {
-                        var source=BuildSource(effect,prefix+route.Id+":"+effect.Id,LocApi.GetLocText(definition.Name)+" / "+stage.DisplayName);
-                        if(definition.SettlementMenu?.BonusKind==ECrownUnitBonusKind.Attack)
-                            source.AttackExcludedTags|=ECrownAttackTag.Healing|ECrownAttackTag.Skill;
-                        sources.Add(source);
+                        sources.Add(BuildSource(effect,prefix+route.Id+":"+effect.Id,
+                            LocApi.GetLocText(definition.Name)+" / "+stage.DisplayName,definition.SettlementMenu.BonusKind));
                     }
             }
         }
@@ -247,7 +250,7 @@ namespace HighLevelWar
         }
         private static bool SameSource(CrownAttributeSource a,CrownAttributeSource b)
         {
-            if(a.MinimumBaseMove!=b.MinimumBaseMove || a.Layer!=b.Layer || a.AllTags!=b.AllTags || a.AnyTags!=b.AnyTags || a.ExcludedTags!=b.ExcludedTags ||
+            if(a.MinimumBaseMove!=b.MinimumBaseMove || a.MinimumBaseArmor!=b.MinimumBaseArmor || a.Layer!=b.Layer || a.AllTags!=b.AllTags || a.AnyTags!=b.AnyTags || a.ExcludedTags!=b.ExcludedTags ||
                 a.AttackAllTags!=b.AttackAllTags || a.AttackAnyTags!=b.AttackAnyTags || a.AttackExcludedTags!=b.AttackExcludedTags ||
                 (a.UnitId??"")!=(b.UnitId??"") || (a.ExcludedUnitId??"")!=(b.ExcludedUnitId??"") ||
                 (a.Duration??"")!=(b.Duration??"") ||

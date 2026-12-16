@@ -96,9 +96,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "Friendly"
+                    "Value": "TargetType"
                 },
                 "1": {
                     "Default.TypeInfo": {

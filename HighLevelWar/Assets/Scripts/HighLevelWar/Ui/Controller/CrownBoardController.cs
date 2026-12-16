@@ -1190,6 +1190,7 @@ namespace HighLevelWar
                 string feedback="";
                 if(feedbackAge>=0)
                 {
+                    if(e.Kind=="击杀军粮")feedback=BbxCommon.LocApi.GetLocText("CROWN_WOLF_FOOD_LOG",e.FoodDelta);
                     if(e.Kind=="炼金术")feedback=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0542")+e.GoldDelta;
                     else if(e.Kind=="治疗" || e.Kind=="区域治疗")
                     {

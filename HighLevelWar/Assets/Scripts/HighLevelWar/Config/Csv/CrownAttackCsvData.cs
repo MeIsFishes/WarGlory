@@ -34,6 +34,7 @@ namespace HighLevelWar
         // Known modifier channels plus configured OR groups; rebuilt only during validation.
         public ECrownUnitTag[] BonusKinds { get; private set; }=CrownAttackRules.BonusTagKinds;
         public bool Indirect, Scatter, Reload, SkillOnly;
+        public bool ReceivesAttackTech;
         public bool ImpactAtTargetCenter,MuteHitSound;
         public string ReactionShaderTask,ReactionAudioTask,ReactionAudioKey;
         public float ReactionAudioVolume=1;
@@ -44,7 +45,9 @@ namespace HighLevelWar
         public bool InheritsProjectile=>ProjectileId==null || ProjectileId=="Inherit";
         public Color GridColor;
         public bool IsHealing => DamageType == CrownDamageType.Healing;
-        public ECrownAttackTag EffectiveTags => Tags | (SkillOnly ? ECrownAttackTag.Skill : ECrownAttackTag.None);
+        internal ECrownAttackTag ContextTags => (SkillOnly ? ECrownAttackTag.Skill : 0) |
+            (ReceivesAttackTech ? ECrownAttackTag.WeaponUpgrade : 0);
+        public ECrownAttackTag EffectiveTags => Tags | ContextTags;
         public CrownAttackCsvData DamageBasis
         {
             get
@@ -104,6 +107,12 @@ namespace HighLevelWar
             MaxRange=ParseIntFromKey(nameof(MaxRange)); ScatterCount=ParseIntFromKey(nameof(ScatterCount));
             Indirect=ParseIntFromKey(nameof(Indirect))==1; Scatter=ParseIntFromKey(nameof(Scatter))==1;
             Reload=ParseIntFromKey(nameof(Reload))==1;SkillOnly=ParseIntFromKey(nameof(SkillOnly))==1;
+            ReceivesAttackTech=GetStringFromKey(nameof(ReceivesAttackTech)) switch
+            {
+                "1"=>true,
+                "0"=>false,
+                _=>throw new ArgumentException("Invalid ReceivesAttackTech: "+Id)
+            };
             ReloadTurns=ParseIntFromKey(nameof(ReloadTurns));
             StrikeInterval=ParseFloatFromKey(nameof(StrikeInterval),CrownAttackTimeline.DefaultStrikeInterval);
             if(StrikeInterval==0 && !Scatter)StrikeInterval=CrownAttackTimeline.DefaultStrikeInterval;
@@ -139,6 +148,8 @@ namespace HighLevelWar
                 AnimationGroupId==OwnMeleeDamageSource && DamageSourceAttackId!=OwnMeleeDamageSource)
                 throw new ArgumentException("Invalid attack damage source or multiplier: "+Id);
             CrownTaskInputs.ValidateAttackTags(Tags);
+            if((Tags&ECrownAttackTag.WeaponUpgrade)!=0 || IsHealing && ReceivesAttackTech)
+                throw new ArgumentException("Weapon upgrades require an eligible damage attack: "+Id);
             if(BonusTags==null || BonusValues==null || BonusTags.Length!=BonusValues.Length || IsHealing && BonusTags.Length!=0)
                 throw new ArgumentException("Attack bonus arrays must match and belong to a damaging attack: "+Id);
             for(int i=0;i<BonusTags.Length;i++)

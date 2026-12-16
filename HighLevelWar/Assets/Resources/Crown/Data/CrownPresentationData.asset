@@ -4266,6 +4266,24 @@ MonoBehaviour:
       y: 0
       width: 0
       height: 0
+  - UnitId: Werewolf_Outpost
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Outpost
+    PreviewScale: 1.0319294
+    PreviewOffset: {x: -0.421875, y: -0.234375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.4507439, y: 0.037851214, z: 0.1987887, w: 0.8092956}
+    PreviewFootEdgeYOffsets: {x: 0.0038762093, y: 0.044576705}
+    MapSize: 62
+    MapOffset: {x: 0, y: 7}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
   DyeExclusions:
   - SpriteKey: Crown_GOB_JAV_MeleeAttack_01
     Regions:

@@ -221,7 +221,7 @@ namespace HighLevelWar
             foreach (var id in army.Progression.CompletedTechnologies)
             {
                 var technology = DataApi.GetData<CrownTechnologyCsvData>(id);
-                if (technology == null || technology.Placeholder || technology.Faction != army.Info.Faction)
+                if (technology == null || technology.Placeholder || !technology.SupportsFaction(army.Info.Faction))
                     continue;
                 completed++;
                 if (technology.Tier == home.Tier)

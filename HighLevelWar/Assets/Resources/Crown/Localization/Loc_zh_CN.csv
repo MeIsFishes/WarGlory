@@ -86,7 +86,6 @@ CROWN_TEXT_0086,征募黄金
 CROWN_TEXT_0089,治疗下限
 CROWN_TEXT_0090,治疗上限
 CROWN_TEXT_0091,治疗距离
-CROWN_TEXT_0093,反装甲
 CROWN_TEXT_0094,散射破片
 CROWN_TEXT_0095,近战
 CROWN_TEXT_0096,远程
@@ -95,7 +94,6 @@ CROWN_TEXT_0098,魔法
 CROWN_TEXT_0099,步兵
 CROWN_TEXT_0100,长柄单位
 CROWN_TEXT_0101,持盾单位
-CROWN_TEXT_0102,装甲单位
 CROWN_TEXT_0105,飞行单位
 CROWN_TEXT_0107,弓弩手
 CROWN_TEXT_0108,弩手
@@ -690,7 +688,7 @@ CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,民兵生命上限<b>+{Changes.Hp.Flat}
 CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,募兵制
 CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,除民兵、构装体、英雄和召唤物外，己方单位生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>，攻击伤害下限<b>×{Changes.DamageMin.Multiplier:0.00}</b>、上限<b>×{Changes.DamageMax.Multiplier:0.00}</b>，补给占用增至原来的<b>{Changes.Supply.Multiplier:0%}</b>。
 CROWN_TECH_REPUBLIC_SMITH_GUILD_NAME,铁匠行会
-CROWN_TECH_REPUBLIC_SMITH_GUILD_DESC,装甲单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_SMITH_GUILD_DESC,基础护甲达到{MinimumBaseArmor}及以上的单位，护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_REPUBLIC_JUSTIFICATION_NAME,因信称义
 CROWN_TECH_REPUBLIC_JUSTIFICATION_DESC,牧师治疗时额外为目标恢复<b>{SpRestored}</b>点SP。也可为满血单位补充SP。
 CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_NAME,传道热情
@@ -701,14 +699,11 @@ CROWN_TECH_REPUBLIC_HORSE_GUILD_NAME,驯马行会
 CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,征募骑兵所需的食物<b>{Changes.Food.Flat}</b>，黄金<b>{Changes.Gold.Flat}</b>。
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,公民义务
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,民兵补给占用<b>{Changes.Supply.Flat:0}</b>。
-CROWN_TECH_REPUBLIC_ACADEMY_NAME,学院制
-CROWN_TECH_REPUBLIC_ACADEMY_DESC,拥有技能的英雄每回合额外恢复<b>{Changes.SpRecovery.Flat}</b>点SP。
 CROWN_TECH_REPUBLIC_PIKE_FORMATION_NAME,枪阵
 CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,长柄单位的上下左右有其他己方长柄单位时，护盾上限<b>+{Amount}</b>。
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,破甲锤
-CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,战锤兵攻击装甲或持盾单位时获得优势。
-CROWN_TECH_REPUBLIC_BLOODLINE_NAME,血统
-CROWN_TECH_REPUBLIC_BLOODLINE_DESC,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,战锤兵攻击原始护甲不低于{Skill.technology-republic-armor-shred.RollRules.TargetMinBaseArmor}点的敌人时获得{Skill.technology-republic-armor-shred.RollRules.Advantage}层优势。
+CROWN_SKILL_ARMOR_SHRED_DESC,用战锤攻击原始护甲不低于{RollRules.TargetMinBaseArmor}点的敌人时获得{RollRules.Advantage}层优势。
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,职业军人
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,除民兵、构装体、英雄和召唤物外，己方单位生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>，攻击伤害下限<b>×{Changes.DamageMin.Multiplier:0.00}</b>、上限<b>×{Changes.DamageMax.Multiplier:0.00}</b>。征募这些单位所需的食物<b>×{Changes.Food.Multiplier:0.00}</b>，黄金<b>×{Changes.Gold.Multiplier:0.00}</b>。
 CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,战时条例
@@ -754,7 +749,7 @@ CROWN_TECH_EMPIRE_DIVE_DESC,飞行野兽对弓弩手或魔法师造成的近战�
 CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_NAME,轻便皮革甲
 CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_DESC,飞行单位护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_REPUBLIC_SELECT_FEED_NAME,精选饲料
-CROWN_TECH_REPUBLIC_SELECT_FEED_DESC,野兽生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_SELECT_FEED_DESC,飞行单位生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_REPUBLIC_VETERINARIAN_NAME,兽医
 CROWN_TECH_REPUBLIC_VETERINARIAN_DESC,野兽每回合额外恢复<b>{Changes.Regeneration.Flat}</b>点生命。
 CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_NAME,反魔法训练
@@ -780,7 +775,7 @@ CROWN_UNIT_REP_SMIL_DESCRIPTION,昨天还在街头做买卖的邻人，今天便
 CROWN_UNIT_REP_XMIL_DESCRIPTION,守城的民兵在城墙上练就一手弩术。\n他们从后排发射弩箭，对飞行目标伤害更高。射击后需要装填，近战能力较弱。
 CROWN_UNIT_REP_CAV_DESCRIPTION,平日骑马赶集的市民，听见警钟便披甲应征。\n他们能迅速增援侧翼，凭借护甲承受攻击，用骑矛近身突刺。
 CROWN_UNIT_REP_HAL_DESCRIPTION,城门下的守军日日披甲列队操练。\n长戟兵兼有护甲和护盾，能承受正面攻击。他们双手持戟刺击，对骑兵和飞行单位伤害更高。
-CROWN_UNIT_REP_HAM_DESCRIPTION,共和国的工匠常拿旧甲试新锤。\n战锤兵身披重甲，近战重击无视目标一半护甲。研究破甲锤后，攻击装甲或持盾单位时获得优势。
+CROWN_UNIT_REP_HAM_DESCRIPTION,共和国的工匠常拿旧甲试新锤。\n战锤兵身披重甲，近战重击无视目标一半护甲。研究破甲锤后，攻击原始护甲不低于5点的敌人时获得一层优势。
 CROWN_UNIT_REP_BAL_DESCRIPTION,军械库的工匠给巨弩装上了车轮。\n弩车能从远处发射重弩箭，对骑兵和飞行单位格外有效，但移动缓慢，射击后需要装填。
 CROWN_UNIT_FALCON_DESCRIPTION,猎鹰羽翼未丰，驯鹰人就教它们辨认军旗。\n它们飞行迅速，能越过前排，用利爪袭击落单的敌人，但缺乏护甲，容易受伤。
 CROWN_UNIT_REP_PEG_DESCRIPTION,共和国的女骑士常在云间操练长枪。\n她们驾驭飞马快速绕到敌军侧翼，以长枪近身突刺，对骑兵和飞行单位伤害更高。
@@ -1398,30 +1393,6 @@ CROWN_TECH_EMPIRE_HORSE_ARMOR_2_NAME,骑兵护甲 II
 CROWN_TECH_EMPIRE_HORSE_ARMOR_2_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_EMPIRE_HORSE_ARMOR_3_NAME,骑兵护甲 III
 CROWN_TECH_EMPIRE_HORSE_ARMOR_3_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_NAME,锥头箭 I
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_NAME,锥头箭 II
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_NAME,锥头箭 III
-CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_QUENCHING_NAME,淬火 I
-CROWN_TECH_REPUBLIC_QUENCHING_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_QUENCHING_2_NAME,淬火 II
-CROWN_TECH_REPUBLIC_QUENCHING_2_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_QUENCHING_3_NAME,淬火 III
-CROWN_TECH_REPUBLIC_QUENCHING_3_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_REPUBLIC_CHAINMAIL_NAME,步兵护甲 I
-CROWN_TECH_REPUBLIC_CHAINMAIL_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_CHAINMAIL_2_NAME,步兵护甲 II
-CROWN_TECH_REPUBLIC_CHAINMAIL_2_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_CHAINMAIL_3_NAME,步兵护甲 III
-CROWN_TECH_REPUBLIC_CHAINMAIL_3_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_NAME,骑兵护甲 I
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_NAME,骑兵护甲 II
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_NAME,骑兵护甲 III
-CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_BUILDING_TRAINING_GROUND,训练场
 CROWN_TECH_BUILDING_BARRACKS,军营
 CROWN_SKILL_SIDEBAR_TITLE,技\n能
@@ -1516,18 +1487,20 @@ CROWN_HERO_ROSTER_LEVEL,等级 {0}
 CROWN_HERO_RECRUIT_CONFIRM,招募确认 · 黄金 {0} · 补给 {1}
 CROWN_HERO_WILL_NAME,威尔
 CROWN_HERO_WILL_TITLE,工程师
-CROWN_HERO_WILL_DESCRIPTION,威尔从工坊带来的皮围裙上，至今还留着他当学徒时画的第一张塔楼草图。\n他以重锤近战，能建造自动射击的临时瞭望塔封锁路口。为塔配备火枪能扩大射程，改用希腊火则能对付重甲。
+CROWN_HERO_WILL_DESCRIPTION,威尔从工坊带来的皮围裙上，至今还留着他当学徒时画的第一张塔楼草图。\n他的重锤能穿透护甲，能建造自动射击的临时瞭望塔封锁路口。为塔配备火枪能扩大射程，改用希腊火则能对付重甲。
 CROWN_WILL_TOWER_NAME,瞭望塔
-CROWN_WILL_TOWER_DESCRIPTION,瓦顶小塔是威尔随军赶工搭起的。\n瞭望塔完工后原地驻守三回合，在己方回合开始时自动攻击射程内的敌人，无法占领据点。
+CROWN_WILL_TOWER_DESCRIPTION,瓦顶小塔是威尔随军赶工搭起的。\n瞭望塔完工后在己方回合开始时自动攻击射程内的敌人，无法占领据点。瞭望台可以延长驻守时间。
 CROWN_WILL_BUILD_NAME,建造瞭望塔
-CROWN_WILL_BUILD_DESC,在相邻空格建造瞭望塔，施工期间无法行动。瞭望塔在{Summon.ConstructionTurns}回合后完工，继承当时已解锁的升级，持续{Summon.Lifetime}回合。
+CROWN_WILL_BUILD_DESC,在相邻空格建造瞭望塔，施工期间无法行动。瞭望塔在{Summon.ConstructionTurns}回合后完工，继承当时已解锁的升级，基础持续时间为{Summon.Lifetime}回合。
+CROWN_WILL_ARMOR_PIERCING_NAME,破甲
+CROWN_WILL_ARMOR_PIERCING_DESC,普通攻击、反击和飞锤无视目标{Changes.ArmorPenetration.Flat}%的护甲。
 CROWN_WILL_HAMMER_NAME,飞锤
 CROWN_WILL_HAMMER_DESC,向敌军投出飞锤，造成相当于普攻伤害{Attack.DamageMultiplier:0%}的物理伤害。基础射程{Cast.Range}格，冷却{Cooldown}回合。
 CROWN_CHANNEL_INVALID_SITE,此处不能施工：需要相邻空地，且不能位于水域、山地、桥梁或建筑占地。
 CROWN_CHANNEL_BUSY,持续施工或召唤物不能执行此行动。
 CROWN_STATUS_FROZEN,冰冻
 status:frozen,冰冻
-CROWN_STATUS_FROZEN_DESC,冰冻：至下个己方回合结束不能移动、普通攻击、反击或主动施法。再次施加会刷新持续时间，受击不解除冰冻。
+CROWN_STATUS_FROZEN_DESC,冰冻期间不能移动、普通攻击、反击或主动施法。再次施加会刷新持续时间，受击不解除冰冻。
 CROWN_CHANNEL_NOT_ACTIVE,当前没有可取消的施工。
 CROWN_CHANNEL_PROGRESS,施工中：还需{0}个己方回合
 CROWN_SUMMON_LIFETIME,剩余{0}个己方回合
@@ -1539,17 +1512,17 @@ CROWN_WILL_UPGRADE_HAMMER_DESC,向敌军投出飞锤，造成相当于普攻伤�
 CROWN_WILL_UPGRADE_STRONG_THROW,大力飞掷
 CROWN_WILL_UPGRADE_STRONG_THROW_DESC,飞锤射程增加{Changes.MaxRange.Flat}格。用飞锤击杀敌军时，恢复{Skill.will-hammer.Effect.CallbackBlackboard.SelfRestoreSp}点SP。
 CROWN_WILL_UPGRADE_ARMOR_BREAK,破甲锤
-CROWN_WILL_UPGRADE_ARMOR_BREAK_DESC,普通攻击和飞锤对装甲单位获得{RollRules.Advantage}层优势。
+CROWN_WILL_UPGRADE_ARMOR_BREAK_DESC,对原始护甲不低于{Skill.technology-republic-armor-shred.RollRules.TargetMinBaseArmor}点的敌人使用普通攻击或飞锤时，获得{Skill.technology-republic-armor-shred.RollRules.Advantage}层优势。
 CROWN_WILL_UPGRADE_TOUGH,皮糙肉厚
 CROWN_WILL_UPGRADE_TOUGH_DESC,护盾上限+{Changes.Shield.Flat}。
 CROWN_WILL_UPGRADE_ARMORER,铸甲师
 CROWN_WILL_UPGRADE_ARMORER_DESC,护甲+{Changes.Armor.Flat}。
 CROWN_WILL_UPGRADE_LOOKOUT,瞭望台
-CROWN_WILL_UPGRADE_LOOKOUT_DESC,瞭望塔射程增加{SummonChanges.MaxRange.Flat}格。
+CROWN_WILL_UPGRADE_LOOKOUT_DESC,瞭望塔射程增加{SummonChanges.MaxRange.Flat}格，持续时间延长{Amount}回合。
 CROWN_WILL_UPGRADE_PORTS,射击孔
-CROWN_WILL_UPGRADE_PORTS_DESC,瞭望塔每次攻击多射击{SummonChanges.Strikes.Flat}次。
+CROWN_WILL_UPGRADE_PORTS_DESC,瞭望塔每次攻击向同一目标额外射击{SummonChanges.Strikes.Flat}次，每发伤害降低{SummonChanges.DamageMin.Flat:0;0;0}点。
 CROWN_WILL_UPGRADE_REINFORCE,加固建筑
-CROWN_WILL_UPGRADE_REINFORCE_DESC,瞭望塔生命上限+{SummonChanges.Hp.Flat}，护甲+{SummonChanges.Armor.Flat}，持续时间延长{Amount}回合。
+CROWN_WILL_UPGRADE_REINFORCE_DESC,瞭望塔生命上限+{SummonChanges.Hp.Flat}，护甲+{SummonChanges.Armor.Flat}。
 CROWN_WILL_UPGRADE_MASTERY,工程精熟
 CROWN_WILL_UPGRADE_MASTERY_DESC,建造瞭望塔的SP消耗减少{Amount:0;0;0}点。
 CROWN_WILL_UPGRADE_CARAVAN,大篷车
@@ -1573,6 +1546,7 @@ CROWN_ATTACK_TOOLTIP_NONE,无攻击方式
 CROWN_ATTACK_TOOLTIP_DAMAGE,攻击力
 CROWN_ATTACK_TOOLTIP_RELOAD,装填 {0} 回合
 CROWN_ATTACK_TOOLTIP_SCATTER,散射落点
+CROWN_ATTACK_IGNORE_ARMOR_PERCENT,无视{0}%护甲
 CROWN_ATTACK_IGNORE_HALF_ARMOR,无视一半护甲
 CROWN_TAG_SUMMON,召唤物
 CROWN_HERO_UPGRADE_EXCLUSIVE,与{0}互斥。
@@ -1669,6 +1643,7 @@ CROWN_UNIT_GOB_SHM_DESCRIPTION,营里的伤兵都认得萨满头上那撮羽毛�
 CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME,闪电
 CROWN_SKILL_GOBLIN_AMBUSH_NAME,突袭
 CROWN_SKILL_GOBLIN_AMBUSH_DESC,攻击生命低于{RollRules.TargetHpBelowPercent}%的目标时获得优势。
+CROWN_ATTACK_TARGET_MIN_BASE_ARMOR,{0}中原始护甲不低于{1}点的单位
 CROWN_ATTACK_TARGET_HP_BELOW,{0}，生命值低于{1}%
 CROWN_GOBLIN_HEALING_WAVE_NAME,治疗波
 CROWN_GOBLIN_CHAIN_LIGHTNING_NAME,闪电链
@@ -1815,7 +1790,7 @@ CROWN_NOR_ATTACK_GREATAXE,"巨斧"
 "CROWN_NOR_ATTACK_FROST_BREATH","冰息"
 "CROWN_NOR_ATTACK_MOON_AXE","月刃斧"
 "CROWN_PRAYER_NAME","祷告"
-"CROWN_PRAYER_DESC","原地吟唱1回合后，为{Cast.Range}格内一名友军恢复{Attack.DamageMin}～{Attack.DamageMax}点生命。目标离开范围时，祷告中断并返还SP。"
+"CROWN_PRAYER_DESC",原地吟唱{DelayOwnTurns}回合后，为{Cast.Range}格内一名友军恢复{Attack.DamageMin}～{Attack.DamageMax}点生命。目标离开范围时，祷告中断并返还SP。
 "CROWN_PRAYER_INTERRUPTED","祷告中止，返还{0}SP。"
 "CROWN_PRAYER_PROGRESS","祷告：{0} · 剩余{1}回合；离开{2}格中止并返还SP"
 CROWN_NOR_STR_NAME,"射击军"
@@ -1833,7 +1808,7 @@ CROWN_NOR_ATTACK_STRELTSY_AXE,"双手斧"
 CROWN_NOR_ATTACK_ICE_SPEAR,"寒冰长矛"
 CROWN_NOR_ATTACK_BEAR_CLAWS,"撕咬与利爪"
 CROWN_FROST_BREATH_NAME,"冰霜吐息"
-CROWN_FROST_BREATH_DESC,"向一侧吐出寒气，对紧邻的2×2区域内所有单位造成{Attack.DamageMin}～{Attack.DamageMax}点魔法伤害。敌军还会被冻结至其下个回合结束。"
+CROWN_FROST_BREATH_DESC,向一侧吐出寒气，对紧邻的{Cast.AreaWidth}×{Cast.Range}区域内所有单位造成{Attack.DamageMin}～{Attack.DamageMax}点魔法伤害。敌军还会被冻结至其接下来第{FreezeOwnTurns}个回合结束。
 CROWN_MESSAGE_RITUAL_STARTED,"【{0}】开启了神话召唤仪式"
 CROWN_MESSAGE_RITUAL_SUCCEEDED,"【{0}】的神话召唤已完成，【{1}】已降临"
 CROWN_MESSAGE_RITUAL_INTERRUPTED,"【{0}】的神话召唤仪式被打断，资源已半数返还"
@@ -1851,7 +1826,7 @@ CROWN_RITUAL_CONFIRM,"召唤{0}：一次支付{1}食物，预留{2}人口，经�
 CROWN_RITUAL_CLEAR_HEADQUARTERS,"请先腾空大本营的全部四格，再开始召唤仪式。"
 CROWN_RITUAL_NO_ENTRY,"召唤仪式进行中，友方单位不能进入大本营。"
 CROWN_RITUAL_RULES,"开始仪式前，大本营四格必须全部腾空。仪式期间友方单位不能进入，敌军在任一格停留会打断仪式，返还已付食物的一半（向下取整）并释放预留人口。三种神话共用一个名额。主动取消退还一半已付食物。"
-"CROWN_HORN_TOSS_DESC","将一侧相邻两格的敌我单位抛到对侧对应位置。每个单位落地时受到12～20点物理伤害。"
+"CROWN_HORN_TOSS_DESC",将一侧{Cast.AreaWidth}×{Cast.AreaDepth}格内的敌我单位抛到对侧对应位置。每个单位落地时受到{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。
 "CROWN_HORN_TOSS_NAME","巨角抛物"
 "CROWN_TOSS_NO_LANDING","至少有一个目标没有完整合法的落点。"
 "CROWN_TOSS_LANDING_OCCUPIED","落点有单位占据，无法施放巨角抛物。"
@@ -1866,9 +1841,9 @@ CROWN_SKILL_BACKSTAB_DESC,从背后攻击时获得优势。
 CROWN_SKILL_DOUBLE_STRIKE_NAME,二连击
 CROWN_SKILL_DOUBLE_STRIKE_DESC,每次普攻连续打击两次。
 CROWN_UNIT_GOB_MORTAR_DISPLAYNAME,哥布林臼炮
-CROWN_UNIT_GOB_MORTAR_DESCRIPTION,哥布林炮手打赌输光了修车的钱。\n他用臼炮轰击远处阵地，每次随机命中目标区域内的一格，适合对付密集敌军，也可能误伤友军。
+CROWN_UNIT_GOB_MORTAR_DESCRIPTION,哥布林炮手打赌输光了修车的钱。\n他瞄准远处的密集敌军，炮弹会随机落在瞄准点或周围八格中的一格，也可能误伤友军。
 CROWN_SKILL_GOBLIN_MORTAR_NAME,臼炮轰击
-CROWN_SKILL_GOBLIN_MORTAR_DESC,选定{Cast.MinRange}～{Cast.Range}格外的落点，随机轰击以落点为中心的3×3区域内的{Target.Count}格，对敌我单位造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。
+CROWN_SKILL_GOBLIN_MORTAR_DESC,瞄准{Cast.MinRange}～{Cast.Range}格内的地格，在以该格为中心的3×3区域内随机轰击{Target.Count}格，对落点上的敌我单位造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。占用攻击行动。
 "CROWN_SKILL_FINE_PROTECTION_DESC","针对本单位的物理攻击具有劣势。"
 "CROWN_SKILL_TENACITY_NAME","坚韧"
 "CROWN_SKILL_FINE_PROTECTION_NAME","精良防护"
@@ -1895,7 +1870,6 @@ CROWN_ROBINHOOD_DODGE_NAME,闪避
 CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS,闪避
 CROWN_ROBINHOOD_GIANT_SLAYER_DESC,攻击时额外造成相当于目标当前生命{Changes.TargetHealthDamagePercent.Flat}%的伤害。
 CROWN_ROBINHOOD_VOLLEY_SKILL_DESC,在{Cast.Range}格内选定一格，向该格及上下左右四格各射一箭。每箭造成普攻伤害的{Attack.DamageMultiplier:0%}，敌我皆可命中。
-CROWN_ROBINHOOD_ENDURANCE_DESC,生命上限+{Changes.Hp.Flat}，移动力+{Changes.Move.Flat}。
 CROWN_ROBINHOOD_BULLSEYE_DESC,攻击具有优势时，额外造成{Changes.AdvantageDamage.Flat}点伤害。
 CROWN_ROBINHOOD_COUNTER_ARCHERY_DESC,攻击远程单位时获得优势。
 CROWN_ROBINHOOD_SWORDSMANSHIP_NAME,剑术精湛
@@ -1911,7 +1885,6 @@ CROWN_ROBINHOOD_SNIPE_NAME,狙击
 CROWN_ROBINHOOD_BULLSEYE_NAME,正中眉心
 CROWN_ROBINHOOD_SWORDSMANSHIP_DESC,每回合首次近战反击额外造成{Changes.FirstMeleeCounterDamage.Flat}点伤害。
 CROWN_ROBINHOOD_COUNTER_ARCHERY_NAME,对箭
-CROWN_ROBINHOOD_ENDURANCE_NAME,耐力训练
 CROWN_ROBINHOOD_GIANT_SLAYER_NAME,巨人杀手
 CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE,优势加伤
 CROWN_ROBINHOOD_AIM_DESC,进入瞄准姿态，持续{DurationOwnTurns}回合。期间远程射程+{WeaponChanges.MaxRange.Flat}，移动力{Changes.Move.Flat}，对持盾目标发动远程攻击时获得一层优势。
@@ -2065,59 +2038,59 @@ CROWN_GRIZZIK_S2_BOAR,召唤槽Ⅱ · 野猪
 CROWN_GRIZZIK_S2_OGRE,召唤槽Ⅱ · 食人魔
 CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE,首次近战优势
 CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE,首次远程优势
-CROWN_GRIZZIK_WARRIOR_SUMMON_DESC,在{Cast.Range}格内的空地召唤哥布林战士，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_SPEARMAN_SUMMON_DESC,在{Cast.Range}格内的空地召唤哥布林长矛手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_ARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤哥布林弓箭手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOMBER_SUMMON_DESC,在{Cast.Range}格内的空地召唤哥布林爆破手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOAR_SUMMON_DESC,在{Cast.Range}格内的空地召唤野猪，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGRE_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_SAMURAI_SUMMON_DESC,在{Cast.Range}格内的空地召唤哥布林武士，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_RANGER_SUMMON_DESC,在{Cast.Range}格内的空地召唤游侠，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BURSTBLADE_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆炸锤兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOARSWORDSMAN_SUMMON_DESC,在{Cast.Range}格内的空地召唤刀骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGRESWORDSMAN_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔战士，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_FORESTRANGER_SUMMON_DESC,在{Cast.Range}格内的空地召唤巡林客，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_FIRELANCER_SUMMON_DESC,在{Cast.Range}格内的空地召唤梨花枪手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOARLANCER_SUMMON_DESC,在{Cast.Range}格内的空地召唤枪骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGRESPEARMAN_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔矛手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_EXPLOSIVEARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆破弓手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOARARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤骑射手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGREARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤巨弓射手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOARBOMBER_SUMMON_DESC,在{Cast.Range}格内的空地召唤掷弹骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGREBOMBER_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔掷弹手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_HAPPYOGRE_SUMMON_DESC,在{Cast.Range}格内的空地召唤快乐的食人魔，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_SAMURAIARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤旗本武士，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BURSTSAMURAI_SUMMON_DESC,在{Cast.Range}格内的空地召唤神机侍卫，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_HALBERDCAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤长戟骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BOARKINGCAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤野猪王骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_WARFIRERANGER_SUMMON_DESC,在{Cast.Range}格内的空地召唤战火游侠，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_ROVINGCAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤游骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGREBATTLEANCHOR_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔战锚手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆炸锤骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_BLASTFIST_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆裂拳手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_ARMOREDOGRE_SUMMON_DESC,在{Cast.Range}格内的空地召唤屠夫，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OUTLAW_SUMMON_DESC,在{Cast.Range}格内的空地召唤好战分子，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_FORESTCAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤巡林骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGRECROSSBOW_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔巨弩兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_FIRELANCECAVALRY_SUMMON_DESC,在{Cast.Range}格内的空地召唤梨花枪骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_GIANTFIRELANCER_SUMMON_DESC,在{Cast.Range}格内的空地召唤巨型梨花枪手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGRELONGCLUB_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔长棒手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆破骑射手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_ROCKETOGRE_SUMMON_DESC,在{Cast.Range}格内的空地召唤火箭食人魔，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_OGREHUNTER_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔猎手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON_DESC,在{Cast.Range}格内的空地召唤掷弹猎手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
-CROWN_GRIZZIK_S1_WARRIOR_DESC,提高生命上限、护甲和近战伤害。单独召唤时，生命{Skill.grizzik-summon-warrior.Summon.Hp}，护甲{Skill.grizzik-summon-warrior.Summon.Armor}，移动力{Skill.grizzik-summon-warrior.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S1_SPEARMAN_DESC,提高生命上限，近战伤害提高2～3点，对骑兵和飞行单位更强。单独召唤时，生命{Skill.grizzik-summon-spearman.Summon.Hp}，护甲{Skill.grizzik-summon-spearman.Summon.Armor}，移动力{Skill.grizzik-summon-spearman.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S1_ARCHER_DESC,提高生命上限，解锁远程攻击，远程伤害提高2～3点，对飞行单位额外造成3点伤害。与战士或长矛手融合时获得散兵。单独召唤时，生命{Skill.grizzik-summon-archer.Summon.Hp}，护甲{Skill.grizzik-summon-archer.Summon.Armor}，移动力{Skill.grizzik-summon-archer.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S1_BOMBER_DESC,提高生命上限，近战伤害增加2～3点，远程伤害增加1～2点。获得溅射和射程2格的投弹。配弓时沿用弓的射程，未配弓的战士和长矛手改用近战。单独召唤时，生命{Skill.grizzik-summon-bomber.Summon.Hp}，护甲{Skill.grizzik-summon-bomber.Summon.Armor}，移动力{Skill.grizzik-summon-bomber.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S1_BOAR_DESC,提高生命上限、移动力和攻击力，获得骑乘属性。单独召唤时，生命{Skill.grizzik-summon-boar.Summon.Hp}，护甲{Skill.grizzik-summon-boar.Summon.Armor}，移动力{Skill.grizzik-summon-boar.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S1_OGRE_DESC,生命上限提高{Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高{Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}，已有的远程伤害提高{Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}。召唤物占据多格，获得防守不周。单独召唤时，生命{Skill.grizzik-summon-ogre.Summon.Hp}，护甲{Skill.grizzik-summon-ogre.Summon.Armor}，移动力{Skill.grizzik-summon-ogre.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_WARRIOR_DESC,提高生命上限、护甲和近战伤害。单独召唤时，生命{Skill.grizzik-summon-warrior.Summon.Hp}，护甲{Skill.grizzik-summon-warrior.Summon.Armor}，移动力{Skill.grizzik-summon-warrior.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_SPEARMAN_DESC,提高生命上限，近战伤害提高2～3点，对骑兵和飞行单位更强。单独召唤时，生命{Skill.grizzik-summon-spearman.Summon.Hp}，护甲{Skill.grizzik-summon-spearman.Summon.Armor}，移动力{Skill.grizzik-summon-spearman.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_ARCHER_DESC,提高生命上限，解锁远程攻击，远程伤害提高2～3点，对飞行单位额外造成3点伤害。与战士或长矛手融合时获得散兵。单独召唤时，生命{Skill.grizzik-summon-archer.Summon.Hp}，护甲{Skill.grizzik-summon-archer.Summon.Armor}，移动力{Skill.grizzik-summon-archer.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_BOMBER_DESC,提高生命上限，近战伤害增加2～3点，远程伤害增加1～2点。获得溅射和射程2格的投弹。配弓时沿用弓的射程，未配弓的战士和长矛手改用近战。单独召唤时，生命{Skill.grizzik-summon-bomber.Summon.Hp}，护甲{Skill.grizzik-summon-bomber.Summon.Armor}，移动力{Skill.grizzik-summon-bomber.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_BOAR_DESC,提高生命上限、移动力和攻击力，获得骑乘属性。单独召唤时，生命{Skill.grizzik-summon-boar.Summon.Hp}，护甲{Skill.grizzik-summon-boar.Summon.Armor}，移动力{Skill.grizzik-summon-boar.Summon.Move}。可与同槽其他类型融合。
-CROWN_GRIZZIK_S2_OGRE_DESC,生命上限提高{Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高{Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}，已有的远程伤害提高{Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}。召唤物占据多格，获得防守不周。单独召唤时，生命{Skill.grizzik-summon-ogre.Summon.Hp}，护甲{Skill.grizzik-summon-ogre.Summon.Armor}，移动力{Skill.grizzik-summon-ogre.Summon.Move}。可与同槽其他类型融合。
+CROWN_GRIZZIK_WARRIOR_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤哥布林战士，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_SPEARMAN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤哥布林长矛手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_ARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤哥布林弓箭手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOMBER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤哥布林爆破手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOAR_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤野猪，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGRE_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_SAMURAI_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤哥布林武士，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_RANGER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤游侠，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BURSTBLADE_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆炸锤兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOARSWORDSMAN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤刀骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGRESWORDSMAN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔战士，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_FORESTRANGER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤巡林客，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_FIRELANCER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤梨花枪手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOARLANCER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤枪骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGRESPEARMAN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔矛手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_EXPLOSIVEARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆破弓手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOARARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤骑射手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGREARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤巨弓射手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOARBOMBER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤掷弹骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGREBOMBER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔掷弹手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_HAPPYOGRE_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤快乐的食人魔，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_SAMURAIARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤旗本武士，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BURSTSAMURAI_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤神机侍卫，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_HALBERDCAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤长戟骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BOARKINGCAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤野猪王骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WARFIRERANGER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤战火游侠，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_ROVINGCAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤游骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGREBATTLEANCHOR_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔战锚手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆炸锤骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_BLASTFIST_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆裂拳手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_ARMOREDOGRE_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤屠夫，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OUTLAW_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤好战分子，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_FORESTCAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤巡林骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGRECROSSBOW_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔巨弩兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_FIRELANCECAVALRY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤梨花枪骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_GIANTFIRELANCER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤巨型梨花枪手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGRELONGCLUB_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔长棒手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆破骑射手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_ROCKETOGRE_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤火箭食人魔，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_OGREHUNTER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔猎手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤掷弹猎手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_S1_WARRIOR_DESC,提高生命上限和近战伤害，护甲+3。单独召唤消耗{Skill.grizzik-summon-warrior.SpCost} SP，生命{Skill.grizzik-summon-warrior.Summon.Hp}，护甲{Skill.grizzik-summon-warrior.Summon.Armor}，移动力{Skill.grizzik-summon-warrior.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S1_SPEARMAN_DESC,提高生命上限，护甲+1，近战伤害提高2～3点，对骑兵和飞行单位更强。单独召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP，生命{Skill.grizzik-summon-spearman.Summon.Hp}，护甲{Skill.grizzik-summon-spearman.Summon.Armor}，移动力{Skill.grizzik-summon-spearman.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S1_ARCHER_DESC,提高生命上限，解锁远程攻击，远程伤害提高2～3点，对飞行单位额外造成3点伤害。与战士或长矛手融合时获得散兵。单独召唤消耗{Skill.grizzik-summon-archer.SpCost} SP，生命{Skill.grizzik-summon-archer.Summon.Hp}，护甲{Skill.grizzik-summon-archer.Summon.Armor}，移动力{Skill.grizzik-summon-archer.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S1_BOMBER_DESC,提高生命上限，近战伤害增加2～3点，远程伤害增加1～2点。获得溅射和射程2格的投弹。配弓时沿用弓的射程，未配弓的战士和长矛手改用近战。单独召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP，生命{Skill.grizzik-summon-bomber.Summon.Hp}，护甲{Skill.grizzik-summon-bomber.Summon.Armor}，移动力{Skill.grizzik-summon-bomber.Summon.Move}。融合时本组件使召唤消耗增加5 SP。
+CROWN_GRIZZIK_S1_BOAR_DESC,提高生命上限、移动力和攻击力，获得骑乘属性。单独召唤消耗{Skill.grizzik-summon-boar.SpCost} SP，生命{Skill.grizzik-summon-boar.Summon.Hp}，护甲{Skill.grizzik-summon-boar.Summon.Armor}，移动力{Skill.grizzik-summon-boar.Summon.Move}。融合时本组件使召唤消耗增加5 SP。
+CROWN_GRIZZIK_S1_OGRE_DESC,生命上限提高{Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高{Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}，已有的远程伤害提高{Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}。召唤物占据多格，获得防守不周。单独召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP，生命{Skill.grizzik-summon-ogre.Summon.Hp}，护甲{Skill.grizzik-summon-ogre.Summon.Armor}，移动力{Skill.grizzik-summon-ogre.Summon.Move}。融合时本组件使召唤消耗增加30 SP。
+CROWN_GRIZZIK_S2_WARRIOR_DESC,提高生命上限和近战伤害，护甲+3。单独召唤消耗{Skill.grizzik-summon-warrior.SpCost} SP，生命{Skill.grizzik-summon-warrior.Summon.Hp}，护甲{Skill.grizzik-summon-warrior.Summon.Armor}，移动力{Skill.grizzik-summon-warrior.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S2_SPEARMAN_DESC,提高生命上限，护甲+1，近战伤害提高2～3点，对骑兵和飞行单位更强。单独召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP，生命{Skill.grizzik-summon-spearman.Summon.Hp}，护甲{Skill.grizzik-summon-spearman.Summon.Armor}，移动力{Skill.grizzik-summon-spearman.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S2_ARCHER_DESC,提高生命上限，解锁远程攻击，远程伤害提高2～3点，对飞行单位额外造成3点伤害。与战士或长矛手融合时获得散兵。单独召唤消耗{Skill.grizzik-summon-archer.SpCost} SP，生命{Skill.grizzik-summon-archer.Summon.Hp}，护甲{Skill.grizzik-summon-archer.Summon.Armor}，移动力{Skill.grizzik-summon-archer.Summon.Move}。融合时本组件不增加 SP 消耗。
+CROWN_GRIZZIK_S2_BOMBER_DESC,提高生命上限，近战伤害增加2～3点，远程伤害增加1～2点。获得溅射和射程2格的投弹。配弓时沿用弓的射程，未配弓的战士和长矛手改用近战。单独召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP，生命{Skill.grizzik-summon-bomber.Summon.Hp}，护甲{Skill.grizzik-summon-bomber.Summon.Armor}，移动力{Skill.grizzik-summon-bomber.Summon.Move}。融合时本组件使召唤消耗增加5 SP。
+CROWN_GRIZZIK_S2_BOAR_DESC,提高生命上限、移动力和攻击力，获得骑乘属性。单独召唤消耗{Skill.grizzik-summon-boar.SpCost} SP，生命{Skill.grizzik-summon-boar.Summon.Hp}，护甲{Skill.grizzik-summon-boar.Summon.Armor}，移动力{Skill.grizzik-summon-boar.Summon.Move}。融合时本组件使召唤消耗增加5 SP。
+CROWN_GRIZZIK_S2_OGRE_DESC,生命上限提高{Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高{Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}，已有的远程伤害提高{Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}。召唤物占据多格，获得防守不周。单独召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP，生命{Skill.grizzik-summon-ogre.Summon.Hp}，护甲{Skill.grizzik-summon-ogre.Summon.Armor}，移动力{Skill.grizzik-summon-ogre.Summon.Move}。融合时本组件使召唤消耗增加30 SP。
 CROWN_COMBAT_DAMAGE_LABEL,伤害
 CROWN_COMBAT_HEAL_LABEL,治疗
 CROWN_COMBAT_HP_LABEL,生命
@@ -2132,8 +2105,6 @@ CROWN_SKILL_HERO_ROAD_NAME,英雄之路
 CROWN_SKILL_HERO_ROAD_DESC,每次升级，生命上限提高{GrowthChanges.Hp.Percent:0%}，攻击力提高{GrowthChanges.DamageMin.Percent:0%}，护盾提高{GrowthChanges.Shield.Percent:0%}，SP上限增加{UpgradeChanges.SpMax.Flat}点。升至偶数级时，SP恢复额外增加{IntervalChanges.SpRecovery.Flat}点。
 CROWN_SKILL_HERO_TENACITY_NAME,英雄坚韧
 CROWN_SKILL_HERO_TENACITY_DESC,己方回合开始时，恢复{Changes.Regeneration.Flat}点生命。达到{ThresholdLevel}级后，每回合额外恢复{ThresholdChanges.Regeneration.Flat}点。
-CROWN_SKILL_HERO_PROFICIENCY_NAME,技巧纯熟
-CROWN_SKILL_HERO_PROFICIENCY_DESC,每次升级，生命上限提高{GrowthChanges.Hp.Percent:0%}，攻击力提高{GrowthChanges.DamageMin.Percent:0%}，护盾提高{GrowthChanges.Shield.Percent:0%}，SP上限增加{UpgradeChanges.SpMax.Flat}点，SP恢复增加{UpgradeChanges.SpRecovery.Flat}点。
 CROWN_ELLIOTT_POWER_STRIKE_NAME,强力攻击
 CROWN_ELLIOTT_POWER_STRIKE_DESC,重击相邻敌军，造成相当于近战普攻伤害{Attack.DamageMultiplier:0%}的物理伤害。
 CROWN_GEORGE_NAME,乔治
@@ -2143,16 +2114,16 @@ CROWN_SQUIRE_CAVALRY,扈从骑兵
 CROWN_ORDER_KNIGHT,骑士团骑士
 CROWN_TAG_GIANT,巨型
 CROWN_GEORGE_LANCE_1,枪术训练1
-CROWN_GEORGE_LANCE_1_DESC,自身攻击力提高{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}点，授勋对象的攻击力加成提高5个百分点。
+CROWN_GEORGE_LANCE_1_DESC,自身攻击力提高{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}点，授勋对象的攻击力加成额外提高{KnightChanges.DamageMin.Percent:0%}。
 CROWN_GEORGE_LANCE_2,枪术训练2
 CROWN_GEORGE_FITNESS_1,体能训练1
-CROWN_GEORGE_FITNESS_1_DESC,自身生命上限+{Changes.Hp.Flat}，授勋对象的生命上限加成提高5个百分点。
+CROWN_GEORGE_FITNESS_1_DESC,自身生命上限+{Changes.Hp.Flat}，授勋对象的生命上限加成额外提高{KnightChanges.Hp.Percent:0%}。
 CROWN_GEORGE_FITNESS_2,体能训练2
 CROWN_GEORGE_ARMOR_1,精良护甲1
-CROWN_GEORGE_ARMOR_1_DESC,自身护甲+{Changes.Armor.Flat}，授勋对象额外获得1点护甲。
+CROWN_GEORGE_ARMOR_1_DESC,自身护甲+{Changes.Armor.Flat}，授勋对象额外获得{KnightChanges.Armor.Flat}点护甲。
 CROWN_GEORGE_ARMOR_2,精良护甲2
 CROWN_GEORGE_RIDING,马术
-CROWN_GEORGE_RIDING_DESC,你和授勋对象的移动力均增加{Changes.Move.Flat}点。
+CROWN_GEORGE_RIDING_DESC,你的移动力+{Changes.Move.Flat}，授勋对象的移动力+{KnightChanges.Move.Flat}。
 CROWN_GEORGE_HOLY_LANCE,天主之矛
 CROWN_GEORGE_HOLY_LANCE_DESC,每次授勋后，你和受勋单位的下一次攻击都视为魔法攻击。
 CROWN_GEORGE_SHIELD,天主之盾
@@ -2160,11 +2131,11 @@ CROWN_GEORGE_SHIELD_DESC,魔法攻击对你和授勋对象具有劣势。
 CROWN_GEORGE_LEGEND,骑士传奇
 CROWN_GEORGE_LEGEND_DESC,你和授勋对象攻击巨型单位时获得优势。
 CROWN_GEORGE_CHARGE,冲锋
-CROWN_GEORGE_CHARGE_DESC,沿草地或道路直线冲锋，最远{Skill.george-charge.Range}格。撞上首个敌我单位时停下并造成普攻伤害，每冲锋1格伤害提高{Skill.george-charge.DamagePerCell:0%}。撞到敌军时将其击退{Skill.george-charge.PushDistance}格，撞到树林或长柄武器单位时自身承受冲锋伤害的{Skill.george-charge.Reflection:0%}。
+CROWN_GEORGE_CHARGE_DESC,沿草地或道路直线冲锋，最远{Skill.empire-charge.Range}格。撞上首个敌我单位时停下并造成普攻伤害，每冲锋1格伤害提高{Skill.empire-charge.DamagePerCell:0%}。撞到敌军时将其击退{Skill.empire-charge.PushDistance}格，撞到树林或长柄武器单位时自身承受冲锋伤害的{Skill.empire-charge.Reflection:0%}。
 CROWN_GEORGE_MEDITATION,冥想
 CROWN_GEORGE_MEDITATION_DESC,每回合额外恢复{Changes.SpRecovery.Flat}点SP。
 CROWN_GEORGE_SAINT,活圣人
-CROWN_GEORGE_SAINT_DESC,自身生命恢复增加{Skill.george-living-saint.Changes.Regeneration.Flat}点，每级再增加{Skill.george-living-saint.LevelChanges.Regeneration.Flat}点。授勋时，受勋者获得2点生命恢复。
+CROWN_GEORGE_SAINT_DESC,自身生命恢复增加{Skill.george-living-saint.Changes.Regeneration.Flat}点，每级再增加{Skill.george-living-saint.LevelChanges.Regeneration.Flat}点。授勋时，受勋者获得{Upgrade.GEORGE-SAINT.KnightChanges.Regeneration.Flat}点生命恢复。
 CROWN_GEORGE_ATTACK,骑枪突刺
 CROWN_GEORGE_KNIGHT_SCOUT,授勋（斥候骑兵）
 CROWN_GEORGE_KNIGHT_SCOUT_DESC,将{Cast.Range}格内一名友方斥候骑兵晋升为扈从骑兵。生命上限+{Changes.Hp.Percent:0%}，护甲+{Changes.Armor.Flat}，攻击力+{Changes.DamageMin.Percent:0%}。
@@ -2188,7 +2159,7 @@ CROWN_JOHN_UPGRADE_DISPEL_DESC,洗礼的魔法伤害扩展至目标周围八格�
 CROWN_JOHN_UPGRADE_MONASTIC_ORDER,修道会
 CROWN_JOHN_UPGRADE_MONASTIC_ORDER_DESC,洗礼的SP消耗减少{Amount:0;0;0}点。
 CROWN_JOHN_UPGRADE_HOSPITALLER,医院骑士团
-CROWN_JOHN_UPGRADE_HOSPITALLER_DESC,洗礼射程增加{Changes.HealRange.Flat}格。为生命低于25%的其他友军施放时，额外恢复{Amount}点生命。
+CROWN_JOHN_UPGRADE_HOSPITALLER_DESC,洗礼射程增加{Changes.HealRange.Flat}格。为生命低于{Skill.john-baptism.CriticalAllyHpPercent}%的其他友军施放时，额外恢复{Amount}点生命。
 CROWN_JOHN_UPGRADE_REDEMPTION,自我救赎
 CROWN_JOHN_UPGRADE_REDEMPTION_DESC,对自己施放洗礼时，周围八格内每有一名敌军，额外恢复{Amount}点生命。
 CROWN_JOHN_UPGRADE_ORIGINAL_SIN,原罪
@@ -2283,7 +2254,7 @@ CROWN_GEORI_FIREBLAST_DESC,"对{Cast.Range}格内一名敌军造成{DamageMin}�
 CROWN_GEORI_IGNITE_NAME,"引燃"
 CROWN_GEORI_IGNITE_DESC,"点燃{Cast.Range}格内一名敌军，使其在接下来{Turns}个回合开始时各受到{TickDamage}点伤害。接受治疗可解除燃烧。冷却{Cooldown}回合。"
 CROWN_GEORI_BLOODLUST_NAME,"嗜血术"
-CROWN_GEORI_BLOODLUST_DESC,"使自己或{Cast.Range}格内一名友军本回合移动力+{MoveBonus}，攻击获得优势。冷却{Cooldown}回合。"
+CROWN_GEORI_BLOODLUST_DESC,使自己或{Cast.Range}格内一名友军移动力+{MoveBonus}，攻击优势+{Advantage}，持续{DurationOwnTurns}个施法者回合。冷却{Cooldown}回合。
 CROWN_GEORI_RANGE_NAME,"远程施法"
 CROWN_GEORI_RANGE_DESC,"法术射程增加{Amount}格。"
 CROWN_GEORI_DOUBLE_NAME,"双重施法"
@@ -2296,143 +2267,104 @@ CROWN_GEORI_FORTUNE_NAME,"傻人傻福"
 CROWN_GEORI_FORTUNE_DESC,"每次施法都有四次独立的治疗机会。{Chance1}%恢复{Heal1}点生命，{Chance2}%恢复{Heal2}点，{Chance3}%恢复{Heal3}点，{Chance4}%恢复{Heal4}点。"
 CROWN_GEORI_UPGRADE_FIREBLAST_DESC,"对{Skill.geori-fireblast.Cast.Range}格内一名敌军造成{Skill.geori-fireblast.DamageMin}～{Skill.geori-fireblast.DamageMax}点伤害并眩晕{Skill.geori-fireblast.Turns}回合。眩晕期间目标无法反击，攻击该目标时获得优势。冷却{Skill.geori-fireblast.Cooldown}回合。"
 CROWN_GEORI_UPGRADE_IGNITE_DESC,"点燃{Skill.geori-ignite.Cast.Range}格内一名敌军，使其在接下来{Skill.geori-ignite.Turns}个回合开始时各受到{Skill.geori-ignite.TickDamage}点伤害。接受治疗可解除燃烧。冷却{Skill.geori-ignite.Cooldown}回合。"
-CROWN_GEORI_UPGRADE_BLOODLUST_DESC,"使自己或{Skill.geori-bloodlust.Cast.Range}格内一名友军本回合移动力+{Skill.geori-bloodlust.MoveBonus}，攻击获得优势。冷却{Skill.geori-bloodlust.Cooldown}回合。对自己施放时不占用攻击行动。"
+CROWN_GEORI_UPGRADE_BLOODLUST_DESC,使自己或{Skill.geori-bloodlust.Cast.Range}格内一名友军移动力+{Skill.geori-bloodlust.MoveBonus}，攻击优势+{Skill.geori-bloodlust.Advantage}，持续{Skill.geori-bloodlust.DurationOwnTurns}个施法者回合。冷却{Skill.geori-bloodlust.Cooldown}回合。对自己施放时不占用攻击行动。
 CROWN_STATUS_STUNNED,"眩晕"
 CROWN_STATUS_STUNNED_DESC,"眩晕：无法反击，受到攻击时攻击方具有优势。"
 CROWN_STATUS_BURNING_DESC,"引燃：每回合受到{0}点伤害，剩余{1}回合。"
 CROWN_SKILL_SELF_FREE_ATTACK,对自己施放免攻击行动
 CROWN_GRIZZIK_S1_WANDERER,召唤槽Ⅰ · 游荡者
-CROWN_GRIZZIK_S1_WANDERER_DESC,召唤物生命上限+2，近战和已有的远程伤害提高1～2点。本槽召唤距离增加3格，SP消耗增加5点。单独召唤时，生命{Skill.grizzik-summon-wanderer.Summon.Hp}，护甲{Skill.grizzik-summon-wanderer.Summon.Armor}，移动力{Skill.grizzik-summon-wanderer.Summon.Move}。可与同槽其他类型融合。
+CROWN_GRIZZIK_S1_WANDERER_DESC,召唤物生命上限+2，近战和已有的远程伤害提高1～2点。本槽召唤距离增加3格。单独召唤消耗{Skill.grizzik-summon-wanderer.SpCost} SP，生命{Skill.grizzik-summon-wanderer.Summon.Hp}，护甲{Skill.grizzik-summon-wanderer.Summon.Armor}，移动力{Skill.grizzik-summon-wanderer.Summon.Move}。融合时本组件不增加 SP 消耗。
 CROWN_GRIZZIK_S2_WANDERER,召唤槽Ⅱ · 游荡者
-CROWN_GRIZZIK_S2_WANDERER_DESC,召唤物生命上限+2，近战和已有的远程伤害提高1～2点。本槽召唤距离增加3格，SP消耗增加5点。单独召唤时，生命{Skill.grizzik-summon-wanderer.Summon.Hp}，护甲{Skill.grizzik-summon-wanderer.Summon.Armor}，移动力{Skill.grizzik-summon-wanderer.Summon.Move}。可与同槽其他类型融合。
+CROWN_GRIZZIK_S2_WANDERER_DESC,召唤物生命上限+2，近战和已有的远程伤害提高1～2点。本槽召唤距离增加3格。单独召唤消耗{Skill.grizzik-summon-wanderer.SpCost} SP，生命{Skill.grizzik-summon-wanderer.Summon.Hp}，护甲{Skill.grizzik-summon-wanderer.Summon.Armor}，移动力{Skill.grizzik-summon-wanderer.Summon.Move}。融合时本组件不增加 SP 消耗。
 CROWN_GRIZZIK_WANDERER_NAME,游荡者
 CROWN_GRIZZIK_WANDERER_DESC,蒙面游荡者又来铁冠王营里蹭饭了。\n他用小匕首近战，首次攻击获得优势，更容易打出高伤害。生命值低，不宜持久作战。
 CROWN_GRIZZIK_WANDERER_SUMMON,召唤：游荡者
-CROWN_GRIZZIK_WANDERER_SUMMON_DESC,在{Cast.Range}格内的空地召唤游荡者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤游荡者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_KILLER_NAME,杀手
 CROWN_GRIZZIK_WANDERER_KILLER_DESC,蒙面杀手接活时，总要问清目标穿什么颜色的衣裳。\n他身披轻甲，持弯刀近战，首次攻击获得优势，适合突袭关键目标。
 CROWN_GRIZZIK_WANDERER_KILLER_SUMMON,召唤：杀手
-CROWN_GRIZZIK_WANDERER_KILLER_SUMMON_DESC,在{Cast.Range}格内的空地召唤杀手，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_KILLER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤杀手，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_MOB_NAME,暴民
 CROWN_GRIZZIK_WANDERER_MOB_DESC,分肉时吵得最凶的哥布林，蒙上脸便随铁冠王出征了。\n他用削尖的木杆近身刺击，对骑兵和飞行单位伤害较高，自身没有护甲。
 CROWN_GRIZZIK_WANDERER_MOB_SUMMON,召唤：暴民
-CROWN_GRIZZIK_WANDERER_MOB_SUMMON_DESC,在{Cast.Range}格内的空地召唤暴民，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_MOB_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤暴民，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_AMBUSHER_NAME,伏击者
 CROWN_GRIZZIK_WANDERER_AMBUSHER_DESC,蒙面伏击者常替伙夫赶走偷肉的鸟。\n他用木弓远射，对飞行单位伤害较高，首次射击和首次近战各获得一次优势。
 CROWN_GRIZZIK_WANDERER_AMBUSHER_SUMMON,召唤：伏击者
-CROWN_GRIZZIK_WANDERER_AMBUSHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤伏击者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_AMBUSHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤伏击者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_SABOTEUR_NAME,破坏者
 CROWN_GRIZZIK_WANDERER_SABOTEUR_DESC,破坏者一来借火，伙夫便把他往灶外赶。\n他投掷点燃引信的炸弹，射程较短。爆炸能杀伤密集敌军，也会波及目标旁的友军。
 CROWN_GRIZZIK_WANDERER_SABOTEUR_SUMMON,召唤：破坏者
-CROWN_GRIZZIK_WANDERER_SABOTEUR_SUMMON_DESC,在{Cast.Range}格内的空地召唤破坏者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_SABOTEUR_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤破坏者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_PROWLER_NAME,林间穿行者
 CROWN_GRIZZIK_WANDERER_PROWLER_DESC,野猪跑进林子，穿行者去找，回来时便骑在了猪背上。\n他持匕首近战，骑乘野猪时移动比普通步兵快，适合从侧翼突袭弓手。
 CROWN_GRIZZIK_WANDERER_PROWLER_SUMMON,召唤：林间穿行者
-CROWN_GRIZZIK_WANDERER_PROWLER_SUMMON_DESC,在{Cast.Range}格内的空地召唤林间穿行者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_PROWLER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤林间穿行者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_NAME,食人魔刺客
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_DESC,铁冠王招刺客，食人魔摘片芭蕉叶遮住脸便来应征。\n他体格强壮，以重拳近战，反击伤害只有主动攻击的一半。
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_SUMMON,召唤：食人魔刺客
-CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔刺客，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔刺客，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_BOUNTY_NAME,赏金猎人
 CROWN_GRIZZIK_WANDERER_BOUNTY_DESC,几个弓手凑钱，请来这位蒙面的赏金猎人。\n他身披铠甲，双手挥动薙刀近战，能有效拦截威胁后排的骑兵和飞行单位。
 CROWN_GRIZZIK_WANDERER_BOUNTY_SUMMON,召唤：赏金猎人
-CROWN_GRIZZIK_WANDERER_BOUNTY_SUMMON_DESC,在{Cast.Range}格内的空地召唤赏金猎人，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_BOUNTY_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤赏金猎人，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_NINJA_NAME,忍者
 CROWN_GRIZZIK_WANDERER_NINJA_DESC,忍者爱拿手里剑钉住同伴的衣角。\n他投掷手里剑远攻，近身改用苦无，两种攻击都克制飞行单位，首次使用时各获得一次优势。
 CROWN_GRIZZIK_WANDERER_NINJA_SUMMON,召唤：忍者
-CROWN_GRIZZIK_WANDERER_NINJA_SUMMON_DESC,在{Cast.Range}格内的空地召唤忍者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_NINJA_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤忍者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_NAME,爆裂袭击者
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_DESC,搭帐篷时，大伙儿只借过一回他的爆裂锤。\n他挥锤近战，命中后引发爆炸，对密集敌军效果显著，也会伤及目标周围的友军。
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_SUMMON,召唤：爆裂袭击者
-CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_SUMMON_DESC,在{Cast.Range}格内的空地召唤爆裂袭击者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤爆裂袭击者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_NAME,猎骑兵
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_DESC,猎骑兵分猎物总替野猪多讨一份。\n他身披轻甲，骑在野猪背上用弯刀劈砍。移动较快，适合追击溃兵或绕到侧翼突袭。
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_SUMMON,召唤：猎骑兵
-CROWN_GRIZZIK_WANDERER_HUNT_RIDER_SUMMON_DESC,在{Cast.Range}格内的空地召唤猎骑兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_HUNT_RIDER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤猎骑兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_NAME,食人魔突击兵
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_DESC,食人魔突击兵开饭排头一个，出征也排头一个。\n他身披铠甲，以大木棒重击近处的敌人。生命值较高，适合带头突击，反击伤害减半。
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_SUMMON,召唤：食人魔突击兵
-CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔突击兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔突击兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_PURSUER_NAME,追猎者
 CROWN_GRIZZIK_WANDERER_PURSUER_DESC,追猎者出猎总在背上多带一支标枪。\n他投掷标枪对付飞行单位，近身刺击还能克制骑兵。首次投掷和首次刺击各获得一次优势。
 CROWN_GRIZZIK_WANDERER_PURSUER_SUMMON,召唤：追猎者
-CROWN_GRIZZIK_WANDERER_PURSUER_SUMMON_DESC,在{Cast.Range}格内的空地召唤追猎者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_PURSUER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤追猎者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_ARSONIST_NAME,纵火犯
 CROWN_GRIZZIK_WANDERER_ARSONIST_DESC,自从腰间的火药袋漏过一回，纵火犯就只能在最外圈烤火。\n他持梨花枪近身刺击，克制骑兵和飞行单位，命中后爆炸会波及敌我双方。
 CROWN_GRIZZIK_WANDERER_ARSONIST_SUMMON,召唤：纵火犯
-CROWN_GRIZZIK_WANDERER_ARSONIST_SUMMON_DESC,在{Cast.Range}格内的空地召唤纵火犯，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_ARSONIST_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤纵火犯，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_NAME,索魂人
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_DESC,索魂人回营，常顺路割些草铺床。\n他骑野猪挥动长柄镰刀，移动快，对骑兵和飞行单位的近战伤害较高，适合拦截侧翼来敌。
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_SUMMON,召唤：索魂人
-CROWN_GRIZZIK_WANDERER_SOUL_REAPER_SUMMON_DESC,在{Cast.Range}格内的空地召唤索魂人，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_SOUL_REAPER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤索魂人，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_NAME,食人魔长枪刺客
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_DESC,这食人魔接刺客的活，偏要挑骑高头大马的显眼目标。\n他用削尖的长木杆刺击，近战威力强，尤其克制骑兵，反击伤害只有平时的一半。
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_SUMMON,召唤：食人魔长枪刺客
-CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔长枪刺客，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔长枪刺客，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_NAME,黑夜之花
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_DESC,蒙面弓手夜里试弓，箭落处开了朵火花。\n他用木弓抛射，首次射击获得优势。远程命中会引发爆炸，能打击密集敌军，也会误伤友军。
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_SUMMON,召唤：黑夜之花
-CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_SUMMON_DESC,在{Cast.Range}格内的空地召唤黑夜之花，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤黑夜之花，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_NAME,战场奇兵
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_DESC,喂食哨一响，野猪便驮着弓手直奔食槽。\n他骑野猪射箭，近身由坐骑冲顶，首次远射和首次近战各获得一次优势。移动快，但射程短。
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_SUMMON,召唤：战场奇兵
-CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_SUMMON_DESC,在{Cast.Range}格内的空地召唤战场奇兵，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤战场奇兵，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_NAME,食人魔伏击者
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_DESC,捉迷藏时，食人魔披了一身树叶，偏忘了藏起巨弓。\n他用巨弓远射，对飞行单位伤害较高。首次射击获得优势，但反击伤害减半。
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_SUMMON,召唤：食人魔伏击者
-CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔伏击者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔伏击者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OUTLAW_NAME,法外狂徒
 CROWN_GRIZZIK_WANDERER_OUTLAW_DESC,法外狂徒回营，哨兵先看引信灭了没。\n他骑野猪快速接近敌群，投掷点燃的火药包。远攻和近战都能引发爆炸，也都可能误伤友军。
 CROWN_GRIZZIK_WANDERER_OUTLAW_SUMMON,召唤：法外狂徒
-CROWN_GRIZZIK_WANDERER_OUTLAW_SUMMON_DESC,在{Cast.Range}格内的空地召唤法外狂徒，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OUTLAW_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤法外狂徒，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_NAME,食人魔破坏者
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_DESC,食人魔拿芭蕉叶蒙眼，靠往碗里投石子赢过好几顿饭。\n他投掷炸弹只伤单个目标，近战命中才会引发爆炸，波及附近的敌我双方。
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_SUMMON,召唤：食人魔破坏者
-CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔破坏者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔破坏者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_NAME,食人魔化形者
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_DESC,铁冠王办赛跑，这食人魔戴上野猪面具就去跟骑手比。\n他挥舞大骨棒近战，移动快，主动攻击威力强，但体型大，不便穿过狭道。
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_SUMMON,召唤：食人魔化形者
-CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_SUMMON_DESC,在{Cast.Range}格内的空地召唤食人魔化形者，由你操控{Summon.Lifetime}回合。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
+CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_SUMMON_DESC,消耗{SpCost} SP，在{Cast.Range}格内的空地召唤食人魔化形者，由你操控{Summon.Lifetime}回合。召唤当回合即可移动和攻击。占地{Summon.FootprintWidth}×{Summon.FootprintHeight}格，冷却{Cooldown}回合。
 CROWN_TECH_BUILDING_NORTHERN_COURT,王廷
-CROWN_TECH_NORTHERN_QUENCHING_NAME,淬火 I
-CROWN_TECH_NORTHERN_QUENCHING_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_QUENCHING_TARGETS,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_QUENCHING_2_NAME,淬火 II
-CROWN_TECH_NORTHERN_QUENCHING_2_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_QUENCHING_2_TARGETS,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_QUENCHING_3_NAME,淬火 III
-CROWN_TECH_NORTHERN_QUENCHING_3_DESC,近战物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_QUENCHING_3_TARGETS,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_NAME,锥头箭 I
-CROWN_TECH_NORTHERN_BODKIN_ARROW_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_TARGETS,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_2_NAME,锥头箭 II
-CROWN_TECH_NORTHERN_BODKIN_ARROW_2_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_2_TARGETS,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_3_NAME,锥头箭 III
-CROWN_TECH_NORTHERN_BODKIN_ARROW_3_DESC,远程物理攻击的伤害下限<b>+{Changes.DamageMin.Flat}</b>，上限<b>+{Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_BODKIN_ARROW_3_TARGETS,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_NAME,步兵护甲 I
-CROWN_TECH_NORTHERN_CHAINMAIL_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_TARGETS,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_2_NAME,步兵护甲 II
-CROWN_TECH_NORTHERN_CHAINMAIL_2_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_2_TARGETS,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_3_NAME,步兵护甲 III
-CROWN_TECH_NORTHERN_CHAINMAIL_3_DESC,除骑兵和野兽外，所有单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_CHAINMAIL_3_TARGETS,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_NAME,骑兵护甲 I
-CROWN_TECH_NORTHERN_HORSE_ARMOR_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_TARGETS,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_2_NAME,骑兵护甲 II
-CROWN_TECH_NORTHERN_HORSE_ARMOR_2_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_2_TARGETS,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_3_NAME,骑兵护甲 III
-CROWN_TECH_NORTHERN_HORSE_ARMOR_3_DESC,骑兵和野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_HORSE_ARMOR_3_TARGETS,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
-CROWN_TECH_NORTHERN_BLOODLINE_NAME,血统
-CROWN_TECH_NORTHERN_BLOODLINE_DESC,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
-CROWN_TECH_NORTHERN_BLOODLINE_TARGETS,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_NORTHERN_CENTRALIZATION_NAME,中央集权
 CROWN_TECH_NORTHERN_CENTRALIZATION_DESC,据点的贡品产出<b>×{Multiplier:0.##}</b>。
 CROWN_TECH_NORTHERN_CENTRALIZATION_TARGETS,中央集权
@@ -2491,6 +2423,7 @@ CROWN_SKILL_NORTHERN_POWER_STRIKE_NAME,强力一击
 CROWN_SKILL_NORTHERN_POWER_STRIKE_DESC,重击相邻敌军，造成相当于近战普攻伤害{Attack.DamageMultiplier:0%}的物理伤害。
 CROWN_SKILL_NORTHERN_CRUSHING_CHARGE_DESC,向选定方向冲锋，最远{Effect.Range}格。途中每撞上一个单位，无论敌我，双方立即交手一次。
 CROWN_SKILL_NORTHERN_HOLY_WATER_DESC,使{Cast.Range}格内另一名友军受到的魔法伤害降低{Changes.MagicalDamageReduction.Flat}%，持续至施法者下回合开始。
+CROWN_SKILL_CASTER_TURNS,在施法方第{0}个后续回合开始时解除。
 CROWN_SKILL_UNTIL_CASTER_TURN,至施法者下回合开始
 CROWN_TECH_GOBLIN_ARMORY,军械作坊
 CROWN_TECH_GOBLIN_PIT,斗场
@@ -2522,11 +2455,11 @@ CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_DESC,蝙蝠、食人魔和食人魔战士护�
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_NAME,硬皮铁甲 III
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_DESC,蝙蝠、食人魔和食人魔战士护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_GOBLIN_RATIONS_NAME,哥布林伙食 I
-CROWN_TECH_GOBLIN_RATIONS_DESC,哥布林部队生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_GOBLIN_RATIONS_DESC,哥布林部队和蝙蝠生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_GOBLIN_RATIONS_2_NAME,哥布林伙食 II
-CROWN_TECH_GOBLIN_RATIONS_2_DESC,哥布林部队生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_GOBLIN_RATIONS_2_DESC,哥布林部队和蝙蝠生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_GOBLIN_RATIONS_3_NAME,哥布林伙食 III
-CROWN_TECH_GOBLIN_RATIONS_3_DESC,哥布林部队生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_GOBLIN_RATIONS_3_DESC,哥布林部队和蝙蝠生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_GOBLIN_PLUNDER_NAME,掠夺
 CROWN_TECH_GOBLIN_PLUNDER_DESC,每削减敌方据点1点繁荣度，获得<b>{Amount}</b>黄金。每拆除一座已建成的敌方建筑，另获<b>{SecondaryAmount}</b>黄金。
 CROWN_TECH_GOBLIN_BOAR_CHARGE_NAME,野猪冲阵
@@ -2574,11 +2507,11 @@ CROWN_ANNA_NOVA_DESC,在{Skill.anna-nova.Cast.Range}格内选定一格。该格�
 CROWN_ANNA_SHATTER_DESC,冰霜新星伤害提高{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}点，SP消耗增加{Amount}点。
 CROWN_ANNA_ZERO_DESC,冰霜新星额外降低{Amount}点移动力。
 CROWN_ANNA_SPREAD_DESC,冰霜新星覆盖目标格及周围八格，SP消耗增加{Amount}点。
-CROWN_ANNA_PRISON_DESC,向{Skill.anna-prison.Cast.Range}格内一名敌军降下{Skill.anna-prison.Effect.CountMin}～{Skill.anna-prison.Effect.CountMax}根冰棱。每根造成{Skill.anna-prison.Attack.DamageMin}点魔法伤害，并有{Skill.anna-prison.Effect.FreezeChance}%概率额外造成{Skill.anna-prison.Effect.FreezeBonus}点伤害并冰冻目标至其下个回合结束。冷却{Skill.anna-prison.Cooldown}回合。
+CROWN_ANNA_PRISON_DESC,向{Skill.anna-prison.Cast.Range}格内一名敌军降下{Skill.anna-prison.Effect.CountMin}～{Skill.anna-prison.Effect.CountMax}根冰棱。每根造成{Skill.anna-prison.Attack.DamageMin}点魔法伤害，并有{Skill.anna-prison.Effect.FreezeChance}%概率额外造成{Skill.anna-prison.Effect.FreezeBonus}点伤害并冰冻目标至其接下来第{Skill.anna-prison.FreezeOwnTurns}个回合结束。冷却{Skill.anna-prison.Cooldown}回合。
 CROWN_ANNA_HERO_DESC,冰封禁制可以冰冻英雄并造成额外伤害。
 CROWN_ANNA_GIANT_DESC,冰封禁制可以冰冻巨型单位并造成额外伤害。
 CROWN_ANNA_COLD_DESC,冰封禁制额外降下{Skill.anna-prison.Effect.ExtraMin}～{Skill.anna-prison.Effect.ExtraMax}根冰棱，SP消耗增加{Amount}点。
-CROWN_ANNA_WARD_DESC,为自己和{Skill.anna-ward.Effect.Radius}格内的友军提供{Skill.anna-ward.Effect.Amount}点临时魔法护盾。冷却{Skill.anna-ward.Cooldown}回合。
+CROWN_ANNA_WARD_DESC,为自己和{Skill.anna-ward.Effect.AreaRadius}格内的友军提供{Skill.anna-ward.Effect.Amount}点临时魔法护盾。冷却{Skill.anna-ward.Cooldown}回合。
 CROWN_ANNA_SLEEP_DESC,寒冰护体还为己方疆域内获得护盾的单位恢复{Amount}点生命。
 CROWN_ANNA_AEGIS_DESC,寒冰护体的护盾值增加{Range}点，可抵挡所有类型的伤害。SP消耗增加{Amount}点。
 CROWN_AIROLE_GOBLIN_CAPTAIN_DISPLAYNAME,哥布林队长
@@ -2641,7 +2574,7 @@ CROWN_SKILL_DNM_POISON_DESC,攻击命中敌军或受到敌军近战攻击时，�
 CROWN_SKILL_DNM_PASSAGE_NAME,穿行
 CROWN_SKILL_DNM_PASSAGE_DESC,移动时可穿过敌军。
 CROWN_SKILL_DNM_SCAVENGE_NAME,食腐
-CROWN_SKILL_DNM_SCAVENGE_DESC,周围3格内每有一个单位死亡，恢复7点生命。
+CROWN_SKILL_DNM_SCAVENGE_DESC,周围{DeathRadius}格内每有一个单位死亡，恢复{SelfHeal}点生命。
 CROWN_SKILL_GOLD_LOW,施放技能所需黄金不足
 CROWN_SKILL_FOOD_LOW,施放技能所需食物不足
 CROWN_STATUS_POISONED_DESC,中毒（{0} 层）
@@ -2736,8 +2669,6 @@ CROWN_WOLF_BARRICADE_NAME,建造拒马
 CROWN_WOLF_BARRICADE_DESC,在相邻空格建造拒马，持续{Summon.Lifetime}回合。
 CROWN_WOLF_RETALIATION_NAME,拒马反伤
 CROWN_WOLF_RETALIATION_DESC,受到近战伤害时，对攻击者造成{Amount}点物理反伤，受其护甲减免。
-CROWN_WOLF_SWEEP_NAME,横扫
-CROWN_WOLF_SWEEP_DESC,横扫面前一排3格，对命中的敌军造成全额伤害。
 CROWN_WOLF_PIERCE_NAME,贯穿
 CROWN_WOLF_PIERCE_DESC,攻击命中时，目标正后方一格的敌军受到相当于本次减伤前伤害{Multiplier:0%}的贯穿伤害。
 CROWN_WOLF_SHOTGUN_NAME,霰弹射击
@@ -2754,16 +2685,10 @@ CROWN_WOLF_STONE_NAME,抛射石弹
 CROWN_WOLF_STONE_DESC,瞄准{Cast.MinRange}～{Cast.Range}格外的地点。石弹随机落在距该处{Cast.AreaRadius}格内的一格，对命中的单位造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。
 CROWN_WOLF_THROW_NAME,狼人投射
 CROWN_WOLF_THROW_DESC,将相邻的友方狼人抛到距投石机{RelocationMinimumRange}～{RelocationRange}格的空地。落地时，狼人和周围{Radius}格内的敌我单位各受到{Damage}点物理伤害。
-CROWN_WOLF_BLACKSMITH_PRICE_NAME,行当竞争
-CROWN_WOLF_BLACKSMITH_PRICE_DESC,铁匠在场时，招募市场摊主、厨师或酒馆老板各需额外支付{Gold}黄金。
-CROWN_WOLF_MARKETVENDOR_PRICE_NAME,行当竞争
-CROWN_WOLF_MARKETVENDOR_PRICE_DESC,市场摊主在场时，招募铁匠、厨师或酒馆老板各需额外支付{Gold}黄金。
-CROWN_WOLF_COOK_PRICE_NAME,行当竞争
-CROWN_WOLF_COOK_PRICE_DESC,厨师在场时，招募铁匠、市场摊主或酒馆老板各需额外支付{Gold}黄金。
-CROWN_WOLF_INNKEEPER_PRICE_NAME,行当竞争
-CROWN_WOLF_INNKEEPER_PRICE_DESC,酒馆老板在场时，招募铁匠、市场摊主或厨师各需额外支付{Gold}黄金。
+CROWN_WOLF_TRADE_PRICE_NAME,行当竞争
+CROWN_WOLF_TRADE_PRICE_DESC,每有一名铁匠、市场摊主、厨师或酒馆老板在场，招募这四种单位的费用都增加{Gold}黄金。
 CROWN_WOLF_FINE_WEAPONS_NAME,精良武器
-CROWN_WOLF_FINE_WEAPONS_DESC,消耗{SpCost}SP，为{Cast.Range}格内一名友方军士换上狼形武器。持剑军士获得横扫，持矛军士获得贯穿，火枪军士改为近战并获得霰弹射击和霰弹扩散。不占用攻击动作。
+CROWN_WOLF_FINE_WEAPONS_DESC,消耗{SpCost}SP，为{Cast.Range}格内一名友方军士换上狼形武器。持剑军士获得横扫，持矛军士获得贯穿，火枪军士改为近战并获得霰弹射击和霰弹扩散。不占用攻击动作。持续{DurationOwnTurns}回合。
 CROWN_WOLF_THROW_CORPSE_NAME,击飞
 CROWN_WOLF_THROW_CORPSE_DESC,直接击杀敌军时，将其尸体沿攻击方向击飞{Length}格。沿途单位受到{Damage}点物理伤害，另加死者生命上限的{MaximumLifePercent}%。
 CROWN_WOLF_CLEAR_STOCK_NAME,清理库存
@@ -2771,11 +2696,11 @@ CROWN_WOLF_CLEAR_STOCK_DESC,己方回合开始时，用苹果为{PrimaryRadius}�
 CROWN_WOLF_STALL_NAME,摆摊
 CROWN_WOLF_STALL_DESC,原地摆摊，护甲+{Changes.Armor.Flat}。接下来3回合无法移动。
 CROWN_WOLF_HEAL_POTION_NAME,治疗药水
-CROWN_WOLF_HEAL_POTION_DESC,为目标格及上下左右四格的所有单位恢复{HealingMin}～{HealingMax}点生命。冷却{Cooldown}回合。
+CROWN_WOLF_HEAL_POTION_DESC,为目标格及周围{AreaRadius}格内的所有单位恢复{HealingMin}～{HealingMax}点生命。冷却{Cooldown}回合。
 CROWN_WOLF_POWER_POTION_NAME,力量药水
-CROWN_WOLF_POWER_POTION_DESC,目标格及上下左右四格的所有单位攻击力提高{Changes.DamageMin.Percent:0%}，持续{DurationOwnTurns}回合。冷却{Cooldown}回合。
+CROWN_WOLF_POWER_POTION_DESC,目标格及周围{AreaRadius}格内的所有单位攻击力提高{Changes.DamageMin.Percent:0%}，持续{DurationOwnTurns}回合。冷却{Cooldown}回合。
 CROWN_WOLF_FATIGUE_POTION_NAME,疲劳药水
-CROWN_WOLF_FATIGUE_POTION_DESC,使目标格及上下左右四格的所有单位陷入疲劳。冷却{Cooldown}回合。
+CROWN_WOLF_FATIGUE_POTION_DESC,使目标格及周围{AreaRadius}格内的所有单位陷入疲劳。冷却{Cooldown}回合。
 CROWN_WOLF_FRESH_FOOD_NAME,新鲜的食材
 CROWN_WOLF_FRESH_FOOD_DESC,周围{Radius}格内每有一个单位死亡，恢复{Amount}点SP。
 CROWN_WOLF_MEAL_NAME,上等佳肴
@@ -2783,7 +2708,7 @@ CROWN_WOLF_MEAL_DESC,为{Cast.Range}格内一名友军恢复{Attack.DamageMin}�
 CROWN_WOLF_BUTCHER_NAME,开膛破肚
 CROWN_WOLF_BUTCHER_DESC,亲手击杀单位时，恢复{Amount}点SP。
 CROWN_WOLF_SPIRITS_NAME,烈酒壮胆
-CROWN_WOLF_SPIRITS_DESC,为自己和{Radius}格内的友军提供{Amount}点临时护盾。
+CROWN_WOLF_SPIRITS_DESC,为自己和{AreaRadius}格内的友军提供{Amount}点临时护盾。
 CROWN_WOLF_FEAST_NAME,庆功宴
 CROWN_WOLF_FEAST_DESC,自己或{Radius}格内的友军击杀敌军后，自己与击杀者的下一击攻击力提高{Percent}%。效果可叠加，持续至各自回合结束。
 CROWN_WEREWOLF_FARMER_NAME,农夫
@@ -2793,7 +2718,7 @@ CROWN_WEREWOLF_HUNTER_DESC,猎户临出门，总看看谁家晾肉的绳上空�
 CROWN_WEREWOLF_CARPENTER_NAME,木匠
 CROWN_WEREWOLF_CARPENTER_DESC,村里添新屋，木匠的槌声便响个不停。\n他用木槌近战，也能建造拒马暂时封路。化狼后改用大铁锤，能破甲，对构装体伤害较高。
 CROWN_WEREWOLF_NUN_NAME,修女
-CROWN_WEREWOLF_NUN_DESC,修女记得每个伤兵的名字。\n人形时她能为附近友军疗伤，近战能力弱。化狼后无法治疗，改用法杖引雷，造成远程魔法伤害。
+CROWN_WEREWOLF_NUN_DESC,修女记得每个伤兵的名字。\n人形时她能为自己和附近友军疗伤，近战能力弱。化狼后无法治疗，改用法杖引雷，造成远程魔法伤害。
 CROWN_WEREWOLF_SWORDSERGEANT_NAME,持剑军士
 CROWN_WEREWOLF_SWORDSERGEANT_DESC,村里的孩子常学军士练剑。\n他身披重甲，挥双手剑近战，对步兵伤害较高。化狼后改用阔剑横扫，可同时攻击前方横排三格的敌人。
 CROWN_WEREWOLF_SPEARSERGEANT_NAME,持矛军士
@@ -2857,7 +2782,9 @@ CROWN_BUFF_Poison_DESC,"每个己方回合开始时失去 {0} 点生命。"
 CROWN_BUFF_Debt,"欠薪"
 CROWN_BUFF_Debt_DESC,"每个己方回合需支付 {0} 黄金。足额支付时解除，欠薪损失生命最低保留 1 点。"
 CROWN_BUFF_Bloodlust,"嗜血"
-CROWN_BUFF_Bloodlust_DESC,"移动力 +{0}，攻击获得优势。施法者本回合结束时解除。"
+CROWN_BUFF_Bloodlust_DESC,移动力 +{0}，攻击获得优势。
+CROWN_BLOODLUST_EXPIRY,持续至施法者第{0}个回合结束
+CROWN_BLOODLUST_REMAINING,剩余{0}个施法者回合，回合结束时解除。
 CROWN_BUFF_HolyLance,"天主之矛"
 CROWN_BUFF_HolyLance_DESC,"下一次攻击视为魔法攻击，攻击后消耗。"
 CROWN_BUFF_Example,"战场楷模"
@@ -2908,3 +2835,78 @@ CROWN_BUFF_Build,"施工中"
 CROWN_BUFF_Build_DESC,"{0}"
 CROWN_BUFF_Summon,"限时召唤"
 CROWN_BUFF_Summon_DESC,"{0}"
+CROWN_WOLF_OUTPOST_NAME,前哨站
+CROWN_WOLF_OUTPOST_DESC,木匠搭起的临时岗楼。每个己方回合开始时随机攻击射程内一名敌军，对飞行单位伤害更高。
+CROWN_WT_OUTPOST_ACTIVE,建造前哨站
+CROWN_WT_OUTPOST_EFFECT,消耗{SpCost} SP，在相邻空地建造前哨站，持续{Summon.Lifetime}回合。每个己方回合开始时随机攻击射程内一名敌军。
+CROWN_WT_WARD_ACTIVE,暗夜祝福
+CROWN_WT_WARD_EFFECT,消耗{SpCost} SP，使{Cast.Range}格内一名友军护甲+{Changes.Armor.Flat}，持续至施法方下回合开始。不消耗行动。
+CROWN_WT_POUNCE_ACTIVE,飞扑
+CROWN_WT_POUNCE_EFFECT,消耗{SpCost} SP，飞至{Cast.Range}格内一名敌军身旁最近的空格，按当前攻击力造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。
+CROWN_WT_HUNGER_PASSIVE,亲手击杀敌军时恢复{SelfHeal}点生命。
+CROWN_WT_BLUNDERBUSS_PASSIVE,霰弹射击或扩散击杀敌军时，本次冷却缩短{Reduction}回合。
+CROWN_WOLF_FOOD_LOG,军粮？ 食物 +{0}
+CROWN_WOLF_MARKET,市集
+CROWN_WT_CLAWS_DESC,狼形单位（含恐蝠）攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_CLAWS_NAME,利爪 I
+CROWN_WT_CLAWS-2_DESC,狼形单位（含恐蝠）攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_CLAWS-2_NAME,利爪 II
+CROWN_WT_CLAWS-3_DESC,狼形单位（含恐蝠）攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_CLAWS-3_NAME,利爪 III
+CROWN_WT_HIDE_DESC,狼形单位（含恐蝠）护甲+{Changes.Armor.Flat}。
+CROWN_WT_HIDE_NAME,厚皮 I
+CROWN_WT_HIDE-2_DESC,狼形单位（含恐蝠）护甲+{Changes.Armor.Flat}。
+CROWN_WT_HIDE-2_NAME,厚皮 II
+CROWN_WT_HIDE-3_DESC,狼形单位（含恐蝠）护甲+{Changes.Armor.Flat}。
+CROWN_WT_HIDE-3_NAME,厚皮 III
+CROWN_WT_QUENCHING_DESC,非狼形单位攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_QUENCHING_NAME,锻刃 I
+CROWN_WT_QUENCHING-2_DESC,非狼形单位攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_QUENCHING-2_NAME,锻刃 II
+CROWN_WT_QUENCHING-3_DESC,非狼形单位攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_QUENCHING-3_NAME,锻刃 III
+CROWN_WT_CHAINMAIL_DESC,非狼形单位护甲+{Changes.Armor.Flat}。
+CROWN_WT_CHAINMAIL_NAME,锁子甲 I
+CROWN_WT_CHAINMAIL-2_DESC,非狼形单位护甲+{Changes.Armor.Flat}。
+CROWN_WT_CHAINMAIL-2_NAME,锁子甲 II
+CROWN_WT_CHAINMAIL-3_DESC,非狼形单位护甲+{Changes.Armor.Flat}。
+CROWN_WT_CHAINMAIL-3_NAME,锁子甲 III
+CROWN_WT_OUTPOST_DESC,人形木匠获得建造前哨站，消耗{Skill.werewolf-outpost.SpCost} SP，在相邻空格建成自动攻击的前哨站，持续{Skill.werewolf-outpost.Summon.Lifetime}回合。
+CROWN_WT_OUTPOST_NAME,巩固防线
+CROWN_WT_RATIONS_DESC,月圆之夜期间，每击杀一名敌军获得{FoodPerKill}食物。
+CROWN_WT_RATIONS_NAME,军粮？
+CROWN_WT_FARMER_DESC,农夫生产成本{Changes.Food.Flat}食物。
+CROWN_WT_FARMER_NAME,庄稼汉
+CROWN_WT_HUNGER_DESC,狼形追猎者亲手击杀敌军时恢复{Skill.werewolf-hunger.SelfHeal}点生命。
+CROWN_WT_HUNGER_NAME,临时充饥
+CROWN_WT_BLESSING_DESC,人形修女获得暗夜祝福。友军护甲+{Skill.werewolf-ward.Changes.Armor.Flat}，持续至施法方下回合开始，不消耗行动。 SP上限+{Changes.SpMax.Flat}，每回合恢复{Changes.SpRecovery.Flat} SP。
+CROWN_WT_BLESSING_NAME,暗夜祝福
+CROWN_WT_POUNCE_DESC,恐蝠获得飞扑，自动飞至敌军身旁最近的空格并按当前攻击力攻击。 SP上限+{Changes.SpMax.Flat}，每回合恢复{Changes.SpRecovery.Flat} SP。
+CROWN_WT_POUNCE_NAME,飞扑
+CROWN_WT_TOUGHNESS_NAME,皮糙肉厚
+CROWN_WT_TOUGHNESS_DESC,己方所有单位生命上限+{Changes.Hp.Flat}。
+CROWN_WT_HERBALISM_NAME,草药学
+CROWN_WT_HERBALISM_DESC,修女为其他友军治疗时，额外恢复目标已损失生命的{Multiplier:0%}。
+CROWN_WT_REGULARS_DESC,人形持剑、持矛和火枪军士生命上限+{Changes.Hp.Flat}，护甲+{Changes.Armor.Flat}。
+CROWN_WT_REGULARS_NAME,常备军
+CROWN_WT_BLUNDERBUSS_DESC,狼形或换装火枪军士用霰弹射击或扩散击杀敌军时，本次冷却缩短{Skill.werewolf-blunderbuss.Reduction}回合。
+CROWN_WT_BLUNDERBUSS_NAME,喇叭枪
+CROWN_WT_PRODUCE_DESC,清理库存的苹果恢复量+{Amount}～{SecondaryAmount}，香蕉额外提高{Multiplier:0%}攻击力。
+CROWN_WT_PRODUCE_NAME,新鲜到货
+CROWN_WT_PITCH_DESC,狼形市场摊主摆摊后三种药水最大射程+{Range}。
+CROWN_WT_PITCH_NAME,巨力投掷
+CROWN_WT_REFINE_DESC,铁匠的精良武器持续时间+{EffectTurns}回合。
+CROWN_WT_REFINE_NAME,矿石精炼
+CROWN_WT_SWING_DESC,狼形铁匠的击飞沿途伤害额外增加死者生命上限的{Amount}%。
+CROWN_WT_SWING_NAME,巨力挥舞
+CROWN_WT_CUISINE_DESC,厨师的上等佳肴恢复量+{Changes.HealMin.Flat}～{Changes.HealMax.Flat}。
+CROWN_WT_CUISINE_NAME,宫廷技艺
+CROWN_WT_CLEAVE_DESC,狼形厨师攻击力+{Changes.DamageMin.Flat}～{Changes.DamageMax.Flat}。
+CROWN_WT_CLEAVE_NAME,巨力拆解
+CROWN_WT_SPIRITS_DESC,酒馆老板的烈酒壮胆同时解除自己和受益友军的疲劳。
+CROWN_WT_SPIRITS_NAME,打起精神
+CROWN_WT_TOAST_DESC,庆功宴同时为酒馆老板与击杀者各恢复{Amount} SP，受各自恢复限制。
+CROWN_WT_TOAST_NAME,巨力碰杯
+CROWN_IMP_HUNT_NAME,猎杀
+CROWN_IMP_HUNT_DESC,消耗{SpCost} SP，飞扑至{Cast.Range}格内敌军身旁的最近合法空位，按自身攻击力造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。击杀目标后可再次移动和攻击。
+CROWN_IMP_HUNT_TECH,飞龙骑士获得猎杀，飞扑攻击并在击杀后再次行动。SP 上限+{Changes.SpMax.Flat}，每回合恢复{Changes.SpRecovery.Flat} SP。

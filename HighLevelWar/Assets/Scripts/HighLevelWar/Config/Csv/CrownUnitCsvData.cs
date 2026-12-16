@@ -133,7 +133,6 @@ namespace HighLevelWar
         int ICrownUnitStats.HealMin => HealMin;
         int ICrownUnitStats.HealMax => HealMax;
         int ICrownUnitStats.HealRange => HealRange;
-        int ICrownUnitStats.AntiArmor =>0;
         int ICrownUnitStats.ScatterCount => ScatterCount;
         int ICrownUnitStats.Attack => Attack;
         public void Validate()

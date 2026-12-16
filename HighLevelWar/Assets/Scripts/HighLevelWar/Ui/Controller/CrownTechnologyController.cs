@@ -20,6 +20,7 @@ namespace HighLevelWar
             faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:
             faction==CrownFaction.Northern?new[]{LocApi.GetLocText("CROWN_TECH_BUILDING_NORTHERN_COURT"),LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS")}:
             faction==CrownFaction.Goblin?new[]{LocApi.GetLocText("CROWN_TECH_GOBLIN_ARMORY"),LocApi.GetLocText("CROWN_TECH_GOBLIN_PIT"),LocApi.GetLocText("CROWN_TECH_GOBLIN_SHAMAN_HUT")}:
+            faction==CrownFaction.Werewolf?new[]{LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),LocApi.GetLocText("CROWN_WOLF_MARKET")}:
             faction==CrownFaction.DesertNomads?new[]{LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),LocApi.GetLocText("CROWN_TECH_DNM_OASIS")}:System.Array.Empty<string>();
         public static string TierName(CrownFaction faction,int tier)=>CrownUiText.BaseName(faction,tier);
         public void Open(RectTransform icon,CrownBattleComponent data=null)
@@ -45,7 +46,7 @@ namespace HighLevelWar
             float[] tops=new float[buildings.Length+1];tops[0]=118;
             for(int row=0;row<buildings.Length;row++)
             {
-                var remaining=catalog.FindAll(d=>d.Building==buildings[row]);
+                var remaining=catalog.FindAll(d=>d.Building(faction)==buildings[row]);
                 float cursor=tops[row]+20;
                 for(int start=0;start<remaining.Count;)
                 {

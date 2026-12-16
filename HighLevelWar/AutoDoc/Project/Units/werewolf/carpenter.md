@@ -21,13 +21,15 @@ ID 为 Werewolf_Carpenter。狼人阵营兵种。
 
 ## 5. 天生技能
 
-- 建造拒马（werewolf-barricade）。在 1 格内建造拒马，存在 2 回合。
+- 建造拒马（werewolf-barricade）。消耗 10 SP 在 1 格内建造拒马，存在 2 回合。
 
 ## 6. 可获得技能
 
-无。
+巩固防线解锁建造前哨站（werewolf-outpost）。人形花 20 SP 在相邻合法空地直接建成岗楼，占攻击行动。
 
 ## 7. 动画清单
+
+建造前哨站沿用 BuildBarricade，落锤后在烟尘中显出完整木楼。
 
 - Werewolf_Carpenter · Werewolf_Carpenter_Idle（CrownAnimationNotMoving）、Werewolf_Carpenter_Move（CrownAnimationMoving）、Werewolf_Carpenter_Hit_Light（CrownAnimationLightHit）、Werewolf_Carpenter_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Carpenter_Primary（CrownAnimationNotMoving）、Werewolf_Carpenter_Fatigue（CrownAnimationNotMoving）、Werewolf_Carpenter_BuildBarricade（CrownAnimationNotMoving）。
 - Werewolf_Carpenter_Wolf · Werewolf_Carpenter_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Carpenter_Wolf_Move（CrownAnimationMoving）、Werewolf_Carpenter_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Carpenter_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Carpenter_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Carpenter_Wolf_Fatigue（CrownAnimationNotMoving）。

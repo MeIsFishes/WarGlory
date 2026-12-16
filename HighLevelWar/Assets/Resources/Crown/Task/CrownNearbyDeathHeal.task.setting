@@ -1,50 +1,50 @@
 {
-  "TaskType": "BehaviorTree",
-  "BindingContext": "TaskContextCrownBuff",
-  "Root": "Root",
-  "Nodes": [
-    {
-      "Name": "Root",
-      "Type": "BbxCommon.TaskBtRoot",
-      "Fields": {},
-      "ConnectPoints": {
-        "Tasks": [
-          "HealNearbyScavenger"
-        ]
-      },
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "HealNearbyScavenger",
-      "Type": "HighLevelWar.TaskOnceCrownKillReward",
-      "Fields": {
-        "Operation": {
-          "Source": "Value",
-          "Value": "SelfHeal"
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownBuff",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownKillReward_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
         },
-        "DeathFilter": {
-          "Source": "Value",
-          "Value": "AnyWithinRadius"
-        },
-        "DeathRadius": {
-          "Source": "Value",
-          "Value": 3
-        },
-        "SelfHeal": {
-          "Source": "Value",
-          "Value": 7
+        {
+            "Name": "TaskOnceCrownKillReward_1",
+            "Type": "HighLevelWar.TaskOnceCrownKillReward",
+            "Fields": {
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "SelfHeal"
+                },
+                "DeathFilter": {
+                    "Source": "Value",
+                    "Value": "AnyWithinRadius"
+                },
+                "DeathRadius": {
+                    "Source": "Blackboard",
+                    "Value": "DeathRadius"
+                },
+                "SelfHeal": {
+                    "Source": "Blackboard",
+                    "Value": "SelfHeal"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
         }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    }
-  ]
+    ]
 }

@@ -69,6 +69,22 @@ namespace HighLevelWar.Editor
                         ECrownUnitBonusKind.Attack => attack.Minimum>baseAttack.Minimum && attack.Maximum>baseAttack.Maximum,
                         _ => false
                     },kind+": player stats reflect building before archer recruitment");
+                    if(kind==ECrownUnitBonusKind.Attack)
+                    {
+                        var catapult=DataApi.GetData<CrownUnitCsvData>("Empire_Catapult");
+                        var skill=DataApi.GetData<CrownSkillCsvData>("catapult");
+                        var before=new CrownAttackProfile(catapult,skill.AttackId);
+                        var after=new CrownAttackProfile(CrownAttributeRules.ForPlayer(state,0,catapult.Id),skill.AttackId);
+                        Check(sources.TrueForAll(x=>!x.Applies(catapult)) && before.Minimum==after.Minimum && before.Maximum==after.Maximum,
+                            "Forge does not increase skill-only catapult damage");
+                        var priest=DataApi.GetData<CrownUnitCsvData>("Shared_Priest");
+                        var boosted=CrownAttributeRules.ForPlayer(state,0,priest.Id);
+                        var healing=new CrownAttackProfile(priest,"Shared_Priest_Healing");
+                        var actual=new CrownAttackProfile(boosted,healing.Definition.Id);
+                        Check(healing.Minimum==actual.Minimum && healing.Maximum==actual.Maximum &&
+                            new CrownAttackProfile(boosted,"Shared_Priest_HolyBolt").Minimum>new CrownAttackProfile(priest,"Shared_Priest_HolyBolt").Minimum,
+                            "Forge increases ordinary magic damage but not healing");
+                    }
                     Check(!state.Armies[1].Progression.AttributeSources.Exists(x=>x.Id.StartsWith(prefix,StringComparison.Ordinal)),kind+": owner only");
                     Check(CrownSettlementConstructionRules.Start(state,other,stage.Id)==null,kind+": second building stacks");
                     var upgrade=definition.SettlementMenu.Routes[0].Stages[1];

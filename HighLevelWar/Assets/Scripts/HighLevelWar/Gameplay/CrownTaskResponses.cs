@@ -72,7 +72,7 @@ namespace HighLevelWar
         public static void ValidateAttackTags(ECrownAttackTag tags)
         {
             const ECrownAttackTag known=ECrownAttackTag.Melee|ECrownAttackTag.Ranged|ECrownAttackTag.Physical|ECrownAttackTag.Magical|
-                ECrownAttackTag.Healing|ECrownAttackTag.Skill|ECrownAttackTag.Fire|ECrownAttackTag.Lightning|ECrownAttackTag.SingleTargetSpell|ECrownAttackTag.AreaSpell|ECrownAttackTag.Scimitar;
+                ECrownAttackTag.Healing|ECrownAttackTag.Skill|ECrownAttackTag.Fire|ECrownAttackTag.Lightning|ECrownAttackTag.SingleTargetSpell|ECrownAttackTag.AreaSpell|ECrownAttackTag.Scimitar|ECrownAttackTag.WeaponUpgrade;
             if((tags&~known)!=0)throw new ArgumentException("Unknown attack tags: "+tags);
         }
         public static ECrownAttackTag AttackTags(string value)
@@ -96,6 +96,18 @@ namespace HighLevelWar
                 var attack=DataApi.GetData<CrownAttackCsvData>(id);
                 if(attack!=null && MatchesAttack(attack.EffectiveTags,all,any,excluded))return true;
             }
+            // A weapon upgrade can also match a skill payload outside the basic attack list.
+            if(((all|any)&(ECrownAttackTag.Skill|ECrownAttackTag.WeaponUpgrade))==0 || (excluded&ECrownAttackTag.Skill)!=0)return false;
+            var skills=(unit as CrownUnitStats)?.SpawnSkillIds ?? DataApi.GetData<CrownUnitCsvData>(unit.Id)?.SkillIds;
+            if(skills==null)return false;
+            foreach(var id in skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(id);
+                if(skill==null || skill.IsPassive || string.IsNullOrEmpty(skill.PayloadId) ||
+                   skill.ModelIds.Length>0 && Array.IndexOf(skill.ModelIds,unit.VisualId)<0)continue;
+                var payload=DataApi.GetData<CrownAttackCsvData>(skill.PayloadId);
+                if(payload!=null && MatchesAttack(payload.EffectiveTags|ECrownAttackTag.Skill,all,any,excluded))return true;
+            }
             return false;
         }
         public static bool MatchesAttack(TaskContextBase c,string attackId,ECrownAttackTag? effectiveTags=null)
@@ -110,7 +122,7 @@ namespace HighLevelWar
             =>key is ECrownAttribute.DamageMin or ECrownAttribute.DamageMax or ECrownAttribute.Strikes or
                 ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.ScatterCount or ECrownAttribute.ReloadTurns or
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange or
-                ECrownAttribute.AntiInfantry or ECrownAttribute.AntiArmor or ECrownAttribute.AntiCavalryOrFlying or
+                ECrownAttribute.AntiInfantry or ECrownAttribute.ArmorPenetration or ECrownAttribute.AntiCavalryOrFlying or
                 ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage or
                 ECrownAttribute.AntiRanged or ECrownAttribute.AntiCavalryOrGiant or
                 ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.FirstMeleeCounterDamage;
@@ -130,17 +142,37 @@ namespace HighLevelWar
                 AnyTags=Tags(Text(c,prefix+"AnyTags")),ExcludedTags=Tags(Text(c,prefix+"ExcludedTags")),AddedTags=Tags(Text(c,prefix+"AddedTags")),
                 AttackAllTags=AttackTags(Text(c,prefix+"AttackAllTags")),AttackAnyTags=AttackTags(Text(c,prefix+"AttackAnyTags")),AttackExcludedTags=AttackTags(Text(c,prefix+"AttackExcludedTags")),
                 MinimumBaseMove=checked((int)c.GetBlackBoardLongValue(prefix+"MinimumBaseMove")),
+                MinimumBaseArmor=checked((int)c.GetBlackBoardLongValue(prefix+"MinimumBaseArmor")),
+                IncludedModelIds=Text(c,prefix+"IncludedModelIds").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries),
+                ExcludedModelIds=Text(c,prefix+"ExcludedModelIds").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries),
                 AnyUnitIds=Text(c,prefix+"AnyUnitIds").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries),
                 Changes=new List<CrownAttributeChange>(),
                 RollRules=CrownAttackRollRules.Parse(Text(c,prefix+"RollRules")),
                 IncomingRollRules=CrownAttackRollRules.Parse(Text(c,prefix+"IncomingRollRules"))};
-            foreach(var change in Text(c,prefix+"Changes").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))
+            AddChanges(source.Changes,Text(c,prefix+"Changes"));
+            source.Validate();return source;
+        }
+        internal static void AddChanges(List<CrownAttributeChange> changes,string input,bool accumulate=false)
+        {
+            if(string.IsNullOrEmpty(input))return;
+            foreach(var change in input.Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))
             {
                 var parts=change.Split(':');if(parts.Length!=3)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0349"));
-                source.Changes.Add(new CrownAttributeChange{Attribute=(ECrownAttribute)Enum.Parse(typeof(ECrownAttribute),parts[0]),
-                    Flat=int.Parse(parts[1],CultureInfo.InvariantCulture),Multiplier=double.Parse(parts[2],CultureInfo.InvariantCulture)});
+                var item=new CrownAttributeChange{Attribute=(ECrownAttribute)Enum.Parse(typeof(ECrownAttribute),parts[0]),
+                    Flat=int.Parse(parts[1],CultureInfo.InvariantCulture),Multiplier=double.Parse(parts[2],CultureInfo.InvariantCulture)};
+                int index=-1;
+                if(accumulate)
+                    for(int i=0;i<changes.Count;i++)
+                        if(changes[i].Attribute==item.Attribute){index=i;break;}
+                if(index<0)changes.Add(item);
+                else
+                {
+                    var original=changes[index];
+                    original.Flat=checked(original.Flat+item.Flat);
+                    original.Multiplier+=item.Multiplier-1;
+                    changes[index]=original;
+                }
             }
-            source.Validate();return source;
         }
     }
 

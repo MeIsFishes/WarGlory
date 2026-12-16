@@ -8,4 +8,4 @@ TaskOnceCrownSkillHornCells；HighLevelWar.TaskOnceCrownSkillHornCells。
 
 ## 3. 字段列表
 
-无自定义可配置字段。输入沿TaskContextCrownSkill的State/Unit/Cell/CheckTargetCell，池回收沿原Context。
+施法格黑板 AreaWidth 和 AreaDepth 为正整数，按侧边的宽度与向外深度生成抓取区，GridColor 为提示色。输入沿TaskContextCrownSkill的State/Unit/Cell/CheckTargetCell，池回收沿原Context。

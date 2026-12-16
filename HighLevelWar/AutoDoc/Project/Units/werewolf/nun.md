@@ -5,7 +5,7 @@
 ID 为 Werewolf_Nun。狼人阵营兵种。
 
 > 修女记得每个伤兵的名字。<br>
-> 人形时她能为附近友军疗伤，近战能力弱。化狼后无法治疗，改用法杖引雷，造成远程魔法伤害。
+> 人形时她能为自己和附近友军疗伤，近战能力弱。化狼后无法治疗，改用法杖引雷，造成远程魔法伤害。
 
 ## 2. 单位定位
 
@@ -17,7 +17,7 @@ ID 为 Werewolf_Nun。狼人阵营兵种。
 
 ## 4. 攻击与特殊行为
 
-常态治疗和近战分开。狼形用法杖引雷，靠近时用爪攻击。
+常态治疗和近战分开。修女可以治疗自己。研究草药学（werewolf-herbalism）后，她治疗其他友军时会按对方已损失的生命额外恢复生命。狼形用法杖引雷，靠近时用爪攻击。
 
 ## 5. 天生技能
 
@@ -25,9 +25,11 @@ ID 为 Werewolf_Nun。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-无。
+暗夜祝福（werewolf-ward）解锁时补足 20 SP，回合恢复 5 SP。人形花 20 SP 为友军增加 5 护甲，至施法方下回合开始。重复施放刷新，不耗行动。
 
 ## 7. 动画清单
+
+Werewolf_Nun_Ward 复用举手姿态，友军身前闪光。
 
 - Werewolf_Nun · Werewolf_Nun_Idle（CrownAnimationNotMoving）、Werewolf_Nun_Move（CrownAnimationMoving）、Werewolf_Nun_Hit_Light（CrownAnimationLightHit）、Werewolf_Nun_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Nun_Primary（CrownAnimationNotMoving）、Werewolf_Nun_Heal（CrownAnimationNotMoving）、Werewolf_Nun_Fatigue（CrownAnimationNotMoving）。
 - Werewolf_Nun_Wolf · Werewolf_Nun_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Move（CrownAnimationMoving）、Werewolf_Nun_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Nun_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Nun_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Melee（CrownAnimationNotMoving）、Werewolf_Nun_Wolf_Fatigue（CrownAnimationNotMoving）。

@@ -25,6 +25,9 @@ namespace HighLevelWar
             public int ZoneSize=7,ProtectedRounds=3,PolicyPort,PolicySide;
             public bool PolicyBoth,MirrorOpening,Worker;
             public string Output;
+#if CROWN_EXPANSION
+            public CrownFaction[] Matchup;
+#endif
             public Options(string[] args,string root)
             {
                 for(int i=1;i<args.Length;i++)
@@ -34,6 +37,16 @@ namespace HighLevelWar
                     if(i+1>=args.Length)throw new ArgumentException("Missing value for "+key);
                     string value=args[++i];
                     if(key=="--output"){Output=Path.GetFullPath(value);continue;}
+#if CROWN_EXPANSION
+                    if(key=="--matchup")
+                    {
+                        var names=value.Split(',');
+                        if(names.Length!=2 || names[0]==names[1] || names.Any(name=>!Enum.IsDefined(typeof(CrownFaction),name)))
+                            throw new ArgumentException("Expected two distinct faction names for --matchup");
+                        Matchup=names.Select(name=>Enum.Parse<CrownFaction>(name)).ToArray();
+                        continue;
+                    }
+#endif
                     if(!int.TryParse(value,NumberStyles.None,CultureInfo.InvariantCulture,out int n) || n<0)
                         throw new ArgumentException("Expected a nonnegative integer for "+key);
                     switch(key)
@@ -293,6 +306,12 @@ namespace HighLevelWar
                 if(!Guid.TryParse(Application.buildGUID,out var playerId) ||
                     !Guid.TryParse((string)build["buildGuid"],out var manifestId) || playerId!=manifestId)
                     throw new InvalidDataException("simulation-build.json belongs to a different Player build");
+#if CROWN_EXPANSION
+                Directory.CreateDirectory(options.Output);
+                for(int i=0;i<options.Episodes;i++)
+                    CrownPointScenario.PlayExpansion(options.Seed+i,options.Output,options.MaxRounds,options.MaxActions,options.Matchup);
+                return 0;
+#else
                 using var policy=options.PolicyPort>0?new PolicyClient(options.PolicyPort,options.PolicyBoth,options.Worker):null;
                 if(options.Worker)
                 {
@@ -309,6 +328,7 @@ namespace HighLevelWar
                         RunEpisode(options.Seed+episode,options,build,policy);
                 }
                 return 0;
+#endif
             }
             catch(Exception error){UnityEngine.Debug.LogException(error);return 1;}
         }

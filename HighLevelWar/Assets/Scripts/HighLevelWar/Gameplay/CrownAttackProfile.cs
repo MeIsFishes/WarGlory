@@ -9,14 +9,15 @@ namespace HighLevelWar
     {
         public readonly ICrownUnitStats Unit;
         public readonly CrownAttackCsvData Definition;
-        private readonly bool m_SkillContext;
+        // A scaled skill borrows the weapon values but keeps its own skill and upgrade flags.
+        private readonly ECrownAttackTag m_ContextTags;
         private readonly CrownArmyState buildingOwner;
         internal readonly bool ConvertedToMagic;
         public ECrownAttackTag Tags=>ConvertedToMagic?(Definition.Tags&~ECrownAttackTag.Physical)|ECrownAttackTag.Magical:Definition.Tags;
-        public ECrownAttackTag EffectiveTags=>Tags|(m_SkillContext?ECrownAttackTag.Skill:0);
+        public ECrownAttackTag EffectiveTags=>Tags|m_ContextTags;
         public CrownDamageType DamageType=>ConvertedToMagic?CrownDamageType.Magical:Definition.DamageType;
-        public CrownAttackProfile(ICrownUnitStats unit,string attackId) : this(unit,attackId,false) { }
-        private CrownAttackProfile(ICrownUnitStats unit,string attackId,bool skillContext)
+        public CrownAttackProfile(ICrownUnitStats unit,string attackId) : this(unit,attackId,null) { }
+        private CrownAttackProfile(ICrownUnitStats unit,string attackId,ECrownAttackTag? contextTags)
         {
             buildingOwner=null;
             Unit=unit;
@@ -26,7 +27,7 @@ namespace HighLevelWar
             // explicitly. A weapon used as the damage basis still has to belong to the unit.
             if(unit==null || !Definition.SkillOnly && Array.IndexOf(unit.AttackIds,attackId)<0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0062")+attackId);
-            m_SkillContext=skillContext || Definition.SkillOnly;
+            m_ContextTags=contextTags??Definition.ContextTags;
             ConvertedToMagic=!Definition.IsHealing && unit is CrownUnitStats stats && stats.NextAttackMagical &&
                 (Definition.Tags&ECrownAttackTag.Magical)==0;
         }
@@ -36,7 +37,8 @@ namespace HighLevelWar
             Unit = null;
             Definition = DataApi.GetData<CrownAttackCsvData>(attackId)
                 ?? throw new ArgumentException("Unknown building attack: " + attackId);
-            m_SkillContext = ConvertedToMagic = false;
+            m_ContextTags=Definition.ContextTags;
+            ConvertedToMagic=false;
         }
         private int Value(ECrownAttribute attribute,int value,int minimum=0)
         {
@@ -48,7 +50,7 @@ namespace HighLevelWar
                 foreach (var source in buildingOwner.Progression.AttributeSources)
                 {
                     if (!source.Id.StartsWith(CrownTechnologyRules.SourcePrefix, StringComparison.Ordinal) ||
-                        !source.MatchesIdentity(null, ECrownUnitTag.Building, 0)) continue;
+                        !source.MatchesIdentity(null, ECrownUnitTag.Building, 0, 0)) continue;
                     foreach (var change in source.Changes)
                     {
                         if (change.Attribute != attribute) continue;
@@ -70,15 +72,19 @@ namespace HighLevelWar
             get
             {
                 if(Definition.DamageSourceAttackId!=CrownAttackCsvData.OwnMeleeDamageSource)
-                    return new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_SkillContext);
-                foreach(var id in Unit.AttackIds)
-                {
-                    var attack=DataApi.GetData<CrownAttackCsvData>(id);
-                    if(attack!=null && !attack.SkillOnly && !attack.IsHealing && (attack.Tags&ECrownAttackTag.Melee)!=0)
-                        return new CrownAttackProfile(Unit,id,m_SkillContext);
-                }
-                throw new ArgumentException("No melee weapon for skill attack: "+Unit.Id);
+                    return new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_ContextTags);
+                return new CrownAttackProfile(Unit,ResolveAttackId(Unit,Definition.DamageSourceAttackId),m_ContextTags);
             }
+        }
+        internal static string ResolveAttackId(ICrownUnitStats unit,string attackId)
+        {
+            if(attackId!=CrownAttackCsvData.OwnMeleeDamageSource)return attackId;
+            foreach(var id in unit.AttackIds)
+            {
+                var attack=DataApi.GetData<CrownAttackCsvData>(id);
+                if(attack!=null && !attack.SkillOnly && !attack.IsHealing && (attack.Tags&ECrownAttackTag.Melee)!=0)return id;
+            }
+            throw new ArgumentException("No melee weapon for skill attack: "+unit.Id);
         }
         private int ScaleDamage(int value)
         {
@@ -93,8 +99,11 @@ namespace HighLevelWar
         public int Strikes=>Value(ECrownAttribute.Strikes,Definition.Strikes,1);
         public int MinRange=>Definition.IsHealing?Definition.MinRange:Value(ECrownAttribute.MinRange,Definition.MinRange,Math.Min(1,Definition.MinRange));
         public int MaxRange=>Math.Max(MinRange,Value(Definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,Definition.MaxRange,1));
+        public int ArmorPenetration=>Math.Min(100,Value(ECrownAttribute.ArmorPenetration,0));
         public int ReloadTurns=>Definition.Reload?Value(ECrownAttribute.ReloadTurns,Definition.ReloadTurns):0;
-        public int ScatterCount=>Value(ECrownAttribute.ScatterCount,Definition.ScatterCount,1);
+        public int ScatterCount=>ScatterCountFrom(Definition.ScatterCount);
+        internal int ScatterCountFrom(int count)=>Value(ECrownAttribute.ScatterCount,count,1);
+        internal ECrownAttackTag DamageTags=>string.IsNullOrEmpty(Definition.DamageSourceAttackId)?EffectiveTags:DamageSource.EffectiveTags;
         internal CrownAttackCsvData DamageBasis=>string.IsNullOrEmpty(Definition.DamageSourceAttackId)?Definition:DamageSource.Definition;
         internal string AnimationGroup=>Definition.AnimationGroupId==CrownAttackCsvData.OwnMeleeDamageSource
             ?DamageBasis.AnimationGroupId:Definition.AnimationGroupId;
@@ -107,7 +116,7 @@ namespace HighLevelWar
             // Existing technology modifiers apply to each attack's own base value.
             var attribute=tag switch
             {
-                ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
+                ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry,
                 ECrownUnitTag.CavalryOrFlying=>ECrownAttribute.AntiCavalryOrFlying, ECrownUnitTag.Archer=>ECrownAttribute.AntiArcher,
                 ECrownUnitTag.ArchersOrMages=>ECrownAttribute.AntiArcherOrMage, ECrownUnitTag.Mage=>ECrownAttribute.AntiMage,
                 ECrownUnitTag.Ranged=>ECrownAttribute.AntiRanged, ECrownUnitTag.CavalryOrGiant=>ECrownAttribute.AntiCavalryOrGiant,
@@ -203,7 +212,7 @@ namespace HighLevelWar
         }
         private static bool Matches(CrownAttackProfile attack,int distance,bool healing,bool counter,bool? scatter,bool allowSkill)
             =>(!attack.Definition.SkillOnly || allowSkill && !counter) && attack.Definition.IsHealing==healing &&
-                (!counter || !attack.Definition.Indirect && (attack.Definition.Tags&ECrownAttackTag.Ranged)==0) &&
+                (!counter || distance==1 && !healing && !attack.Definition.Indirect && !attack.Definition.Scatter) &&
                 (!scatter.HasValue || attack.Definition.Scatter==scatter.Value) &&
                 InRange(distance,attack.MinRange,attack.MaxRange);
         internal static bool InRange(int distance,int minimum,int maximum)=>distance>=minimum && distance<=maximum;

@@ -15,7 +15,7 @@
                 }
             }
         },
-        "0, Key": "Root.Tasks",
+        "0, Key": "TaskBtRoot_0.Tasks",
         "0, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -27,9 +27,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Root",
+                "FromTask": "TaskBtRoot_0",
                 "FromPort": 3,
-                "ToTask": "Sequence",
+                "ToTask": "TaskNodeSequence_1",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -43,7 +43,7 @@
                 }
             }
         },
-        "1, Key": "Sequence.Tasks",
+        "1, Key": "TaskNodeSequence_1.Tasks",
         "1, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -55,9 +55,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Sequence",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Cells",
+                "ToTask": "TaskOnceCrownSkillCells_2",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -74,9 +74,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Sequence",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Targets",
+                "ToTask": "TaskOnceCrownSkillTargets_3",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -101,12 +101,12 @@
                 "FullType": "BbxCommon.GraphNodeEditData"
             }
         },
-        "0, Key": "Root",
+        "0, Key": "TaskBtRoot_0",
         "0, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Root",
+            "Name": "TaskBtRoot_0",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -164,12 +164,12 @@
                 }
             }
         },
-        "1, Key": "Sequence",
+        "1, Key": "TaskNodeSequence_1",
         "1, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Sequence",
+            "Name": "TaskNodeSequence_1",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -227,12 +227,12 @@
                 }
             }
         },
-        "2, Key": "Cells",
+        "2, Key": "TaskOnceCrownSkillCells_2",
         "2, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Cells",
+            "Name": "TaskOnceCrownSkillCells_2",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -282,9 +282,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "Cell"
+                    "Value": "TargetType"
                 },
                 "1": {
                     "Default.TypeInfo": {
@@ -295,7 +295,7 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
                         },
-                        "TypeName": "int",
+                        "TypeName": "string",
                         "GenericType1": "null",
                         "GenericType2": "null"
                     },
@@ -303,9 +303,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "1"
+                    "Value": "MinRange"
                 },
                 "2": {
                     "Default.TypeInfo": {
@@ -316,7 +316,7 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
                         },
-                        "TypeName": "int",
+                        "TypeName": "string",
                         "GenericType1": "null",
                         "GenericType2": "null"
                     },
@@ -324,9 +324,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "Range"
                 },
                 "3": {
                     "Default.TypeInfo": {
@@ -345,9 +345,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "#72C7F566"
+                    "Value": "GridColor"
                 },
                 "4": {
                     "Default.TypeInfo": {
@@ -366,9 +366,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "SideRectangle"
+                    "Value": "Shape"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -379,7 +379,7 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
                         },
-                        "TypeName": "int",
+                        "TypeName": "string",
                         "GenericType1": "null",
                         "GenericType2": "null"
                     },
@@ -387,9 +387,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "AreaWidth"
                 },
                 "6": {
                     "Default.TypeInfo": {
@@ -400,7 +400,7 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
                         },
-                        "TypeName": "int",
+                        "TypeName": "string",
                         "GenericType1": "null",
                         "GenericType2": "null"
                     },
@@ -408,18 +408,18 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "Range"
                 }
             }
         },
-        "3, Key": "Targets",
+        "3, Key": "TaskOnceCrownSkillTargets_3",
         "3, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Targets",
+            "Name": "TaskOnceCrownSkillTargets_3",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"

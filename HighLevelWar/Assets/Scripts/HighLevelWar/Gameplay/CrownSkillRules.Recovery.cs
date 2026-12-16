@@ -172,21 +172,9 @@ namespace HighLevelWar
             bool fan=c.GetBlackBoardLongValue("FanBehindPrimary")!=0;
             var primary=CrownBoardRules.Footprint(damage.Target);
             var actor=CrownBoardRules.Footprint(c.Unit);
-            var center=primary.CellAt(0);int nearest=actor.DistanceTo(center);
-            // Keep CellAt order as the deterministic tie-breaker for equally near cells.
-            for(int i=1;(!UseAttackArea || chainBlast) && i<primary.Width*primary.Height;i++)
-            {
-                var cell=primary.CellAt(i);int distance=actor.DistanceTo(cell);
-                if(distance<nearest){center=cell;nearest=distance;}
-            }
+            var center=UseAttackArea && !chainBlast?primary.CellAt(0):CrownSkillAreaRules.NearestCell(actor,primary);
             decimal amount=damage.PreMitigationAmount*(decimal)Multiplier;
-            var direction=CrownSkillAreaRules.Cardinal(c.Unit.Cell,center);
-            var exit=primary.Anchor;
-            if(direction.X>0)exit=new CrownCell(primary.Right,center.Y);
-            else if(direction.X<0)exit=new CrownCell(primary.Anchor.X,center.Y);
-            else if(direction.Y>0)exit=new CrownCell(center.X,primary.Bottom);
-            else exit=new CrownCell(center.X,primary.Top);
-            var beyond=new CrownCell(exit.X+direction.X,exit.Y+direction.Y);
+            if(behind || fan)area=CrownSkillAreaRules.BehindPrimary(actor.Anchor,primary,center,fan);
             int firstSplash=c.State.Events.Count;
             // Iterate units rather than occupied cells so large secondary targets are hit only once.
             foreach(var target in c.State.Units)
@@ -194,18 +182,7 @@ namespace HighLevelWar
                 if(target==damage.Target || target==c.Unit || target.Hp<=0 ||
                     !chainBlast && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
                 var footprint=CrownBoardRules.Footprint(target);
-                if(behind || fan)
-                {
-                    bool next=footprint.DistanceTo(beyond)==0;
-                    if(fan)
-                    {
-                        var left=new CrownCell(beyond.X-direction.Y,beyond.Y+direction.X);
-                        var right=new CrownCell(beyond.X+direction.Y,beyond.Y-direction.X);
-                        next|=footprint.DistanceTo(left)==0 || footprint.DistanceTo(right)==0;
-                    }
-                    if(!next)continue;
-                }
-                else if(UseAttackArea ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
+                if((UseAttackArea || behind || fan) ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
                 var payload=CrownAttackData.Acquire(c.State,c.Unit,target,damage.AttackId);
                 try
                 {

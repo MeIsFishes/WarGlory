@@ -108,10 +108,12 @@ namespace HighLevelWar
             if(resolved)CrownCombatRules.CollectDead(state);
         }
 
-        internal static void Bloodlust(CrownUnitState caster, CrownUnitState target, int move)
+        internal static void Bloodlust(CrownBattleState state, CrownUnitState caster, CrownUnitState target, int move, int advantage, int turns)
         {
             string name = LocApi.GetLocText("CROWN_GEORI_BLOODLUST_NAME");
-            string duration = LocApi.GetLocText("CROWN_HERO_BUFF_CURRENT_TURN");
+            int expiry = checked(OwnTurn(state,caster.Owner) + turns - 1);
+            string duration = turns == 1 ? LocApi.GetLocText("CROWN_HERO_BUFF_CURRENT_TURN") :
+                LocApi.GetLocText("CROWN_BLOODLUST_EXPIRY",expiry);
             var movement = new CrownAttributeSource
             {
                 Id = BloodlustSource,
@@ -126,9 +128,9 @@ namespace HighLevelWar
                 Description = name,
                 Duration = duration,
                 AttackExcludedTags = ECrownAttackTag.Healing,
-                RollRules = new[] { new CrownAttackRollModifier { Advantage = 1 } }
+                RollRules = new[] { new CrownAttackRollModifier { Advantage = advantage } }
             });
-            StoreStatus(target, new CrownUnitBuff { Kind = CrownBuffKind.Bloodlust, SourceId = BloodlustSource, SourcePlayer = caster.Owner, SourceActorId = caster.Id, EffectAmount = move });
+            StoreStatus(target, new CrownUnitBuff { Kind = CrownBuffKind.Bloodlust, SourceId = BloodlustSource, SourcePlayer = caster.Owner, SourceActorId = caster.Id, EffectAmount = move, ExpiresOnOwnTurn = expiry });
         }
 
         internal static void StoreStatus(CrownUnitState unit, CrownUnitBuff status)

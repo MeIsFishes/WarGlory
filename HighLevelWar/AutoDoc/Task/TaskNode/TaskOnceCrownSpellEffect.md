@@ -11,4 +11,4 @@
 ## 3. 字段列表
 
 - `CastIndex`，int，零基序号。
-- `Operation`，ECrownSpellEffect，Fireblast、Ignite 或 Bloodlust。数值来自效果黑板。
+- `Operation`，ECrownSpellEffect，Fireblast、Ignite 或 Bloodlust。伤害区间、TickDamage、Turns 来自效果黑板。嗜血术的 MoveBonus 和 Advantage 指定移动和非治疗攻击优势，DurationOwnTurns 为正整数，含当前施法者回合。

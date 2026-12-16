@@ -153,7 +153,7 @@ namespace HighLevelWar
                     throw new ArgumentException(LocApi.GetLocText("CROWN_CONSTRUCTION_StrikeLimit",stats.Id,id,CrownSettlementAttributeInfo.MaximumAttackCount));
                 var max = attack.IsHealing ? ECrownAttribute.HealMax : ECrownAttribute.DamageMax;
                 var damage=attack.DamageBasis;
-                if (stats.Attribute(min).Value(0, 1, damage.DamageMin,damage.Tags) > stats.Attribute(max).Value(0, 1, damage.DamageMax,damage.Tags))
+                if (stats.Attribute(min).Value(0, 1, damage.DamageMin,damage.Tags|attack.ContextTags) > stats.Attribute(max).Value(0, 1, damage.DamageMax,damage.Tags|attack.ContextTags))
                     throw new ArgumentException("Settlement effect reverses damage/healing interval: " + stats.Id + "/" + id);
                 int minRange = attack.IsHealing ? attack.MinRange : stats.Attribute(ECrownAttribute.MinRange).Value(1, 1, attack.MinRange,attack.Tags);
                 int maxRange = stats.Attribute(attack.IsHealing ? ECrownAttribute.HealRange : ECrownAttribute.MaxRange).Value(1, 1, attack.MaxRange,attack.Tags);

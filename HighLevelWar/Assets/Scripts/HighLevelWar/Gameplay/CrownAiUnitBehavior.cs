@@ -53,7 +53,7 @@ namespace HighLevelWar
         {
             var state=c.Planner.State;
             var role=CrownSetupRules.Role(state.Armies[c.Unit.Owner].Info.RoleId);
-            var tactics=state.PointScenario?.Tactics ?? role?.Tactics ?? throw new InvalidOperationException("Missing unit decision configuration");
+            var tactics=state.PointScenario?.TacticsFor(c.Unit.Owner) ?? role?.Tactics ?? throw new InvalidOperationException("Missing unit decision configuration");
             if(role!=null)c.ApplyBlackBoardInjection(role.Blackboard);
             string key=tactics.Behavior(c.Unit.UnitId)?.BehaviorTask;bool found=false;
             for(int i=0;role!=null && i<role.UnitOverrideIds.Length;i++)

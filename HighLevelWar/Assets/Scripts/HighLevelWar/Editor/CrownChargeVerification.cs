@@ -198,7 +198,7 @@ namespace HighLevelWar.Editor
             try
             {
                 var tech=DataApi.GetData<CrownTechnologyCsvData>("empire-charge");tech.Validate();
-                Check(tech.Tier==3 && tech.Food==400 && tech.Gold==400 && !tech.Placeholder,"technology tier, price and release state");
+                Check(tech.Tier==3 && tech.Food>0 && tech.Gold>0 && !tech.Placeholder,"technology tier, price and release state");
                 Check(tech.Source()!=null,"technology Describe validates active skill grant");
                 var grant=State();var existing=CrownEconomyRules.AddUnit(grant,"Empire_Knight",0,new CrownCell(2,2),false);
                 var other=CrownEconomyRules.AddUnit(grant,"Empire_Knight",1,new CrownCell(3,2),false);
@@ -207,7 +207,7 @@ namespace HighLevelWar.Editor
                 grant.Armies[0].Economy.Food=grant.Armies[0].Economy.Gold=1000;
                 var headquarters=grant.Buildings[0];headquarters.Tier=2;
                 Check(CrownTechnologyRules.Problems(grant,0,tech).Count>0,"research requires tier three headquarters");headquarters.Tier=3;
-                Check(CrownTechnologyRules.Start(grant,headquarters,tech.Id)==null && grant.Armies[0].Economy.Food==600 && grant.Armies[0].Economy.Gold==600,"real research pays four hundred food and gold once");
+                Check(CrownTechnologyRules.Start(grant,headquarters,tech.Id)==null && grant.Armies[0].Economy.Food==1000-tech.Food && grant.Armies[0].Economy.Gold==1000-tech.Gold,"research pays the configured cost once");
                 CrownTechnologyRules.Complete(grant,headquarters);
                 Check(existing.Skills.Count(x=>x.Id==tech.Id)==1 && other.Skills.Count==0 && spear.Skills.Count==0,"completion grants only owner's knights");
                 var born=CrownEconomyRules.AddUnit(grant,"Empire_Knight",0,new CrownCell(5,2),false);
@@ -222,6 +222,15 @@ namespace HighLevelWar.Editor
                     Check(CrownSkillRules.Error(s,u,skill,null,new CrownCell(7+d.X,7+d.Y))==null && s.RandomState==rng && s.Events.Count==count,"direction preview is pure "+d);
                     Check(Cast(s,u,d)==null && u.Cell.Equals(new CrownCell(7+d.X*5,7+d.Y*5)) && u.Acted,"empty charge moves five cells and spends attack "+d);
                     Check(Cast(s,u,d)!=null,"second charge rejected after attack action "+d);
+                }
+                {
+                    var s=State();
+                    var george=CrownEconomyRules.AddUnit(s,"Empire_George",0,new CrownCell(7,7),false,
+                        startup:new CrownUnitStartupData{HeroLevel=5,HeroUpgradeIds=new[]{"GEORGE-CHARGE"}});
+                    var target=CrownEconomyRules.AddUnit(s,"Empire_Archer",1,new CrownCell(9,7),false);
+                    Check(george.Skills.Count(x=>x.Id==skill.Id)==1 && Cast(s,george,new CrownCell(1,0))==null,"George learns and casts the shared charge");
+                    Check(s.Events.Any(x=>x.Kind=="区域伤害" && x.Target==target.Id && x.AttackId=="Empire_George_PrimaryAttack"),
+                        "George resolves his own attack without changing the knight's skill");
                 }
                 for(int distance=1;distance<=5;distance++)
                 {

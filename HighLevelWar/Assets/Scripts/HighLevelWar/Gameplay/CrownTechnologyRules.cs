@@ -10,13 +10,13 @@ namespace HighLevelWar
         internal const string CompletedKind="研发完成";
         public static bool HasCatalog(CrownFaction faction)
         {
-            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.Faction==faction)return true;
+            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.SupportsFaction(faction))return true;
             return false;
         }
         public static List<CrownTechnologyCsvData> Catalog(CrownFaction faction)
         {
             var result=new List<CrownTechnologyCsvData>();
-            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.Faction==faction)result.Add(data);
+            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.SupportsFaction(faction))result.Add(data);
             return result;
         }
         public static CrownBuildingState Headquarters(CrownBattleState state,int player)
@@ -78,7 +78,7 @@ namespace HighLevelWar
                 foreach(var id in data.Excludes)
                 {
                     var other=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(other==null || other.Id==data.Id || other.Faction!=data.Faction || DependsOn(data,id) || DependsOn(other,data.Id) || !references.Add(id))
+                    if(other==null || other.Id==data.Id || !Array.TrueForAll(data.Factions,other.SupportsFaction) || DependsOn(data,id) || DependsOn(other,data.Id) || !references.Add(id))
                         throw new ArgumentException("Invalid technology exclusion: "+data.Id+" -> "+id);
                 }
             }
@@ -91,7 +91,8 @@ namespace HighLevelWar
             foreach(var id in data.Prerequisites)
             {
                 var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(parent==null || parent.Faction!=data.Faction || parent.BuildingKey!=data.BuildingKey || parent.Tier>data.Tier || !references.Add(id))
+                if(parent==null || parent.Tier>data.Tier ||
+                    !Array.TrueForAll(data.Factions,f=>parent.SupportsFaction(f) && parent.BuildingKey(f)==data.BuildingKey(f)) || !references.Add(id))
                     throw new ArgumentException("Invalid technology prerequisite: "+data.Id+" -> "+id);
                 ValidatePrerequisites(parent,visiting,complete);
             }
@@ -126,7 +127,7 @@ namespace HighLevelWar
             var army=state.Armies[player];var home=Headquarters(state,player);
             if(player!=state.CurrentPlayer || state.Phase!=CrownPhase.Ready || state.Winner!=-2)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0407"));
             if(army.Info.Defeated || army.Info.Control==CrownPlayerControl.Closed)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0408"));
-            if(technology.Faction!=army.Info.Faction)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0409"));
+            if(!technology.SupportsFaction(army.Info.Faction))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0409"));
             if(technology.Placeholder)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0410"));
             if(Locked(army,technology))errors.Add(LocApi.GetLocText("CROWN_TECH_EXCLUDED"));
             foreach(var id in technology.Prerequisites)if(!Completed(army,id))errors.Add(LocApi.GetLocText("CROWN_TECH_REQUIRES",DataApi.GetData<CrownTechnologyCsvData>(id)?.DisplayName??id));
@@ -170,7 +171,7 @@ namespace HighLevelWar
             using var resources=CrownResourceRules.Batch(state);
             var army=state.Armies[home.Owner];
             var technology=DataApi.GetData<CrownTechnologyCsvData>(army.Progression.Research.TechnologyId)??throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0419"));
-            if(technology.Placeholder || technology.Faction!=army.Info.Faction || Completed(army,technology.Id))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0420"));
+            if(technology.Placeholder || !technology.SupportsFaction(army.Info.Faction) || Completed(army,technology.Id))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0420"));
             InitializeCompletedTechnology(state,home.Owner,technology);
             army.Progression.Research=default;
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0421")+technology.DisplayName;
@@ -268,6 +269,29 @@ namespace HighLevelWar
             }
             return null;
         }
+        internal static void DispatchDeathRewards(TaskContextCrownBuff source)
+        {
+            var state=source.State;
+            for(int player=0;player<state.Armies.Length;player++)
+            {
+                var army=state.Armies[player];
+                if(army==null)continue;
+                foreach(var id in army.Progression.CompletedTechnologies)
+                {
+                    var data=DataApi.GetData<CrownTechnologyCsvData>(id);
+                    if(data==null || data.Placeholder || !data.Responses.Has(ECrownTaskResponse.DeathsSettled))continue;
+                    var c=TaskApi.CreateContext<TaskContextCrownBuff>();
+                    try
+                    {
+                        c.State=state;c.Player=player;c.Event=source.Event;c.Deaths=source.Deaths;
+                        c.SourceId=SourcePrefix+id;c.SourceName=data.DisplayName;
+                        data.Responses.Run(ECrownTaskResponse.DeathsSettled,c);
+                    }
+                    finally{c.CollectToPool();}
+                }
+            }
+        }
+
         public static void DispatchEffects(TaskContextCrownBuff source)
         {
             if(source.Unit==null || source.Unit.Owner<0)return;

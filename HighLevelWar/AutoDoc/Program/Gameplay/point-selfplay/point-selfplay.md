@@ -34,17 +34,21 @@ CUDA 最多并行十六局，同代共用一个 Python 进程里的学习方和�
 
 ### 2.4 调用链路梳理
 
-**从选单位到回传本方分数。** 学习方依次选择单位或结束回合、行动落点及其可执行的具体行为、模式与目标。普通命令的概率为选单位、选落点和选释放的条件概率乘积。传送再乘以给定起始格后选中目的格的概率。两次选格共用一条采样凭据和一次回报。选兵和价值估计共用全场地形与单位 token。选定单位后，仅为它提取一份五格局部窗口和各个合法动作的逐目标攻击预览。结束回合跳过该窗口。模拟器从可达性查询的前驱格还原正式执行路线。一次己方决策的即时回报包含从该动作到下次己方决策前取得的全部击杀分，因此对方回合的反击也能归到己方动作。分出胜负时，最后一次决策另计本方胜负分。限额截断时，保留截至最后动作已经取得的击杀分，用评论家从己方视角对实际截断局面估值。GAE 沿己方决策序列计算优势和价值目标。[落子概率](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/policy.py) · [在线训练](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/ppo.py)
+**从选单位到回传本方分数。** 学习方依次选择单位或结束回合、行动落点及其可执行的具体行为、模式与目标。普通命令的概率为选单位、选落点和选释放的条件概率乘积。传送再乘以给定起始格后选中目的格的概率。两次选格共用一条采样凭据和一次回报。选兵和价值估计共用全场地形与单位 token。选定单位后，以锚点为中心提取 21×21 的局部窗口，裁去越界部分，并读取合法攻击的逐目标预览。结束回合跳过该窗口。模拟器从可达性查询的前驱格还原正式执行路线。一次己方决策的即时回报包含从该动作到下次己方决策前取得的全部击杀分，因此对方回合的反击也能归到己方动作。分出胜负时，最后一次决策另计本方胜负分。限额截断时，保留截至最后动作已经取得的击杀分，用评论家从己方视角对实际截断局面估值。GAE 沿己方决策序列计算优势和价值目标。[落子概率](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/policy.py) · [在线训练](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/ppo.py)
 
-**CUDA 落子。** 每代采样先将学习方和冻结对手各自的权重放入显存。选兵的地形和相对争点坐标固定，每局按冻结策略保存其地形嵌入及注意力的键和值，单位行随当前观察计算。局部窗口的地形、单位、技能作用格和普通攻击预览按当步输入组织，各层的键值投影在一次矩阵乘法中完成。模拟器提供变动单位的完整记录，编码器按单位重建属性行，换边时刷新仍在冷却的单位。[局部编码](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/encoding.py) · [CUDA 推理](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/cuda_rollout.py)
+**CUDA 落子。** 一次训练进程内，实验起始模型作为冻结对手常驻显存。再次匹配它时校验权重摘要和设备，沿用冻结权重、相对地形表和已录制的计算图。每代采样结束后解除对局地形、单位版本和调度器的关联，重置当代计数。学习方及其他代的对手分别加载。选兵的地形和相对地图中心坐标固定，每局按冻结策略保存其地形嵌入及注意力的键和值，单位行随当前观察计算。局部地形根据地形种类、目标标志和相对偏移查表，表在同一冻结模型下跨地图复用。局部单位与能力行随当前视角重建并一次投影到各层。模拟器提供变动单位的完整记录，编码器按单位重建属性行，换边时刷新仍在冷却的单位。选兵时，批次中同一槽位的同局、同视角、连续编码版本可以保留未变单位的表示及键值。成员增减、模型或视角切换、版本不连续、变化行超过增量容量等情况会整批重新投影单位。每步重新计算选兵分数、价值和动作。[局部编码](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/encoding.py) · [CUDA 推理](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/cuda_rollout.py)
 
-一代有多对开局时，GPU 调度线程把已经就绪、使用同一模型、选取方式和地形格数的请求合在一次前向中，每批最多处理十六条落子请求。有一条就可以发出，结束回合的局跳过局部评分。只有一对开局时，双方直接复用单条推理。每个推理批次统一读取该模型的参数版本号，权重改变后重建投影和计算图。每个冻结模型分别复用选兵和局部落子的 CUDA Graph，容量不足时扩容。各阶段仅上传本批有效请求的输入。学习方按实际候选数使用本局、执棋方独立的随机数流。冻结对手选取最高分，计算图无法使用时继续以普通 CUDA 运算完成相同决策。权重更新使用单独的带梯度计算。[合批调度](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/rollout_batch.py)
+**跨局调度。** 一代有多对开局时，GPU 调度线程按模型、选取方式、决策阶段和地形格数分组，每批最多十六条。只有一组就绪时立即处理。队首只有一条，而其他组已有多条时，允许较大的组先执行一次，随后优先处理队首。当前 CUDA 图提交后，调度线程在等结果前先为队首对局准备选兵观察。每份观察随请求使用一次，技能目的地请求直接使用已构建的候选。选中单位后才构建该局的局部输入，结束回合的局跳过局部评分。只有一对开局时直接复用单条推理。[合批调度](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/rollout_batch.py)
 
-`metrics.json` 中的 `cudaRolloutBatches` 按实际批大小统计跨局选兵的批次数。`cudaRolloutTokens` 记录选兵读取的地形行、实际投影的地形行和各阶段输入缓冲区上传的字节数。`cudaRolloutGraphs` 和 `cudaRolloutFallback` 记录计算图录制次数及回退原因。[代际更新](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/ppo.py)
+**上传与回放。** 每批检查模型参数版本，权重改变后重建投影和计算图。选兵和局部落子各自按实际请求数选择 CUDA 图，容量向上取到最近的 2 的幂，最多取本次并行上限。例如上限为 16 时，3 个选兵请求使用 4 路图，其中一局结束回合后，剩余两局使用 2 路局部图。各档按需录制，共用冻结模型的录制流，分别维护输入缓冲和选兵状态。索引和特征以 int32 和 float16 写入锁页内存，选兵对数概率保留 float32。回放时整块上传该档缓冲，在显存中恢复计算类型并回传有效结果。学习方按实际候选数使用本局、执棋方独立的随机数流，冻结对手取最高分。无法使用计算图时由普通 CUDA 运算完成相同决策。权重更新使用单独的带梯度计算。[CUDA 推理](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/cuda_rollout.py)
+
+`metrics.json` 中的 `cudaRolloutBatches` 按实际批大小统计请求批次。`cudaRolloutTokens` 记录全场和局部地形的读取与投影行数、选兵单位行的读取、投影和复用量、局部单位及能力投影量。单位投影数和 `inputBytes` 上传字节数含固定容量的补齐部分，复用数只计有效单位。`boardsPreparedAhead` 统计在等待上批结果前提前准备的选兵观察数。`cudaRolloutGraphs` 和 `cudaRolloutFallback` 记录本代新增的计算图录制次数及回退原因。[代际更新](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/ppo.py)
+
+**参数更新。** PPO 按原有随机排列顺序取批次。使用 CUDA 更新时，后台线程将下一批已结算样本整理到锁页内存，经独立 CUDA 流上传。计算流在读取该批前等待上传完成，上一批的梯度计算可与传输重叠。每轮更新沿用原有批次边界和 KL 停止条件。[批次预取](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/train.py) · [更新顺序](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/ppo.py)
 
 **运行与恢复。** 独立的 Windows 训练控制台可启动自对弈并显示进度，团结编辑器的 `Crown/Transformer` 菜单也可打开该程序。也可以在项目根目录运行以下 PowerShell。双方落子和 PPO 更新默认都使用 `--device` 选定的设备，自动选择时优先使用 CUDA。运行 `--device cuda --rollout-device cpu` 可让双方在 CPU 落子、在 GPU 上更新权重。学习方在落子设备上按开局和阵营初始化随机数流，因此切换设备后，相同种子可能产生不同动作。CUDA 落子和更新均使用完整 FP32。每代的 `metrics.json` 分别记录 `rolloutDevice` 和 `updateDevice`。早期记录缺少 `rolloutDevice` 时，该代使用 CPU 落子。[训练控制台](../../UI/transformer-console/transformer-console.md)
 
-首次训练使用空目录。续训会恢复最近一代的权重和优化器，并核对训练配置、输入布局、奖励版本和模拟器构建。执行设备由本次启动参数决定。归档权重或其他兼容的分步权重可作为新实验的起始模型，新实验单独初始化优化器。迁移旧分步模型时按名称保留兼容的嵌入、注意力层与决策头，新预览分支的输出权重和受击次数对应的输入权重从零开始学习。选兵输入由全场地形和单位组成，落点和释放使用选中单位的相对窗口。旧输入布局的实验可将权重用作新实验起点。
+首次训练使用空目录。续训会恢复最近一代的权重和优化器，并核对训练配置、输入布局、奖励版本和模拟器构建。执行设备由本次启动参数决定。归档权重或其他兼容的分步权重可作为新实验的起始模型，新实验单独初始化优化器。从已有共享类型的上一版迁移时沿用权重，新编码关闭单位价格和争点中心标志。加载更早的已登记独立 ID 布局时，分别将兵种、攻击嵌入取平均，作为两个共享类型向量，保留技能嵌入及兼容的注意力层和决策头。新增的飞行、骑兵、魔法攻击输入列的权重初始化为零，位置、动作几何和技能半径的权重按新的归一化尺度换算。已有的攻击预览分支和受击次数权重保留，缺失时将对应的输出权重和输入列置零。迁移后模型的决策可能改变，旧实验不能原地续训。[权重加载](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/infer.py)
 
 ```powershell
 $py = "$env:USERPROFILE\.cache\highlevelwar-point-ai\venv\Scripts\python.exe"

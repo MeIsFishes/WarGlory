@@ -9,6 +9,45 @@ namespace HighLevelWar
     public enum ECrownScanRelation { Any,Enemy,Friendly }
     public enum ECrownSkillDamageMode { Validate,Impact,Roll,Fixed }
 
+    [TaskComment("选择距施法者最近的目标外沿合法邻格，等距按行列排序")]
+    public sealed class TaskOnceCrownAdjacentLanding : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields(){ }
+        internal static CrownCell? Find(TaskContextCrownSkill c,CrownUnitState target)
+        {
+            if(target==null || target.Hp<=0 || target==c.Unit || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))return null;
+            var area=CrownBoardRules.Footprint(target);
+            var origin=CrownBoardRules.Footprint(c.Unit);
+            var stats=CrownBoardRules.UnitData(c.Unit);
+            CrownCell? result=null;
+            int best=int.MaxValue;
+            for(int y=area.Top-1;y<=area.Bottom+origin.Height;y++)
+                for(int x=area.Anchor.X-origin.Width;x<=area.Right+1;x++)
+                {
+                    var cell=new CrownCell(x,y);
+                    var landing=CrownBoardRules.Footprint(c.Unit,cell);
+                    // The moving footprint may overlap itself after a one-tile shift.
+                    int distance=origin.Anchor.Distance(cell);
+                    if(distance==0 || distance>=best || landing.DistanceTo(area)!=1 ||
+                        !CrownSummonRules.CanPlaceUnit(c.State,c.Unit.Owner,stats,landing,c.Unit) ||
+                        CrownBoardRules.SettlementEntryProblem(c.State,c.Unit.Owner,landing)!=null ||
+                        CrownMythicRitualRules.BlocksEntry(c.State,c.Unit.Owner,landing))continue;
+                    best=distance;result=cell;
+                }
+            return result;
+        }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            var cell=Find(c,c.Target);
+            if(!cell.HasValue)return EOnceState.Failed;
+            c.SetBlackBoardDoubleValue("Landing.X",cell.Value.X);
+            c.SetBlackBoardDoubleValue("Landing.Y",cell.Value.Y);
+            return EOnceState.Succeeded;
+        }
+    }
+
     public static class CrownScanRules
     {
         internal static readonly CrownCell[] Directions={new(0,-1),new(1,0),new(0,1),new(-1,0)};

@@ -14,19 +14,38 @@ namespace HighLevelWar
             =>Format(LocApi.GetLocText(key),blackboard,skill,unit);
         public static string Format(string template,TaskBlackboardInjection blackboard)=>Format(template,blackboard,null);
         public static string Format(string template,TaskBlackboardInjection blackboard,CrownSkillCsvData skill,CrownUnitCsvData unit=null)
+            =>FormatForUnit(template,blackboard,skill,unit);
+        internal static string FormatForUnit(string template,TaskBlackboardInjection blackboard,CrownSkillCsvData skill,ICrownUnitStats unit,CrownTechnologyModifier? bonus=null)
         {
             if(string.IsNullOrEmpty(template))return template;
             return Placeholder.Replace(template,match=>
             {
                 string key=match.Groups[1].Value,format=match.Groups[2].Success?match.Groups[2].Value:null;
                 object value=Read(blackboard,key,skill,unit);
+                if(bonus is { } mod)
+                    value=key switch
+                    {
+                        "PrimaryHealingMin" or "MaximumLifePercent"=>Convert.ToInt32(value)+mod.EffectAmount,
+                        "PrimaryHealingMax"=>Convert.ToInt32(value)+mod.SecondaryAmount,
+                        "SecondaryChanges.DamageMin.Percent"=>Convert.ToDouble(value)+mod.EffectMultiplier,
+                        "DurationOwnTurns"=>Convert.ToInt32(value)+mod.EffectTurns,
+                        _=>value
+                    };
                 return value is IFormattable number?number.ToString(format,CultureInfo.InvariantCulture):value.ToString();
             });
         }
-        private static object Read(TaskBlackboardInjection data,string key,CrownSkillCsvData skill=null,CrownUnitCsvData unit=null)
+        private static object Read(TaskBlackboardInjection data,string key,CrownSkillCsvData skill=null,ICrownUnitStats unit=null)
         {
-            if(key=="Unit.GoldUpkeep")return unit==null?(object)LocApi.GetLocText("CROWN_UPKEEP_UNIT_RATE"):unit.GoldUpkeep;
+            if(key=="Unit.GoldUpkeep")return unit==null?(object)LocApi.GetLocText("CROWN_UPKEEP_UNIT_RATE"):DataApi.GetData<CrownUnitCsvData>(unit.Id).GoldUpkeep;
             if(key=="Rules.UpkeepHpLossPercent")return DataApi.GetData<CrownRulesData>().UpkeepHpLossPercent;
+            if(key.StartsWith("Upgrade.",StringComparison.Ordinal))
+            {
+                var reference=key.Split(new[]{'.'},3);
+                if(reference.Length!=3)throw new FormatException("Invalid description upgrade reference: "+key);
+                var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>(reference[1])
+                    ??throw new FormatException("Missing description upgrade: "+reference[1]);
+                return Read(upgrade.Responses.Blackboard,reference[2]);
+            }
             if(key.StartsWith("Skill.",StringComparison.Ordinal))
             {
                 var reference=key.Split(new[]{'.'},3);
@@ -58,9 +77,18 @@ namespace HighLevelWar
                     string attackId=skill.PayloadId;
                     var attack=DataApi.GetData<CrownAttackCsvData>(attackId)
                         ??throw new FormatException("Missing skill attack: "+skill.PayloadId);
+                    if(unit is CrownUnitStats && attack.SkillOnly && (string.IsNullOrEmpty(attack.DamageSourceAttackId) ||
+                        Array.IndexOf(unit.AttackIds,attack.DamageSourceAttackId)>=0 ||
+                        attack.DamageSourceAttackId==CrownAttackCsvData.OwnMeleeDamageSource &&
+                        CrownTaskInputs.HasMatchingAttack(unit,ECrownAttackTag.Melee,0,ECrownAttackTag.Healing|ECrownAttackTag.Skill)))
+                    {
+                        var profile=new CrownAttackProfile(unit,attackId);
+                        return key=="Attack.DamageMin"?profile.Minimum:profile.Maximum;
+                    }
                     return key=="Attack.DamageMin"?attack.DamageMin:attack.DamageMax;
                 }
                 if(key.StartsWith("Cast.",StringComparison.Ordinal))return Read(skill.CastCellBlackboard,key.Substring(5));
+                if(key=="Target.Count" && CrownSkillRules.ScatterTargets(unit,skill,skill.TargetBlackboard) is int count)return count;
                 if(key.StartsWith("Target.",StringComparison.Ordinal))return Read(skill.TargetBlackboard,key.Substring(7));
                 if(key.StartsWith("Effect.",StringComparison.Ordinal))return Read(skill.EffectBlackboard,key.Substring(7));
                 if(key.StartsWith("Summon.",StringComparison.Ordinal))
@@ -93,7 +121,7 @@ namespace HighLevelWar
             // Attribute modifiers are authored in the Changes blackboard value as Attribute:Flat:Multiplier.
             // Read the original value, never a second display-only copy of the effect.
             var path=key.Split('.');
-            if(data!=null && path.Length==3 && path[0]=="RollRules" && (path[2]=="Advantage" || path[2]=="Disadvantage" || path[2]=="TargetHpBelowPercent"))
+            if(data!=null && path.Length==3 && path[0]=="RollRules" && (path[2]=="Advantage" || path[2]=="Disadvantage" || path[2]=="TargetHpBelowPercent" || path[2]=="TargetMinBaseArmor"))
                 foreach(var rule in CrownAttackRollRules.Parse(data.GetString("RollRules")))
                     if(Array.IndexOf(rule.AttackIds,path[1])>=0)
                         return RollValue(rule,path[2]);
@@ -102,6 +130,7 @@ namespace HighLevelWar
                 var rules=CrownAttackRollRules.Parse(data.GetString(path[0]));
                 if(rules.Length==1 && path[1]=="Advantage")return rules[0].Advantage;
                 if(rules.Length==1 && path[1]=="Disadvantage")return rules[0].Disadvantage;
+                if(rules.Length==1 && path[1]=="TargetMinBaseArmor")return rules[0].TargetMinBaseArmor;
                 if(rules.Length==1 && path[1]=="TargetHpBelowPercent")return rules[0].TargetHpBelowPercent;
             }
             if(data!=null && path.Length==3 && path[0].EndsWith("Changes",StringComparison.Ordinal) && (path[2]=="Flat" || path[2]=="Multiplier" || path[2]=="Percent"))
@@ -122,6 +151,6 @@ namespace HighLevelWar
             throw new FormatException("Unknown combat description configuration key: "+key);
         }
         private static int RollValue(CrownAttackRollModifier rule,string field)
-            =>field=="Advantage"?rule.Advantage:field=="Disadvantage"?rule.Disadvantage:rule.TargetHpBelowPercent;
+            =>field=="Advantage"?rule.Advantage:field=="Disadvantage"?rule.Disadvantage:field=="TargetMinBaseArmor"?rule.TargetMinBaseArmor:rule.TargetHpBelowPercent;
     }
 }

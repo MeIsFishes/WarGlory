@@ -10,7 +10,7 @@
 
 - 配置：Assets/Resources/Crown/Task/CrownSkillHornCells.json（由同名.task.setting转换）。
 - 结构：Root（BbxCommon.TaskBtRoot）→Execute（HighLevelWar.TaskOnceCrownSkillHornCells）。
-- 字段来源：无自定义字段，调用者提供State/Unit/Cell。
+- 字段来源：调用者提供 State、Unit、Cell。CastCellBlackboard 提供 AreaWidth、AreaDepth 和 GridColor，悬停、确认与落点复查使用同一抓取区。
 - 输出：Cell范围、完整落点HintCells和失败原因；不消耗随机数。
 
 ### 入口图：CrownSkillHornToss

@@ -21,5 +21,5 @@
 - json 路径为 `Assets/Resources/Crown/Task/CrownSkillBaptismCells.json`。
 - 驱动类型为行为树。
 - `Query` 以 `TaskOnceCrownSkillCells` 查询友军施放格并返回主目标邻格，供界面使用。
-- `TargetType` 为 Friendly。CastCellBlackboard 提供 `MinRange`、`Range`、`AreaRadius`、`GridColor` 和 `CornerAreaModifier`。关联治疗载荷提供射程来源。
+- CastCellBlackboard 指定 TargetType、MinRange、Range、GridColor。CastEffectBlackboard 指定 AreaRadius 和 CornerAreaModifier，选区与溅射共用。攻击表 BuildBlackboard 的 HealingSkillId 指回技能，治疗预览和实际治疗都按其 CriticalAllyHpPercent 严格小于判断，修正键由 CriticalAllyModifier、SelfHealModifier 和 SplashModifier 指定。
 

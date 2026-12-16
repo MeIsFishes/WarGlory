@@ -113,7 +113,7 @@ namespace HighLevelWar
                     var visual = DataApi.GetData<CrownSettlementVisualCsvData>(stage.VisualId);
                     if (visual == null || (visual.UpgradeFromVisualId ?? "") != (previousVisual ?? ""))
                         throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_VisualUpgrade", stage.Id);
-                    CrownSettlementEffectRules.ValidateStage(stage);
+                    CrownSettlementEffectRules.ValidateStage(stage, bonusKind: menu.BonusKind);
                     previousVisual = stage.VisualId;
                 }
             }

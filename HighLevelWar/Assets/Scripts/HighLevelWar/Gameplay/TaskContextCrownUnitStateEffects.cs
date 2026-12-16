@@ -62,7 +62,15 @@ namespace HighLevelWar
                 if(model.UnitId!=target.UnitId || model.AttackIdsOverride==null)throw new ArgumentException("Missing weapon loadout: "+entry);
                 var source=new CrownAttributeSource{Id="weapon:"+context.Skill.Id,Description=context.Skill.DisplayName,
                     AttackIdsOverride=model.AttackIdsOverride};
-                CrownAttributeRules.SetTemporary(target,source);
+                int duration=checked((int)context.GetBlackBoardLongValue("DurationOwnTurns"));
+                if(duration>0)
+                {
+                    duration+=CrownTechnologyRules.Capability(context.State,context.Unit.Owner,CrownBoardRules.UnitData(context.Unit),"LoadoutDuration")?.EffectTurns??0;
+                    int expiry=checked(CrownBuffRules.OwnTurn(context.State,context.Unit.Owner)+duration);
+                    CrownBuffRules.SetTimedAttributes(target,source,context.Unit.Owner,expiry,true,sourceActorId:context.Unit.Id,
+                        iconKey:context.Skill.IconKey);
+                }
+                else CrownAttributeRules.SetTemporary(target,source);
                 var snapshot=CrownSummonEventSnapshot.Capture(target);
                 bool separate=!string.IsNullOrEmpty(AfterOverlay);
                 CrownSkillUtility.RequestAnimation(context,target,impactSnapshot:separate?null:snapshot);

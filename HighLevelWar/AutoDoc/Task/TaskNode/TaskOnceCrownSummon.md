@@ -8,5 +8,5 @@ TaskOnceCrownSummon；HighLevelWar.TaskOnceCrownSummon。
 
 ## 3. 字段列表
 
-- SummonId，string，召唤定义标识；条件可空，Cancel=false时必填，默认null；定义不存在或位置不合法返回失败，Cancel=true时不使用。
+- SummonId，string，召唤定义标识；条件可空，Cancel=false时必填，建塔图由技能表的 SummonId 列供值，默认null；定义不存在或位置不合法返回失败，Cancel=true时不使用。
 - Cancel，bool，施工操作；可空，默认false；false启动施工，true取消当前施工，无可取消施工返回失败。

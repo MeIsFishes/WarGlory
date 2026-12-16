@@ -51,7 +51,14 @@ namespace HighLevelWar
                 return EOnceState.Succeeded;
             }
             if(context.State==null || context.Player<0 || context.Player>=context.State.Armies.Length)return EOnceState.Failed;
-            if(context.Mode==ECrownTechnologyMode.Complete)CrownAttributeRules.SetPermanent(context.State,context.Player,context.Source);
+            if(context.Mode==ECrownTechnologyMode.Complete)
+            {
+                CrownAttributeRules.SetPermanent(context.State,context.Player,context.Source);
+                int grant=checked((int)context.GetBlackBoardLongValue(InputPrefix+"InitialSp"));
+                if(grant>0)foreach(var unit in context.State.Units)
+                    if(unit.Owner==context.Player && context.Source.Applies(CrownBoardRules.UnitData(unit)))
+                        CrownSkillRules.Restore(unit,grant,context.Source.Id);
+            }
             else if(context.Unit==null || context.Unit.Owner!=context.Player)return EOnceState.Failed;
             // Existing player sources are bound by AddUnit after every Spawn-mode task.
             return EOnceState.Succeeded;

@@ -13,14 +13,14 @@ CrownBattleComponent.State中的CrownUnitState保存等级、经验、升级点�
 
 ### 1.2 Csv和ScriptableObject配置项
 
-英雄单位的SpMax与SpRecovery采用统一的一级基础配置，StartWithZeroSp均关闭，默认生成时在所有属性来源结算后填满SP；地图预设的BirthSpMode仍按显式配置覆盖。后续等级成长继续由英雄之路或技巧纯熟的被动参数提供。
+英雄的基础 SP 上限和恢复量分别取自单位表的 SpMax 和 SpRecovery。英雄的 StartWithZeroSp 均关闭，默认生成时在所有属性来源结算后填满 SP。地图预设的 BirthSpMode 仍按显式配置覆盖。拥有成长被动的英雄按英雄之路或技巧娴熟的参数结算等级成长。
 
 格里兹克GRIZZIK关联Goblin_Grizzik。升级 CSV 的 Row 从 0 开始。铁冠王使用配置的两行，同行按 UpgradeIds 顺序排列。其他英雄的 Row 留空，界面按 UpgradeIds 自动排布。GroupId/GroupCapacity同时约束购买、预设和绑定恢复，ComponentId交给正式召唤组合表。升级Attributes响应在已学集合提交后同步技能，首项解锁、后续替换并保留冷却；详见[受控召唤](../summon-control/summon-control.md)。
 
 
 帝国英雄ROBINHOOD关联Empire_RobinHood，使用独立长弓Primary与佩剑Melee攻击；SkillIds授予robinhood-aim，升级CSV登记耐力、生命比例加伤、净优势加伤、狙击与乱箭授予、对远程优势、受击次数窗口和首次近战反击。五级外观通过等级条件选择，瞄准模型另要求RequiredStatusSkillId；身份胸像独立于等级预览。招募、经验与基础成长复用通用流程，关键入口为CrownHeroRules、CrownAttackProfile与CrownUnitModelRules。
 
-艾略特的初始技能由单位CSV的SkillIds授予战场楷模，技能CSV以Activation=Passive、PassiveTask与PassiveBlackboard配置持久监听；旧战场楷模升级已移除，鼓舞和旌旗犹在无需该前置。耐力训练通过Changes修改生命和移动，体质增强通过Changes修改生命及Regeneration；两者各有独立升级项与图标。
+艾略特的初始技能由单位CSV的SkillIds授予战场楷模，技能CSV以Activation=Passive、PassiveTask与PassiveBlackboard配置持久监听；旧战场楷模升级已移除，鼓舞和旌旗犹在无需该前置。艾略特、卡尔、罗宾汉和马丁的 UpgradeIds 均引用 `ELLIOTT-ENDURANCE`。耐力训练通过 Changes 修改当前英雄的生命和移动，购买记录和属性来源各自保存在英雄实例上。体质增强通过Changes修改生命及Regeneration；两者各有独立升级项与图标。
 
 CrownHeroUpgradeCsvData.DisabledUpgradeIds 使用分号分隔升级ID，可一次禁用多项。UpgradesConflict 合并双方声明，使任一方向配置的禁用关系都不受购买顺序影响；目录校验拒绝自身、重复、跨英雄及直接前置冲突。UpgradeProblem、ApplyStartup 和单位绑定恢复均验证已选集合，不能同时保留互斥项。Description 从该关系读取名称，并用本地化模板追加红字，不在每个技能模板维护互斥对象副本。
 
@@ -66,7 +66,7 @@ CollectDead 在攻击与反击完成后结算击杀奖励和死亡经验，再�
 
 约翰的普通攻击使用既有破甲构建图，初始技能包含洗礼、英雄之路与英雄坚韧。洗礼沿技能范围与效果图执行，主治疗采用正式治疗载荷，魔法溅射读取实际恢复量并复用区域伤害结算。英雄升级通过原属性来源和单位修正控制治疗、邻域、SP、射程及受疗；原罪通过已学技能在正式普攻命中后设置疲劳。异端审判在具备战场位置的攻击载荷构建阶段加入标准劣势因素，结算、预览和目标估算消费同一因素。主要入口为 `TaskOnceCrownSkillBaptism.OnExecute`、`TaskOnceCrownAttackFatigue.OnExecute` 和 `CrownAttackData.BuildForTarget`。[洗礼图集](../../../Task/TaskGraph/CrownSkillBaptism.md) · [约翰配置索引](../../../Project/Units/empire/imp-john.md)。
 
-英雄升级逐级调用CrownSkillRules.LevelChanged，从已拥有被动的CrownSkillCsvData.LevelChangedTask读取同步入口，绑定TaskContextCrownPassive并复用PassiveBlackboard。英雄之路、技巧纯熟、英雄坚韧与具装甲胄均重算并替换同一skill来源；初始等级走相同PassiveTask构建，恢复后按当前等级重挂，描述不写入。摩根的技巧娴熟使用同一入口，将 `Changes.SpMax.Flat` 的固定加成与 `UpgradeChanges.SpMax.Flat` 的逐级加成登记在同一来源中。CrownHeroProgressionData仅保留经验、等级范围与升级点，不再声明属性成长。
+英雄升级逐级调用CrownSkillRules.LevelChanged，从已拥有被动的CrownSkillCsvData.LevelChangedTask读取同步入口，绑定TaskContextCrownPassive并复用PassiveBlackboard。英雄之路、技巧娴熟、英雄坚韧与具装甲胄均重算并替换同一skill来源；初始等级走相同PassiveTask构建，恢复后按当前等级重挂，描述不写入。格里兹克、格奥里、马丁、摩根和索菲亚共用技巧娴熟（`morgan-proficiency`）。该被动使用同一入口，将 `Changes.SpMax.Flat` 的固定加成与 `UpgradeChanges.SpMax.Flat` 的逐级加成登记在同一来源中。CrownHeroProgressionData仅保留经验、等级范围与升级点，不再声明属性成长。
 
 
 CrownHeroUpgradeCsvData.Responses读取CSV的ResponseTargets、TaskKeys与TaskBlackboard。Attributes使用TaskContextCrownTechnology生成限定本单位的属性来源；DeathsSettled使用TaskContextCrownBuff执行个人击杀恢复；UnitModifiers使用TaskContextCrownModifier读取半径、恢复量、召唤寿命和施工费用修正；SummonAttributes向所属塔投射配置来源。通过TaskApi执行，Context均按调用方责任回池。约翰的「信心考验」由 Attributes 登记生命上限，由 UnitModifiers 提供受疗修正，治疗结算按受治疗者查询该修正。
@@ -75,7 +75,7 @@ CrownHeroUpgradeCsvData.Responses读取CSV的ResponseTargets、TaskKeys与TaskBl
 
 被动也可通过CrownPassiveAttributes一次性登记单位属性来源，成功图立即回收，技能去重记录保留；已登记来源随单位保存和复制，重建按skill:身份替换。科技优势使用该方式，原战场楷模的监听图保持独立，不强迫一次性参数创建空监听。Describe模式只返回来源声明，避免只读科技分析改变单位。
 
-hero-road、hero-tenacity与hero-proficiency的IconKey分别绑定Crown_Skill_HeroRoad、Crown_Skill_HeroTenacity与Crown_Skill_HeroProficiency，使用独立的被动图标资源；参数与等级回调沿原配置。
+hero-road、hero-tenacity与morgan-proficiency的IconKey分别绑定Crown_Skill_HeroRoad、Crown_Skill_HeroTenacity与Crown_Skill_HeroProficiency，使用独立的被动图标资源；参数与等级回调沿原配置。
 
 图标职责按显示对象区分：全部升级项与被动技能使用浅蓝，只有实际主动技能使用深蓝。共享主体的升级与主动技能使用独立IconKey。召唤技能图标沿SummonId关联召唤定义的UnitId，复用对应AvatarKey主体制作独立深蓝版本；不覆盖单位透明头像。
 

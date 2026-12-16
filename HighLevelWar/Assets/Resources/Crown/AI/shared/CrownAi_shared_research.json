@@ -35,10 +35,8 @@
     "republic-missionary-zeal": "AiTechnology_republic_missionary_zeal",
     "republic-horse-guild": "AiTechnology_republic_horse_guild",
     "republic-civic-duty": "AiTechnology_republic_civic_duty",
-    "republic-academy": "AiTechnology_republic_academy",
     "republic-pike-formation": "AiTechnology_republic_pike_formation",
     "republic-armor-shred": "AiTechnology_republic_armor_shred",
-    "republic-bloodline": "AiTechnology_republic_bloodline",
     "republic-professional-army": "AiTechnology_republic_professional_army",
     "republic-wartime-law": "AiTechnology_republic_wartime_law",
     "republic-industrial-guild": "AiTechnology_republic_industrial_guild",
@@ -57,18 +55,6 @@
     "empire-chainmail-2": "AiTechnology_empire_chainmail",
     "empire-chainmail-3": "AiTechnology_empire_chainmail",
     "empire-horse-armor-2": "AiTechnology_empire_horse_armor",
-    "empire-horse-armor-3": "AiTechnology_empire_horse_armor",
-    "republic-bodkin-arrow": "AiTechnology_empire_bodkin_arrow",
-    "republic-bodkin-arrow-2": "AiTechnology_empire_bodkin_arrow",
-    "republic-bodkin-arrow-3": "AiTechnology_empire_bodkin_arrow",
-    "republic-quenching": "AiTechnology_empire_quenching",
-    "republic-quenching-2": "AiTechnology_empire_quenching",
-    "republic-quenching-3": "AiTechnology_empire_quenching",
-    "republic-chainmail": "AiTechnology_empire_chainmail",
-    "republic-chainmail-2": "AiTechnology_empire_chainmail",
-    "republic-chainmail-3": "AiTechnology_empire_chainmail",
-    "republic-horse-armor": "AiTechnology_empire_horse_armor",
-    "republic-horse-armor-2": "AiTechnology_empire_horse_armor",
-    "republic-horse-armor-3": "AiTechnology_empire_horse_armor"
+    "empire-horse-armor-3": "AiTechnology_empire_horse_armor"
   }
 }

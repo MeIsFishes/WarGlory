@@ -37,7 +37,7 @@
 
 ## 6. 可获得技能
 
-- `george-charge` 通过 `GEORGE-CHARGE` 获得，使用骑士的冲锋流程和乔治的攻击配置。
+- 通过 `GEORGE-CHARGE` 获得「冲锋！」（`empire-charge`），与骑士共用技能，按乔治自己的近战普攻结算。
 - `george-living-saint` 通过 `GEORGE-SAINT` 获得，随英雄等级更新恢复属性。
 
 其余升级沿[乔治玩法说明](../../../Design/george.md)的已学属性与授勋强化处理。

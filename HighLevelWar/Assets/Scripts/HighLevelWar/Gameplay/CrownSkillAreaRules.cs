@@ -5,6 +5,31 @@ namespace HighLevelWar
     /// <summary>Pure footprint-relative geometry shared by skill queries, previews and AI.</summary>
     public static class CrownSkillAreaRules
     {
+        // Use the same contact cell and exit edge for both the damage listener and tactical previews.
+        internal static CrownCell NearestCell(CrownUnitFootprint actor,CrownUnitFootprint target)
+        {
+            var center=target.CellAt(0);
+            int nearest=actor.DistanceTo(center);
+            for(int i=1;i<target.Width*target.Height;i++)
+            {
+                var cell=target.CellAt(i);
+                int distance=actor.DistanceTo(cell);
+                if(distance<nearest){center=cell;nearest=distance;}
+            }
+            return center;
+        }
+
+        internal static CrownUnitFootprint BehindPrimary(CrownCell origin,CrownUnitFootprint primary,CrownCell contact,bool fan)
+        {
+            var direction=Cardinal(origin,contact);
+            int radius=fan?1:0;
+            if(direction.X!=0)
+                return new CrownUnitFootprint(new CrownCell(direction.X>0?primary.Right+1:primary.Anchor.X-1,
+                    contact.Y+radius),1,2*radius+1);
+            return new CrownUnitFootprint(new CrownCell(contact.X-radius,direction.Y>0?primary.Bottom+1:primary.Top-1),
+                2*radius+1,1);
+        }
+
         internal static CrownCell Cardinal(CrownCell origin,CrownCell target)
         {
             int horizontal=target.X-origin.X,vertical=target.Y-origin.Y;
@@ -43,25 +68,26 @@ namespace HighLevelWar
                 area.IsMultiCell && minimum<=1 && origin.DistanceTo(area)==1;
         }
 
-        internal static bool IsNeighbor(CrownUnitFootprint origin, CrownUnitFootprint other, bool diagonals)
+        internal static bool IsNeighbor(CrownUnitFootprint origin, CrownUnitFootprint other, bool diagonals, int radius=1)
         {
-            if (!diagonals) return origin.DistanceTo(other) == 1;
+            int distance=origin.DistanceTo(other);
+            if (!diagonals) return distance>0 && distance<=radius;
             int horizontal = Math.Max(0, Math.Max(origin.Anchor.X - other.Right, other.Anchor.X - origin.Right));
             int vertical = Math.Max(0, Math.Max(origin.Top - other.Bottom, other.Top - origin.Bottom));
-            return Math.Max(horizontal, vertical) == 1;
+            return distance>0 && Math.Max(horizontal, vertical)<=radius;
         }
 
-        internal static void QueryNeighbors(TaskContextCrownSkill context, CrownMapDefinition map, CrownCell center, bool diagonals)
+        internal static void QueryNeighbors(TaskContextCrownSkill context, CrownMapDefinition map, CrownCell center, bool diagonals,int radius)
         {
             var target = CrownBoardRules.UnitAt(context.State, center);
             var origin = target != null
                 ? CrownBoardRules.Footprint(target)
                 : new CrownUnitFootprint(center, 1, 1);
-            for (int y = Math.Max(0, origin.Top - 1); y <= Math.Min(map.Height - 1, origin.Bottom + 1); y++)
-            for (int x = Math.Max(0, origin.Anchor.X - 1); x <= Math.Min(map.Width - 1, origin.Right + 1); x++)
+            for (int y = Math.Max(0, origin.Top - radius); y <= Math.Min(map.Height - 1, origin.Bottom + radius); y++)
+            for (int x = Math.Max(0, origin.Anchor.X - radius); x <= Math.Min(map.Width - 1, origin.Right + radius); x++)
             {
                 var cell = new CrownCell(x, y);
-                if (IsNeighbor(origin, new CrownUnitFootprint(cell, 1, 1), diagonals))
+                if (IsNeighbor(origin, new CrownUnitFootprint(cell, 1, 1), diagonals,radius))
                     context.HintCells.Add(cell);
             }
         }
@@ -110,14 +136,15 @@ namespace HighLevelWar
             bool selected=false;
             for(int side=0;side<4;side++)
             {
-                var area=Side(origin,side,width,depth);bool active=!selected && area.Contains(context.Cell);
+                var area=Side(origin,side,width,depth);
+                bool active=!selected && area.Contains(context.Cell) && origin.DistanceTo(context.Cell)>=context.MinimumRange;
                 if(active){selected=true;context.AimArea=area;}
                 // Top-to-bottom/left-to-right is stable and does not consume the battle random stream.
                 for(int y=Math.Max(0,area.Top);y<=Math.Min(map.Height-1,area.Bottom);y++)
                 for(int x=Math.Max(0,area.Anchor.X);x<=Math.Min(map.Width-1,area.Right);x++)
                 {
                     var cell=new CrownCell(x,y);
-                    if(!context.Cells.Contains(cell))context.Cells.Add(cell);
+                    if(origin.DistanceTo(cell)>=context.MinimumRange && !context.Cells.Contains(cell))context.Cells.Add(cell);
                     if(active)context.HintCells.Add(cell);
                 }
             }

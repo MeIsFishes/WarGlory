@@ -17,3 +17,4 @@
 - 字段来源摘要：AfterOverlay 留空。军士换装快照随技能事件提交，在动画底层的 Delay 到达时应用。
 - Blackboard来源摘要：Models 来自技能效果参数，以竖线分隔持剑、持矛和火枪军士的兵种 ID 与模型 ID 映射。
 - 关联图：无子图调用。技能动画按 AnimationGroup 选择 FineWeapons，动作资产引用 CrownAnimationPairedOverlayPresentation。落锤时同步播放 Forge_WhiteColumn，首帧触发光柱声。
+- 技能效果参数 DurationOwnTurns 指定施法方期限，LoadoutDuration 提供增量。

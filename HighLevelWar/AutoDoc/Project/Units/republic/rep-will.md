@@ -5,7 +5,7 @@
 配置ID：`Republic_Will`。阵营：共和国。英雄身份ID：`WILL`；称号：工程师。
 
 > 威尔从工坊带来的皮围裙上，至今还留着他当学徒时画的第一张塔楼草图。<br>
-> 他以重锤近战，能建造自动射击的临时瞭望塔封锁路口。为塔配备火枪能扩大射程，改用希腊火则能对付重甲。
+> 他的重锤能穿透护甲，能建造自动射击的临时瞭望塔封锁路口。为塔配备火枪能扩大射程，改用希腊火则能对付重甲。
 
 名称键：`CROWN_HERO_WILL_NAME`；描述键：`CROWN_HERO_WILL_DESCRIPTION`。
 
@@ -55,6 +55,8 @@
 
 ## 5. 天生技能
 
+- 破甲 `will-armor-piercing` 使普攻、反击和飞锤无视目标一半护甲。剩余护甲向上取整。瞭望塔不继承此技能。
+
 - 英雄之路 `hero-road`：升级时提高生命、攻击、护盾与SP上限，在偶数等级增加SP恢复；成长百分比在共用乘区相加。
 - 英雄坚韧 `hero-tenacity`：本人回合开始恢复生命，达到技能等级门槛后提高恢复量。
 
@@ -67,6 +69,7 @@
 
 | 技能 | 类型 | 当前效果 | 来源与触发 |
 | --- | --- | --- | --- |
+| 破甲锤 `technology-republic-armor-shred` | 被动 | 普通重锤与飞锤攻击原始护甲不低于5点的敌人时获得一层优势。若该敌人同时持盾，这层优势抵消飞锤对持盾目标的远程劣势。 | 购买升级「破甲锤」`WILL-ARMOR_BREAK`，与战锤兵共用被动 |
 | 飞锤 `will-hammer` | 主动 | 向射程内敌人投掷可返程战锤，伤害投射自普通重锤攻击并放大；消耗攻击动作，受独立冷却限制。 | 购买升级「飞锤」`WILL-HAMMER`（见第10章）；主动点击施放 |
 | 大篷车 `will-caravan` | 被动 | 自身监听移动表现，移动时启用已配置的大篷车模型，结束恢复当前等级人物。 | 购买升级「大篷车」`WILL-CARAVAN`（见第10章）；自动生效 |
 
@@ -143,7 +146,7 @@
 
 ## 9. 配置与资源索引
 
-升级图标统一使用被动浅蓝底：射击孔采用三箭，希腊火采用喷火器，加固建筑采用石砌墙，火枪采用从石墙射击孔伸出的火枪，枪身略收进孔内、较长枪管越过墙体右沿，沿用粗轮廓和简化手绘块面。飞锤的升级与主动技能使用分别对应浅蓝和深蓝的独立资源。威尔的建塔主动技能直接使用瞭望塔单位的像素头像加深蓝底，保留单位头像的像素画风；单位自身透明头像不变，英雄升级项仍使用手绘插画。
+升级图标统一使用被动浅蓝底：射击孔采用三箭，希腊火采用喷火器，加固建筑采用石砌墙，火枪采用从石墙射击孔伸出的火枪，枪身略收进孔内、较长枪管越过墙体右沿，沿用粗轮廓和简化手绘块面。破甲使用 `Crown_Tech_republic_armor_shred` 浅蓝被动图标，升级破甲锤使用 `Crown_Will_Upgrade_ARMOR_BREAK`。飞锤的升级与主动技能使用分别对应浅蓝和深蓝的独立资源。威尔的建塔主动技能直接使用瞭望塔单位的像素头像加深蓝底，保留单位头像的像素画风；单位自身透明头像不变，英雄升级项仍使用手绘插画。
 
 
 单位简版头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Will_Transparent`，以当前5级正常待机帧为参考，采用透明背景、三头身、无五官像素全身像。招募身份头像由英雄表 `PortraitKey` 配置：`Crown_Will_Portrait`，透明手绘胸像以棕帽、蓝工装、皮围裙和肩侧锤头为识别特征。
@@ -166,14 +169,14 @@
 | --- | --- | --- | --- |
 | 飞锤 `WILL-HAMMER` | 获得飞锤技能；授予技能`will-hammer`，见第6章 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 | 大力飞掷 `WILL-STRONG_THROW` | 延长飞锤射程，飞锤击杀敌军时恢复自身SP。 | 1点；前置：WILL-HAMMER；互斥：无 | Attributes → CrownTechnologyApply |
-| 破甲锤 `WILL-ARMOR_BREAK` | 普通重锤与飞锤攻击装甲目标获得优势。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
+| 破甲锤 `WILL-ARMOR_BREAK` | 获得被动技能 `technology-republic-armor-shred`，见第6章。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 | 皮糙肉厚 `WILL-TOUGH` | 提高护盾上限。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 | 铸甲师 `WILL-ARMORER` | 提高护甲。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
-| 瞭望台 `WILL-LOOKOUT` | 增加瞭望塔视野与射程。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
-| 射击孔 `WILL-PORTS` | 在武器基础攻击次数上叠加射击孔加成，形成三连击，间隔仍读取原攻击行。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
+| 瞭望台 `WILL-LOOKOUT` | 增加瞭望塔射程并延长持续时间。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes;UnitModifiers → CrownTechnologyApply;CrownHeroSummonAttributes;CrownTechnologyModifier |
+| 射击孔 `WILL-PORTS` | 对同一目标三连发，每发伤害降低。目标死亡即停止射击。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
 | 火枪 `WILL-MUSKET` | 为塔改装火枪并增加火力与射程，与希腊火互斥。 | 1点；前置：无；互斥：WILL-GREEK-FIRE | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
 | 希腊火 `WILL-GREEK-FIRE` | 塔改用希腊火，移除物理标签、无视护甲，对林地敌人具有优势；与火枪互斥。 | 1点；前置：无；互斥：WILL-MUSKET | Attributes → CrownTechnologyApply |
-| 加固建筑 `WILL-REINFORCE` | 提高塔生命、护甲并延长持续时间，同时切换石质模型。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes;UnitModifiers → CrownTechnologyApply;CrownHeroSummonAttributes;CrownTechnologyModifier |
+| 加固建筑 `WILL-REINFORCE` | 提高塔生命上限与护甲，切换石质模型。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
 | 工程精熟 `WILL-MASTERY` | 降低建塔SP消耗。 | 1点；前置：无；互斥：无 | Attributes;UnitModifiers → CrownTechnologyApply;CrownTechnologyModifier |
 | 大篷车 `WILL-CARAVAN` | 提高移动力，采用骑乘地形消耗；授予`will-caravan`被动，移动期间启用四帧车队外形，结束恢复当级人物。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 

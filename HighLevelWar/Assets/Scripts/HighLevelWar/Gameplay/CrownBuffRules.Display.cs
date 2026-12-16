@@ -42,10 +42,13 @@ namespace HighLevelWar
                     case CrownBuffKind.Burning: Add(b,"Fire",true,b.EffectAmount);break;
                     case CrownBuffKind.Bleeding: Add(b,"Bleed",true,b.EffectAmount);break;
                     case CrownBuffKind.Poisoned: Add(b,"Poison",true,b.EffectAmount);break;
-                    case CrownBuffKind.Bloodlust: Add(b,"Bloodlust",false,b.EffectAmount);break;
+                    case CrownBuffKind.Bloodlust:
+                        Add(b,"Bloodlust",false,b.EffectAmount);
+                        break;
                     case CrownBuffKind.PendingAttributeSource: Add(b,b.ScheduledSource!=null?"Assemble":"Pack");break;
                     case CrownBuffKind.TimedAttributes:
                         if(Custom(b)){result.Add(b);break;}
+                        if(b.SourceId=="weapon:werewolf-fine-weapons"){Add(b,"Forged");break;}
                         if(b.SourceId=="technology:desert-everlasting-youth"){Technology(b,"desert-everlasting-youth");break;}
                         var source=unit.AttributeSources.Find(s=>s.Id==raw.SourceId);
                         switch(SkillId(b.SourceId))
@@ -83,7 +86,6 @@ namespace HighLevelWar
                     case CrownFormationRules.SourceId: Technology(b,"republic-pike-formation");break;
                     case "werewolf.vendor.stall": Add(b,"Stall",false,source.Changes.Find(x=>x.Attribute==ECrownAttribute.Armor).Flat);break;
                     case "status:knighthood": Add(b,"Knight",false,Promotion(unit,source));break;
-                    case "weapon:werewolf-fine-weapons": Add(b,"Forged");break;
                     case "werewolf.trebuchet.assembled": Add(b,"Siege");break;
                     default:
                         if(source.Id?.StartsWith("life-drain:",StringComparison.Ordinal)==true)
@@ -105,7 +107,7 @@ namespace HighLevelWar
                 {
                     var target=state?.Units.Find(x=>x.Id==channel.TargetUnitId);
                     Add(Linked("Prayer"),"Prayer",false,LocApi.GetLocText("CROWN_PRAYER_PROGRESS",
-                        target==null?"?":CrownBoardRules.UnitData(target).DisplayName,remaining,CrownChannelRules.PrayerRange(unit,channel.AttackId)));
+                        target==null?"?":CrownBoardRules.UnitData(target).DisplayName,remaining,CrownChannelRules.PrayerRange(unit,DataApi.GetData<CrownSkillCsvData>(channel.SkillId))));
                 }
                 else if(channel.Kind==ECrownChannelKind.LifeDrain)
                     Add(Linked("Drain"),"Drain",false,LocApi.GetLocText("CROWN_MORGAN_DRAIN_PROGRESS",channel.RemainingTicks,channel.BreakDistance));
@@ -195,7 +197,8 @@ namespace HighLevelWar
                 {
                     CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.Burning=>"CROWN_BUFF_TICKS",
                     CrownBuffKind.PendingAttributeSource=>"CROWN_BUFF_READY",
-                    CrownBuffKind.TimedAttributes when b.ExpiresAtSourceTurnStart=>"CROWN_SKILL_UNTIL_CASTER_TURN",
+                    CrownBuffKind.Bloodlust=>"CROWN_BLOODLUST_REMAINING",
+                    CrownBuffKind.TimedAttributes when b.ExpiresAtSourceTurnStart=>left.Value>1?"CROWN_SKILL_CASTER_TURNS":"CROWN_SKILL_UNTIL_CASTER_TURN",
                     CrownBuffKind.TimedAttributes or CrownBuffKind.ArmorShred or CrownBuffKind.Frozen or CrownBuffKind.Stunned=>"CROWN_BUFF_OWN_END",
                     _=>null
                 };

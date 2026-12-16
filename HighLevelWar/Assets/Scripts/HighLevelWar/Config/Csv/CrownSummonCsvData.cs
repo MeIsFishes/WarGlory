@@ -9,6 +9,7 @@ namespace HighLevelWar
         public string Id,UnitId,BehaviorTask,AttackId;
         public string[] AlternateAttackIds=Array.Empty<string>(),AlternateUpgradeIds=Array.Empty<string>();
         public int ConstructionTurns,Lifetime;
+        public bool CanActOnSpawn;
         public CrownTerrain[] AllowedTerrains=Array.Empty<CrownTerrain>();
         public CrownSummonControlMode ControlMode;
         public override string GetDataGroup()=>"Crown";
@@ -21,9 +22,11 @@ namespace HighLevelWar
             AlternateAttackIds=GetStringFromKey(nameof(AlternateAttackIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             AlternateUpgradeIds=GetStringFromKey(nameof(AlternateUpgradeIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             ConstructionTurns=ParseIntFromKey(nameof(ConstructionTurns));Lifetime=ParseIntFromKey(nameof(Lifetime));
+            CanActOnSpawn=ParseIntFromKey(nameof(CanActOnSpawn),0)!=0;
             ControlMode=ParseEnumFromKey<CrownSummonControlMode>(nameof(ControlMode),CrownSummonControlMode.Automatic);
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) || !Enum.IsDefined(typeof(CrownSummonControlMode),ControlMode) ||
-                ControlMode==CrownSummonControlMode.Automatic && (string.IsNullOrWhiteSpace(BehaviorTask) || string.IsNullOrWhiteSpace(AttackId) || ConstructionTurns<1) ||
+                CanActOnSpawn && ControlMode!=CrownSummonControlMode.Controlled ||
+                ControlMode==CrownSummonControlMode.Automatic && (string.IsNullOrWhiteSpace(BehaviorTask) || string.IsNullOrWhiteSpace(AttackId) || ConstructionTurns<0) ||
                 ControlMode==CrownSummonControlMode.Controlled && (ConstructionTurns!=0 || !string.IsNullOrEmpty(BehaviorTask) || !string.IsNullOrEmpty(AttackId) || AlternateAttackIds.Length!=0) || Lifetime<1 ||
                 AlternateAttackIds.Length!=AlternateUpgradeIds.Length)throw new ArgumentException("Invalid summon definition: "+Id);
             var keys=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);

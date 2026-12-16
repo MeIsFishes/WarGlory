@@ -4,7 +4,7 @@ TaskOnceCrownSkillHornToss；HighLevelWar.TaskOnceCrownSkillHornToss。
 
 ## 2. 节点功能
 
-重新核验同侧全部目标的完整镜像落点，先提交整批位移，再通过 SkillImpact 逐目标结算物理伤害。抬角首帧与全部飞行同刻开始，落地时应用同批受击反馈。成功时设置 Resolved，费用与行动由技能入口统一处理。
+按 Skill.CastCellBlackboard 的 AreaWidth、AreaDepth 重新核验同侧全部目标的完整镜像落点，先提交整批位移，再通过 SkillImpact 逐目标结算物理伤害。抬角首帧与全部飞行同刻开始，落地时应用同批受击反馈。成功时设置 Resolved，费用与行动由技能入口统一处理。
 
 ## 3. 字段列表
 

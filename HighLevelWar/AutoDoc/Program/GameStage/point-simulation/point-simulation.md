@@ -12,6 +12,8 @@
 
 带有 `CROWN_POINT_WORKER` 构建标志的入口在引擎唤醒时选择此组合。加载完成回调只启动一次采集；加载失败或批次结束后退出 Player。
 
+同时定义 `CROWN_EXPANSION` 的独立构建改为运行[扩展单位对战](../../Gameplay/expansion-match/expansion-match.md)，共享数据加载与退出时机，输出逐局赛果。
+
 ## 4. LoadItem项
 
 由引擎 Stage 初始化资源索引、默认数据和本地化。模拟 Stage 注册 `Crown` 数据组。

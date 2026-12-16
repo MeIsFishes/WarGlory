@@ -27,7 +27,9 @@ ID 为 Werewolf_SpearSergeant。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用贯穿（werewolf-pierce）。与狼形共用技能状态，月落后仍保留换装。
+铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用贯穿（werewolf-pierce）。与狼形共用技能状态，月落后在剩余期限内保留换装。
+
+常备军提高人形和换装形态的生命上限与护甲，生命上限加成可与皮糙肉厚叠加。
 
 ## 7. 动画清单
 

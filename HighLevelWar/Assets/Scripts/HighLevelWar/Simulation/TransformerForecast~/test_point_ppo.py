@@ -32,7 +32,8 @@ class ResumeControlTest(unittest.TestCase):
             (folder / "reader-finished").touch()
             read_complete.set()
 
-        def play(player, folder, *args, on_episode, learner):
+        def play(player, folder, *args, on_episode, learner, opponent):
+            self.assertIsNone(opponent)
             folder.mkdir()
             episodes = [(0, 1, [1, 1]), (1, 1, [1, 1])]
             for episode in episodes:
@@ -71,7 +72,8 @@ class ResumeControlTest(unittest.TestCase):
                 return digest(initial.read_bytes())
 
             def train(root, player, config, generation, device, seed, pairs, skipped, report, *, rollout_device,
-                      reserve_players, sample_pool):
+                      reserve_players, sample_pool, initial_opponent):
+                self.assertIsNone(initial_opponent)
                 self.assertIs(reserve_players, lifetime.__enter__.return_value)
                 if saved:
                     self.assertIs(sample_pool, self.encoder)
@@ -130,6 +132,7 @@ class ResumeControlTest(unittest.TestCase):
             args = [str(source), str(player), str(run), "--additional-games", "2"]
             with (patch("infer.verify_matches", side_effect=AssertionError("PPO ran the replay verifier")),
                   patch("ppo.initialize_checkpoint", side_effect=initialize), patch("ppo.RolloutPolicy", side_effect=load_policy) as learner,
+                  patch("ppo.Policy", side_effect=load_policy) as seed_policy,
                   patch("ppo.collect_games", side_effect=play) as collector, patch("ppo.encode_episode", side_effect=encode),
                   patch("ppo.ProcessPoolExecutor", side_effect=lambda *a, **kw: ThreadPoolExecutor(1)),
                   patch("ppo.update", side_effect=lambda *args: (optimizer, {})) as update):
@@ -144,6 +147,8 @@ class ResumeControlTest(unittest.TestCase):
                         main(args + ["--resume", "--device", "cuda"])
                 self.assertEqual(str(learner.call_args.kwargs["device"]), "cuda")
                 self.assertEqual(str(collector.call_args.args[9]), "cuda")
+                seed_policy.assert_called_once_with(snapshot(run, 0), torch.device("cuda"))
+                self.assertEqual(collector.call_args.kwargs["opponent"].sha, digest(source.read_bytes()))
                 self.assertTrue(first.is_file())
                 self.assertTrue(snapshot(run, 2).is_file())
                 self.assertEqual(update.call_args.args[2], optimizer_file)

@@ -143,5 +143,5 @@
 | KARL-DEVASTATE | 犁庭扫穴 | 授予同名被动技能 |
 | KARL-SECOND_WIND | 复苏之风 | 授予同名主动技能 |
 | KARL-ACTION_SURGE | 动作如潮 | 授予同名主动技能。升级图标为浅蓝底双右箭头，主动图标使用同一箭头意象和深蓝底。 |
-| KARL-ENDURANCE | 耐力训练 | 与艾略特同名项相同：生命+5、移动+1，同图标及说明 |
+| ELLIOTT-ENDURANCE | 耐力训练 | 与艾略特、罗宾汉和马丁共用该升级项，提高自身生命上限与移动力 |
 | KARL-INDOMITABLE | 不屈意志 | 授予同名被动技能 |

@@ -35,10 +35,10 @@ namespace HighLevelWar.Editor
             void Verify(CrownUnitState unit,int level)
             {
                 var baseline=DataApi.GetData<CrownUnitCsvData>(unit.UnitId);var stats=CrownBoardRules.UnitData(unit);
-                int steps=level-1;bool proficiency=baseline.SkillIds.Contains("hero-proficiency");
+                int steps=level-1;bool proficiency=baseline.SkillIds.Contains("morgan-proficiency");
                 Check(stats.Hp==Round(baseline.Hp*(1+.1*steps)),unit.UnitId+" health at level "+level);
                 Check(stats.Shield==Round(baseline.Shield*(1+.05*steps)),unit.UnitId+" shield at level "+level);
-                Check(stats.SpMax==baseline.SpMax+steps*5,unit.UnitId+" SP maximum at level "+level);
+                Check(stats.SpMax==baseline.SpMax+(proficiency?10:0)+steps*5,unit.UnitId+" SP maximum at level "+level);
                 Check(stats.SpRecovery==baseline.SpRecovery+(proficiency?steps:level/2),unit.UnitId+" SP recovery at level "+level);
                 Check(stats.Regeneration==(level>=3?3:2),unit.UnitId+" regeneration at level "+level);
                 var attack=DataApi.GetData<CrownAttackCsvData>(baseline.AttackIds[0]);var profile=new CrownAttackProfile(stats,attack.Id);
@@ -52,18 +52,31 @@ namespace HighLevelWar.Editor
                 CrownSummonRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();
                 foreach(var hero in DataApi.GetEnumerator<CrownHeroCsvData>())
                 {
-                    string road=hero.Faction==CrownFaction.Goblin?"hero-proficiency":"hero-road";
                     var definition=DataApi.GetData<CrownUnitCsvData>(hero.UnitId);
+                    if(hero.Id=="GEORGE")
+                    {
+                        Check(!definition.SkillIds.Any(x=>x=="hero-road" || x=="morgan-proficiency"),"George has no growth passive");
+                        continue;
+                    }
+                    bool proficiency=hero.Id is "GRIZZIK" or "GEORI" or "MARTIN" or "MORGAN" or "ANNA";
+                    string road=proficiency?"morgan-proficiency":"hero-road";
                     Check(definition.SkillIds.Count(x=>x==road)==1 && definition.SkillIds.Count(x=>x=="hero-tenacity")==1,hero.Id+" owns both innate passives");
-                    Check(!definition.SkillIds.Contains(road=="hero-road"?"hero-proficiency":"hero-road"),hero.Id+" owns one growth variant");
+                    Check(!definition.SkillIds.Contains(road=="hero-road"?"morgan-proficiency":"hero-road"),hero.Id+" owns one growth variant");
                     for(int level=1;level<=5;level++)
                     {
                         var state=State();var unit=CrownEconomyRules.AddUnit(state,hero.UnitId,0,new CrownCell(2,2),false,startup:new CrownUnitStartupData{HeroLevel=level});
+                        Check(unit.Sp==CrownBoardRules.UnitData(unit).SpMax,hero.Id+" starts at full SP at level "+level);
                         Verify(unit,level);int sourceCount=unit.AttributeSources.Count;
                         CrownSkillRules.Grant(unit,road);CrownSkillRules.Grant(unit,"hero-tenacity");Invoke(typeof(CrownSkillRules),"LevelChanged",unit);
                         Check(unit.AttributeSources.Count==sourceCount,hero.Id+" repeated callback replaces sources at level "+level);Verify(unit,level);
                         var restored=JsonUtility.FromJson<CrownUnitState>(JsonUtility.ToJson(unit));
-                        try{restored.AttributesReady=false;Invoke(typeof(CrownSkillRules),"EnsurePassives",restored);Verify(restored,level);}
+                        try
+                        {
+                            // JsonUtility serializes null arrays as empty arrays, which would disable all attacks.
+                            for(int i=0;i<unit.AttributeSources.Count;i++)
+                                if(unit.AttributeSources[i].AttackIdsOverride==null)restored.AttributeSources[i].AttackIdsOverride=null;
+                            restored.AttributesReady=false;Invoke(typeof(CrownSkillRules),"EnsurePassives",restored);Verify(restored,level);
+                        }
                         finally{restored.CollectToPool();}
                     }
                     var live=State();var leveling=CrownEconomyRules.AddUnit(live,hero.UnitId,0,new CrownCell(2,2),false);
@@ -87,13 +100,14 @@ namespace HighLevelWar.Editor
                 Check(CrownBoardRules.UnitData(will).Shield==11 && will.Shield==11,"shield growth includes fixed shield upgrades");
                 CrownAttributeRules.SetTemporary(will,new CrownAttributeSource{Id="verification:shared-growth",Layer=ECrownAttributeLayer.Growth,
                     Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Multiplier=1.1}}});
-                Check(CrownBoardRules.UnitData(will).Hp==52,"growth percentages add in one bucket rather than compounding");
+                int baseHp=DataApi.GetData<CrownUnitCsvData>(will.UnitId).Hp;
+                Check(CrownBoardRules.UnitData(will).Hp==Round(baseHp*1.3),"growth percentages add in one bucket rather than compounding");
                 CrownAttributeRules.SetTemporary(will,new CrownAttributeSource{Id="verification:fixed",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=10,Multiplier=1.5}}});
                 CrownAttributeRules.SetTemporary(will,new CrownAttributeSource{Id="verification:settlement",Layer=ECrownAttributeLayer.Settlement,
                     Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=5,Multiplier=1.2}}});
-                Check(CrownBoardRules.UnitData(will).Hp==129,"all fixed sources precede every percentage bucket with one final rounding");
+                Check(CrownBoardRules.UnitData(will).Hp==Round((baseHp+10+5)*1.3*1.5*1.2),"all fixed sources precede every percentage bucket with one final rounding");
                 var ordinary=CrownEconomyRules.AddUnit(shieldState,"Empire_Spearman",0,new CrownCell(3,2),false);
-                Check(!ordinary.Skills.Any(x=>x.Id.StartsWith("hero-")) && CrownBoardRules.UnitData(ordinary).Regeneration==0,"ordinary units receive no hero passives");
+                Check(!ordinary.Skills.Any(x=>x.Id.StartsWith("hero-") || x.Id=="morgan-proficiency") && CrownBoardRules.UnitData(ordinary).Regeneration==0,"ordinary units receive no hero passives");
                 CrownAttributeRules.SetTemporary(ordinary,new CrownAttributeSource{Id="verification:supply-flat",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Supply,Flat=1,Multiplier=1.5}}});
                 CrownAttributeRules.SetTemporary(ordinary,new CrownAttributeSource{Id="verification:supply-settlement",Layer=ECrownAttributeLayer.Settlement,
                     Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Supply,Flat=1,Multiplier=1.2}}});
@@ -125,7 +139,7 @@ namespace HighLevelWar.Editor
                 foreach(string lang in new[]{"zh_CN","en_US"})
                 {
                     LocApi.SetCurrentLanguage(lang);
-                    foreach(string id in new[]{"hero-road","hero-proficiency","hero-tenacity"})
+                    foreach(string id in new[]{"hero-road","morgan-proficiency","hero-tenacity"})
                     {
                         var skill=DataApi.GetData<CrownSkillCsvData>(id);
                         Check(!skill.Description.Contains("{") && skill.Description!=skill.DescriptionKey,lang+" description "+id);

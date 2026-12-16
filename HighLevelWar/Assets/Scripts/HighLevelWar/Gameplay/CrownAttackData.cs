@@ -10,7 +10,8 @@ namespace HighLevelWar
     {
         public string LocKey;
         public ECrownAttackExplanationTone Tone;
-        public string Text=>LocApi.GetLocText(LocKey);
+        public int? Amount;
+        public string Text=>Amount.HasValue?LocApi.GetLocText(LocKey,Amount.Value):LocApi.GetLocText(LocKey);
         public string Color=>Tone==ECrownAttackExplanationTone.Bonus?"#80C884":Tone==ECrownAttackExplanationTone.Penalty?"#E8877E":"#FFFFFF";
     }
     public struct CrownAttackFactor
@@ -21,12 +22,13 @@ namespace HighLevelWar
         public ECrownUnitTag TargetAnyTags,TargetAllTags,TargetExcludedTags,LabelTags;
         public ECrownAttackTag AttackTags;
         public uint TargetTerrainMask;
-        public int TargetHpBelowPercent;
+        public int TargetHpBelowPercent,TargetMinBaseArmor;
         public bool TargetFromBehind;
-        public bool MatchesSelectors(ECrownUnitTag tags,uint terrainMask=0)=>(TargetTerrainMask==0 || (TargetTerrainMask&terrainMask)!=0) && (tags&TargetAllTags)==TargetAllTags &&
+        public bool MatchesSelectors(ECrownUnitTag tags,uint terrainMask=0,int targetBaseArmor=0)=>targetBaseArmor>=TargetMinBaseArmor &&
+            (TargetTerrainMask==0 || (TargetTerrainMask&terrainMask)!=0) && (tags&TargetAllTags)==TargetAllTags &&
             (TargetAnyTags==0 || (tags&TargetAnyTags)!=0) && (tags&TargetExcludedTags)==0;
-        public bool Matches(ECrownUnitTag tags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false)
-            =>(!TargetFromBehind || targetFromBehind) && MatchesSelectors(tags,terrainMask) && CrownAttackRollRules.MatchesTargetHealth(TargetHpBelowPercent,targetHp,targetMaxHp);
+        public bool Matches(ECrownUnitTag tags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false,int targetBaseArmor=0)
+            =>(!TargetFromBehind || targetFromBehind) && MatchesSelectors(tags,terrainMask,targetBaseArmor) && CrownAttackRollRules.MatchesTargetHealth(TargetHpBelowPercent,targetHp,targetMaxHp);
         public string Text
         {
             get
@@ -138,6 +140,7 @@ namespace HighLevelWar
     {
         public CrownAttackProfile Profile {get;private set;}
         public ICrownUnitStats TargetStats {get;private set;}
+        private int TargetBaseArmor {get;set;}
         public int InputArmor {get;private set;}
         public bool TargetFromBehindFact {get;private set;}
         public ECrownUnitTag TargetTags {get;private set;}
@@ -163,13 +166,13 @@ namespace HighLevelWar
         internal int TargetHp,TargetShield;
         internal bool TargetFatigued;
         public CrownAttackRollInfo RollInfo=>RollAgainst(TargetTags,TargetTerrainMask,TargetCurrentHp,TargetMaxHp,TargetFromBehindFact);
-        public bool FactorApplies(CrownAttackFactor factor)=>factor.Matches(TargetTags,TargetTerrainMask,TargetCurrentHp,TargetMaxHp,TargetFromBehindFact);
-        public CrownAttackRollInfo RollAgainst(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false)
+        public bool FactorApplies(CrownAttackFactor factor)=>factor.Matches(TargetTags,TargetTerrainMask,TargetCurrentHp,TargetMaxHp,TargetFromBehindFact,TargetBaseArmor);
+        public CrownAttackRollInfo RollAgainst(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false,int? targetBaseArmor=null)
         {
             long advantage=0,disadvantage=0;
             foreach(var factor in Factors)
             {
-                if(!factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind))continue;
+                if(!factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind,targetBaseArmor??TargetBaseArmor))continue;
                 if(factor.Kind==ECrownAttackFactorKind.Advantage)advantage+=factor.Amount;
                 if(factor.Kind==ECrownAttackFactorKind.Disadvantage)disadvantage+=factor.Amount;
             }
@@ -197,7 +200,7 @@ namespace HighLevelWar
             DependsOnTargetHealth=false;
             TargetCurrentHp=targetHp;TargetFromBehindFact=targetFromBehind;
             TargetTerrainMask=targetTerrainMask;
-            Profile=profile;TargetStats=target;TargetTags=targetTags;TargetMaxHp=targetMaxHp;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
+            Profile=profile;TargetStats=target;TargetBaseArmor=CrownUnitStats.BaseArmorOf(target);TargetTags=targetTags;TargetMaxHp=targetMaxHp;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
             Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=false;
             var context=TaskApi.CreateContext<TaskContextCrownAttackBuild>();
             try
@@ -230,9 +233,20 @@ namespace HighLevelWar
                 target.Hp,fromBehind??(actor!=target && CrownAttackRollRules.FromBehind(actorBody,target)),counter);
             if(Healing)
             {
-                if(profile.Definition.Id==CrownBaptismRules.AttackId)
+                // The bonus uses wounds before the roll. Keep the preview, AI and actual heal on one payload.
+                if(actor!=target && target.Hp<TargetMaxHp &&
+                    CrownTechnologyRules.Capability(state,actor.Owner,profile.Unit,"MissingHealthHealing") is { } modifier)
                 {
-                    int bonus=CrownBaptismRules.HealingBonus(state,actor,target,actorBody);
+                    int extra=checked((int)decimal.Round((TargetMaxHp-target.Hp)*(decimal)modifier.EffectMultiplier,
+                        0,MidpointRounding.AwayFromZero));
+                    Minimum=checked(Minimum+extra);Maximum=checked(Maximum+extra);
+                }
+                string skillId=profile.Definition.BuildBlackboard?.GetString("HealingSkillId");
+                if(!string.IsNullOrEmpty(skillId))
+                {
+                    var skill=DataApi.GetData<CrownSkillCsvData>(skillId);
+                    if(skill==null || skill.AttackId!=profile.Definition.Id)throw new InvalidOperationException("Invalid healing skill: "+skillId);
+                    int bonus=CrownBaptismRules.HealingBonus(state,actor,target,actorBody,skill.EffectBlackboard);
                     Minimum=checked(Minimum+bonus);Maximum=checked(Maximum+bonus);
                 }
                 return;
@@ -254,7 +268,7 @@ namespace HighLevelWar
         {
             if(string.IsNullOrWhiteSpace(factor.LocKey))throw new ArgumentException("Attack factor requires LocKey");
             // Keep health predicates as declarations: a later strike can cross their threshold.
-            if(!HasTarget || factor.MatchesSelectors(TargetTags,TargetTerrainMask))Factors.Add(factor);
+            if(!HasTarget || factor.MatchesSelectors(TargetTags,TargetTerrainMask,TargetBaseArmor))Factors.Add(factor);
         }
         public static uint TerrainMask(CrownBattleState state,CrownUnitState target)
             =>TerrainMask(state,target,target.Cell);
@@ -358,7 +372,7 @@ namespace HighLevelWar
         }
         protected override void OnCollect()
         {
-            Profile=default;TargetStats=null;TargetTags=0;TargetTerrainMask=0;TargetMaxHp=0;TargetCurrentHp=-1;TargetFromBehindFact=false;InputArmor=0;Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;
+            Profile=default;TargetStats=null;TargetBaseArmor=0;TargetTags=0;TargetTerrainMask=0;TargetMaxHp=0;TargetCurrentHp=-1;TargetFromBehindFact=false;InputArmor=0;Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;
             IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
             Counter=false;Directional=default;
             DependsOnTargetHealth=false;

@@ -23,11 +23,13 @@ ID 为 Werewolf_SwordSergeant。狼人阵营兵种。
 
 ## 5. 天生技能
 
-- 横扫（werewolf-sweep）。横扫面向一侧的 3 个单元格，主目标与两侧敌军同时受击。
+- 横扫（mammoth-splash）。横扫面向一侧的 3 个单元格，主目标与两侧敌军同时受击。
 
 ## 6. 可获得技能
 
-铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用横扫（werewolf-sweep）。与狼形共用技能状态，月落后仍保留换装。
+铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用横扫（mammoth-splash）。与狼形共用技能状态，月落后在剩余期限内保留换装。
+
+常备军提高人形和换装形态的生命上限与护甲，生命上限加成可与皮糙肉厚叠加。
 
 ## 7. 动画清单
 

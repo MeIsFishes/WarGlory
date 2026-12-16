@@ -13,7 +13,9 @@ namespace HighLevelWar
     }
     public sealed class CrownAiUnitTacticsData
     {
+        internal bool CoordinateAttacks;
         public string StandoffSkill;
+        public Dictionary<string,string> VariantAttacks;
         public Dictionary<string,double> ChainSkillWeights;
         public string UnitId,PrimaryAttackId,TargetTask,PositionTask,BehaviorTask,MarchScoreTask,AfterMarchAttackTask;
         public CrownAiBlackboard Parameters;
@@ -72,6 +74,18 @@ namespace HighLevelWar
                 double directionWeight=row.Blackboard.GetDouble("Tactics.Unit.TargetGoalProgressWeight");
                 if(!double.IsFinite(directionWeight)||directionWeight<0)throw new ArgumentException("Invalid AI target direction weight: "+row.UnitId);
                 units[row.UnitId]=row;
+                if(row.VariantAttacks==null)continue;
+                var source=Behavior(row.UnitId)??throw new ArgumentException("Missing tactics template behavior: "+row.UnitId);
+                foreach(var pair in row.VariantAttacks)
+                {
+                    // Variants share scoring parameters but always attack with their own registered weapon.
+                    if(string.IsNullOrWhiteSpace(pair.Key) || string.IsNullOrWhiteSpace(pair.Value) || !uniqueUnits.Add(pair.Key))
+                        throw new ArgumentException("Invalid or repeated AI tactics variant: "+pair.Key);
+                    units.Add(pair.Key,new CrownAiUnitTacticsData{UnitId=pair.Key,PrimaryAttackId=pair.Value,
+                        TargetTask=row.TargetTask,PositionTask=row.PositionTask,Parameters=row.Parameters,Blackboard=row.Blackboard});
+                    behaviors.Add(pair.Key,new CrownAiUnitBehaviorData{UnitId=pair.Key,BehaviorTask=source.BehaviorTask,
+                        MarchScoreTask=source.MarchScoreTask,AfterMarchAttackTask=source.AfterMarchAttackTask});
+                }
             }
             foreach(var row in units.Values)
             {

@@ -305,7 +305,7 @@ namespace HighLevelWar
                 foreach(string id in role.ResearchOrder)
                 {
                     var t=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(!seen.Add(id) || t==null || t.Placeholder || t.Faction!=role.Faction || t.Tier>role.MaxBaseTier)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0037")+id;
+                    if(!seen.Add(id) || t==null || t.Placeholder || !t.SupportsFaction(role.Faction) || t.Tier>role.MaxBaseTier)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0037")+id;
                     if(string.IsNullOrWhiteSpace(role.ResearchScores[id]) || ResourceApi.LoadTextAsset(role.ResearchScores[id])==null)return "Missing technology score tree: "+id;
                     bool relevant=t.Responses.Has(ECrownTaskResponse.GlobalIncome);
                     foreach(string unitId in role.AllowedUnits)

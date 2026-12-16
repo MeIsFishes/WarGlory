@@ -17,9 +17,16 @@ namespace HighLevelWar.Editor
 
         [MenuItem("Tools/Crown/Build Windows Point Simulator")]
         public static void Build()
+            =>BuildPlayer(Output,false);
+
+        [MenuItem("Tools/Crown/Build Windows Expansion Match")]
+        public static void BuildExpansion()
+            =>BuildPlayer("Builds/CrownExpansion",true);
+
+        private static void BuildPlayer(string output,bool expansion)
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Exit play mode before building");
-            Directory.CreateDirectory(Output);
+            Directory.CreateDirectory(output);
             string SourceHash()=>HashTree("Assets/Scripts",p=>p.EndsWith(".cs") && !p.Contains("/Editor/") && !p.Contains("~/"));
             string DataHash()=>HashTree("Assets/Resources/Crown",p=>(p.Contains("/Data/") || p.Contains("/AI/") || p.Contains("/Task/")) &&
                 (p.EndsWith(".asset") || p.EndsWith(".csv") || p.EndsWith(".json") && !p.EndsWith(".editor.json")));
@@ -39,9 +46,9 @@ namespace HighLevelWar.Editor
             try
             {
                 result=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-                    scenes=new[]{"Assets/Scenes/Main.unity"},locationPathName=Output+"/CrownSimulator.exe",
+                    scenes=new[]{"Assets/Scenes/Main.unity"},locationPathName=output+"/CrownSimulator.exe",
                     target=BuildTarget.StandaloneWindows64,options=BuildOptions.CompressWithLz4,
-                    extraScriptingDefines=new[]{"CROWN_POINT_WORKER"}
+                    extraScriptingDefines=expansion?new[]{"CROWN_POINT_WORKER","CROWN_EXPANSION"}:new[]{"CROWN_POINT_WORKER"}
                 });
             }
             finally
@@ -58,9 +65,9 @@ namespace HighLevelWar.Editor
             if(sources!=SourceHash() || data!=DataHash())
                 throw new InvalidOperationException("Simulation sources or data changed during packaging; rebuild against a stable snapshot");
             var manifest=new{
-                target="CrownSimulator",unity=Application.unityVersion,buildGuid=result.summary.guid.ToString(),
+                target=expansion?"CrownExpansion":"CrownSimulator",unity=Application.unityVersion,buildGuid=result.summary.guid.ToString(),
                 sourcesSha256=sources,dataSha256=data,policyWorkerProtocol=3};
-            string destination=Path.Combine(Output,"simulation-build.json");
+            string destination=Path.Combine(output,"simulation-build.json");
             string temporary=destination+"."+Guid.NewGuid().ToString("N")+".tmp";
             try
             {
@@ -69,7 +76,7 @@ namespace HighLevelWar.Editor
                 else File.Move(temporary,destination);
             }
             finally{if(File.Exists(temporary))File.Delete(temporary);}
-            Debug.Log("CrownSimulator built at "+Path.GetFullPath(Output));
+            Debug.Log("CrownSimulator built at "+Path.GetFullPath(output));
         }
         private static string HashTree(string root,Func<string,bool> include)
         {

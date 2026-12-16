@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Empire_WyvernKnight_Pounce
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_WyvernKnight_Pounce
+  Script: "\u539F\u5730\u632F\u7FC5\u4E24\u6B21\u5347\u7A7A\uFF0C\u6536\u7FFC\u52A0\u901F\u4FEF\u51B2\u81F3\u76EE\u6807\u8EAB\u65C1\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_01
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5764205, y: 0.5248295, z: 0.0170455}
+      Foot: {x: 0.508475, y: 0.352542, z: 0.466102, w: 0.54661}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_05
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5805682, y: 0.523125, z: 0.0170455}
+      Foot: {x: 0.516949, y: 0.361017, z: 0.487288, w: 0.555085}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_01
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5764205, y: 0.5248295, z: 0.0170455}
+      Foot: {x: 0.508475, y: 0.352542, z: 0.466102, w: 0.54661}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_05
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5805682, y: 0.523125, z: 0.0170455}
+      Foot: {x: 0.516949, y: 0.361017, z: 0.487288, w: 0.555085}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    - SpriteKey: Crown_IMP_WYV_Dive
+      Offset: {x: 7, y: -3}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.95
+      RasterPadding: 0
+      Seconds: 0.34
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.577, y: 0.592, z: 0.025}
+      Foot: {x: 0.345, y: 0.382, z: 0.305, w: 0.39}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 0.25
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_WyvernWingShort;Audio.Volume,float,0.55
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_WyvernWingShort;Audio.Volume,float,0.55
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Empire_WyvernKnight_Pounce
+  VisualId: Empire_WyvernKnight
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 1
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationCharge
+  PresentationTaskParameters: Charge.Delay,float,0.14;Charge.Duration,float,0.34;Echo.Scale,float,1.08;Lift.Seconds,float,0.46;Lift.Height,float,44
+  EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -12,6 +12,6 @@
 | CrownSkillIgnite | Assets/Resources/Crown/Task/CrownSkillIgnite.json | 首重原敌军，后续在初始选中格周围抽取敌军，登记灼伤。 |
 | CrownSkillBloodlust | Assets/Resources/Crown/Task/CrownSkillBloodlust.json | 首重原友军，后续从同一中心周围本次被选次数最低的有效友军中随机抽取，登记本回合嗜血。 |
 
-三图均为行为树。根连接顺序驱动，先判定多重，再执行四个独立的“选取目标 → 单重效果 → 傻人傻福”槽位。序号、目标策略及方形半径写在图中，伤害、移动力及持续回合由效果黑板注入。没有关联异步图。灼伤和眩晕的存续由权威状态保存，回合流程统一处理。
+三图均为行为树。根连接顺序驱动，先判定多重，再执行四个独立的“选取目标 → 单重效果 → 傻人傻福”槽位。槽位序号与操作保留在图中。效果黑板的 MaxCasts 限制启用槽位，RepeatTargetMode、RepeatRadius 决定追加目标策略与方形半径。DoubleModifier、TripleModifier、QuadrupleModifier 和 FortuneModifier 指向升级修正，FortuneUpgradeId 指向幸运治疗配置。效果黑板提供伤害、移动力、优势与时长。没有关联异步图。灼伤和眩晕的存续由权威状态保存，回合流程统一处理。
 
 有效槽将重次、目标与命中后状态写入战斗表现事件。效果图返回后，技能规则封存日志窗口，战斗轨道按重次回放施法、命中和反馈。

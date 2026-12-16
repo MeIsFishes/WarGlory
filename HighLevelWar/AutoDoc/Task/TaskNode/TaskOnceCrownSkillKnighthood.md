@@ -10,4 +10,4 @@ TaskOnceCrownSkillKnighthood，HighLevelWar.TaskOnceCrownSkillKnighthood。
 
 ## 3. 字段列表
 
-无自定义图字段。
+TargetUnitId 来自 CastEffectBlackboard。效果黑板 Changes 指定基础变化，UpgradePrefix 指定升级表参数前缀。相同属性累加固定值和倍率增量。ShareRollRules 和 ShareDefense 为真时分别共享升级的攻击和受击规则，ArmMagic 为真时为双方登记下次魔法攻击。开关省略或为假时不启用。

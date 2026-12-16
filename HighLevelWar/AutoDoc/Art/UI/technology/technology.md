@@ -26,6 +26,8 @@
 
 ## 4. 图标规格
 
+狼人研究图使用不透明蓝底方图，运行图为 92 × 92。[皮糙肉厚](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_werewolf_toughness.png)以屈起的狼臂和浅色毛边突出力量感。[草药学](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_werewolf_herbalism.png)以研钵托起绿叶和紫花，用斜置的杵打破对称。独立主体以深色轮廓和块面高光区分毛皮、木材和金属。攻防线内共用图案，等级、锁和完成状态由界面提供。可对照[月牙盾](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_werewolf_blessing.png)的留白与轮廓。
+
 科技图标采用统一的方形主题插画类别：以装备、器物或能力意象作为中央主体，保留粗深轮廓、简化高光和既有浅海军蓝背景（参考#0C213F）。钢灰金属、棕木、黄铜和浅布料形成材质区分，避免血腥细节、文字及瞄准UI烘焙到原图。
 
 当前使用的科技图标运行图已按卡片与提示图标的最大实际显示需求导出，当前为 90×90；完整源图及公共导入规格统一见 [UI 总览](../ui-art-overview.md#2-ui-通用资产分组)。

@@ -25,7 +25,7 @@ ID 为 Werewolf_Hunter。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-无。
+临时充饥（werewolf-hunger）让狼形追猎者每亲自击杀一名敌军恢复 10 HP。
 
 ## 7. 动画清单
 

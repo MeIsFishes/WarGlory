@@ -19,6 +19,15 @@
 - Blackboard来源摘要：未直接读取Blackboard。 Tactics.Fact由候选发布，Tactics.Unit由兵种Parameters，Front.Config由角色战线参数注入；单位Policy由既有行为节点解释。
 - 后续图：默认经济规划按角色 Core.UpgradeScoreTask 调用 AiMayorUpgradeScore、AiConsulUpgradeScore 或 AiBaronUpgradeScore，并与 AiSkipDevelopmentScore 比较；单位行为节点依兵种配置进入战术评分。
 
+### 关联图：AiRepublicConsulHammerFormationScore
+
+- json路径：Assets/Resources/Crown/Task/AiRepublicConsulHammerFormationScore.json。行为树绑定 TaskContextCrownAi。
+- 图内职责：战锤编队评分，供编队 DecisionTask 引用。当前执政官编队表未绑定此图。
+- 节点摘要：TaskBtRoot 通过 TaskNodeSequence 依次调用 TaskOnceRunImmediate 和两组 TaskOnceBlackboardNumber。
+- 字段来源摘要：操作、权重及子图键使用 Value，敌方护甲和持盾单位数量使用 Blackboard。
+- Blackboard来源摘要：动员过程发布 Mobilization.Fact.EnemyArmor 和 Mobilization.Fact.EnemyTag.ShieldBearer。评分图用 Mobilization.Scratch 暂存加权结果，累加至 Mobilization.Score。
+- 后续图：评分开始时同步调用 AiSharedCommonFormationBudgetScore。
+
 ### 关联图：AiStrategicTargetDirectionScore
 
 - json路径：Assets/Resources/Crown/Task/AiStrategicTargetDirectionScore.json；驱动类型：行为树；绑定TaskContextCrownAi。

@@ -1,5 +1,7 @@
 # 争点模拟采集器
 
+独立的[扩展单位对战](../expansion-match/expansion-match.md)复用争点裁判和战斗执行入口，单独构建。下文描述训练采集器。
+
 ## 1. 核心数据来源
 
 ### 1.1 Component

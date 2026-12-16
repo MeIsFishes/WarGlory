@@ -622,7 +622,7 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Mobilization.Fact.EnemyTag.Armored"
+                    "Value": "Mobilization.Fact.EnemyTag.ShieldBearer"
                 }
             },
             "EnterConditionReferences": {

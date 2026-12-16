@@ -21,7 +21,7 @@ ID 为 Werewolf_MarketVendor。狼人阵营兵种。
 
 ## 5. 天生技能
 
-- 行当竞争（werewolf-marketvendor-price）。本单位在场时，另外三个唯一单位各增加 200 黄金生产成本。
+- 行当竞争（`werewolf-trade-competition`）。在场时提高铁匠、市场摊主、厨师和酒馆老板的招募金价。每名在场者各提供一份加价，离队时撤回自己的加价。
 - 清理库存（werewolf-clear-stock）。回合开始时给范围内一名友军苹果治疗，再给随机友军香蕉强化本回合攻击。
 - 摆摊（werewolf-stall）。原地摆摊并获得 6 点护甲，接下来 3 回合无法移动。
 - 治疗药水（werewolf-heal-potion）。十字范围内所有单位恢复 8～12 点生命。
@@ -30,7 +30,7 @@ ID 为 Werewolf_MarketVendor。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-无。
+新鲜到货使苹果恢复 10～15 HP，香蕉提高 40% 攻击。巨力投掷使摆摊后的三种药水最远可投至 5 格。
 
 ## 7. 动画清单
 

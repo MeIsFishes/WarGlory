@@ -488,7 +488,7 @@ namespace HighLevelWar.Editor
                 before=changes;CrownActionRules.SettleVillageProsperity(state,0);
                 Check(changes==before+1 && state.Armies[0].Economy.Resources.Value.NetFood>healthy.NetFood,"settlement prosperity updates stored income");
                 var beforeTechnology=state.Armies[0].Economy.Resources.Value;
-                var incomeTech=new List<CrownTechnologyCsvData>(DataApi.GetEnumerator<CrownTechnologyCsvData>()).Find(t=>t.Faction==CrownFaction.Republic && !t.Placeholder && !state.Armies[0].Progression.CompletedTechnologies.Contains(t.Id) &&
+                var incomeTech=new List<CrownTechnologyCsvData>(DataApi.GetEnumerator<CrownTechnologyCsvData>()).Find(t=>t.SupportsFaction(CrownFaction.Republic) && !t.Placeholder && !state.Armies[0].Progression.CompletedTechnologies.Contains(t.Id) &&
                     (t.Responses.Has(ECrownTaskResponse.GlobalIncome) || t.Responses.Has(ECrownTaskResponse.VillageIncome)));
                 Check(incomeTech!=null,"real income technology fixture exists");
                 state.Armies[home.Owner].Progression.Research.TechnologyId=incomeTech.Id;

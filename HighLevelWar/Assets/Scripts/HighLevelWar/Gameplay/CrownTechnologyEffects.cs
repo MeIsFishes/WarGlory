@@ -91,6 +91,24 @@ namespace HighLevelWar
                     }
                     return true;
                 case ECrownTechnologyEffect.RewardDeaths:
+                    if(context.Event==CrownCombatEventKind.DeathsSettled)
+                    {
+                        var owner=state.Armies[context.Player];
+                        int food=checked((int)context.GetBlackBoardLongValue("FoodPerKill"));
+                        string required=CrownTaskInputs.Text(context,"RequiredModelState");
+                        if(food<=0 || required.Length>0 && owner.Progression.AbilityModelState!=required)return true;
+                        for(int i=0;i<context.Deaths.Count;i++)
+                        {
+                            var kill=context.Deaths[i];
+                            if(kill.ActorOwner!=context.Player || !CrownTeamRules.IsEnemy(state,context.Player,kill.TargetOwner) ||
+                                !context.TryAffectTargetOnce(context.SourceId,kill.TargetId))continue;
+                            int gain=Math.Min(food,int.MaxValue-owner.Economy.Food);
+                            owner.Economy.Food+=gain;
+                            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="击杀军粮",Actor=kill.ActorId,Target=kill.ActorId,
+                                Player=context.Player,Cell=kill.ActorCell,FoodDelta=gain});
+                        }
+                        return true;
+                    }
                     if(context.Event!=CrownCombatEventKind.AttackCompleted || context.Unit==null || context.Unit.Owner<0 || context.Deaths==null)return false;
                     int reward=(int)context.GetBlackBoardValue<double>("Crown.AlchemyAmount");if(reward<=0)return false;
                     for(int i=0;i<context.Deaths.Count;i++)

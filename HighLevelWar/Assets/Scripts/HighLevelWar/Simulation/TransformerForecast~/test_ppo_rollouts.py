@@ -1,5 +1,5 @@
 """Exercise the per-game queue while seven of the original eight games are still running."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from collections import Counter
 from contextlib import contextmanager
 import multiprocessing
@@ -17,6 +17,49 @@ from replay import LIVE_SCHEMA
 
 
 class RolloutQueueTest(unittest.TestCase):
+    def test_singleton_yields_once_and_dispatcher_drains_on_close(self):
+        from rollout_batch import RolloutBatcher
+
+        calls = []
+        model = Mock()
+        def decide(mode, requests):
+            calls.append((mode, requests))
+            return requests
+        model.decide_batch.side_effect = decide
+        batcher = RolloutBatcher(2)
+        replies = []
+        for mode, size, items in (("greedy", 7, [0]), (0.05, 7, [1, 2, 3]), ("greedy", 9, [4, 5])):
+            for item in items:
+                reply = Future()
+                batcher.pending[model, mode, size].append((item, reply))
+                replies.append(reply)
+        with batcher:
+            pass
+        self.assertEqual(calls, [(0.05, (1, 2)), ("greedy", (0,)), ("greedy", (4, 5)), (0.05, (3,))])
+        self.assertEqual([reply.result(timeout=0) for reply in replies], list(range(6)))
+
+    def test_preparing_a_board_once_isolates_errors_and_skips_skill_requests(self):
+        from rollout_batch import BoardRequest, RolloutBatcher
+
+        batcher = RolloutBatcher(4)
+        model = Mock(stats=Counter())
+        game = Mock()
+        game.selection.side_effect = [ValueError("bad delta"), ("board", "ids")]
+        bad, good = Future(), Future()
+        key = model, "greedy", 7
+        request = BoardRequest((game, 2, {}, None))
+        batcher.pending[key].extend([(BoardRequest((game, 1, {}, None)), bad), (request, good)])
+        batcher.prepare_ready()
+        batcher.prepare_ready()
+        with self.assertRaisesRegex(ValueError, "bad delta"):
+            bad.result(timeout=0)
+        self.assertEqual(list(batcher.pending.pop(key)), [(request, good)])
+        self.assertEqual(request.board, ("board", "ids"))
+        self.assertEqual(model.stats["boardsPreparedAhead"], 1)
+        batcher.pending[model, ("skillDestination", "greedy"), 7].append(((game, {}, None), good))
+        batcher.prepare_ready()
+        self.assertEqual(game.selection.call_count, 2)
+
     def test_resident_slots_survive_shorter_generations_and_all_stop_together(self):
         stopped = []
 

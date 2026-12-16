@@ -51,7 +51,9 @@ namespace HighLevelWar.Editor
             }
             try
             {
-                Check(oldMin==18 && oldMax==26,"half-mammoth normal attack is configured for 18 to 26");
+                Check(oldMin==22 && oldMax==30,"half-mammoth spear damage");
+                Check(DataApi.GetData<CrownAttackCsvData>("Northern_HalfMammoth_HornImpact") is { DamageMin:18, DamageMax:26, SkillOnly:true },"horn toss impact damage");
+                Check(DataApi.GetData<CrownAttackCsvData>("Northern_FrostDragon_FrostBreath") is { DamageMin:20, DamageMax:32, SkillOnly:true },"frost breath area damage");
                 weapon.DamageMin=weapon.DamageMax=40;weapon.Strikes=1;
                 var skill=DataApi.GetData<CrownSkillCsvData>("mammoth-splash");
                 Check(skill!=null && skill.IsPassive && skill.PassiveTask=="CrownPassiveDamage","splash uses the unit-owned passive mount");

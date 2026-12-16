@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum ECrownUnitActionPolicy { All,MoveOnly,HoldPosition,Engage,Plan }
+    public enum ECrownUnitActionPolicy { All,MoveOnly,HoldPosition,Engage,Plan,Skill,Combat }
     public struct CrownUnitActionCandidate
     {
         public CrownAction Action;
@@ -37,12 +37,18 @@ namespace HighLevelWar
             if(!Enum.IsDefined(typeof(ECrownUnitActionPolicy),Policy))throw new InvalidOperationException("Invalid unit action policy");
             var c=(TaskContextCrownUnit)TaskContext;c.SelectedIndex=-1;
             if(c.Unit==null || c.Unit.Hp<=0 || c.Unit.Acted || c.Unit.Owner!=c.Planner.State.CurrentPlayer)return EOnceState.Failed;
-            if(Policy==ECrownUnitActionPolicy.Plan)
+            if(Policy is ECrownUnitActionPolicy.Plan or ECrownUnitActionPolicy.Skill or ECrownUnitActionPolicy.Combat)
             {
-                var skill=CrownSkillRules.AiAction(c.Planner.State,c.Unit);
+                var skill=Policy switch {
+                    ECrownUnitActionPolicy.Skill=>CrownSkillRules.BestSkill(c.Planner,c.Unit),
+                    ECrownUnitActionPolicy.Plan=>CrownSkillRules.AiAction(c.Planner.State,c.Unit),
+                    _=>(CrownAction?)null
+                };
                 if(skill.HasValue)
                 {c.Candidates.Clear();c.Candidates.Add(new CrownUnitActionCandidate{Action=skill.Value,Priority=c.Unit.Strategy.Priority,Score=1,UsefulAttack=skill.Value.Kind==CrownActionKind.Skill && !string.IsNullOrEmpty(DataApi.GetData<CrownSkillCsvData>(skill.Value.SkillId).AttackId)});c.SelectedIndex=0;return EOnceState.Succeeded;}
-                c.Candidates.Clear();c.Candidates.Add(CrownAiSystem.PlanUnitTactics(c.Planner,c.Unit));c.SelectedIndex=0;
+                c.Candidates.Clear();c.SelectedIndex=-1;
+                if(Policy==ECrownUnitActionPolicy.Skill)return EOnceState.Failed;
+                c.Candidates.Add(CrownAiSystem.PlanUnitTactics(c.Planner,c.Unit));c.SelectedIndex=0;
                 return EOnceState.Succeeded;
             }
             for(int i=0;i<c.Candidates.Count;i++)

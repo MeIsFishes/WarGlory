@@ -95,7 +95,7 @@
                 },
                 "FromTask": "Entry",
                 "FromPort": 3,
-                "ToTask": "ArmoredTargets",
+                "ToTask": "ShieldTargets",
                 "FieldName": "Tasks",
                 "Index": 2,
                 "TaskType": "null",
@@ -175,7 +175,7 @@
                 }
             }
         },
-        "3, Key": "ArmoredTargets.Tasks",
+        "3, Key": "ShieldTargets.Tasks",
         "3, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -187,9 +187,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "ArmoredTargets",
+                "FromTask": "ShieldTargets",
                 "FromPort": 3,
-                "ToTask": "ArmoredTargetsRead",
+                "ToTask": "ShieldTargetsRead",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -206,9 +206,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "ArmoredTargets",
+                "FromTask": "ShieldTargets",
                 "FromPort": 3,
-                "ToTask": "ArmoredTargetsMultiply",
+                "ToTask": "ShieldTargetsMultiply",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -225,9 +225,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "ArmoredTargets",
+                "FromTask": "ShieldTargets",
                 "FromPort": 3,
-                "ToTask": "ArmoredTargetsAdd",
+                "ToTask": "ShieldTargetsAdd",
                 "FieldName": "Tasks",
                 "Index": 2,
                 "TaskType": "null",
@@ -811,12 +811,12 @@
                 }
             }
         },
-        "7, Key": "ArmoredTargets",
+        "7, Key": "ShieldTargets",
         "7, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "ArmoredTargets",
+            "Name": "ShieldTargets",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -874,12 +874,12 @@
                 }
             }
         },
-        "8, Key": "ArmoredTargetsRead",
+        "8, Key": "ShieldTargetsRead",
         "8, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "ArmoredTargetsRead",
+            "Name": "ShieldTargetsRead",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -973,16 +973,16 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Mobilization.Fact.EnemyTag.Armored"
+                    "Value": "Mobilization.Fact.EnemyTag.ShieldBearer"
                 }
             }
         },
-        "9, Key": "ArmoredTargetsMultiply",
+        "9, Key": "ShieldTargetsMultiply",
         "9, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "ArmoredTargetsMultiply",
+            "Name": "ShieldTargetsMultiply",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1080,12 +1080,12 @@
                 }
             }
         },
-        "10, Key": "ArmoredTargetsAdd",
+        "10, Key": "ShieldTargetsAdd",
         "10, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "ArmoredTargetsAdd",
+            "Name": "ShieldTargetsAdd",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1184,6 +1184,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicConsulHammerFormationScore",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicConsulHammerFormationScore",
     "m_BindingContextType": "TaskContextCrownAi"
 }

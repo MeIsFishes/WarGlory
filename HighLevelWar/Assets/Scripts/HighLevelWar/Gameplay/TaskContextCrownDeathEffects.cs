@@ -3,6 +3,34 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
+    [TaskComment("技能结算后按本人击杀将本次冷却缩短一次，含关联扩散伤害")]
+    public sealed class TaskOnceCrownSkillKillCooldown : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields(){ }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownBuff)TaskContext;
+            if(c.Event!=CrownCombatEventKind.SkillCompleted || c.Deaths==null ||
+                c.TriggerSkillId!=CrownTaskInputs.Text(c,"RequiredSkill"))return EOnceState.Succeeded;
+            foreach(var death in c.Deaths)
+            {
+                if(!death.IsEnemyKillBy(c.State,c.Unit))continue;
+                int reduction=checked((int)c.GetBlackBoardLongValue("Reduction"));
+                for(int index=0;index<c.Unit.Skills.Count;index++)
+                {
+                    var owned=c.Unit.Skills[index];
+                    if(owned.Id!=c.TriggerSkillId)continue;
+                    owned.ReadyOwnTurn=Math.Max(CrownBuffRules.OwnTurn(c.State,c.Unit.Owner),owned.ReadyOwnTurn-reduction);
+                    CrownSkillRules.SetCooldown(c.Unit,index,owned);
+                    break;
+                }
+                break;
+            }
+            return EOnceState.Succeeded;
+        }
+    }
+
     [TaskComment("按击杀者或死亡范围筛选已结算死亡，通过统一路由恢复技能点")]
     public sealed class TaskOnceCrownDeathRecovery : TaskOnceBase
     {
@@ -45,6 +73,7 @@ namespace HighLevelWar
             int length=checked((int)context.GetBlackBoardLongValue("Length"));
             int basis=checked((int)context.GetBlackBoardLongValue("Damage"));
             int maxLifePercent=checked((int)context.GetBlackBoardLongValue("MaximumLifePercent"));
+            maxLifePercent+=CrownTechnologyRules.Capability(state,actor.Owner,CrownBoardRules.UnitData(actor),"DeathPathPercent")?.EffectAmount??0;
             if(length<1 || basis<0 || maxLifePercent<0)throw new ArgumentException("Invalid death path damage.");
             int count=context.Deaths.Count;
             for(int i=0;i<count;i++)
@@ -87,6 +116,7 @@ namespace HighLevelWar
             int percent=checked((int)context.GetBlackBoardLongValue("Percent"));
             if(radius<0 || percent<=0)throw new ArgumentException("Invalid next-attack reward.");
             string id=CrownBuffRules.SkillStatusPrefix+context.SkillId+":"+listener.Id;
+            int sp=CrownTechnologyRules.Capability(state,listener.Owner,CrownBoardRules.UnitData(listener),"KillPairSp")?.EffectAmount??0;
             var origin=CrownBoardRules.Footprint(listener);
             foreach(var death in context.Deaths)
             {
@@ -101,6 +131,13 @@ namespace HighLevelWar
 
             void Grant(CrownUnitState unit)
             {
+                if(sp>0)
+                {
+                    int before=unit.Sp;
+                    CrownSkillRules.Restore(unit,sp,context.SkillId);
+                    if(unit.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",SubjectId=context.SkillId,
+                        Actor=listener.Id,Target=unit.Id,Cell=unit.Cell,SpChange=unit.Sp-before,SpAfter=unit.Sp});
+                }
                 int expires=checked(CrownBuffRules.OwnTurn(state,unit.Owner)+(unit.Owner==state.CurrentPlayer?0:1));
                 string prefix=id+":"+expires+":";
                 int stack=1;

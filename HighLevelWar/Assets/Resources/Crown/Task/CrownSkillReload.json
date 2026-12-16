@@ -96,9 +96,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "AttackBlocked"
+                    "Value": "RequiredBuff"
                 }
             },
             "EnterConditionReferences": {

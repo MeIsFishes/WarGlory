@@ -26,7 +26,7 @@ namespace HighLevelWar.Editor
             var skill=DataApi.GetData<CrownSkillCsvData>("goblin-mortar");
             var attack=DataApi.GetData<CrownAttackCsvData>(skill.AttackId);
             Check(definition.Tier==1 && definition.Gold==80 && definition.Food==0 && definition.Hp==20 && definition.Supply==4,"recruitment and unit values");
-            Check(definition.AttackIds.Length==0 && attack.SkillOnly && attack.DamageMin==11 && attack.DamageMax==15 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload && attack.ReloadTurns==0,"skill-only payload values and no reload buff");
+            Check(definition.AttackIds.Length==0 && attack.SkillOnly && attack.DamageMin==13 && attack.DamageMax==18 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload && attack.ReloadTurns==0,"skill-only payload values and no reload buff");
             Check(skill.Cooldown==0 && skill.SpCost==0 && skill.UsesAttackAction,"no cooldown and attack action");
             Check(definition.SupportsFaction(CrownFaction.Goblin),"Goblin recruitment roster");
             Check(definition.FootprintWidth==1 && definition.FootprintHeight==1,"single-cell footprint");
@@ -36,6 +36,7 @@ namespace HighLevelWar.Editor
             var queryMethod=typeof(CrownSkillRules).GetMethod("QueryCells",BindingFlags.Static|BindingFlags.NonPublic);
             var hintsField=typeof(TaskContextCrownSkill).GetField("HintCells",BindingFlags.Instance|BindingFlags.NonPublic);
             var cellsField=typeof(TaskContextCrownSkill).GetField("Cells",BindingFlags.Instance|BindingFlags.NonPublic);
+            var grant=typeof(CrownTechnologyRules).GetMethod("InitializeCompletedTechnology",BindingFlags.Static|BindingFlags.NonPublic);
             foreach(string unitId in new[]{"Goblin_GoblinMortar","Empire_Catapult"})
             {
                 var usedSkill=DataApi.GetData<CrownSkillCsvData>(unitId==definition.Id?skill.Id:"catapult");
@@ -49,6 +50,9 @@ namespace HighLevelWar.Editor
                         var map=new CrownMapDefinition{Id="mortar-verification",Width=16,Height=16};
                         var state=fixture.State=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,RandomState=unchecked(seed*2654435761u),
                             Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}},new CrownArmyState{Info={Team=0,OwnTurn=1}}}};
+                        state.Armies[0].Info.Faction=CrownFaction.Empire;
+                        bool scatter=(seed&1)==0;
+                        if(scatter)grant.Invoke(null,new object[]{state,0,DataApi.GetData<CrownTechnologyCsvData>("empire-scatter")});
                         var actor=CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2,6),false);
                         if(unitId==definition.Id && seed==1)
                         {
@@ -85,7 +89,9 @@ namespace HighLevelWar.Editor
                         string error=CrownSkillRules.Execute(state,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Unit=actor.Id,SkillId=usedSkill.Id,Destination=center,Target=-1});
                         if(error!=null)throw new InvalidOperationException(unitId+": "+error);
                         var hits=state.Events.Where(e=>e.Actor==actor.Id && e.Kind=="散射").ToArray();
-                        if(hits.Length!=(unitId==definition.Id?1:3))throw new InvalidOperationException(unitId+" seed="+seed+" unexpected landing count="+hits.Length+"; "+string.Join(";",state.Events.Select(e=>e.Kind+":"+e.Actor+":"+e.Target)));
+                        int expected=unitId==definition.Id?1:scatter?4:3;
+                        if(hits.Length!=expected || hits.Select(e=>e.Target).Distinct().Count()!=expected)
+                            throw new InvalidOperationException(unitId+" seed="+seed+" unexpected landing count="+hits.Length+"; "+string.Join(";",state.Events.Select(e=>e.Kind+":"+e.Actor+":"+e.Target)));
                         foreach(var hit in hits)
                         {
                             var victim=state.Units.Find(u=>u.Id==hit.Target);
@@ -110,6 +116,7 @@ namespace HighLevelWar.Editor
                 if(unitId==definition.Id)Check(landings.Count==9,"all nine mortar cells sampled across seeds");
                 Check(ownerHits.SetEquals(new[]{0,1,2}),unitId+" hits own, enemy and allied owners across deterministic seeds");
             }
+            Check(true,"scatter technology changes catapult landings from three to four, mortar stays at one");
             Check(true,"square geometry, range, read-only RNG, legacy square, empty misses and cooldown regression");
             var movement=CrownAnimationRules.Movement(new CrownUnitState{UnitId=definition.Id});
             Check(movement.Frames.Length==4 && movement.Frames.Select(f=>f.SpriteKey).Distinct().Count()==4 &&

@@ -1,0 +1,70 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownUnit",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Select"
+        ]
+      },
+      "Conditions": {
+        "During": [],
+        "Enter": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Select",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Skill",
+          "Combat"
+        ]
+      },
+      "Conditions": {
+        "During": [],
+        "Enter": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Skill",
+      "Type": "HighLevelWar.TaskOnceCrownUnitAction",
+      "Fields": {
+        "Policy": {
+          "Source": "Value",
+          "Value": "Skill"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Enter": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Combat",
+      "Type": "HighLevelWar.TaskOnceCrownUnitAction",
+      "Fields": {
+        "Policy": {
+          "Source": "Value",
+          "Value": "Combat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Enter": [],
+        "Exit": []
+      }
+    }
+  ]
+}

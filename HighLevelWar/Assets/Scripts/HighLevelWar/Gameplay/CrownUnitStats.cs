@@ -4,9 +4,9 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    [Flags] public enum ECrownUnitTag { None=0, Orthodox=1, Traverser=2, Ranged=4, Camel=8, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, CavalryOrFlying=Cavalry|Flying, ArchersOrMages=Archer|Crossbow|Mage, RangedOrFlying=Ranged|Flying, CavalryOrGiant=Cavalry|Giant }
-    [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32, Fire=64, Lightning=128, SingleTargetSpell=256, AreaSpell=512, Scimitar=1024 }
-    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Food=10, Gold, HealMin=14, HealMax, HealRange, AntiArmor=18, ScatterCount, AntiCavalryOrFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, ForestPassage, AntiRanged, AntiCavalryOrGiant, PoisonDamage, Count }
+    [Flags] public enum ECrownUnitTag { None=0, Orthodox=1, Traverser=2, Ranged=4, Camel=8, Infantry=16, Polearm=32, ShieldBearer=64, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, CavalryOrFlying=Cavalry|Flying, ArchersOrMages=Archer|Crossbow|Mage, RangedOrFlying=Ranged|Flying, CavalryOrGiant=Cavalry|Giant }
+    [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32, Fire=64, Lightning=128, SingleTargetSpell=256, AreaSpell=512, Scimitar=1024, WeaponUpgrade=2048 }
+    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Food=10, Gold, HealMin=14, HealMax, HealRange, ScatterCount=19, AntiCavalryOrFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, ForestPassage, AntiRanged, AntiCavalryOrGiant, PoisonDamage, ArmorPenetration, Count }
     public interface ICrownUnitStats
     {
         string Id { get; }
@@ -47,7 +47,6 @@ namespace HighLevelWar
         int HealMin { get; }
         int HealMax { get; }
         int HealRange { get; }
-        int AntiArmor { get; }
         int ScatterCount { get; }
         int Attack { get; }
     }
@@ -206,10 +205,10 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownAttributeSource
     {
         public string Id, Description, UnitId, ExcludedUnitId, Duration;
-        public int MinimumBaseMove;
+        public int MinimumBaseMove, MinimumBaseArmor;
         public string[] AnyUnitIds=Array.Empty<string>();
         public string[] IncludedUnitIds=Array.Empty<string>(), ExcludedUnitIds=Array.Empty<string>();
-        public string[] IncludedModelIds=Array.Empty<string>();
+        public string[] IncludedModelIds=Array.Empty<string>(),ExcludedModelIds=Array.Empty<string>();
         public string[] AttackIdsOverride;
         public ECrownAttributeLayer Layer;
         public ECrownUnitTag AllTags, AnyTags, ExcludedTags, AddedTags;
@@ -218,12 +217,17 @@ namespace HighLevelWar
         public CrownAttackRollModifier[] RollRules=Array.Empty<CrownAttackRollModifier>();
         public CrownAttackRollModifier[] IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
         internal bool MatchesIdentity(ICrownUnitStats unit)
-            => MatchesIdentity(unit.Id, unit.Tags, MinimumBaseMove == 0 ? 0 :
-                   unit is CrownUnitStats stats ? stats.Attribute(ECrownAttribute.Move).BaseValue : unit.Move);
+        {
+            var stats=unit as CrownUnitStats;
+            int baseMove=MinimumBaseMove==0?0:stats?.Attribute(ECrownAttribute.Move).BaseValue??unit.Move;
+            int baseArmor=MinimumBaseArmor==0?0:CrownUnitStats.BaseArmorOf(unit);
+            return MatchesIdentity(unit.Id,unit.Tags,baseMove,baseArmor);
+        }
         public bool Applies(ICrownUnitStats unit,bool incoming=false)
             => MatchesIdentity(unit) && (incoming || CrownTaskInputs.HasMatchingAttack(unit,AttackAllTags,AttackAnyTags,AttackExcludedTags));
         internal bool AppliesToModel(CrownUnitModelCsvData model)
-            =>IncludedModelIds==null || IncludedModelIds.Length==0 || Array.IndexOf(IncludedModelIds,model?.Id)>=0;
+            =>(IncludedModelIds==null || IncludedModelIds.Length==0 || Array.IndexOf(IncludedModelIds,model?.Id)>=0) &&
+              (ExcludedModelIds==null || Array.IndexOf(ExcludedModelIds,model?.Id)<0);
 
         internal CrownAttributeModifier Modifier(CrownAttributeChange change) => new CrownAttributeModifier
                 { Source = string.IsNullOrEmpty(this.Description) ? this.Id : this.Description,
@@ -231,23 +235,24 @@ namespace HighLevelWar
                   AttackAllTags=this.AttackAllTags,AttackAnyTags=this.AttackAnyTags,AttackExcludedTags=this.AttackExcludedTags,
                   Flat = change.Flat, Minimum = change.Minimum, Multiplier = change.Multiplier, Duration = this.Duration };
 
-        internal bool MatchesIdentity(string id, ECrownUnitTag tags, int baseMove)
+        internal bool MatchesIdentity(string id, ECrownUnitTag tags, int baseMove, int baseArmor)
             => (string.IsNullOrEmpty(UnitId) || UnitId == id) &&
                (string.IsNullOrEmpty(ExcludedUnitId) || ExcludedUnitId != id) &&
                (tags & AllTags) == AllTags && ((AnyTags==0 && (AnyUnitIds==null || AnyUnitIds.Length==0)) || (tags & AnyTags)!=0 || AnyUnitIds!=null && Array.IndexOf(AnyUnitIds,id)>=0) &&
                (tags & ExcludedTags) == 0 &&
                (MinimumBaseMove == 0 || baseMove >= MinimumBaseMove) &&
+               (MinimumBaseArmor == 0 || baseArmor >= MinimumBaseArmor) &&
                (IncludedUnitIds == null || IncludedUnitIds.Length == 0 || Array.IndexOf(IncludedUnitIds, id) >= 0) &&
                (ExcludedUnitIds == null || Array.IndexOf(ExcludedUnitIds, id) < 0);
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(Id) || Changes == null || MinimumBaseMove < 0) throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0436"));
+            if (string.IsNullOrWhiteSpace(Id) || Changes == null || MinimumBaseMove < 0 || MinimumBaseArmor < 0) throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0436"));
             if (!Enum.IsDefined(typeof(ECrownAttributeLayer), Layer)) throw new ArgumentException("Invalid attribute layer: " + Id);
             CrownTaskInputs.ValidateAttackTags(AttackAllTags|AttackAnyTags|AttackExcludedTags);
             CrownTaskInputs.ValidateUnitTags(AllTags|AnyTags|ExcludedTags|AddedTags);
             if((AttackAllTags&AttackExcludedTags)!=0)throw new ArgumentException("Conflicting attack tags: "+Id);
             ValidateUnitIds(IncludedUnitIds); ValidateUnitIds(ExcludedUnitIds);
-            ValidateUnitIds(IncludedModelIds);
+            ValidateUnitIds(IncludedModelIds); ValidateUnitIds(ExcludedModelIds);
             ValidateUnitIds(AttackIdsOverride);
             if(RollRules!=null)for(int i=0;i<RollRules.Length;i++)
             {
@@ -258,6 +263,7 @@ namespace HighLevelWar
             if(IncomingRollRules!=null)for(int i=0;i<IncomingRollRules.Length;i++)
             {
                 IncomingRollRules[i].Validate();
+                if(IncomingRollRules[i].TargetMinBaseArmor>0)throw new ArgumentException("Target base armor is an outgoing roll condition: "+Id);
                 if(IncomingRollRules[i].TargetFromBehind)throw new ArgumentException("Rear condition is an outgoing roll rule: "+Id);
                 if((IncomingRollRules[i].AttackIds?.Length??0)>0)
                     throw new ArgumentException("Incoming roll rules select observable attack tags, not definition IDs: "+Id);
@@ -287,8 +293,9 @@ namespace HighLevelWar
         }
         public CrownAttributeSource Copy()
             => new CrownAttributeSource { Id=Id, Description=Description, UnitId=UnitId, ExcludedUnitId=ExcludedUnitId,
-                Duration=Duration, Layer=Layer, MinimumBaseMove=MinimumBaseMove,
+                Duration=Duration, Layer=Layer, MinimumBaseMove=MinimumBaseMove, MinimumBaseArmor=MinimumBaseArmor,
                 IncludedUnitIds=IncludedUnitIds==null?Array.Empty<string>():(string[])IncludedUnitIds.Clone(),
+                ExcludedModelIds=ExcludedModelIds==null?Array.Empty<string>():(string[])ExcludedModelIds.Clone(),
                 IncludedModelIds=IncludedModelIds==null?Array.Empty<string>():(string[])IncludedModelIds.Clone(),
                 AttackIdsOverride=AttackIdsOverride==null?null:(string[])AttackIdsOverride.Clone(),
                 ExcludedUnitIds=ExcludedUnitIds==null?Array.Empty<string>():(string[])ExcludedUnitIds.Clone(),
@@ -350,7 +357,6 @@ namespace HighLevelWar
             m_Attributes[(int)ECrownAttribute.HealMin].BaseValue = data.HealMin;
             m_Attributes[(int)ECrownAttribute.HealMax].BaseValue = data.HealMax;
             m_Attributes[(int)ECrownAttribute.HealRange].BaseValue = data.HealRange;
-            m_Attributes[(int)ECrownAttribute.AntiArmor].BaseValue = data.AntiArmor;
             m_Attributes[(int)ECrownAttribute.ScatterCount].BaseValue = data.ScatterCount;
             m_Attributes[(int)ECrownAttribute.AntiCavalryOrFlying].BaseValue = data.AntiCavalryOrFlying;
             m_Attributes[(int)ECrownAttribute.AntiArcher].BaseValue=data.AntiArcher;
@@ -519,6 +525,8 @@ namespace HighLevelWar
         public int DamageMax => !HasAttack ? 0 : Math.Max(DamageMin, Attribute(ECrownAttribute.DamageMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.DamageMax)));
         public int Strikes => !HasAttack ? 0 : Attribute(ECrownAttribute.Strikes).Value(1,attackTags:DefaultAttackTags(ECrownAttribute.Strikes));
         public int Armor => Attribute(ECrownAttribute.Armor).Value(0);
+        internal static int BaseArmorOf(ICrownUnitStats unit)
+            => unit is CrownUnitStats stats ? stats.Attribute(ECrownAttribute.Armor).BaseValue : unit?.Armor ?? 0;
         public int Move => Attribute(ECrownAttribute.Move).Value(0);
         public int MinRange => !HasAttack ? 0 : Attribute(ECrownAttribute.MinRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MinRange));
         public int MaxRange => !HasAttack ? 0 : Math.Max(MinRange, Attribute(ECrownAttribute.MaxRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MaxRange)));
@@ -529,7 +537,6 @@ namespace HighLevelWar
         public int HealMin => !Healer ? 0 : Attribute(ECrownAttribute.HealMin).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMin));
         public int HealMax => !Healer ? 0 : Math.Max(HealMin, Attribute(ECrownAttribute.HealMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMax)));
         public int HealRange => !Healer ? 0 : Attribute(ECrownAttribute.HealRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealRange));
-        public int AntiArmor => Attribute(ECrownAttribute.AntiArmor).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiArmor));
         public int ScatterCount => Attribute(ECrownAttribute.ScatterCount).Value(1,attackTags:DefaultAttackTags(ECrownAttribute.ScatterCount));
         public int Attack => (int)(((long)DamageMin + DamageMax) / 2);
     }

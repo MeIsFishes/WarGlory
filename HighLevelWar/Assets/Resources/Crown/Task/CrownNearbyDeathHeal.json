@@ -122,9 +122,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "3"
+                    "Value": "DeathRadius"
                 },
                 "3": {
                     "Default.TypeInfo": {
@@ -135,9 +135,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "7"
+                    "Value": "SelfHeal"
                 }
             },
             "EnterConditionReferences": {

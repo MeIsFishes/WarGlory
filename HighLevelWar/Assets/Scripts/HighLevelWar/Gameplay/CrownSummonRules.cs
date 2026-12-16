@@ -71,7 +71,7 @@ namespace HighLevelWar
             var area=CrownSkillRules.CastArea(skill,cell);
             int turn=state.Armies[caster.Owner].Info.OwnTurn;
             int ready=checked(turn+definition.ConstructionTurns);
-            var unit=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,area.Anchor,true);
+            var unit=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,area.Anchor,!definition.CanActOnSpawn);
             unit.Summon=new CrownSummonState{DefinitionId=definition.Id,SummonerId=caster.Id,ReadyOwnTurn=ready};
             ApplySummonerUpgrades(caster,unit,definition);
             if(definition.ConstructionTurns==0)Complete(unit,definition,turn);
@@ -81,10 +81,10 @@ namespace HighLevelWar
         public static bool SpawnControlled(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill,CrownCell cell)
         {
             var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
-            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return false;
+            if(definition==null || definition.ConstructionTurns!=0)return false;
             var unit=Create(state,caster,skill,definition,cell);
             if(unit==null)return false;
-            unit.Moved=true;
+            unit.Moved=!definition.CanActOnSpawn;
             RecordSpawn(state,unit);
             if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             return true;
@@ -156,7 +156,7 @@ namespace HighLevelWar
                 if(!string.IsNullOrEmpty(skill.SummonId) && DataApi.GetData<CrownSummonCsvData>(skill.SummonId)==null)
                     throw new InvalidOperationException("Missing skill summon: "+skill.Id);
                 if(!string.IsNullOrEmpty(skill.SummonId) &&
-                    (DataApi.GetData<CrownSummonCsvData>(skill.SummonId).ControlMode==CrownSummonControlMode.Automatic)==string.IsNullOrWhiteSpace(skill.ChannelTask))
+                    (DataApi.GetData<CrownSummonCsvData>(skill.SummonId).ConstructionTurns>0)==string.IsNullOrWhiteSpace(skill.ChannelTask))
                     throw new InvalidOperationException("Summon channel/control mode mismatch: "+skill.Id);
             }
         }
@@ -223,6 +223,22 @@ namespace HighLevelWar
             UnityEngine.Debug.Log("[CrownFlow] summon-leave unit="+unit.Id+" reason="+reason);
             CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();CrownResourceRules.Changed(state);
         }
+        // Instant automatic summons first fire on the next own turn, including the final turn.
+        private static bool FiresThroughExpiry(CrownSummonCsvData definition)
+            =>definition.ConstructionTurns==0 && definition.ControlMode==CrownSummonControlMode.Automatic;
+
+        internal static void OwnTurnEnded(CrownBattleState state,int player)
+        {
+            if(player<0)return;
+            int turn=state.Armies[player].Info.OwnTurn;
+            for(int i=state.Units.Count-1;i>=0;i--)
+            {
+                var unit=state.Units[i];
+                if(unit.Owner==player && unit.Summon is { Completed:true } runtime && runtime.ExpiresOwnTurn<=turn &&
+                    FiresThroughExpiry(DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId)))Remove(state,unit,"expired");
+            }
+        }
+
         public static void OwnTurnStarted(CrownBattleState state)
         {
             CrownChannelRules.Validate(state);
@@ -237,7 +253,7 @@ namespace HighLevelWar
                     if(!state.Units.Contains(unit) || unit.Hp<=0)continue;
                     var runtime=unit.Summon;
                     var definition=DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId);
-                    if(runtime.Completed && runtime.ExpiresOwnTurn<=turn){Remove(state,unit,"expired");continue;}
+                    if(runtime.Completed && runtime.ExpiresOwnTurn<=turn && (runtime.ExpiresOwnTurn<turn || !FiresThroughExpiry(definition))){Remove(state,unit,"expired");continue;}
                     if(definition.ControlMode==CrownSummonControlMode.Controlled)continue;
                     if(!runtime.Completed)
                     {

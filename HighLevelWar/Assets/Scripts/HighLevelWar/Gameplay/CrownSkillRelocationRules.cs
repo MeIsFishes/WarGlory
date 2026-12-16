@@ -112,6 +112,13 @@ namespace HighLevelWar
 
     internal static class CrownSkillUtility
     {
+        internal static void TargetOverlay(TaskContextCrownSkill c,CrownUnitState target,string input)
+        {
+            string id=CrownTaskInputs.Text(c,input);
+            if(string.IsNullOrEmpty(id))return;
+            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownPresentation.UnitOverlayEventKind,
+                Actor=target.Id,Target=target.Id,Cell=target.Cell,Player=target.Owner,SubjectId=id});
+        }
         internal static void RequestAnimation(TaskContextCrownSkill c, CrownUnitState target=null, int spellBeat=0,
             ECrownSpellEffect spellEffect=default,CrownSummonEventSnapshot impactSnapshot=null)
         {

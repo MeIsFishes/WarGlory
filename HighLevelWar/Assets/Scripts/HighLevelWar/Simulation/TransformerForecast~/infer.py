@@ -18,6 +18,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "TransformerCommon~"))
 from evaluation_batch import run_batched_pairs
 
 from encoding import (ATTACKS_RECEIVED_FEATURE, CACHE_SCHEMA, CELL_LAYOUT, FEATURES, KINDS,
+                      FLYING_FEATURE, CAVALRY_FEATURE, MAGICAL_FEATURE, RADIUS,
                       Episode, compatible_encoder, encoder_sha256, vocabulary)
 from policy import PointPolicy, predict
 from prepare import atomic_json
@@ -33,13 +34,25 @@ WINDOW_ENCODERS = {
 }
 
 
-# Older layouts used additional spell-history identifiers. Only checkpoint migration needs them.
-def checkpoint_vocabulary(catalog, global_input, old_cells):
-    names = list(vocabulary(catalog))
-    names.remove("<end-turn>")
+FORECAST_V1_ENCODERS = {
+    "1cf2471d1ef141db493004ed9609ad390159408388903b5f71eba6b30d4f96fd",
+    "15d5a2278b0f98cec6fc78cc70c400cccb34105bd151797ce95e71536a2b15b7",
+    "c8f1edcd07fd2dbd3c054aee197691811c871b4c8a0602342dbb45c92d44bc20",
+    "e2cbf76774ca75442efae9a1ca1dd1cdfc376c7bb2629898446a360090ff9c94",
+    "c2bc7979aba76aeb02e31bc6295e8d48deb51f736fff685621b04247680ea5c4",
+}
+
+
+def checkpoint_vocabulary(catalog, global_input, old_cells, old_forecast):
+    names = ["<pad>", "<cell>"]
+    names.extend(sorted({"unit/" + u["id"] for u in catalog}))
+    names.extend(sorted({"attack/" + a["id"] for u in catalog for a in u["attacks"]}))
+    names.extend(sorted({"skill/" + a["id"] for u in catalog for a in u["skills"]}))
     if global_input:
         names[1] = "<global>"
-    if not old_cells:
+    if old_forecast:
+        names.append("<end-turn>")
+    elif not old_cells:
         abilities = [name for name in names if name.startswith(("attack/", "skill/"))]
         names.extend(["<end-turn>", "release/none", *("release/" + name for name in abilities)])
         for prefix, family, key in (("cast/", "skills", "mode"), ("type/", "skills", "type"),
@@ -65,14 +78,19 @@ class Policy:
             "cbeb2eed3a93a7db61f283b76fd9cc04257be926611492b3e49c4c2a56791f5d",
             "547b992a7a316c42566c2d204255041d664c944e102bd6c6b33af67b1e78487c",
         }
-        self.transferred = old_cells or old_windows or old_board
+        old_forecast = layout == "board-selection-local5-forecasts-v1" and signature in FORECAST_V1_ENCODERS
+        old_shared = (layout == "board-selection-local10-shared-forecasts-v2" and
+                      signature == "3686b738eb69aa4aea4c7935ea3ad47a9c05e63e95d22c90b0fef01f24565f1e")
+        old_ids = old_cells or old_windows or old_board or old_forecast
+        self.transferred = old_ids or old_shared
         if (not self.transferred and (layout != CELL_LAYOUT or not compatible_encoder(signature)) or
                 not global_input and self.identity.get("trainingRewardVersion") not in (2, REWARD_VERSION)):
             raise ValueError("Input encoder differs from training")
         catalog = self.identity["catalog"]
         old_vocab = self.identity["vocab"]
         vocab = vocabulary(catalog)
-        if old_vocab != (checkpoint_vocabulary(catalog, global_input, old_cells) if self.transferred else vocab):
+        expected = checkpoint_vocabulary(catalog, global_input, old_cells, old_forecast) if old_ids else vocab
+        if old_vocab != expected:
             raise ValueError("Checkpoint vocabulary differs from its input layout")
         weights = saved["weights"]
         if old_cells:
@@ -88,22 +106,41 @@ class Policy:
             if len(kinds) not in (len(KINDS), len(KINDS)+1):
                 raise ValueError("Unknown checkpoint action vocabulary")
             weights["choice_kind.weight"] = kinds[:len(KINDS)].clone()
-        if self.transferred:
+        if old_ids:
             old_names = weights["names.weight"]
             end_name = "<global>" if global_input else "<cell>" if old_cells else "<end-turn>"
-            source_names = ["<global>" if global_input and name == "<cell>" else
-                            end_name if name == "<end-turn>" else name for name in vocab]
-            weights["names.weight"] = old_names[[old_vocab[name] for name in source_names]]
-            if not old_board:
+            # Collapse the old ID rows once. No per-unit or per-attack parameters survive.
+            shared = old_names.new_zeros((len(vocab), old_names.size(1)))
+            for name, index in vocab.items():
+                if name in ("<unit>", "<attack>"):
+                    prefix = name[1:-1] + "/"
+                    rows = [i for key, i in old_vocab.items() if key.startswith(prefix)]
+                    if rows:
+                        shared[index] = old_names[rows].mean(0)
+                else:
+                    source = end_name if name == "<end-turn>" else name
+                    if global_input and name == "<cell>":
+                        source = "<global>"
+                    shared[index] = old_names[old_vocab[source]]
+            weights["names.weight"] = shared
+            if not old_board and not old_forecast:
                 weights["end_query"] = old_names[old_vocab[end_name]].clone()
-            weights["features.weight"][:, ATTACKS_RECEIVED_FEATURE] = 0
+            if not old_forecast:
+                weights["features.weight"][:, ATTACKS_RECEIVED_FEATURE] = 0
+            weights["features.weight"][:, [FLYING_FEATURE, CAVALRY_FEATURE, MAGICAL_FEATURE]] = 0
+            # Offsets, the first six geometry inputs and the skill radius used to be divided by five.
+            scale = RADIUS / 5
+            weights["offset.weight"] *= scale
+            weights["geometry.weight"][:, :6] *= scale
+            weights["features.weight"][:, 35] *= scale
+        if self.transferred:
             self.identity = dict(self.identity, vocab=vocab, inputLayout=CELL_LAYOUT,
                                  encoderSha256=encoder_sha256(), trainingRewardVersion=REWARD_VERSION)
         torch.set_num_threads(2)
         torch.backends.mha.set_fastpath_enabled(False)
         self.model = PointPolicy(len(self.identity["vocab"]), **self.identity["network"],
                                  decoder_version=self.identity["format"]).to(self.device)
-        if self.transferred:
+        if old_ids and not old_forecast:
             # Keep old action scores independent of the new channels until they receive gradients.
             weights["forecast.weight"] = weights["geometry.weight"].clone()
             weights["forecast.bias"] = weights["geometry.bias"].clone()

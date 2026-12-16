@@ -135,7 +135,7 @@ namespace HighLevelWar
                 var hit=c.State.Events[i];
                 if(hit.Actor!=c.Unit.Id || hit.AttackId!=c.Skill.AttackId || hit.Kind!="攻击" && hit.Kind!="散射" || !hit.HasDamageRoll || !m_Targets.Add(hit.Target))continue;
                 var target=c.State.Units.Find(x=>x.Id==hit.Target);
-                if(target!=null && target.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))CrownBuffRules.ApplyFrozen(c.State,target,c.Unit);
+                if(target!=null && target.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))CrownBuffRules.ApplyFrozen(c.State,target,c.Unit,checked((int)c.GetBlackBoardLongValue("FreezeOwnTurns")));
             }
             return c.Resolved?EOnceState.Succeeded:EOnceState.Failed;
         }
@@ -354,9 +354,14 @@ namespace HighLevelWar
             }
             source.Id=sourceId;source.Duration=sourceTurnStart?LocApi.GetLocText("CROWN_SKILL_UNTIL_CASTER_TURN"):LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
             CrownBuffRules.SetTimedAttributes(target,source,c.Unit.Owner,expires,sourceTurnStart,
-                sourceActorId:c.Unit.Id,iconKey:c.Skill.IconKey,negative:hitTarget);
+                sourceActorId:c.Unit.Id,iconKey:CrownTaskInputs.Text(c,InputPrefix+"StatusIcon") is { Length:>0 } icon?icon:c.Skill.IconKey,
+                description:selectedFriendly?CrownSkillRules.DescriptionFor(c.Skill,CrownBoardRules.UnitData(c.Unit)):null,negative:hitTarget);
             if(!hitTarget && c.GetBlackBoardLongValue(InputPrefix+"SuppressAnimation")==0)
+            {
                 CrownSkillUtility.RequestAnimation(c);
+                if(selectedFriendly)
+                    CrownSkillUtility.TargetOverlay(c,target,InputPrefix+"TargetOverlay");
+            }
             c.Resolved=true;return EOnceState.Succeeded;
         }
         private static bool WasHit(TaskContextCrownSkill c,CrownUnitState target)
@@ -401,10 +406,13 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
-            int radius=(int)c.GetBlackBoardLongValue("Radius");
+            int radius=checked((int)c.GetBlackBoardLongValue("AreaRadius"));
+            bool square=c.GetBlackBoardLongValue("Shape")== (int)ECrownSkillAreaShape.HoverDistance;
+            var origin=CrownBoardRules.Footprint(c.Unit);
             int bonus=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"BarrierModifier"));
             int heal=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"TerritoryHealModifier"));
             int amount=checked((int)c.GetBlackBoardLongValue("Amount")+bonus);
+            bool dispel=CrownTechnologyRules.HasCapability(c.State,c.Unit,"BarrierDispelFatigue");
             string configuredType=CrownTaskInputs.Text(c,"BarrierType");
             var barrierType=configuredType.Length==0?(bonus>0?CrownDamageType.Other:CrownDamageType.Magical):
                 Enum.Parse<CrownDamageType>(configuredType);
@@ -413,7 +421,7 @@ namespace HighLevelWar
             foreach(var ally in c.State.Units)
             {
                 if(ally.Hp<=0 || !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,ally.Owner) ||
-                    CrownBoardRules.Distance(c.Unit,c.Unit.Cell,ally)>radius)continue;
+                    ally!=c.Unit && !CrownSkillAreaRules.IsNeighbor(origin,CrownBoardRules.Footprint(ally),square,radius))continue;
                 var footprint=CrownBoardRules.Footprint(ally);
                 float contact=1;
                 for(int i=0;i<footprint.Width*footprint.Height;i++)
@@ -427,6 +435,11 @@ namespace HighLevelWar
                 CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=ally.Id,Cell=ally.Cell,
                     SubjectId=c.Skill.AnimationGroup,SpellEffect=ECrownSpellEffect.FrostWard,SpellBeat=++index,FrostWidth=radius,WardContact=contact});
                 CrownTemporaryShieldRules.Add(c.State,ally,amount,c.Skill.Id,barrierType);
+                if(dispel && CrownBuffRules.IsFatigued(ally))
+                {
+                    CrownBuffRules.DispelFatigue(ally);
+                    CrownSkillUtility.TargetOverlay(c,ally,"DispelOverlay");
+                }
                 if(heal>0 && c.State.Territory?.OwnerAt(ally.Cell)==c.Unit.Owner)
                     CrownHealingRules.ApplyArea(c.State,c.Unit.Id,ally,heal);
             }
@@ -463,23 +476,18 @@ namespace HighLevelWar
             var c=(TaskContextCrownSkill)TaskContext;
             if(MinRange<0 || Range<MinRange || AreaRadius<0 || !Enum.IsDefined(typeof(ECrownSkillTarget),TargetType) ||
                 !ColorUtility.TryParseHtmlString(GridColor,out var color))throw new ArgumentException("Invalid skill cell inputs");
-            c.TargetType=TargetType;c.MinimumRange=MinRange;c.MaximumRange=Range;c.GridColor=color;
+            c.TargetType=TargetType;c.GridColor=color;
             c.OwnerOnly=OwnerOnly;c.WoundedOnly=WoundedOnly;
             c.TargetUnitId=CrownTaskInputs.Text(c,"TargetUnitId");
             c.ExcludedTargetSourceId=CrownTaskInputs.Text(c,"ExcludedTargetSourceId");
             if(c.GetBlackBoardLongValue("RestrictHero")!=0 && CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"HeroPermissionModifier"))==0)c.BlockedTargetTags|=ECrownUnitTag.Hero;
             if(c.GetBlackBoardLongValue("RestrictGiant")!=0 && CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"GiantPermissionModifier"))==0)c.BlockedTargetTags|=ECrownUnitTag.Giant;
             bool filterUnits=c.TargetUnitId.Length>0 || c.ExcludedTargetSourceId.Length>0;
-            if(!string.IsNullOrEmpty(c.Skill.AttackId))
-            {
-                var definition=DataApi.GetData<CrownAttackCsvData>(c.Skill.AttackId);
-                var attack=new CrownAttackProfile(CrownBoardRules.UnitData(c.Unit),c.Skill.AttackId);
-                c.MinimumRange=Math.Max(0,checked(MinRange+attack.MinRange-definition.MinRange));
-                c.MaximumRange=Math.Max(c.MinimumRange,checked(Range+attack.MaxRange-definition.MaxRange));
-            }
-            c.MaximumRange=Math.Max(c.MinimumRange,checked(c.MaximumRange+
-                CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"SpellRangeModifier"))));
+            (c.MinimumRange,c.MaximumRange)=CrownSkillRules.AdjustedRange(c.Unit,c.Skill,MinRange,Range,
+                CrownTaskInputs.Text(c,"SpellRangeModifier"));
             c.Cells.Clear();c.HintCells.Clear();
+            string rangeBonus=CrownTaskInputs.Text(c,"TechnologyRange");
+            if(rangeBonus.Length>0)c.MaximumRange+=CrownTechnologyRules.Capability(c.State,c.Unit.Owner,CrownBoardRules.UnitData(c.Unit),rangeBonus)?.EffectRange??0;
             if(TargetType==ECrownSkillTarget.Instant || c.Skill.CastMode!=ECrownSkillCastMode.Default)
             {
                 c.Cells.Add(c.Unit.Cell);
@@ -512,6 +520,14 @@ namespace HighLevelWar
             {
                 var area=CrownSkillAreaRules.FromRecordedCell(c.Cell,placed.FootprintWidth,placed.FootprintHeight);
                 for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
+                return EOnceState.Succeeded;
+            }
+            if(c.GetBlackBoardLongValue("NearestLanding")!=0)
+            {
+                for(int i=c.Cells.Count-1;i>=0;i--)
+                    if(!TaskOnceCrownAdjacentLanding.Find(c,CrownBoardRules.UnitAt(c.State,c.Cells[i])).HasValue)c.Cells.RemoveAt(i);
+                if(c.Cells.Contains(c.Cell) && TaskOnceCrownAdjacentLanding.Find(c,CrownBoardRules.UnitAt(c.State,c.Cell)) is CrownCell landing)
+                    c.HintCells.Add(landing);
                 return EOnceState.Succeeded;
             }
             AddAreaHints(c,map,c.Cell);
@@ -553,7 +569,7 @@ namespace HighLevelWar
             string cornerModifier=CrownTaskInputs.Text(c,"CornerAreaModifier");
             if(cornerModifier.Length>0)
             {
-                CrownSkillAreaRules.QueryNeighbors(c,map,center,CrownHeroRules.ModifierRange(c.Unit,cornerModifier)>0);
+                CrownSkillAreaRules.QueryNeighbors(c,map,center,CrownHeroRules.ModifierRange(c.Unit,cornerModifier)>0,AreaRadius);
                 return;
             }
             bool square=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"SquareAreaModifier"))>0;
@@ -583,35 +599,33 @@ namespace HighLevelWar
             CrownScanRules.RequireEffect(c);
             var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName);
             source.Id=SourceId;
-            bool Has(string id)=>c.Unit.HeroUpgrades.Contains(id);
-            int Ranks(string id)=>(Has(id+"_1")?1:0)+(Has(id+"_2")?1:0);
-            for(int i=0;i<source.Changes.Count;i++)
+            string prefix=CrownTaskInputs.Text(c,"UpgradePrefix");
+            bool armMagic=false;
+            for(int i=0;prefix.Length>0 && i<c.Unit.HeroUpgrades.Count;i++)
             {
-                var change=source.Changes[i];
-                switch(change.Attribute)
+                string id=c.Unit.HeroUpgrades[i];
+                var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>(id);
+                var input=upgrade?.Responses?.Blackboard;
+                if(input==null)continue;
+                CrownTaskInputs.AddChanges(source.Changes,input.GetString(prefix+"Changes"),accumulate:true);
+                if(input.GetLong(prefix+"ShareRollRules")!=0)
+                    source.RollRules=CrownAttackRollRules.Parse(input.GetString("RollRules"));
+                if(input.GetLong(prefix+"ShareDefense")!=0)
                 {
-                    case ECrownAttribute.Hp: change.Multiplier+=0.05*Ranks("GEORGE-FITNESS");break;
-                    case ECrownAttribute.DamageMin:
-                    case ECrownAttribute.DamageMax: change.Multiplier+=0.05*Ranks("GEORGE-LANCE");break;
-                    case ECrownAttribute.Armor: change.Flat+=Ranks("GEORGE-ARMOR");break;
+                    var shield=new CrownAttributeSource
+                    {
+                        Id=upgrade.NameKey,Description=upgrade.DisplayName,Duration=source.Duration,
+                        AttackAllTags=CrownTaskInputs.AttackTags(input.GetString("AttackAllTags")),
+                        IncomingRollRules=CrownAttackRollRules.Parse(input.GetString("IncomingRollRules"))
+                    };
+                    shield.Validate();
+                    CrownAttributeRules.SetTemporary(target,shield);
                 }
-                source.Changes[i]=change;
+                armMagic|=input.GetLong(prefix+"ArmMagic")!=0;
             }
-            if(Has("GEORGE-RIDING"))source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=1,Multiplier=1});
-            if(Has("GEORGE-SAINT"))source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Regeneration,Flat=2,Multiplier=1});
-            if(Has("GEORGE-LEGEND"))source.RollRules=new[]{new CrownAttackRollModifier{TargetAllTags=ECrownUnitTag.Giant,Advantage=1}};
-            if(Has("GEORGE-SHIELD"))
-            {
-                var shield=new CrownAttributeSource
-                {
-                    Id="CROWN_GEORGE_SHIELD",Description=LocApi.GetLocText("CROWN_GEORGE_SHIELD"),
-                    Duration=source.Duration,AttackAllTags=ECrownAttackTag.Magical,
-                    IncomingRollRules=new[]{new CrownAttackRollModifier{Disadvantage=1}}
-                };
-                CrownAttributeRules.SetTemporary(target,shield);
-            }
+            source.Validate();
             CrownAttributeRules.SetTemporary(target,source);
-            if(Has("GEORGE-HOLY_LANCE"))
+            if(armMagic)
             {
                 CrownBuffRules.ArmMagicalAttack(c.Unit);
                 CrownBuffRules.ArmMagicalAttack(target);

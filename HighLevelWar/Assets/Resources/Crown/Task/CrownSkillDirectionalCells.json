@@ -96,9 +96,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "Cell"
+                    "Value": "TargetType"
                 },
                 "1": {
                     "Default.TypeInfo": {
@@ -109,9 +109,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "1"
+                    "Value": "MinRange"
                 },
                 "2": {
                     "Default.TypeInfo": {
@@ -122,9 +122,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "Range"
                 },
                 "3": {
                     "Default.TypeInfo": {
@@ -135,9 +135,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "#72C7F566"
+                    "Value": "GridColor"
                 },
                 "4": {
                     "Default.TypeInfo": {
@@ -148,9 +148,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "SideRectangle"
+                    "Value": "Shape"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -161,9 +161,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "AreaWidth"
                 },
                 "6": {
                     "Default.TypeInfo": {
@@ -174,9 +174,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "2"
+                    "Value": "Range"
                 }
             },
             "EnterConditionReferences": {

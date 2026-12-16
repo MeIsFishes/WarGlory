@@ -6,18 +6,15 @@ namespace HighLevelWar
 {
     internal static class CrownBaptismRules
     {
-        internal const string AttackId = "Empire_John_Baptism";
-        internal const string CostModifier = "BaptismSpCost";
-
-        internal static int HealingBonus(CrownBattleState state, CrownUnitState healer, CrownUnitState target,CrownUnitFootprint origin)
+        internal static int HealingBonus(CrownBattleState state, CrownUnitState healer, CrownUnitState target,CrownUnitFootprint origin,TaskBlackboardInjection inputs)
         {
             if (healer.Id != target.Id)
-                return (long)target.Hp * 4 < CrownBoardRules.UnitData(target).Hp
+                return (long)target.Hp * 100 < CrownBoardRules.UnitData(target).Hp * inputs.GetLong("CriticalAllyHpPercent")
                     && CrownTeamRules.SameTeam(state, healer.Owner, target.Owner)
-                    ? CrownHeroRules.ModifierAmount(healer, "BaptismCriticalAllyHeal")
+                    ? CrownHeroRules.ModifierAmount(healer, inputs.GetString("CriticalAllyModifier"))
                     : 0;
 
-            int bonusPerEnemy = CrownHeroRules.ModifierAmount(healer, "BaptismSelfHealPerEnemy");
+            int bonusPerEnemy = CrownHeroRules.ModifierAmount(healer, inputs.GetString("SelfHealModifier"));
             if (bonusPerEnemy == 0) return 0;
             int enemies = 0;
             foreach (var enemy in state.Units)
@@ -41,13 +38,14 @@ namespace HighLevelWar
             var context = (TaskContextCrownSkill)TaskContext;
             var caster = context.Unit;
             var target = context.Target;
-            if (target == null || context.Skill.AttackId != CrownBaptismRules.AttackId)
+            if (target == null || DataApi.GetData<CrownAttackCsvData>(context.Skill.AttackId)?.BuildBlackboard.GetString("HealingSkillId") != context.Skill.Id)
                 return EOnceState.Failed;
 
-            int percent = CrownHeroRules.ModifierAmount(caster, "BaptismSplashPercentOverride");
+            int percent = CrownHeroRules.ModifierAmount(caster, CrownTaskInputs.Text(context,"SplashModifier"));
             if (percent == 0) percent = checked((int)context.GetBlackBoardLongValue("SplashPercent"));
             if (percent <= 0) return EOnceState.Failed;
-            bool diagonals = CrownHeroRules.ModifierRange(caster, CrownBaptismRules.CostModifier) > 0;
+            bool diagonals = CrownHeroRules.ModifierRange(caster, CrownTaskInputs.Text(context,"CornerAreaModifier")) > 0;
+            int radius = checked((int)context.GetBlackBoardLongValue("AreaRadius"));
             var origin = CrownBoardRules.Footprint(target);
             int healStart = context.State.Events.Count;
             int pendingHealStart = context.State.PendingLog?.Entries.Count ?? 0;
@@ -69,7 +67,7 @@ namespace HighLevelWar
                 {
                     foreach (var enemy in context.State.Units)
                         if (enemy.Hp > 0 && CrownTeamRules.IsEnemy(context.State, caster.Owner, enemy.Owner) &&
-                            CrownSkillAreaRules.IsNeighbor(origin, CrownBoardRules.Footprint(enemy), diagonals))
+                            CrownSkillAreaRules.IsNeighbor(origin, CrownBoardRules.Footprint(enemy), diagonals,radius))
                             victims.Add(enemy);
 
                     using var resources = CrownResourceRules.Batch(context.State);

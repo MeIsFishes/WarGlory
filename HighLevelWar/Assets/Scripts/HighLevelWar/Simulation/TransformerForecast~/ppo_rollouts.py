@@ -198,7 +198,7 @@ def collect_slot(slot, player, folder, checkpoint, opponent_path, model_sha, opp
 
 
 def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_sha, opponent_sha, sample_seed,
-                  device, noise, report=None, reserve_players=None, *, on_episode=None, learner=None):
+                  device, noise, report=None, reserve_players=None, *, on_episode=None, learner=None, opponent=None):
     context = multiprocessing.get_context("spawn")
     use_cuda = torch.device(device).type == "cuda"
     queue = GameQueue(context, seed, pairs, CUDA_ROLLOUT_WORKERS if use_cuda else ROLLOUT_WORKERS)
@@ -214,12 +214,16 @@ def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_
     progress()
     shared = None
     batcher = None
+    resident_opponent = use_cuda and opponent is not None
     if use_cuda:
         torch.set_float32_matmul_precision("highest")
         torch.backends.cudnn.allow_tf32 = False
         if learner is None:
             learner = RolloutPolicy(checkpoint, sample_seed, device=device, action_noise=noise)
-        opponent = Policy(opponent_path, device)
+        if opponent is None:
+            opponent = Policy(opponent_path, device)
+        elif opponent.sha != opponent_sha or opponent.device != torch.device(device):
+            raise ValueError("Resident opponent does not match this generation")
         learner.prepare_rollout()
         opponent.prepare_rollout()
         if queue.workers > 2 and CUDA_BATCH_SIZE > 1:
@@ -271,5 +275,7 @@ def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_
         metrics.update(cudaRolloutGraphs=dict(captures), cudaRolloutTokens=dict(tokens))
     if fallbacks:
         metrics["cudaRolloutFallback"] = fallbacks
+    if resident_opponent:
+        opponent.rollout.release_games()
     return sorted(episodes), metrics
 

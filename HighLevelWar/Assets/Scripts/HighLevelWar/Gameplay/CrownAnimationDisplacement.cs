@@ -7,13 +7,20 @@ namespace HighLevelWar
     public struct CrownAnimationDisplacement
     {
         public bool Enabled;
-        public float Delay,Duration,ArcHeight;
+        public float Delay,Duration,ArcHeight,LiftHeight;
         public ECrownAnimationEase Ease;
         public Vector2 Travel(CrownBattleEvent e,float seconds)
         {
             float t=CrownAnimationPresentationStyles.EaseAt((seconds-Delay)/Duration,Ease);
             return new Vector2(e.Cell.X-e.DisplacementOrigin.X,e.DisplacementOrigin.Y-e.Cell.Y)*48*t+
-                Vector2.up*(Mathf.Sin(t*Mathf.PI)*ArcHeight);
+                Vector2.up*(Mathf.Sin(t*Mathf.PI)*ArcHeight+Lift(seconds,t));
+        }
+        private float Lift(float seconds,float travel)
+        {
+            if(LiftHeight<=0)return 0;
+            // First gain altitude above the departure cell, then dive to the landing cell.
+            float rise=Mathf.SmoothStep(0,1,seconds/Delay);
+            return LiftHeight*rise*(1-travel);
         }
     }
     [TaskComment("从已提交的位移事件输出纯表现轨迹；不修改单位占位")]
@@ -35,7 +42,12 @@ namespace HighLevelWar
             if(c.CombatEvent?.HasDisplacement!=true || c.PresentationStyle.Displacement.Enabled)return EOnceState.Failed;
             CrownAnimationPresentationStyles.ValidateTime(Delay,Duration,Ease);
             if(!float.IsFinite(ArcHeight) || ArcHeight<0)throw new ArgumentException("Invalid displacement arc");
-            c.PresentationStyle.Displacement=new CrownAnimationDisplacement{Enabled=true,Delay=Delay,Duration=Duration,ArcHeight=ArcHeight,Ease=Ease};
+            float liftTime=(float)c.GetBlackBoardDoubleValue("Lift.Seconds");
+            float liftHeight=(float)c.GetBlackBoardDoubleValue("Lift.Height");
+            if(!float.IsFinite(liftTime) || !float.IsFinite(liftHeight) || liftTime<0 || liftHeight<0 ||
+                liftHeight>0 && liftTime==0)throw new ArgumentException("Invalid takeoff");
+            c.PresentationStyle.Displacement=new CrownAnimationDisplacement{Enabled=true,Delay=Delay+liftTime,
+                Duration=Duration,ArcHeight=ArcHeight,LiftHeight=liftHeight,Ease=Ease};
             return EOnceState.Succeeded;
         }
         protected override void OnTaskCollect(){Delay=ArcHeight=0;Duration=1;Ease=default;}

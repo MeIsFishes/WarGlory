@@ -1,42 +1,42 @@
 {
-  "TaskType": "BehaviorTree",
-  "BindingContext": "TaskContextCrownSkill",
-  "Root": "Root",
-  "Nodes": [
-    {
-      "Name": "Root",
-      "Type": "BbxCommon.TaskBtRoot",
-      "Fields": {},
-      "ConnectPoints": {
-        "Tasks": [
-          "Begin"
-        ]
-      },
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Begin",
-      "Type": "HighLevelWar.TaskOnceCrownSummon",
-      "Fields": {
-        "SummonId": {
-          "Source": "Value",
-          "Value": "WillWatchtower"
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownSkill",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownSummon_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
         },
-        "Cancel": {
-          "Source": "Value",
-          "Value": false
+        {
+            "Name": "TaskOnceCrownSummon_1",
+            "Type": "HighLevelWar.TaskOnceCrownSummon",
+            "Fields": {
+                "SummonId": {
+                    "Source": "Blackboard",
+                    "Value": "SummonId"
+                },
+                "Cancel": {
+                    "Source": "Value",
+                    "Value": false
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
         }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    }
-  ]
+    ]
 }

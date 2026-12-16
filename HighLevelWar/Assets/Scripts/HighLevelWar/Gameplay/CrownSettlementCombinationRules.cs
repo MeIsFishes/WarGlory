@@ -25,7 +25,7 @@ namespace HighLevelWar
                     foreach (var route in menu.Routes)
                         foreach (var stage in route.Stages)
                         {
-                            CrownSettlementEffectRules.ValidateStage(stage);
+                            CrownSettlementEffectRules.ValidateStage(stage, bonusKind: menu.BonusKind);
                             foreach (var effect in stage.Effects)
                                 attributes |= effect.Kind == ECrownSettlementEffectKind.Attribute;
                         }
@@ -39,7 +39,8 @@ namespace HighLevelWar
                     technology.DescribeSources(source =>
                     {
                         source.Validate();
-                        if (AffectsIntervals(source)) technologies.Add((technology.Faction, source));
+                        if (AffectsIntervals(source))
+                            foreach(var faction in technology.Factions) technologies.Add((faction, source));
                     });
                 }
                 foreach (var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
@@ -99,7 +100,8 @@ namespace HighLevelWar
         /// <summary>Borrowed, read-only projections over the same technology subset traversal as publication.
         /// Does not research technologies, create armies or retain the visitor's projections.</summary>
         public static void VisitEffectPreviews(CrownUnitCsvData unit,IReadOnlyList<CrownSettlementEffectDefinition> effects,
-            Action<CrownFaction,IReadOnlyList<CrownAttributeSource>,CrownUnitStats,CrownUnitStats,string> visitor)
+            Action<CrownFaction,IReadOnlyList<CrownAttributeSource>,CrownUnitStats,CrownUnitStats,string> visitor,
+            ECrownUnitBonusKind bonusKind = ECrownUnitBonusKind.None)
         {
             if(unit==null || effects==null || visitor==null)throw new ArgumentNullException();
             var sources=SimplePool<List<CrownAttributeSource>>.Alloc();
@@ -110,28 +112,29 @@ namespace HighLevelWar
                 {
                     CrownSettlementEffectRules.Validate(effect);
                     if(effect.Kind==ECrownSettlementEffectKind.Attribute)
-                        sources.Add(CrownSettlementEffectRules.BuildSource(effect,"preview:"+effect.Id,null));
+                        sources.Add(CrownSettlementEffectRules.BuildSource(effect,"preview:"+effect.Id,null,bonusKind));
                 }
                 foreach(var technology in DataApi.GetEnumerator<CrownTechnologyCsvData>())
                 {
-                    if(technology.Placeholder || !unit.SupportsFaction(technology.Faction) || !technology.Responses.Has(ECrownTaskResponse.Attributes))continue;
+                    if(technology.Placeholder || !technology.Responses.Has(ECrownTaskResponse.Attributes))continue;
                     technology.DescribeSources(source =>
                     {
                         if(!source.Applies(unit))return;
                         source.Validate();bool relevant=AffectsIntervals(source);
                         foreach(var change in source.Changes)foreach(var effect in effects)
                             relevant|=effect.Kind==ECrownSettlementEffectKind.Attribute && effect.Filter.Matches(unit) && change.Attribute==effect.Attribute;
-                        if(relevant)technologies.Add((technology.Faction,source));
+                        if(relevant)foreach(var faction in technology.Factions)
+                            if(unit.SupportsFaction(faction))technologies.Add((faction,source));
                     });
                 }
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))
                     VisitBaselines(unit,faction,technologies,(baseline,selected)=>
                     {
                         string problem=null;
-                        foreach(var effect in effects)
+                        foreach(var source in sources)
                         {
-                            if(effect.Kind!=ECrownSettlementEffectKind.Attribute || !effect.Filter.Matches(baseline))continue;
-                            problem=CrownSettlementEffectRules.ApplicabilityProblem(effect.Attribute,baseline);if(problem!=null)break;
+                            if(!source.Applies(baseline))continue;
+                            problem=CrownSettlementEffectRules.ApplicabilityProblem(source.Changes[0].Attribute,baseline);if(problem!=null)break;
                         }
                         if(problem==null)
                             try{CrownAttributeRules.ValidateAdditionalSources(baseline,sources);}
@@ -151,7 +154,7 @@ namespace HighLevelWar
                 var lower = attack.IsHealing ? ECrownAttribute.HealMin : ECrownAttribute.DamageMin;
                 var upper = attack.IsHealing ? ECrownAttribute.HealMax : ECrownAttribute.DamageMax;
                 var damage=attack.DamageBasis;
-                CheckPair(lower, upper, damage.DamageMin, damage.DamageMax, damage.Tags, attackId);
+                CheckPair(lower, upper, damage.DamageMin, damage.DamageMax, damage.Tags|attack.ContextTags, attackId);
                 lower = ECrownAttribute.MinRange;
                 upper = attack.IsHealing ? ECrownAttribute.HealRange : ECrownAttribute.MaxRange;
                 CheckPair(attack.IsHealing ? null : lower, upper,
@@ -267,7 +270,7 @@ namespace HighLevelWar
                 {
                     candidates.Clear();
                     foreach (var technology in DataApi.GetEnumerator<CrownTechnologyCsvData>())
-                        if (!technology.Placeholder && technology.Faction == faction &&
+                        if (!technology.Placeholder && technology.SupportsFaction(faction) &&
                             (technology.Responses.Has(ECrownTaskResponse.GlobalIncome) || technology.Responses.Has(ECrownTaskResponse.VillageIncome)))
                             candidates.Add(technology);
                     Visit(0);

@@ -87,7 +87,7 @@ namespace HighLevelWar
             Icon(skill.IconKey,skill.IconUv);
             title=skill.DisplayName;
             string fee=Fee(skill,stats.VisualId);
-            string description=CrownSkillRules.Description(skill,stats.Id);
+            string description=CrownSkillRules.DescriptionFor(skill,stats);
             if(!skill.IsPassive)
             {
                 rangeSkill=skill;

@@ -7,7 +7,7 @@
 | 节点文档 | 节点类全名 | 节点类型 | 用途分类 | 说明 |
 | --- | --- | --- | --- | --- |
 | TaskOnceCrownRecruitmentPriceSource.md | HighLevelWar.TaskOnceCrownRecruitmentPriceSource | TaskOnceBase | 招募 | 入伍时按兵种登记具名招募价格来源，离队时注销该单位登记的来源。 |
-| TaskOnceCrownSkillAreaEffects.md | HighLevelWar.TaskOnceCrownSkillAreaEffects | TaskOnceBase | 主动技能 | 按施法中心或移动落点的曼哈顿距离查询单位，可提交伤害、治疗、疲劳和限时属性。每个单位只提交一次。施法格可作为药瓶落点。 |
+| TaskOnceCrownSkillAreaEffects.md | HighLevelWar.TaskOnceCrownSkillAreaEffects | TaskOnceBase | 主动技能 | 按配置形状或移动落点查询单位，可提交伤害、治疗、疲劳和限时属性。每个单位只提交一次。施法格可作为药瓶落点。 |
 | TaskOnceCrownPassiveRandomAlly.md | HighLevelWar.TaskOnceCrownPassiveRandomAlly | TaskOnceBase | 战斗被动 | 从周围存活友军中随机选择一个单位，可优先伤员，随后给予治疗或限时属性。按实际选中的友军播放可选的投送表现。 |
 | TaskOnceCrownFixedRetaliation.md | HighLevelWar.TaskOnceCrownFixedRetaliation | TaskOnceBase | 战斗响应 | 符合攻击过滤的直接受击可以触发固定反伤，反伤按护甲计算。 |
 | TaskOnceCrownSkillUnitSource.md | HighLevelWar.TaskOnceCrownSkillUnitSource | TaskOnceBase | 主动技能 | 添加、替换或撤销施法者的属性来源，支持延至后续己方回合执行。可随技能动作播放摆摊表现。 |
@@ -15,7 +15,7 @@
 | TaskOnceCrownDeathRecovery.md | HighLevelWar.TaskOnceCrownDeathRecovery | TaskOnceBase | 战斗被动 | 从死亡批次筛选范围内死亡或当前监听者的击杀，经技能点通用规则恢复。 |
 | TaskOnceCrownDeathPathDamage.md | HighLevelWar.TaskOnceCrownDeathPathDamage | TaskOnceBase | 战斗被动 | 监听当前单位直接击杀，按受击方向逐格提交效果伤害，对各目标去重。 |
 | TaskOnceCrownDeathNextAttackBonus.md | HighLevelWar.TaskOnceCrownDeathNextAttackBonus | TaskOnceBase | 战斗被动 | 响应范围内友军击杀，为监听者和存活的击杀者登记最多持续一回合、下次攻击时消耗的可叠加伤害来源。 |
-| TaskOnceCrownRollSpellCount.md | HighLevelWar.TaskOnceCrownRollSpellCount | TaskOnceBase | 主动技能 | 按四重、三重、双重依次判定已获得的英雄修正，首个命中即返回并写入 SpellCastCount。 |
+| TaskOnceCrownRollSpellCount.md | HighLevelWar.TaskOnceCrownRollSpellCount | TaskOnceBase | 主动技能 | 自配置上限向下判定已获得的多重施法修正，首个命中即返回并写入 SpellCastCount。 |
 | TaskOnceCrownSelectSpellTarget.md | HighLevelWar.TaskOnceCrownSelectSpellTarget | TaskOnceBase | 主动技能 | 首重取原目标。 |
 | TaskOnceCrownSpellEffect.md | HighLevelWar.TaskOnceCrownSpellEffect | TaskOnceBase | 主动技能 | 读取当前重的目标，提交施法动作，调用一次标准伤害或状态结算。 |
 | TaskOnceCrownSpellFortune.md | HighLevelWar.TaskOnceCrownSpellFortune | TaskOnceBase | 主动技能 | 获得傻人傻福后，每一重独立抽取四个判定。 |
@@ -54,7 +54,7 @@
 | TaskOnceCrownAssignStrategy.md | HighLevelWar.TaskOnceCrownAssignStrategy | TaskOnceBase | AI战略 | 应用并消费已准备的单位任务。 |
 | TaskOnceCrownFindStrategyTarget.md | HighLevelWar.TaskOnceCrownFindStrategyTarget | TaskOnceBase | AI战略 | 搜索目标候选，保持持久任务不变。 |
 | TaskConditionCrownStrategy.md | HighLevelWar.TaskConditionCrownStrategy | TaskConditionBase | AI战略 | 判断基地危机、成员职责与锚点、小队阶段和驻防需求。 |
-| TaskOnceCrownUnitAction.md | HighLevelWar.TaskOnceCrownUnitAction | TaskOnceBase | 战棋单位AI | Plan逐目标和逐站位调用评分树，返回含路径的单位行动 |
+| TaskOnceCrownUnitAction.md | HighLevelWar.TaskOnceCrownUnitAction | TaskOnceBase | 战棋单位AI | 按策略规划技能、攻击、治疗和行军，或从已有候选中筛选行动。 |
 | TaskOnceCrownAttack.md | HighLevelWar.TaskOnceCrownAttack | TaskOnceBase | 战斗结算 | 按条件伤害抽样规则结算一个主动、反击或散射组。 |
 
 | TaskOnceCrownTechnology.md | HighLevelWar.TaskOnceCrownTechnology | TaskOnceBase | 科技属性 | 登记或描述玩家永久来源，并按配置技能ID赋予受益单位技能。 |
@@ -109,7 +109,7 @@
 | TaskOnceCrownSkillAnimation.md | HighLevelWar.TaskOnceCrownSkillAnimation | TaskOnceBase | 技能表现 | 复核资格后提交施法者姿态或独立叠层事件。 |
 | TaskOnceCrownSkillFreezeHits.md | HighLevelWar.TaskOnceCrownSkillFreezeHits | TaskOnceBase | 技能效果 | 为本次真实命中的存活敌人去重附加标准冰冻。 |
 | TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 移除指定Buff及其关联临时属性，实际移除才标记生效并请求配置动画。 |
-| `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 整体死亡确定后发放本人回复或队友即时治疗与延期基础伤害。 |
+| `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 按击杀归属或死亡范围筛选后发放本人回复或队友即时治疗与延期基础伤害。 |
 | TaskOnceCrownModelFacts.md | HighLevelWar.TaskOnceCrownModelFacts | TaskOnceBase | 模型条件 | 读取等级、科技、升级及施工状态，不改游戏状态。 |
 | TaskOnceCrownSummon.md | HighLevelWar.TaskOnceCrownSummon | TaskOnceBase | 持续施工 | 同步登记或取消施工，持久状态由单位拥有。 |
 | TaskOnceCrownSummonTarget.md | HighLevelWar.TaskOnceCrownSummonTarget | TaskOnceBase | 召唤行为 | 在可见合法敌人中等概率选目标。 |
@@ -124,7 +124,7 @@
 | TaskOnceCrownSkillCells.md | HighLevelWar.TaskOnceCrownSkillCells | TaskOnceBase | 技能查询 | 只读查询技能施放范围、方形或正交距离提示区域与颜色。 |
 | TaskOnceCrownSkillTargets.md | HighLevelWar.TaskOnceCrownSkillTargets | TaskOnceBase | 技能选取 | 抽取目标格或构建含可选交替帧的有限姿态声明。 |
 | TaskOnceCrownSkillChainTargets.md | HighLevelWar.TaskOnceCrownSkillChainTargets | TaskOnceBase | 技能选取 | 只读生成确定性单位链规格、Id顺序和命中足迹值。 |
-| TaskOnceCrownAttackBuild.md | HighLevelWar.TaskOnceCrownAttackBuild | TaskOnceBase | 攻击数据 | 纯构建攻击基础数值与护甲策略，不消耗战斗随机数，不改盾血或派发战斗事件。 |
+| TaskOnceCrownAttackBuild.md | HighLevelWar.TaskOnceCrownAttackBuild | TaskOnceBase | 攻击数据 | 构建攻击数值，合并图配置和属性破甲比例，不消耗战斗随机数或修改盾血。 |
 | TaskOnceCrownAttackFactor.md | HighLevelWar.TaskOnceCrownAttackFactor | TaskOnceBase | 攻击数据 | 向攻击数据追加条件优势或劣势及其本地化键。 |
 | TaskOnceCrownAttackSourceFactors.md | HighLevelWar.TaskOnceCrownAttackSourceFactors | TaskOnceBase | 攻击数据 | 透传攻防来源的条件优势/劣势、生命阈值及背后声明，保存来源ID与科技、升级或技能名称键。 |
 
@@ -162,13 +162,15 @@
 | TaskOnceCrownSkillDamage.md | HighLevelWar.TaskOnceCrownSkillDamage | TaskOnceBase | 技能效果 | 验证或提交载荷命中、抽样及固定伤害并输出结果。 |
 | TaskOnceCrownAnimationDisplacement.md | HighLevelWar.TaskOnceCrownAnimationDisplacement | TaskOnceBase | 位移表现 | 从已提交事件输出延迟、缓动与弧高。 |
 | TaskOnceCrownAnimationFollowEcho.md | HighLevelWar.TaskOnceCrownAnimationFollowEcho | TaskOnceBase | 虚影表现 | 施放者姿态虚影随交互方位移，按配置缩放并渐隐。 |
-| TaskOnceCrownDamageSplash.md | HighLevelWar.TaskOnceCrownDamageSplash | TaskOnceBase | 伤害结算 | 按主击税前伤害结算溅射，可配置友伤连环爆炸。副目标归入原攻击组去重。 |
+| TaskOnceCrownDamageSplash.md | HighLevelWar.TaskOnceCrownDamageSplash | TaskOnceBase | 伤害结算 | 按主击减伤前的伤害结算横扫、贯穿、霰弹扩散与连环爆炸。副目标归入原攻击组去重。 |
 
 | TaskOnceCrownHeroSummonSkills.md | HighLevelWar.TaskOnceCrownHeroSummonSkills | TaskOnceBase | 召唤 | 根据本单位已学升级按组匹配召唤组合，并通过正式技能槽入口幂等替换。 |
-| TaskOnceCrownSummonUnit.md | HighLevelWar.TaskOnceCrownSummonUnit | TaskOnceBase | 召唤 | 读取技能的受控召唤定义，完整复查目标占地并调用正式生成入口，登记到期回收和表现事件；实际生成成功才设置Resolved。 |
+| TaskOnceCrownSummonUnit.md | HighLevelWar.TaskOnceCrownSummonUnit | TaskOnceBase | 召唤 | 读取技能的零工期受控或自动召唤定义，完整复查目标占地并调用正式生成入口，登记到期回收和表现事件；实际生成成功才设置Resolved。 |
 | TaskOnceCrownSkillBaptism.md | HighLevelWar.TaskOnceCrownSkillBaptism | TaskOnceBase | 技能效果 | 按实际主治疗量结算邻域魔法溅射，并配置溅射受击的播放方式。 |
 | TaskOnceCrownAttackFatigue.md | HighLevelWar.TaskOnceCrownAttackFatigue | TaskOnceBase | 疲劳 | 指定普通攻击命中时立即触发既有疲劳。 |
 | TaskOnceCrownSkillRelocate.md | HighLevelWar.TaskOnceCrownSkillRelocate | TaskOnce | 单位技能 | 提交选中友军的合法位移与可选治疗。 |
 | TaskOnceCrownSkillDrainSp.md | HighLevelWar.TaskOnceCrownSkillDrainSp | TaskOnce | 单位技能 | 扣减目标 SP 并返还施法者。 |
 
 | TaskOnceCrownSkillAreaBarrier.md | HighLevelWar.TaskOnceCrownSkillAreaBarrier | TaskOnce | 单位技能 | 为范围友军施加护盾及疆域治疗。 |
+| TaskOnceCrownAdjacentLanding.md | HighLevelWar.TaskOnceCrownAdjacentLanding | TaskOnceBase | 技能结算 | 为飞行单位选择距出发点最近的合法敌军相邻空位，按行列顺序打破平局。 |
+| TaskOnceCrownSkillKillCooldown.md | HighLevelWar.TaskOnceCrownSkillKillCooldown | TaskOnceBase | 技能结算 | 指定技能完成并写入冷却后，检查本次死亡记录。 |

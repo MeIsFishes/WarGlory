@@ -185,7 +185,8 @@ namespace HighLevelWar
                 string problem=m_Problem??modelProblem;
                 if(string.IsNullOrEmpty(problem))
                 {
-                    try{CrownSettlementEffectRules.ValidateStage(new CrownSettlementStageDefinition{Name=stage.Name,Effects=m_Session.EditingEffects});}
+                    try{CrownSettlementEffectRules.ValidateStage(new CrownSettlementStageDefinition{Name=stage.Name,Effects=m_Session.EditingEffects},
+                        bonusKind:m_Session.EditingMenu.BonusKind);}
                     catch(ArgumentException error){problem=error.Message;}catch(OverflowException){problem=BbxCommon.LocApi.GetLocText("CROWN_EFFECT_Overflow");}
                 }
                 m_View.Problem.text=problem??(m_View.Popup.IsOpen && m_CatalogNotice?LocApi.GetLocText("CROWN_CONSTRUCTION_ProbabilityUnavailable"):BbxCommon.LocApi.GetLocText("CROWN_EFFECT_Help"));
@@ -225,9 +226,17 @@ namespace HighLevelWar
             else
             {
                 m_Text.AppendLine(CrownSettlementEffectText.Filter(effect.Filter));m_Text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_EFFECT_MatchHeading"));int count=0;
+                var kind=m_Session.EditingMenu.BonusKind;
+                CrownAttributeSource preview;
+                try { preview=CrownSettlementEffectRules.BuildSource(effect,"preview:"+effect.Id,null,kind); }
+                catch(ArgumentException error)
+                {
+                    SetScrollableText(m_View.Summary,m_View.SummaryScroll,BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProjectionUnavailable",error.Message));
+                    return;
+                }
                 foreach(var unit in m_Units)
                 {
-                    if(effect.Filter?.Matches(unit)!=true)continue;count++;
+                    if(!preview.Applies(unit))continue;count++;
                     string problem=CrownSettlementEffectRules.ApplicabilityProblem(effect.Attribute,unit);
                     m_Text.AppendLine(problem==null?"• "+unit.DisplayName:BbxCommon.LocApi.GetLocText("CROWN_EFFECT_Inapplicable",unit.DisplayName,problem));
                     try
@@ -239,7 +248,7 @@ namespace HighLevelWar
                             m_Text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProfileHeading",CrownFactionCsvData.Get(faction).DisplayName,profile));
                             m_Text.AppendLine(CrownSettlementEffectText.Projection(effect,before,after));
                             m_Text.AppendLine(conflict==null?BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProjectionLegal"):BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProjectionConflict",conflict));
-                        });
+                        },kind);
                     }
                     catch(ArgumentException error){m_Text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProjectionUnavailable",error.Message));}
                     catch(InvalidOperationException error){m_Text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_EFFECT_ProjectionUnavailable",error.Message));}

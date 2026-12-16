@@ -274,7 +274,7 @@ namespace HighLevelWar
         public CrownSummonEventSnapshot Spawn;
         public bool ChannelStateCaptured;
         [UnityEngine.SerializeReference] public CrownChannelState ChannelAfter;
-        public int GoldDelta;
+        public int GoldDelta,FoodDelta;
         public int SpChange,SpAfter;
         public string SpFeedbackLocKey;
         public bool HasDisplacement;

@@ -10,4 +10,4 @@ TaskOnceCrownSkillRemoveBuff；HighLevelWar.TaskOnceCrownSkillRemoveBuff。
 
 ## 3. 字段列表
 
-- `Kind`，`CrownBuffKind`，要移除的效果类型；不可空，默认AttackBlocked。AttackBlocked表示装填禁用，ArmorShred表示护甲削弱记录，SpawnMovement与ConsumeSpawnMovement表示出生移动相关记录。本节点只删除Buff记录，不撤回关联属性来源；当前重装填图使用无独立属性来源的AttackBlocked。
+- `Kind`，`CrownBuffKind`，要移除的效果类型；不可空，默认AttackBlocked。AttackBlocked表示装填禁用，ArmorShred表示护甲削弱记录，SpawnMovement与ConsumeSpawnMovement表示出生移动相关记录。装填图从独立列 RequiredBuff 注入同名黑板键，移除类型与施法前置检查一致。

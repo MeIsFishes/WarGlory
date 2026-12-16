@@ -107,8 +107,14 @@ namespace HighLevelWar
                                 result.Effects.Add(new CrownCell(cell.X - origin.X, cell.Y - origin.Y));
                             // A toss needs a victim to calculate its landing. Show the selected grab edge instead.
                             if (CrownSkillTossRules.Enabled(skill))
-                                foreach (var cell in grid.Cells)
-                                    if (cell.X == aim.X) result.Effects.Add(new CrownCell(range, cell.Y - origin.Y));
+                            {
+                                var grab=CrownSkillTossRules.Grab(CrownBoardRules.Footprint(unit),1,skill);
+                                for(int i=0;i<grab.Width*grab.Height;i++)
+                                {
+                                    var cell=grab.CellAt(i);
+                                    result.Effects.Add(new CrownCell(cell.X-origin.X,cell.Y-origin.Y));
+                                }
+                            }
                             if (result.Effects.Count == 0) result.Effects.Add(new CrownCell(range, 0));
                             return;
                         }

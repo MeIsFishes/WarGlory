@@ -28,7 +28,9 @@ ID 为 Werewolf_GunnerSergeant。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用霰弹射击（werewolf-shotgun）和霰弹扩散（werewolf-shotgun-spread）。与狼形共用技能状态，月落后仍保留换装。
+铁匠对本单位施放精良武器（werewolf-fine-weapons）后，人形也能使用霰弹射击（werewolf-shotgun）和霰弹扩散（werewolf-shotgun-spread）。与狼形共用技能状态，月落后在剩余期限内保留换装。
+
+常备军提高人形和换装形态的生命上限与护甲，生命上限加成可与皮糙肉厚叠加。喇叭枪（werewolf-blunderbuss）使狼形及换装时的霰弹射击击杀敌军后冷却减 1，含扩散，每次施放最多触发一次。
 
 ## 7. 动画清单
 

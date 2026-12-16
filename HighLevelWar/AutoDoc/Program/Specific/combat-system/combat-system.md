@@ -51,7 +51,7 @@ CrownAttackCsvData的DamageSourceAttackId可引用所属单位拥有的普通攻
 
 主动技能从 `CrownSkillCsvData` 读取基础 SP、黄金与食物费用。食物费用列可选，空值或旧表缺少该列时费用为零。`CrownSkillRules` 在施放前检查实际 SP 和所属玩家的粮金库存，技能生效后统一扣费并结算冷却。中毒与流血共用回合开始的生命损失入口，各层独立计时。食腐由死亡结算触发，按单位占地之间的距离筛选死亡者。穿行通过标签派生地面通行标志，移动入口仍检查终点是否空闲。
 
-CrownSkillCsvData.Description与CrownHeroUpgradeCsvData.Description共用CrownTechnologyText。中英文描述保存命名占位符，直接读取CSV原效果黑板的Changes、SummonChanges、RollRules、IncomingRollRules及Amount等字段；主动技能可引用SpCost、Cooldown、Cast/Target/Effect黑板与Summon配置，跨技能的Skill.<id>引用用于读取原回调奖励参数。嵌套CallbackBlackboard经统一TaskBlackboardInjection解析，不维护展示数值副本。模板仅描述战斗属性与触发机制，视觉时序仍由原演出配置负责。
+CrownSkillCsvData.Description与CrownHeroUpgradeCsvData.Description共用CrownTechnologyText。中英文描述保存命名占位符，直接读取CSV原效果黑板的Changes、SummonChanges、RollRules、IncomingRollRules及Amount等字段；描述还可用 Upgrade.<升级Id>.<字段> 引用升级黑板。主动技能可引用SpCost、Cooldown、Cast/Target/Effect黑板与Summon配置，跨技能的Skill.<id>引用用于读取原回调奖励参数。嵌套CallbackBlackboard经统一TaskBlackboardInjection解析，不维护展示数值副本。模板仅描述战斗属性与触发机制，视觉时序仍由原演出配置负责。
 
 `CrownUnitModelCsvData.csv`是单位表现的统一选择入口。Id为模型规则标识，UnitId为兵种，Priority决定最高匹配行；ConditionTask/Blackboard读取等级、科技、个人/召唤升级和施工状态。每单位恰有一个默认行，最高优先级并列和缺少动作组拒绝加载。CrownUnitStats.VisualId返回模型行Id，行VisualId关联原CrownPresentationData布局和动画候选。Idle/Move/Hit及ActionGroups显式关联动作；自身被动Task监听移动表现起止后启用MoveVisualId与MoveGroup，结束恢复当前人物。可选的 `DisplayNameKey` 覆盖显示名称，空白时读取基础单位名称。授勋外形在此列设置本地化键，单位详情读取当前模型名称，战报在事件发生时记录当前名称键。只有缺少该列的旧表才从 Blackboard 读取旧式名称覆盖。兵种 ID 继续用于科技匹配。MovementOverride仅决定玩法移动类别。Hero表不再保存等级外观数组，属性来源不再覆盖外观或肖像；塔盾、英雄成长和商队均走条件表。
 
@@ -75,7 +75,7 @@ CrownRulesData.HeadquartersSupply 按等级保存主城提供的整数人口容�
 
 Move的完整图片、配准与逐帧Seconds由正式Sequence保存，CrownAnimationRules.MovementFrameAt按移动表现累计秒数和准备序列总时长返回循环帧游标，绘图与声音事件共用。逐格路径累计前段时间，跨格不重置；资源等待、阻挡页面及暂停期间不推进表现相位。CrownUnitController沿共用资源租约与时钟绘制，换模型释放旧租约并保持移动相位，到达、死亡和回收按各自生命周期清理。CrownUnitModelAssets的公开验证入口覆盖卡尔各级四相准备序列、双向绘图、跨格、暂停、冷资源、换级及回收；没有按卡尔单独实现的移动播放器。
 
-长戟兵配置不含ShieldBearer，保留Armored，动画材质Task仍可通过重甲分支匹配金属命中声。公民骑兵Republic_CitizenCavalry的Tags保留Militia、Cavalry与Polearm，不含ShieldBearer或Armored；基础护甲仍由Armor字段独立提供，材质接触Task按这些实际标签选择声音分支。
+长戟兵配置不含ShieldBearer，基础护甲由Armor字段提供。公民骑兵Republic_CitizenCavalry的Tags保留Militia、Cavalry与Polearm，不含ShieldBearer；基础护甲仍由Armor字段独立提供，材质接触Task按这些实际标签选择声音分支。
 
 `Republic_PegasusKnight_Movement`同样使用完整持枪帧，制作时使用固定长枪、逐帧掌部遮挡和骑手头部比例参照，马髋作为主体定位点。移动条件及动作设置保持原值，位次羽翼声的完整黑板参数映射到新下拍帧；非均匀帧时长仍由通用Sequence播放。
 
@@ -121,7 +121,7 @@ CrownTerrainPlacement只保存Cell和Terrain。CrownTerrainAdapter依据当前�
 
 `Assets/Resources/Crown/Data/CrownUnitCsvData.csv` 保存双方兵种配置，按字符串nD注册DataApi。Foot类兵种Move读取兵种配置。攻击表以DamageMin/DamageMax保存基础伤害闭区间，位位的Attack为主攻击派生均值。`CrownRulesData.asset` 保存经济、升级、VillageArmor、VillageRegeneration、治疗和ScatterCells；指挥资源字段已移除，历史Command枚举位置保留且执行时拒绝，An不再产生该命令。`CrownMapCatalogData.asset` 保存林岭争途与安塞列岛地图、村庄放置锚点与完整占地集合及出生部队。数据组均为 `Crown`。
 
-科技CSV的效果仅使用ResponseTargets、TaskKeys、TaskBlackboard描述。ECrownTaskResponse是可被配置调用方复用的全局枚举，覆盖属性登记、玩家全局收入、位位修正查询、村庄收入及攻击前后/治疗/出生事件。多个目标与key按分号位置对应，黑板采用框架Key,Type,Value格式；目标筛选与属性变化同样由黑板提供。基础展示、费用、时间和建筑归属保留为元数据。
+科技CSV的效果仅使用ResponseTargets、TaskKeys、TaskBlackboard描述。ECrownTaskResponse是可被配置调用方复用的全局枚举，覆盖属性登记、玩家全局收入、位位修正查询、村庄收入及攻击前后/治疗/出生事件。多个目标与key按分号位置对应，黑板采用框架Key,Type,Value格式；目标筛选与属性变化同样由黑板提供。基础展示、费用、时间和建筑归属保留为元数据。角色研发校验在匹配明确要求技能攻击或装备增伤的科技时，除普通攻击外还检查与当前形态匹配的主动技能载荷。召唤、治疗和物理伤害仍按各自标签筛选。
 
 科技的条件优势与反标签伤害加成改由Attributes响应通过SkillId授予被动，原受益筛选保留在科技端，规则和数值归CrownSkillCsvData.PassiveBlackboard；CrownPassiveAttributes绑定TaskContextCrownPassive一次性登记skill:来源，按Id替换、不在玩家全局来源重复叠加。反魔法训练的独立IncomingDamage减伤仍沿原科技响应。科技Source描述只读取得被动来源，供组合校验使用；ForPlayer用池化临时单位沿出生授予流程生成只读投影，不修改真实战局。单位属性攻击悬停及攻击预览从同一真实来源读取加减成，skill:来源解析为技能名称。
 
@@ -139,6 +139,19 @@ Crown_BuildingGround.cginc 按各多边形独立覆盖取并集，避免重叠�
 
 `Assets/Resources/Crown/Data/CrownSkillCsvData.csv` 在 Crown 数据组按 Id 注册 DataApi。身份与本地化仍由 Id、NameKey、DescriptionKey、IconKey 提供；CastCellTask/CastCellBlackboard、TargetTask/TargetBlackboard、EffectTask/EffectBlackboard 分别配置施放格、目标选取及效果的同步图与有类型参数。SkillType 为 Attack、Heal、Other；攻击与治疗必须配置匹配的 AttackId，其他类禁止攻击载荷和目标图。空 TargetTask 使用施放格选定的单位目标；其他技能直接运行效果图。旧 TargetType、MinRange、Range、HintOffsets、GridColor 和 Blackboard 列已经移除，目标模式、距离、区域形状与颜色由施放格图输出。SpCost、Cooldown、UsesAttackAction、RequiredBuff、AnimationGroup、SummonId、SpCostModifier、CancelChannel 保留各自消耗和资格职责。
 
+按技能 Id 读取参数时，先使用各阶段原始列，再把下表指定的共享输入合并到对应阶段。黑板使用带类型的键值条目，单元格由 TaskBlackboardInjection 解析，同一阶段禁止重名。省略值和显式零值需区分。
+
+| 运行输入 | CSV 来源及边界 |
+| --- | --- |
+| 选格 | CastCellBlackboard、CastTargetBlackboard、CastEffectBlackboard。TargetType 按 Instant、Enemy、Friendly、Cell 的枚举顺序编码，Shape 按 HoverDistance、SideRectangle、ManhattanDistance 的枚举顺序编码。 |
+| 目标与预览 | TargetBlackboard 加 CastTargetBlackboard。显式指定同名预览图且 PreviewTargetBlackboard 留空时复用目标初值。独立预览列存在时仅取预览列。 |
+| 效果 | EffectBlackboard 加 CastEffectBlackboard。入口另将 SummonId 与 RequiredBuff 独立列按字符串和枚举整数注入，二者为保留键。 |
+| 资格与被动 | CastConditionBlackboard 单独供资格图。PassiveBlackboard 供挂载、等级变化与对应的事件回调，EffectTask 键选择回调图。 |
+| 载荷与召唤 | AttackId 或效果中的载荷键关联 CrownAttackCsvData。基础区间、伤害类型、次数、缩放源取自攻击行。SummonId 指向 CrownSummonCsvData 的对象、建造期和寿命。 |
+| 英雄修正 | 技能指定修正名与前缀，当前英雄已学的 CrownHeroUpgradeCsvData.TaskBlackboard 提供修正。授勋按 UpgradePrefix 读取追加属性、共享投骰规则及魔法攻击标记。多重施法按 MaxCasts 自高向低检查启用的概率修正。 |
+
+同一份共享配置由 CrownSkillCsvData.ReadLine 在加载时解析，CrownSkillRules 在每阶段独立注入。范围与命中共用药水和护盾的 Shape、AreaRadius，抛投读取抓取宽度和深度。食腐回调读取 DeathRadius 和 SelfHeal。洗礼治疗载荷的 BuildBlackboard.HealingSkillId 回指技能，预览与实际治疗按同一 CriticalAllyHpPercent 判定。冻结期限取目标所属回合，嗜血术的期限按施法方回合计算。祷告的 DelayOwnTurns 决定到期回合，选格与持续距离使用同一射程修正。
+
 三个阶段使用独立池化 TaskContextCrownSkill 与独立黑板注入，阶段间只复制已确定的格子、目标及链规格/Id/足迹值输入。QueryCells为只读查询，不运行随机目标图；可选PreviewTargetTask/PreviewTargetBlackboard单独配置只读目标预览，旧技能为空时保留原范围查询。范围应用关联攻击的有效属性修正后，由施放格Task作为唯一距离校验来源。公共攻击组在接收已选格子时复用伤害、死亡、装填与动画事件，不重新随机选点，也不使用攻击表基础距离覆盖技能施放范围；链式效果则按链规格在每次同步命中回调后确定后继。普通攻击、反击与召唤物原有距离规则保留。
 单位表SkillIds配置出生技能，StartWithZeroSp/SpMax/SpRecovery分别配置默认出生取零、上限和回合恢复；预置BirthSpMode可选择Default/Zero/Full。CrownUnitState.Sp/Skills保存SP、技能Id及ReadyOwnTurn并参与序列化，Grant按Id幂等赋予技能。HasSpResource要求SpMax>0且默认非零或拥有主动技能，决定SP显示与恢复；后续己方回合沿属性投影恢复并限制上限。技能射程应用所选AttackId的有效射程修正，范围计算使用checked检查溢出。
 
@@ -148,7 +161,7 @@ Crown_BuildingGround.cginc 按各多边形独立覆盖取并集，避免重叠�
 
 `CrownSkillRules` 统一校验归属、存活、可见目标、敌友、射程、SP、冷却、必要Buff及配置的攻击动作。`TaskContextCrownSkill` 从池分配，效果图成功且Resolved才扣SP、设置冷却并按配置标记Acted；失效请求不扣费。不占动作的技能允许已行动位位使用，保留已有Acted。SkillStarted/SkillCompleted经Buff/科技响应派发，携带Skillnd；攻击载荷继续执行CrownAttackGroup的前后回调。效果与完成回调结束后才回收死亡位位。
 
-`CrownSkillCsvData.PayloadId` 从技能的 `AttackId` 或效果任务黑板读取技能专用攻击。`CrownSkillRules.OwnsPayload` 检查当前单位已获得且形态匹配的技能，自动召唤物按当前选用的攻击核对。`CrownAttackProfile` 只投影数值，普通武器及技能引用的基础武器仍须归属当前单位。普通攻击、反击和普通散射均不能选取技能专用攻击。TaskOnceCrownSkillAttack 是通用攻击与治疗效果节点；攻击复用 CrownAttackGroup，治疗复用 CrownHealingRules 和 HealCompleted，不另建伤害或表现播放器。投石车使用 CrownSkillAreaTargets 无放回抽取施放格图的区域格，空格保留落空，落点可以命中敌我单位；动画、投射物和命中继续消费原战斗事件。飞锤图先通过既有 TaskOnceCrownListenCombatEvent 订阅本次技能的 DeathsSettled，再运行通用攻击。整体主动与反击完成后在效果图回收之前派发局部死亡事件；节点回收退订，Context回池清理通道，全局死亡奖励与经验仍由技能 finally 中的 CollectDead 结算一次。WILL-STRONG_THROW 只通过 Attributes 来源 AddedTags 授予 HeroHammerKillSp，移除旧 DeathsSettled 响应；CrownWillKillSp 按该标签判断并读取技能效果参数恢复SP，没有标签安全跳过。攻击与治疗技能在EffectTask留空时共用CrownSkillCatapult，重装填引用CrownSkillReload，没有按单位 ID选择效果的运行分支。共和国工业行会通过现有CrownTechnologyApply的SkillId黑板与单位筛选，在科技完成和出生时赋予技能；学院通过SpRecovery属性来源，称义通过HealCompleted的CrownTechRestoreSp恢复SP，实际恢复量以SP恢复事件展示。
+`CrownSkillCsvData.PayloadId` 从技能的 `AttackId` 或效果任务黑板读取技能专用攻击。`CrownSkillRules.OwnsPayload` 检查当前单位已获得且形态匹配的技能，自动召唤物按当前选用的攻击核对。`CrownAttackProfile` 只投影数值，普通武器及技能引用的基础武器仍须归属当前单位。普通攻击、反击和普通散射均不能选取技能专用攻击。CrownAttackCsvData.ReceivesAttackTech 控制所有对局中攻击端基础攻击科技的增伤资格。该列生成 WeaponUpgrade 条件，不能手填到 Tags。基础攻击科技用 AttackAllTags 同时检查此条件与原有攻击类别，单位与形态筛选照常执行。技能借用普通攻击时，CrownAttackProfile 沿用技能自身的开关与技能标记，先计算基础攻击的修正结果再施加倍率。属性说明与战斗使用同一套伤害标签。护甲科技、专属科技和铸剑所的普通伤害攻击限制各自独立。TaskOnceCrownSkillAttack 是通用攻击与治疗效果节点；攻击复用 CrownAttackGroup，治疗复用 CrownHealingRules 和 HealCompleted，不另建伤害或表现播放器。投石车使用 CrownSkillAreaTargets 无放回抽取施放格图的区域格，空格保留落空，落点可以命中敌我单位。CrownSkillRules.ScatterTargets 把技能目标黑板的 Count 作为基础值，通过 CrownAttackProfile.ScatterCountFrom 应用施法者散射数量修正。投石车默认抽取 3 格，散射科技生效后抽取 4 格。招募和战场技能说明共用此投影。抽样只在正式施放时执行，结算沿用已选格子；动画、投射物和命中继续消费原战斗事件。飞锤图先通过既有 TaskOnceCrownListenCombatEvent 订阅本次技能的 DeathsSettled，再运行通用攻击。整体主动与反击完成后在效果图回收之前派发局部死亡事件；节点回收退订，Context回池清理通道，全局死亡奖励与经验仍由技能 finally 中的 CollectDead 结算一次。WILL-STRONG_THROW 只通过 Attributes 来源 AddedTags 授予 HeroHammerKillSp，移除旧 DeathsSettled 响应；CrownWillKillSp 按该标签判断并读取技能效果参数恢复SP，没有标签安全跳过。攻击与治疗技能在EffectTask留空时共用CrownSkillCatapult，重装填引用CrownSkillReload，没有按单位 ID选择效果的运行分支。共和国工业行会通过现有CrownTechnologyApply的SkillId黑板与单位筛选，在科技完成和出生时赋予技能；称义通过HealCompleted的CrownTechRestoreSp恢复SP，实际恢复量以SP恢复事件展示。
 
 ## 2. 战斗流程驱动
 
@@ -178,7 +191,15 @@ Unity Profiler 的 `HighLevelWar.Logic.Commands` 覆盖战斗指令更新，包�
 ### 2.2 StageListener
 
 `CrownTerritoryListener` 监听据点属权和繁荣度变化，维护独立玩家疆域与阵营外观；`CrownPlayerUnitsListener` 消费单位生命周期通知，维护各玩家的存活单位索引。二者由 `CrownBattleStage` 托管，不增加逐帧结算。
-### 2.3 关联Task启动入口
+### 2.3 关联Task启动入口
+
+四阵营共用的攻防科技和血统各按同级同 ID 登记。研究、AI 和组合校验通过 SupportsFaction 筛选科技，按玩家分别结算。狼人使用独立的利爪、厚皮、锻刃和锁子甲。
+
+行当竞争由 `werewolf-trade-competition` 监听 ArmyJoined 和 ArmyLeft，按技能 ID 和单位实例 ID 增删招募价格来源。每份来源覆盖全部参与职业。
+
+骑士和乔治共用 `empire-charge`。施放和 AI 估算用 CrownAttackProfile.ResolveAttackId 将 ImpactAttackId 的 `@melee` 解析为当前单位的近战普攻。半猛犸和持剑军士共用 `mammoth-splash`，ModelIds 限定半猛犸、狼形和换装的持剑军士。
+
+狼人科技使用 CrownTechnologyCsvData 的响应图。CrownTechnologyApply 经 TaskContextCrownTechnology 写入属性来源及技能，IncludedModelIds 与 ExcludedModelIds 在模型切换时重新判定。CrownTechnologyModifier 经 TaskContextCrownModifier 只读查询技能增量。CrownSkillCsvData 的 EffectTask 以 TaskContextCrownSkill 运行 CrownSkillPounce，先求敌军占地外沿最近合法邻格，再移动并执行引用普攻的技能攻击。CrownPassiveDamage 通过 PassiveBlackboard.EffectTask 在 SkillCompleted 时以 TaskContextCrownBuff 运行 CrownSkillKillCooldown。
 
 普通攻击的同步攻击组通过 Unity Profiler 的 `HighLevelWar.Attack.Resolve`、`Attack.Task`、`Attack.ExecuteGroup` 和 `Attack.ApplyStrike` 分别观察攻击结算、Task 调用、节点结算与逐击载荷。`BbxCommon.Task.Definition.Miss` 记录缓存未命中的定义加载，其下有 `Read`、`Parse` 与 `Bridge`。节点实例化、即时执行和退出回收对应 `BbxCommon.Task.Build`、`Task.Immediate.Execute` 和 `Task.Immediate.Release`。这些包含式采样在时间线上按调用层级读取。
 
@@ -300,6 +321,16 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 
 ### 3.3 伤害与治疗结算
 
+威尔的 `will-armor-piercing` 通过 `CrownPassiveAttributes` 对物理攻击提供 `ArmorPenetration`。攻击构建取该比例与攻击图配置的较大值，剩余护甲向上取整。预览、反击和 AI 快照共用攻击构建结果。战锤兵的科技与威尔的升级共同授予 `technology-republic-armor-shred`。威尔的升级设置 MountSkillSourceOnly，优势只来自被动。破甲锤的 `RollRules` 筛选战锤兵普攻、威尔普攻和飞锤，目标原始护甲达到5点时提供一层优势。出站 `RollRules` 的可选第十段 `TargetMinBaseArmor` 默认为0，表示没有护甲门槛。`CrownUnitStats.BaseArmorOf` 读取护甲属性的基础值，未投影的单位使用配置护甲。攻击预览、实际结算和 AI 观察均使用该值。地形、科技、临时护甲及本次攻击的破甲比例不改变判定。
+
+铁匠行会的 `MinimumBaseArmor` 由 `CrownTaskInputs.Source` 读取。`CrownAttributeSource.MatchesIdentity` 用当前形态的护甲基础值判定，忽略科技和临时加成。
+
+`CrownAttackData.BuildForTarget` 在治疗其他受伤单位时读取施疗者的 `MissingHealthHealing` 科技修正。按治疗前缺失生命乘以修正倍率，四舍五入后同时增加治疗上下限，再应用目标的受疗修正。自疗跳过该加成。`CrownHealingRules` 的预览和 AI 估算在有战场状态时使用同一目标载荷，读取后归还对象池。
+
+帝国猎杀与恐蝠飞扑共用 CrownSkillPounce。占地外沿决定候选范围，按施法者锚点平移距离排序，允许与自身旧占地部分重叠。技能提交时按 RefreshActionOnKill 检查死亡记录中的目标及实际击杀者，存活施法者满足条件后重置 Acted、Moved、MovementSpent。
+
+技能冷却写回后，SkillCompleted 携带本次死亡列表。主击或扩散击杀满足条件即减冷却，同一次施法不重复。DeathsSettled 按玩家派发科技响应，CrownTechAlchemy 按有效阵营状态和击杀归属增加食物。庆功宴逐个调用 CrownSkillRules.Restore，按真实技能来源检查 AllowedSpRecoverySources。
+
 死亡路径伤害由 TaskOnceCrownDeathPathDamage 计算方向和路径。CrownBattleLog.CompleteFatalFlight 将同一路径的格位偏移写入原致死事件及待提交日志的 FatalTravel。CrownPresentation.HitReaction 按受击时钟采样抛物线和末段渐隐，替代普通受击后退。该偏移只参与绘制，死亡和占位仍由原结算负责。
 
 `CrownActionRules` 执行城防攻击时按整块据点占地计算射程。`CrownSettlementDefenseRules` 逐击将当前城防和上限投影为零护甲、带 Construct 标签的目标，由 `CrownAttackData` 复用武器攻击构建、标签加成和优劣势。攻击沿用行动消耗与攻击轮事件，伤害写回据点城防并记录本次命中，归零即停止后续击数并解除敌对进入限制。
@@ -343,7 +374,7 @@ CrownPresentation.Tick使用原表现时钟驱动命中、飞行抵达与快照A
 治疗LightHealing/HeavyHealing使用独立资源与帧时序，按正式效果尺寸及地面锚点配准；自疗及溅射叶事件均走相同路径。事件RandomStrings为Audio.Key提供真人录音候选，CrownAnimationEvents使用独立System.Random注入黑板；通用声音Task经AudioApi播放，不推进战斗随机流。
 
 CrownCombatRules.DamageFromStats共享攻击、反大型、护甲及减伤算术，在减甲、减伤及整数取整后统一应用最低伤害保障；普通攻击、反击、散射有效命中、预览及An估值共用该入口，仍先分配护盾损失；DamageBound从构建数据读取有效上下限；正式伤害由数据Process抽样并应用盾血变化，AI观察保留构建数值及可匹配因素快照。BaseDamage为无地形/建筑/临时效果的编成估值入口，不能代替正式位置预览。
-每击按所选攻击计算基础伤害与标签组加成，应用对应科技属性修正后累加匹配组；同组同时命中多个标签时不重复加伤，反击与散射读取各自攻击配置。CrownAiAttackInfo 按攻击保存有效 BonusValues 快照和对应的不可变配置 BonusTags 掩码，估值按组匹配；派生攻击沿 DamageBasis 继承标签组及伤害倍率。CrownAttackCsvData.Validate 在加载期构建 BonusKinds，将已知修正通道与额外配置组去重，结算循环不分配临时集合。攻击资料与单位说明通过 CrownAttributeRules.BonusTargetTags 用本地化“或”连接同组标签，预览因素同组只显示一项。基础构建Task配置通用物理保留护甲、魔法忽略护甲；投石车引用通用物理图，不获得持盾劣势。重锤兵图按IgnoreArmorPercent减少本次有效护甲并向上取整，移除原基础装甲加伤；科技通过永久RollRules对Armored或ShieldBearer提供优势，同一规则不重复计层。输入护甲包含地形及适用的友方村庄护甲。统一攻击数据保存来源减伤与优劣势因素，Process按数据进行取整及最低伤害保障。在有效上下限之间抽样，先扣护盾再扣生命。整组后最多反击一组合法方式；CrownAttackRules.Select在counter查询中统一排除Indirect攻击与带ECrownAttackTag.Ranged标签的攻击，不以射程或物理/魔法分类代替远程判断。Available沿用该筛选，CrownCombatRules.Preview、Resolve与ExecuteGroup共用，AI反击评估随预览同步；指定AttackId也不能绕过，混合武器单位继续选择合法近战副武器。装填只排除需要装填的方式。预览使用池化快照，不改真实盾血与随机状态。散射不放回抽样，全部命中后统一处理死亡。治疗可跨同队玩家，同目标可多次受疗；施治者消耗自身行动，不恢复护盾。CrownPresentation只消费提交事件，跳过不重算规则。
+每击按所选攻击计算基础伤害与标签组加成，应用对应科技属性修正后累加匹配组；同组同时命中多个标签时不重复加伤，反击与散射读取各自攻击配置。CrownAiAttackInfo 按攻击保存有效 BonusValues 快照和对应的不可变配置 BonusTags 掩码，估值按组匹配；派生攻击沿 DamageBasis 继承标签组及伤害倍率。CrownAttackCsvData.Validate 在加载期构建 BonusKinds，将已知修正通道与额外配置组去重，结算循环不分配临时集合。攻击资料与单位说明通过 CrownAttributeRules.BonusTargetTags 用本地化“或”连接同组标签，预览因素同组只显示一项。基础构建Task配置通用物理保留护甲、魔法忽略护甲；投石车引用通用物理图，不获得持盾劣势。重锤兵图按IgnoreArmorPercent减少本次有效护甲并向上取整，破甲锤科技授予被动，通过RollRules对原始护甲不低于5点的目标提供一层优势。输入护甲包含地形及适用的友方村庄护甲。统一攻击数据保存来源减伤与优劣势因素，Process按数据进行取整及最低伤害保障。在有效上下限之间抽样，先扣护盾再扣生命。整组结算后双方存活且占地相邻时，防守方最多反击一组。`CrownAttackRules.Available` 按当前 `AttackIds` 顺序选首个可用攻击，装填期间跳过需要装填的方式。与 `Select` 共用的 `Matches` 要求有效射程覆盖相邻目标，排除技能专用、治疗、间接和散射攻击。指定攻击也要通过筛选。带 `Ranged` 标签的普通吐息保留原攻击分类，反击减伤照常结算。`CrownCombatRules.Preview` 与 `Resolve` 共用选择规则，AI 从预览评估反击。预览使用池化快照，不改真实盾血与随机状态。散射不放回抽样，全部命中后统一处理死亡。治疗可跨同队玩家，同目标可多次受疗；施治者消耗自身行动，不恢复护盾。CrownPresentation只消费提交事件，跳过不重算规则。
 `CrownBattleLog`随成功行动提交History，事件发生时记录日志文本及参与者名称；中间收集器使用对象池。死亡名称在位位回池前捕获。演出事件包含Strikenndex/StrikeCount，提前击杀仍保留配置的原计划攻击次数。历史与表现消费分离，跳过和速度不会重复写记录。己方私有命令由 CrownBattleLog.CanRead 筛选。
 
 `CrownRuleDiagnostics.Enable(state, true)`可为当前对局显式开启权威开发日志；默认关闭，仅Editor或Development Build实际支持，普通发布构建返回false。开关不序列化，重新创建状态后默认关闭。日志写入Console而不进入玩家History或待播列表。
@@ -351,7 +382,7 @@ CrownCombatRules.DamageFromStats共享攻击、反大型、护甲及减伤算术
 `CrownActionRules.Execute`在真实执行前后记录`[CrownRule]`摘要，包括请求/动作修订、当前修订、玩家、阶段、各据点主人、已建阶段与路线/槽、累计和预占额度、订位及已付成本，以及各军队的资源、收入、支出、己方回合数和来源nD集合。成功新动作再按原Events顺序输出eventnndex与committedRevision、固化ObserverMask/CellMask；拒绝动作不把旧事件重新标为本次结果。
 
 据点Start/Cancel/CompleteDue/Clear沿原Snapshot→Record提交点记录事件前后位据点及所有军队的该据点来源命名空间，包含明确清除原因。清除事件的after仍在旧主人正式改变之前，最终归属由动作after摘要证明；未处于动作PendingLog内的直接规则调用标记direct及actionRevision=none，仅以ruleRevision定位。收入在CompleteDue之前提交，完成前后资源摘要可核对未补发收入；主动取消及清除也可核对成本不返还。摘要对象沿原ObjectPool复用，JSON立即生成后归还，快照临时摘要立即清空，不持有第二份权威状态；缺失阶段或来源集合仍可记录，不能遮盖原规则拒绝。
-事件记录观察者可见性以及规则提交的参与者朝向。演出按事件进度应用朝向，出手者在事件开始同步，受击者在命中时同步。隐藏参与者继续受可见性限制，跳过使用同一批事件推进到结果。反击共用所选近战攻击的姿态与命中表现。时长由动作及抵达时点确定，同一参与者的行动限制与镜头导航独立。
+事件记录观察者可见性以及规则提交的参与者朝向。演出按事件进度应用朝向，出手者在事件开始同步，受击者在命中时同步。隐藏参与者继续受可见性限制，跳过使用同一批事件推进到结果。反击共用所选普通攻击的姿态与命中表现。时长由动作及抵达时点确定，同一参与者的行动限制与镜头导航独立。
 
 每个CrownAnimationData随Crown数据组实例化并Load，以nd登记DataApi；Unload仅释放仍指向自己的键。候选Task和随机选择规则保持不变，CrownAnimationChoices缓存所选资产；帧通过ResourceApi、声音通过AudioApi播放。音效已嵌入同一资产，不再运行时连接独立CSV。
 
@@ -409,6 +440,8 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 
 ### 3.4 Buff与状态结算
 
+暗夜祝福与精良武器复用 CrownBuffRules.SetTimedAttributes。ExpiresAtSourceTurnStart 按 SourcePlayer 判定，重复应用覆盖同一来源。旧换装来源缺少时限时，CrownAttributeRules.Bind 按持有者与当前科技补登记期限。解除疲劳仅清理疲劳层和属性来源。零工期自动召唤物按 LastActedOwnTurn 防止重复行动，最后一次自动攻击机会结束后由 OwnTurnEnded 撤离。
+
 `CrownBuffRules.AddTimed` 接收单层属性来源、施加单位、回合数、图标、说明、增减益标志和层数上限。每个目标按 `buff:` 加来源 ID 合并，默认一层。重复施加沿用较晚的到期时间，按上限累层并记录最近施加者。固定值按层数相乘，Legacy 倍率连乘，其他层的百分比按层累加。按目标的所属回合末到期，在自己回合获得时计入当前回合。通过 `SetTimedAttributes` 与 `CrownAttributeRules.SetTemporary` 只登记一条生效来源。`RemoveTimed` 按原始 ID 移除，驱散或到期同时撤销对应属性修正。已有技能继续使用 `skill-status:` 来源以及各自的施法方开始、目标方结束或攻击后消耗规则。
 
 `CrownBuffRules.CollectVisible` 将单位效果写入调用方复用的列表，只补全展示副本。计数未达阈值的疲劳、首次反击、消耗标记与成长计数不占图标。组装、拆卸、战场楷模保留等待生效阶段。技能来源取 `skill-status:` 后的技能 ID，瞄准的移动与武器修正合成一项。枪阵、强行军与青春永驻读取科技配置。授勋、换装、摆摊、生命汲取、临时护盾、引导与召唤从已有属性来源或单位字段派生显示，不另建计时器。
@@ -453,7 +486,7 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 
 实例属性投影仅暴露召唤物当前选定的AttackId，检查面板、默认攻击分类及AI观察不会获得未解锁武器。该选择随属性快照复制，重建、重绑及回池清理；兵种静态定义保留可用攻击目录。希腊火以Other损伤类别配合Ranged标签表示，避免额外授予魔法科技收益；无视护甲仍由构建图决定。
 
-瞭望塔基础生命与护甲读取 CrownUnitCsvData。WILL-REINFORCE 的 SummonAttributes 响应通过 SummonChanges 同时增加生命上限与护甲，UnitModifiers 响应保留 SummonLifetime；即时召唤与施工共用 CrownSummonRules.Create 和 Complete。出场或完工时按召唤定义和继承的寿命增量写入到期回合，完成实例保留既有的召唤者来源、武器和到期状态。中英文升级描述从同一效果黑板读取生命、护甲和持续时间加成。
+瞭望塔基础生命与护甲读取 CrownUnitCsvData。WILL-REINFORCE 通过 SummonChanges 增加生命上限与护甲。WILL-LOOKOUT 通过 SummonAttributes 增加射程，通过 UnitModifiers 的 SummonLifetime 延长持续时间。WILL-PORTS 提高 Strikes 和 ScatterCount，同时降低每发伤害上下限。WILL-MUSKET 在基础攻击上增加伤害和射程，希腊火沿用基础伤害。即时召唤与施工共用 CrownSummonRules.Create 和 Complete。出场或完工时按召唤定义和继承的寿命增量写入到期回合，完成实例保留既有的召唤者来源、武器和到期状态。中英文升级描述分别从对应升级的效果黑板读取数值。
 
 召唤物沿 CrownEconomyRules.AddUnit 创建，复用单位池且不占补给。自动型召唤物由 BehaviorTask 行动，受控型由所属玩家指挥。已完工塔可在施法者死亡后保留实例属性并存活至期限，所属玩家战败时清除。自然到期是撤离而非战斗死亡，不产生击杀奖励。飞锤返回及多发箭/石共用现有投射物、逐击结算和表现时钟；普通单发与多发都通过同一绘制入口保持比例及旋转。
 
@@ -518,7 +551,9 @@ CrownBaseStage 承担配置、前端设置与音频，CrownBattleStage 承担状
 治疗能力位位使用独立支援距离场：先选其他受伤友军，无伤兵时选具有攻击或占领能力的非治疗友军，目标为相邻格；伤兵已在本回合接受治疗仍可作为后续跟随目标，但当前Heal候选继续遵守Healed限制。支援目标排除自身，按支援者实例隔离本次缓存。已到位时不施加普通位位的原地待机负分，避免为移动而离开支援位置。无支援目标不追敌，仍可按真实地形防护与可见威胁择位，部署让路保留。
 
 
-Editor的CrownRulesVerification.RunAiMatch支持默认关闭的recordBalance。CrownBalanceObservation只读记录命令前后升本/部署时点、回合资源比例所需原值、存活共和国一本兵、标签克制每击增益和散射候选权重/实际损失；不进入运行时、不参与Planner，也不读取或推进随机数。该诊断沿用正式 Execute/Tick，只记录当前行为，不断言策略、耗时、状态序列化一致性或解释树匹配；RunAiMatch 接收 CrownBattleStageStartupData 和输出路径，复用与烟测相同的初始化函数；玩家阵营、角色、地图、位位、种子和轮限来自启动配置，指令预算 maxDecisions 由调用方指定。停止原因 StopReason 区分对局结束、指令预算用尽和执行错误，不把预算用尽当成断言失败。
+编辑器的 `CrownRulesVerification.RunAiMatch` 接收启动配置和输出路径，复用烟测的初始化流程。玩家阵营、角色、地图、位置、种子和轮限来自启动配置，调用方用 `maxDecisions` 指定指令预算。`StopReason` 区分正常结束、采样轮限、指令预算用尽和命令错误。达到预算时保留已有结果。`AiMatchResult.Actions` 以 `CrownActionKind` 的数值为下标，按最大动作编号预留容量，未使用的编号保留空位。
+
+`recordBalance` 默认关闭。启用后，`CrownBalanceObservation` 沿正式 Execute/Tick 流程只读记录命令前后的资源、升本和部署时点、存活的共和国初级兵、标签克制每击增益、散射候选权重和实际损失。采集仅在编辑器使用，不参与规划，也不读取或推进随机数。该诊断不对策略、耗时、状态序列化一致性或解释树匹配作断言。
 
 规则模拟器在执行命令后确认当前玩家的回合身份提示，再通过正式演出 Tick 推进，避免没有 UI 的独立战局因等待提示而停留在 Presenting。recordBalance 同时记录动作发起方的资源前后值与科技 ID，可按动作类型汇总实际扣款；EndTurn 的资源差包含回合结算，不能计作购买支出。
 
@@ -556,7 +591,7 @@ Republic_PistolCavalry是共和国陆地骑兵，身份Tags包含Cavalry、Firea
 
 弓弩兵共用的Shared_Dagger_MeleeAttack在CrownAttackCsvData.csv中清空BonusTags与BonusValues；攻击资料、实际伤害与属性悬浮说明统一沿CrownAttackProfile和CrownAttackRules.Bonus读取该配置。倒刺与空战分别限定长柄单位和飞行野兽的近战物理攻击，对骑兵或飞行目标生效。
 
-哥布林二本四单位沿Unit/Attack/Model CSV及既有招募与战斗规则接入。Goblin_ArmoredGoblin近战对Infantry固定+3，Goblin_BoarRider仅骑兵身份，Goblin_Ogre沿CrownUnitFootprint完整2×2距离/通行/命中去重，Goblin_GoblinShaman普通攻击为射程1～2的Magical单目标。食人魔复用goblin-poor-defense和CounterDamageReduction：统一CounterAmount只修正自己发起的真实反击，每击一次；预览与Resolve同源，不改变承伤或反击资格。
+哥布林二本四单位沿Unit/Attack/Model CSV及既有招募与战斗规则接入。Goblin_ArmoredGoblin近战对Infantry有额外伤害，Goblin_BoarRider仅骑兵身份，Goblin_Ogre沿CrownUnitFootprint完整2×2距离/通行/命中去重，Goblin_GoblinShaman的主攻击为远程单目标魔法，贴身反击使用法杖。食人魔复用goblin-poor-defense和CounterDamageReduction：统一CounterAmount只修正自己发起的真实反击，每击一次；预览与Resolve同源，不改变承伤或反击资格。
 
 CrownSkillRules.HasSpResource将配置有SpMax且默认非零或拥有主动技能的单位纳入SP显示与恢复；萨满入场20、己方开始+5并封顶20，普通攻击不耗SP。CrownBoardController.AnimateBattle在任何建设、单位或特效帧消费前复用Animations.PrepareCurrent；Changed先触发绘制时等待异步租约，演出时钟仍沿CrownPresentation，不用同步加载回退。入口与回归记录见二本兵种正式Review。
 

@@ -8,26 +8,27 @@ namespace HighLevelWar
     {
         private int tossSide=-1;
         private bool IsTossSelection=>selectedSkill!=null && CrownSkillTossRules.Enabled(DataApi.GetData<CrownSkillCsvData>(selectedSkill));
-        private void DrawTossHints(CrownUnitState unit,CrownCell? aim,CrownMapDefinition map,bool previewFromIcon)
+        private void DrawTossHints(CrownUnitState unit,CrownCell? aim,CrownMapDefinition map,bool previewFromIcon,CrownSkillCsvData skill)
         {
             if(unit==null)return;
             int observer=CrownObserver.Player(component.State);
+            ColorUtility.TryParseHtmlString(skill.CastCellBlackboard.GetString("GridColor"),out var gridColor);
             var origin=CrownBoardRules.Footprint(unit);
             for(int side=0;side<4;side++)
             {
                 if(!previewFromIcon && tossSide>=0 && side!=tossSide)continue;
-                var grab=CrownSkillAreaRules.Side(origin,side,2,1);
+                var grab=CrownSkillTossRules.Grab(origin,side,skill);
                 for(int i=0;i<grab.Width*grab.Height;i++)if(map.InBounds(grab.CellAt(i)))
                 {
-                    PaintTarget(map,grab.CellAt(i),1,new Color(1,.72f,.18f,.45f));
+                    PaintTarget(map,grab.CellAt(i),1,gridColor);
                 }
             }
-            if(!aim.HasValue || tossSide<0 || CrownSkillTossRules.Side(unit,aim.Value)!=tossSide)return;
+            if(!aim.HasValue || tossSide<0 || CrownSkillTossRules.Side(unit,aim.Value,skill)!=tossSide)return;
             var cell=aim.Value;
             var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
             try
             {
-                string error=CrownSkillTossRules.Plan(component.State,unit,cell,targets);
+                string error=CrownSkillTossRules.Plan(component.State,unit,cell,targets,skill);
                 foreach(var toss in targets)
                 {
                     var from=CrownBoardRules.Footprint(toss.Unit);

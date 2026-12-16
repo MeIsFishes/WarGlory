@@ -34,7 +34,11 @@ namespace HighLevelWar
             var panel=UiApi.GetUiController<CrownTechnologyController>();
             if(technology==null || panel==null)return;
 
-            string category=technology.Building+" · "+CrownTechnologyController.TierName(technology.Faction,technology.Tier);
+            var battle=panel.BattleData?.State;
+            if(battle==null)return;
+            var faction=battle.Armies[CrownObserver.PanelPlayer(battle)].Info.Faction;
+            if(!technology.SupportsFaction(faction))return;
+            string category=technology.Building(faction)+" · "+CrownTechnologyController.TierName(faction,technology.Tier);
             string title=technology.DisplayName+"\n<size=-6>"+category+"</size>";
             UiApi.GetUiController<CrownAttributeTooltipController>()?.Open(m_View.Icon.rectTransform,title,()=>
             {

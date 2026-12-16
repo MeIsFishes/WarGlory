@@ -1,4 +1,4 @@
-"""Footprint-local point policy inputs shared by live games and recorded decisions."""
+"""Actor-centered point policy inputs shared by live games and recorded decisions."""
 
 import hashlib
 from pathlib import Path
@@ -6,14 +6,21 @@ from pathlib import Path
 import numpy as np
 
 
-CELL_LAYOUT = "board-selection-local5-forecasts-v1"
-RADIUS = 5
+CELL_LAYOUT = "board-selection-local10-shared-forecasts-v3"
+RADIUS = 10
 FEATURES = 40
 TOKEN_FIELDS = 4
+TOKEN_TYPES = ("<pad>", "<cell>", "<unit>", "<attack>")
 FORECAST_FIELDS = 8
 ATTACKS_RECEIVED_FEATURE = 26
-CACHE_SCHEMA = 12
+FLYING_FEATURE = 27
+CAVALRY_FEATURE = 28
+MAGICAL_FEATURE = 29
+CACHE_SCHEMA = 14
 UNIT_ACTED_FEATURE = 13
+TERRAIN_COLUMNS = {"Plain": 2, "Forest": 3, "Mountain": 4, "Road": 7, "Hill": 8, "Shoal": 9, "Water": 10, "Bridge": 11}
+OBJECTIVE_FEATURE = 6
+WINDOW_SIDE = 2 * RADIUS + 1
 KINDS = ("EndTurn", "Wait", "Attack", "Heal", "Scatter", "Skill")
 
 
@@ -22,19 +29,11 @@ def encoder_sha256():
 
 
 def compatible_encoder(signature):
-    # These checkpoints have compatible parameter shapes. Prepared samples use CACHE_SCHEMA.
-    return signature in {
-        "1cf2471d1ef141db493004ed9609ad390159408388903b5f71eba6b30d4f96fd",
-        "15d5a2278b0f98cec6fc78cc70c400cccb34105bd151797ce95e71536a2b15b7",
-        "c8f1edcd07fd2dbd3c054aee197691811c871b4c8a0602342dbb45c92d44bc20",
-        "e2cbf76774ca75442efae9a1ca1dd1cdfc376c7bb2629898446a360090ff9c94",
-    } or signature == encoder_sha256()
+    return signature == encoder_sha256()
 
 
 def vocabulary(catalog):
-    names = ["<pad>", "<cell>"]
-    names.extend(sorted({"unit/" + u["id"] for u in catalog}))
-    names.extend(sorted({"attack/" + a["id"] for u in catalog for a in u["attacks"]}))
+    names = list(TOKEN_TYPES)
     names.extend(sorted({"skill/" + a["id"] for u in catalog for a in u["skills"]}))
     names.append("<end-turn>")
     return {name: i for i, name in enumerate(names)}
@@ -59,8 +58,8 @@ class Episode:
         self.initial, self.vocab = initial, vocab
         self.width = initial.get("width", initial.get("size"))
         self.height = initial.get("height", initial.get("size"))
-        if min(self.width, self.height) < 1 or initial["roleIds"] != [None, None]:
-            raise ValueError("Expected a fully visible point scenario")
+        if min(self.width, self.height) < 1 or initial.get("fog") or initial.get("roleIds", [None, None]) != [None, None]:
+            raise ValueError("Expected a fully visible two-sided battle")
         if vocab != vocabulary(initial["catalog"]):
             raise ValueError("Unit or ability vocabulary differs from training")
         self.catalog = {u["id"]: u for u in initial["catalog"]}
@@ -83,65 +82,71 @@ class Episode:
         self.units, self.fragments, self.windows = {}, {}, {}
         self.request_skill_points = None
         self.skill_view = None
-        self.occupants = [set() for _ in range(self.width * self.height)]
-        self.terrain_projections, self.window_cells_cache = {}, {}
+        self.occupants = [{} for _ in range(self.height)]
+        self.terrain_projections = {}
         self.revision = self.last_units = None
         self.cooling = set()
         self.board_membership_dirty = True
         self.own_turns = ()
         # Immutable terrain tokens, shared by every window and player.
-        self.terrain = np.zeros((len(self.occupants), FEATURES), np.float16)
-        self.terrain[:, 2] = 1
+        self.terrain = np.zeros((self.width * self.height, FEATURES), np.float16)
+        self.terrain[:, TERRAIN_COLUMNS["Plain"]] = 1
         for row in initial["terrain"]:
             cell = row["cell"]
-            self.terrain[cell, 2] = 0
-            self.terrain[cell, {"Forest": 3, "Mountain": 4}[row["kind"]]] = 1
-        center = initial["center"]
-        self.terrain[center, 5] = 1
-        cx, cy = self.xy(center)
+            self.terrain[cell, TERRAIN_COLUMNS["Plain"]] = 0
+            self.terrain[cell, TERRAIN_COLUMNS[row["kind"]]] = 1
+        # Only the objective footprint is visible. Map coordinates do not depend on a mission.
+        if "objectiveCells" in initial:
+            for cell in initial["objectiveCells"]:
+                if not 0 <= cell < len(self.terrain):
+                    raise ValueError("Objective outside board")
+                self.terrain[cell, OBJECTIVE_FEATURE] = 1
+        elif "center" in initial and initial.get("zoneSize", 0) > 0:
+            x, y = self.xy(initial["center"])
+            r = initial["zoneSize"] // 2
+            area = self.terrain[:, OBJECTIVE_FEATURE].reshape(self.height, self.width)
+            area[max(0, y-r):y+r+1, max(0, x-r):x+r+1] = 1
+        cx, cy = self.width // 2, self.height // 2
+        kinds = self.terrain[:, list(TERRAIN_COLUMNS.values())].argmax(1)
+        self.terrain_kinds = kinds * 2 + self.terrain[:, OBJECTIVE_FEATURE].astype(np.int64)
         self.pivot = cx, cy
         self.board_tiles = np.zeros((len(self.terrain), 4), np.int32)
         grid = np.arange(len(self.terrain))
         self.board_tiles[:, 0], self.board_tiles[:, 1] = vocab["<cell>"], -1
         self.board_tiles[:, 2], self.board_tiles[:, 3] = grid % self.width - cx, grid // self.width - cy
-        r = initial["zoneSize"] // 2
-        for y in range(max(0, cy - r), min(self.height, cy + r + 1)):
-            self.terrain[y * self.width + max(0, cx - r) : y * self.width + min(self.width, cx + r + 1), 6] = 1
         self.board_rows, self.board_data = self.board_tiles, self.terrain
         self.board_index, self.board_dirty = {}, set()
+        self.board_version = object()
         if "observation" in initial:
             self.observe(initial["observation"])
 
     def xy(self, cell):
         return cell % self.width, cell // self.width
 
-    def bounds(self, unit, radius=0):
+    def footprint(self, unit):
         x, y = self.xy(unit["cell"])
         definition = self.catalog[unit["type"]]
-        return (
-            max(0, x - radius),
-            min(self.width, x + definition.get("FootprintWidth", 1) + radius),
-            max(0, y - definition.get("FootprintHeight", 1) + 1 - radius),
-            min(self.height, y + 1 + radius),
-        )
-
-    def footprint(self, unit):
-        left, right, top, bottom = self.bounds(unit)
-        return (y * self.width + x for y in range(top, bottom) for x in range(left, right))
+        right = min(self.width, x + definition.get("FootprintWidth", 1))
+        top = max(0, y - definition.get("FootprintHeight", 1) + 1)
+        return range(top, y + 1), (x, right)
 
     def fragment(self, u):
         """Encode a changed entity once in board space, independent of the reading unit."""
         name = u["type"]
         rows = np.zeros((1 + len(u["attacks"]) + len(u["Skills"]), TOKEN_FIELDS), np.int32)
         f = np.zeros((len(rows), FEATURES), np.float16)
-        rows[0, 0] = self.vocab["unit/" + name]
+        rows[0, 0] = self.vocab["<unit>"]
         turn = self.own_turns[u["side"]] if u["side"] >= 0 else 0
         self.write_root(u, f[0], turn)
         modes = {}
         for i, a in enumerate(u["attacks"], 1):
             key = a["id"]
             definition = self.attacks[name, key]
-            rows[i, 0] = self.vocab["attack/" + key]
+            rows[i, 0] = self.vocab["<attack>"]
+            # The live damage type includes conversions such as NextAttackMagical.
+            damage_type = a.get("damageType", definition.get("damageType"))
+            f[i, MAGICAL_FEATURE] = (damage_type == "Magical" if damage_type is not None
+                                     else "Magical" in definition.get("tags", "").split(", "))
             f[i, 3:12] = (
                 a["Minimum"] / 32,
                 a["Maximum"] / 32,
@@ -167,12 +172,17 @@ class Episode:
             if (name, key) in self.cast_features:
                 f[i, 32:40] = self.cast_features[name, key]
             modes["skill", key] = i
+        # Keep the per-unit block in board space. The window only has to translate the
+        # packed rows once, including the parent offsets of attacks and skills.
+        rows[:, 2:4] = self.xy(u["cell"])
+        rows[:, 1] = np.arange(len(rows))
+        f[:, 0] = relative(u["side"], 0)
         return rows, f, modes
 
     def write_root(self, u, row, turn):
         name = u["type"]
-        row[3:26] = (
-            self.initial["prices"][name] / self.initial["budget"],
+        # Slot 3 is reserved on unit rows. Attack and skill rows still use that column.
+        row[4:26] = (
             u["hp"] / max(1, u["maxHp"]),
             u["hp"] / 64,
             u["maxHp"] / 64,
@@ -196,7 +206,11 @@ class Episode:
             u["FormationShieldRemaining"] / 32,
             u["GrantedShieldRemaining"] / 32,
         )
-        row[ATTACKS_RECEIVED_FEATURE] = u["attacksReceivedThisTurn"] / 8
+        row[ATTACKS_RECEIVED_FEATURE] = u.get("attacksReceivedThisTurn", 0) / 8
+        # C# [Flags].ToString() may emit a named combination instead of its individual bits.
+        tags = u.get("tags", self.catalog[name].get("tags", "")).split(", ")
+        row[FLYING_FEATURE] = "Flying" in tags or "CavalryOrFlying" in tags or "RangedOrFlying" in tags
+        row[CAVALRY_FEATURE] = "Cavalry" in tags or "CavalryOrFlying" in tags or "CavalryOrGiant" in tags
 
     def install_unit(self, unit):
         key = unit["id"]
@@ -205,10 +219,11 @@ class Episode:
             self.board_membership_dirty = True
         if old is None or old["cell"] != unit["cell"] or old["type"] != unit["type"]:
             if old is not None:
-                for cell in self.footprint(old):
-                    self.occupants[cell].discard(key)
-            for cell in self.footprint(unit):
-                self.occupants[cell].add(key)
+                for y in self.footprint(old)[0]:
+                    del self.occupants[y][key]
+            lines, span = self.footprint(unit)
+            for y in lines:
+                self.occupants[y][key] = span
         self.units[key] = unit
         self.fragments[key] = self.fragment(unit)
         self.board_dirty.add(key)
@@ -243,8 +258,8 @@ class Episode:
             old = self.units.pop(key, None)
             if old is None:
                 continue  # A summon can appear and die between two model requests.
-            for cell in self.footprint(old):
-                self.occupants[cell].discard(key)
+            for y in self.footprint(old)[0]:
+                del self.occupants[y][key]
             del self.fragments[key]
             self.board_dirty.discard(key)
             self.cooling.discard(key)
@@ -259,29 +274,31 @@ class Episode:
             self.install_unit(unit)
         self.revision = revision
 
-    def window_cells(self, actor):
-        bounds = self.bounds(actor, RADIUS)
-        if bounds not in self.window_cells_cache:
-            left, right, top, bottom = bounds
-            cells = [j * self.width + i for j in range(top, bottom) for i in range(left, right)]
-            self.window_cells_cache[bounds] = cells, {c: i for i, c in enumerate(cells)}
-        return self.window_cells_cache[bounds]
-
     def window(self, actor):
-        key = (actor["cell"], self.bounds(actor, RADIUS))
+        key = actor["cell"]
         if key not in self.windows:
-            cells, tiles = self.window_cells(actor)
-            x, y = self.xy(actor["cell"])
-            rows = np.zeros((len(cells), TOKEN_FIELDS), np.int32)
-            rows[:, 0], rows[:, 1] = self.vocab["<cell>"], -1
-            rows[:, 2] = [c % self.width - x for c in cells]
-            rows[:, 3] = [c // self.width - y for c in cells]
-            self.windows[key] = cells, tiles, rows, self.terrain[cells]
-        return self.windows[key]
+            if len(self.windows) >= 128:
+                oldest = next(iter(self.windows))
+                del self.windows[oldest]
+            x, y = self.xy(key)
+            left, right = max(0, x - RADIUS), min(self.width, x + RADIUS + 1)
+            top, bottom = max(0, y - RADIUS), min(self.height, y + RADIUS + 1)
+            cells = (np.arange(top, bottom)[:, None] * self.width + np.arange(left, right)).ravel()
+            tiles = dict(zip(cells.tolist(), range(len(cells))))
+            rows = self.board_tiles[cells]
+            rows[:, 2:4] += (self.pivot[0] - x, self.pivot[1] - y)
+            # Row zero is padding. All terrain inputs are determined by style and relative offset.
+            indices = (1 + self.terrain_kinds[cells] * WINDOW_SIDE**2
+                       + (rows[:, 3] + RADIUS) * WINDOW_SIDE + rows[:, 2] + RADIUS)
+            self.windows[key] = cells, tiles, rows, self.terrain[cells], indices
+        return self.windows[key][:4]
 
     def local_units(self, actor, cells, legal):
         unit = actor["id"]
-        visible = set().union(*(self.occupants[cell] for cell in cells))
+        left, top = self.xy(int(cells[0]))
+        right, bottom = self.xy(int(cells[-1]))
+        visible = {k for line in self.occupants[top:bottom+1] for k, (start, end) in line.items()
+                   if start <= right and end > left}
         targets = {f["target"] for move in legal["moves"] if move["unit"] == unit
                    for attack in move["attacks"] for f in attack["forecasts"]}
         # An action can reach beyond the terrain window. Include its actual targets' roots.
@@ -296,35 +313,45 @@ class Episode:
         player = actor["side"]
         rows, features = [terrain_rows], [terrain_features]
         index, modes, count = {}, {}, len(cells)
+        parents = []
         for key, size in self.local_units(actor, cells, legal):
             u = self.units[key]
             raw, data, offsets = self.fragments[key]
-            unit_rows, unit_data = raw[:size].copy(), data[:size].copy()
-            ax, ay = self.xy(u["cell"])
-            unit_rows[:, 2:4] = (ax - x, ay - y)
-            unit_rows[:, 1] = count
-            unit_rows[0, 1] = tiles.get(u["cell"], -1)
-            unit_data[:, 0] = relative(u["side"], player)
             index[key] = count
-            for mode, offset in offsets.items():
-                if offset < size:
+            parents.append(tiles.get(u["cell"], -1))
+            if key == actor["id"]:
+                for mode, offset in offsets.items():
                     modes[(key, *mode)] = count + offset
-            rows.append(unit_rows)
-            features.append(unit_data)
+            rows.append(raw if size == len(raw) else raw[:size])
+            features.append(data if size == len(raw) else data[:size])
             count += size
-        return np.concatenate(rows), np.concatenate(features), index, modes, tiles
+        tokens, values = np.concatenate(rows), np.concatenate(features)
+        units = tokens[len(cells):]
+        units[:, 2:4] -= (x, y)
+        units[:, 1] = np.arange(len(cells), count) - units[:, 1]
+        tokens[list(index.values()), 1] = parents
+        if player == 1:
+            values[len(cells):, 0] *= -1
+        return tokens, values, index, modes, tiles
 
     def selection(self, obs, legal, *, units_only=False):
         """One board shared by all candidate queries. Only terrain and unit roots are present."""
         self.observe(obs)
         start = len(self.board_tiles)
+        previous = self.board_version
+        changes = ()
         if self.board_membership_dirty:
+            previous = None
             self.board_membership_dirty = False
             self.board_index = {key: row for row, key in enumerate(sorted(self.units), start)}
             self.board_rows = np.empty((start + len(self.units), 4), np.int32)
             self.board_data = np.empty((len(self.board_rows), FEATURES), np.float16)
             self.board_rows[:start], self.board_data[:start] = self.board_tiles, self.terrain
             self.board_dirty = set(self.units)
+        elif units_only and self.board_dirty:
+            changes = tuple(self.board_index[key] - start for key in self.board_dirty)
+        if self.board_dirty or previous is None:
+            self.board_version = object()
         for key in self.board_dirty:
             u, row = self.units[key], self.board_index[key]
             root, data, _ = self.fragments[key]
@@ -335,12 +362,17 @@ class Episode:
         self.board_dirty.clear()
         # A replay batch can retain this observation after the next cache edit.
         first = start if units_only else 0
-        tokens = self.board_rows[first:] if units_only else self.board_rows.copy()
+        tokens = self.board_rows[first:].copy()
         features = self.board_data[first:].copy()
         if obs["player"] == 1:
             features[start - first:, 0] *= -1
         actors, unit_ids = self.selection_actors(self.board_index, obs["player"], legal)
-        return dict(board=tokens, board_features=features, actors=actors), unit_ids
+        sample = dict(board=tokens, board_features=features, actors=actors)
+        if units_only:
+            # The transition describes the rows actually re-encoded, including turn-only
+            # cooldown changes. A membership change deliberately has no reusable parent.
+            sample["transition"] = previous, self.board_version, obs["player"], changes
+        return sample, unit_ids
 
     def selection_actors(self, index, player, legal):
         if "actors" in legal:
@@ -399,6 +431,7 @@ class Episode:
             geometry.append(((sx-x)/RADIUS, (sy-y)/RADIUS, (dx-x)/RADIUS, (dy-y)/RADIUS,
                              (dx-sx)/RADIUS, (dy-sy)/RADIUS, origin >= 0, aim >= 0))
         return dict(tokens=first["tokens"], features=first["features"], query=first["query"],
+                    terrain_indices=first["terrain_indices"],
                     choices=np.asarray(choices, np.int32), geometry=np.asarray(geometry, np.float16),
                     effects=first["effects"][:0], effect_features=first["effect_features"][:0])
 
@@ -509,6 +542,8 @@ class Episode:
             label=label,
             value=0.0,
         )
+        if unit:
+            sample["terrain_indices"] = self.windows[actor["cell"]][4]
         self.skill_view = (obs["revision"], unit, sample, tiles, modes) if first_points else None
         return sample, commands
 

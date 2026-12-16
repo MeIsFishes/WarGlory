@@ -96,9 +96,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "WillWatchtower"
+                    "Value": "SummonId"
                 },
                 "1": {
                     "Default.TypeInfo": {

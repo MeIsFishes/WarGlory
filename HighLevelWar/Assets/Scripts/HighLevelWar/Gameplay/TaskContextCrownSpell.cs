@@ -13,16 +13,17 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var context = (TaskContextCrownSkill)TaskContext;
+            long max = context.GetBlackBoardLongValue("MaxCasts");
             context.SpellCastCount =
-                Roll(context, "SpellQuadrupleChance") ? 4 :
-                Roll(context, "SpellTripleChance") ? 3 :
-                Roll(context, "SpellDoubleChance") ? 2 : 1;
+                max >= 4 && Roll(context, "QuadrupleModifier") ? 4 :
+                max >= 3 && Roll(context, "TripleModifier") ? 3 :
+                max >= 2 && Roll(context, "DoubleModifier") ? 2 : 1;
             return EOnceState.Succeeded;
         }
 
         private static bool Roll(TaskContextCrownSkill context, string modifier)
         {
-            int chance = CrownHeroRules.ModifierAmount(context.Unit, modifier);
+            int chance = CrownHeroRules.ModifierAmount(context.Unit, CrownTaskInputs.Text(context, modifier));
             return chance > 0 && CrownCombatRules.NextRandom(context.State, 100) < chance;
         }
     }
@@ -155,7 +156,7 @@ namespace HighLevelWar
                 int start=c.State.Events.Count;
                 CrownCombatRules.SkillImpact(c.State,c.Unit,target,c.Skill.AttackId,hitType:CrownHitType.FrostHeavy,flatBonus:proc?Value("FreezeBonus"):0);
                 if(target.Hp<=0)continue;
-                if(proc)CrownBuffRules.ApplyFrozen(c.State,target,c.Unit);
+                if(proc)CrownBuffRules.ApplyFrozen(c.State,target,c.Unit,Value("FreezeOwnTurns"));
                 int expiry=target.Buffs.Find(buff=>buff.Kind==CrownBuffKind.Frozen).ExpiresOnOwnTurn;
                 if(expiry>0)
                     for(int j=start;j<c.State.Events.Count;j++)
@@ -204,8 +205,10 @@ namespace HighLevelWar
                         checked((int)context.GetBlackBoardLongValue("TickDamage")), turns);
                     break;
                 case ECrownSpellEffect.Bloodlust:
-                    CrownBuffRules.Bloodlust(context.Unit, target,
-                        checked((int)context.GetBlackBoardLongValue("MoveBonus")));
+                    CrownBuffRules.Bloodlust(context.State, context.Unit, target,
+                        checked((int)context.GetBlackBoardLongValue("MoveBonus")),
+                        checked((int)context.GetBlackBoardLongValue("Advantage")),
+                        checked((int)context.GetBlackBoardLongValue("DurationOwnTurns")));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(Operation));
@@ -248,10 +251,10 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var context = (TaskContextCrownSkill)TaskContext;
-            if (CastIndex >= context.SpellCastCount || CrownHeroRules.ModifierAmount(context.Unit, "SpellFortune") <= 0)
+            if (CastIndex >= context.SpellCastCount || CrownHeroRules.ModifierAmount(context.Unit, CrownTaskInputs.Text(context, "FortuneModifier")) <= 0)
                 return EOnceState.Succeeded;
 
-            var parameters = DataApi.GetData<CrownHeroUpgradeCsvData>("GEORI-FORTUNE").Responses.Blackboard;
+            var parameters = DataApi.GetData<CrownHeroUpgradeCsvData>(CrownTaskInputs.Text(context, "FortuneUpgradeId")).Responses.Blackboard;
             int healing = RollHealing(context, parameters, "Chance1", "Heal1") +
                 RollHealing(context, parameters, "Chance2", "Heal2") +
                 RollHealing(context, parameters, "Chance3", "Heal3") +

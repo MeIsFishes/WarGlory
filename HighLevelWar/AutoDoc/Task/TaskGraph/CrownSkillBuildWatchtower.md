@@ -16,6 +16,5 @@
 - 节点摘要：
   - `Root`：`BbxCommon.TaskBtRoot`；Tasks -> Begin。
   - `Begin`：`HighLevelWar.TaskOnceCrownSummon`。
-- 字段来源摘要：Begin.SummonId <- Value WillWatchtower；Begin.Cancel <- Value False。
-- Blackboard来源摘要：未读取 Blackboard；SummonId 为 Value WillWatchtower，Cancel 为 Value false。
+- Begin.SummonId 绑定黑板 SummonId，技能入口从技能表同名独立列写入。Cancel 固定为 false，登记施工。
 - 可能打开的关联图：无。

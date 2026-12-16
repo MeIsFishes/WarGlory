@@ -106,7 +106,7 @@
 
 | 名称 | 升级ID | 当前效果 |
 | --- | --- | --- |
-| 耐力训练 | ROBINHOOD-ENDURANCE | 生命上限+5，移动力+1 |
+| 耐力训练 | ELLIOTT-ENDURANCE | 生命上限+5，移动力+1 |
 | 巨人杀手 | ROBINHOOD-GIANT_SLAYER | 每击增加目标当前生命6%的伤害，固定加伤向下取整后进入原伤害结算 |
 | 正中眉心 | ROBINHOOD-BULLSEYE | 本击最终净优势成立时伤害+10 |
 | 狙击 | ROBINHOOD-SNIPE | 授予狙击，见可获得技能 |

@@ -25,9 +25,11 @@ ID 为 Werewolf_Pigeon。狼人阵营兵种。
 
 ## 6. 可获得技能
 
-无。
+飞扑（werewolf-pounce）解锁时补足 20 SP，回合恢复 5 SP。恐蝠消耗 20 SP 扑至所选敌人最近的合法邻格，以当前普攻造成一次伤害。
 
 ## 7. 动画清单
+
+Werewolf_Pigeon_Wolf_Pounce 在原地两次振翅升空，再用 Crown_Wolf_TerrorBat_Dive 收翼俯冲至邻格，到达后近战命中。
 
 - Werewolf_Pigeon · Werewolf_Pigeon_Idle（CrownAnimationNotMoving）、Werewolf_Pigeon_Move（CrownAnimationMoving）、Werewolf_Pigeon_Hit_Light（CrownAnimationLightHit）、Werewolf_Pigeon_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Pigeon_Primary（CrownAnimationNotMoving）、Werewolf_Pigeon_Fatigue（CrownAnimationNotMoving）。
 - Werewolf_Pigeon_Wolf · Werewolf_Pigeon_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Pigeon_Wolf_Move（CrownAnimationMoving）、Werewolf_Pigeon_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Pigeon_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Pigeon_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Pigeon_Wolf_Fatigue（CrownAnimationNotMoving）。

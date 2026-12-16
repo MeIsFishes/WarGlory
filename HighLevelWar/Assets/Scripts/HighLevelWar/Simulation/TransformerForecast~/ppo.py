@@ -1,7 +1,7 @@
 """Train a staged policy against a frozen copy or the initial policy in the Windows simulator."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, wait
-from contextlib import contextmanager, nullcontext
+from contextlib import closing, contextmanager, nullcontext
 import math
 import multiprocessing
 import os
@@ -17,12 +17,11 @@ from torch.nn import functional as F
 
 from encoding import CELL_LAYOUT, compatible_encoder, encoder_sha256
 from infer import Policy, finish_pairs
-from policy import collate
 from ppo_rollouts import WORKER_PROTOCOL, RolloutPolicy, collect_games, resident_players
 from ppo_samples import add_returns, encode_episode
 from prepare import atomic_json, digest
 from replay import REWARD_VERSION, discard_match_replays
-from train import save
+from train import prefetched_batches, save
 
 
 def assemble(policy, folder, episodes, gae_lambda, build, opponent_sha, *, prepared=None):
@@ -66,38 +65,41 @@ def update(policy, samples, previous_optimizer, device, settings, seed, report=N
     advantages = (advantages - advantages.mean()) / advantages.std(unbiased=False).clamp_min(1e-6)
     before = {k:p.detach().clone() for k,p in model.named_parameters()}
     rng = np.random.default_rng(seed)
+    upload = torch.cuda.Stream(device=device) if device.type == "cuda" else None
     n, updates = 0, 0
     totals = np.zeros(4, dtype=np.float64)
     for epoch in range(1, settings["epochs"]+1):
         progress("optimizer-batches", 0, epoch)
         order = rng.permutation(len(samples))
+        indices = torch.as_tensor(order, device=device)
         epoch_kl, epoch_n = 0., 0
-        for start in range(0, len(order), size):
-            ids = order[start:start+size]
-            batch = collate([samples[i] for i in ids], device)
-            index = torch.as_tensor(ids, device=device)
-            logp, value = model.policy_logprob(batch, action_noise)
-            diff = logp - old_logp[index]
-            ratio = diff.exp()
-            clipped = ratio.clamp(1-settings["clip"], 1+settings["clip"])
-            pg = -torch.minimum(ratio * advantages[index], clipped * advantages[index]).mean()
-            value_loss = F.smooth_l1_loss(value, returns[index])
-            loss = pg + settings["valueWeight"] * value_loss
-            if not torch.isfinite(loss):
-                raise FloatingPointError("Nonfinite PPO update")
-            with torch.no_grad():
-                kl = (ratio - 1 - diff).mean().item()
-                clip_fraction = ((ratio - 1).abs() > settings["clip"]).float().mean().item()
-            optimizer.zero_grad(set_to_none=True)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5, error_if_nonfinite=True)
-            optimizer.step()
-            updates += 1
-            totals += len(ids) * np.asarray([pg.item(), value_loss.item(), kl, clip_fraction])
-            n += len(ids)
-            epoch_kl += kl * len(ids)
-            epoch_n += len(ids)
-            progress("optimizer-batches", start//size+1, epoch)
+        starts = range(0, len(order), size)
+        groups = ([samples[i] for i in order[j:j+size]] for j in starts)
+        with closing(prefetched_batches(groups, device, upload_stream=upload)) as stream:
+            for start, batch in zip(starts, stream, strict=True):
+                index = indices[start:start+size]
+                logp, value = model.policy_logprob(batch, action_noise)
+                diff = logp - old_logp[index]
+                ratio = diff.exp()
+                clipped = ratio.clamp(1-settings["clip"], 1+settings["clip"])
+                pg = -torch.minimum(ratio * advantages[index], clipped * advantages[index]).mean()
+                value_loss = F.smooth_l1_loss(value, returns[index])
+                loss = pg + settings["valueWeight"] * value_loss
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Nonfinite PPO update")
+                with torch.no_grad():
+                    kl = (ratio - 1 - diff).mean().item()
+                    clip_fraction = ((ratio - 1).abs() > settings["clip"]).float().mean().item()
+                optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5, error_if_nonfinite=True)
+                optimizer.step()
+                updates += 1
+                totals += len(index) * np.asarray([pg.item(), value_loss.item(), kl, clip_fraction])
+                n += len(index)
+                epoch_kl += kl * len(index)
+                epoch_n += len(index)
+                progress("optimizer-batches", start//size+1, epoch)
         if epoch_kl / epoch_n > settings["targetKL"]:
             break
     with torch.no_grad():
@@ -138,7 +140,7 @@ def initialize_checkpoint(source, target):
         raise ValueError("Self-play requires a staged checkpoint")
     if policy.transferred or policy.identity.get("trainingRewardVersion") != REWARD_VERSION:
         identity = dict(policy.identity, trainingRewardVersion=REWARD_VERSION)
-        method = "attack_forecast_transfer" if policy.transferred else "reward_transfer"
+        method = "shared_token_transfer" if policy.transferred else "reward_transfer"
         save(target, dict(identity=identity, weights=policy.model.state_dict(),
                           training=dict(method=method, sourceSha256=policy.sha)))
     return policy.sha
@@ -150,7 +152,7 @@ def current_experiment(config):
 
 
 def train_round(root, player, config, generation, device, seed, pairs, skipped_seeds=0, report=None, *,
-                rollout_device=None, reserve_players=None, sample_pool=None):
+                rollout_device=None, reserve_players=None, sample_pool=None, initial_opponent=None):
     started = time.perf_counter()
     parent = generation - 1
     opponent_id = parent if parent % 2 == 0 else 0
@@ -184,7 +186,7 @@ def train_round(root, player, config, generation, device, seed, pairs, skipped_s
             episodes, rollout_stats = collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_sha,
                                                     opponent_sha, sample_seed, rollout_device, settings["actionNoise"],
                                                     progress if report else None, reserve_players, on_episode=submit_episode,
-                                                    learner=learner)
+                                                    learner=learner, opponent=initial_opponent if opponent_id == 0 else None)
             # The collection dispatcher has stopped. A truncated game can now use the same frozen critic independently.
             learner.rollout = None
             if report:
@@ -384,15 +386,23 @@ def run(args, root, report, should_stop):
                startGames=2*completed_pairs, targetGames=2*requested_pairs)
     # Archived Players retain their build-pinned one-game protocol when resuming older experiments.
     resident = config["build"].get("policyWorkerProtocol") == WORKER_PROTOCOL
+    initial_opponent = None
+    rollout_device = torch.device(args.rollout_device or device)
     with ((resident_players(player, root / "player-logs") if resident else nullcontext()) as reserve,
           ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as sample_pool):
         while completed_pairs < requested_pairs:
             if should_stop and should_stop():
                 break
+            # Only the initial opponent recurs across generations. Keep it local to this run.
+            if initial_opponent is None and rollout_device.type == "cuda":
+                initial_opponent = Policy(snapshot(root, 0), rollout_device)
+                if initial_opponent.sha != config["initialSha256"]:
+                    raise ValueError("Seed checkpoint digest mismatch")
             pairs = min(args.pairs, requested_pairs - completed_pairs)
             first_seed = max(next_seed, args.opening_floor)
             stats = train_round(root, player, config, len(history)+1, device, first_seed, pairs, first_seed-next_seed, report,
-                                rollout_device=args.rollout_device, reserve_players=reserve, sample_pool=sample_pool)
+                                rollout_device=args.rollout_device, reserve_players=reserve, sample_pool=sample_pool,
+                                initial_opponent=initial_opponent)
             if history:
                 retire_checkpoint(root, history[-1])
             history.append(stats)

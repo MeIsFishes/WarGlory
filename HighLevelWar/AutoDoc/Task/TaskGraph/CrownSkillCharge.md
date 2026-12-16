@@ -6,7 +6,7 @@
 
 配置目录：`Assets/Resources/Crown/Task/`，每图对应同名中间配置、运行JSON与编辑器JSON。范围与效果绑定TaskContextCrownSkill，共享CrownSkillChargeScan子图；动画绑定TaskContextCrownAnimationEvent，仍只采样提交事件。
 
-停止条件在Scan子图集中配置，实际距离与命中事实写入黑板；移动、伤害、击退和反伤使用独立通用节点及底层算术/条件/Selector组合。科技授予、费用和冷却仍走原技能入口，死亡统一结算，预览不抽随机或改战局。AI消费查询节点输出的可见AI候选，不按技能名重新扫描。
+停止条件在Scan子图集中配置，实际距离与命中事实写入黑板；移动、伤害、击退和反伤使用独立通用节点及底层算术/条件/Selector组合。骑士研究科技、乔治学习升级项后均获得 `empire-charge`。施放与 AI 估算按当前单位解析 `ImpactAttackId` 的 `@melee`，各自使用自己的近战普攻。费用和冷却由技能入口统一结算，死亡统一结算，预览不抽随机或改战局。AI消费查询节点输出的可见AI候选，不按技能名重新扫描。
 
 ## 2. 入口图与关联图
 
@@ -17,7 +17,7 @@
 - 图内职责：只读四向候选、路线提示与AI候选查询。
 - 节点摘要：Root（TaskBtRoot）→Directions（TaskOnceCrownScanDirections）。
 - 字段来源摘要：ScanTaskKey←Value.CrownSkillChargeScan、OutputPrefix←Value.Charge、AiRequireEnemy←Value.true，MinDistance与ProblemLocKey为图常量。
-- Blackboard来源摘要：CastCellBlackboard独立注入Range；ScanPreview由方向适配器借用并恢复，不与效果阶段共享。
+- Blackboard来源摘要：CastEffectBlackboard 向两阶段提供同一 Range；ScanPreview由方向适配器借用并恢复，不与效果阶段共享。
 - 可能打开的关联图：每个候选及最终选格调用CrownSkillChargeScan。
 
 ### 入口图：CrownSkillCharge
@@ -31,7 +31,7 @@
 - 字段来源摘要：MoveEnemy.PresentationValueKey←Value.Charge.Distance，将原始碰撞距离复制到命中动画事件；不使用受阻裁剪后的击退距离推导虚影比例。
 - 字段来源摘要：UnitImpact/TerrainImpact/ReflectDamage（TaskOnceCrownSkillDamage）分别配置Impact、Roll、Fixed；攻击引用来自ImpactAttackId，倍率来自Damage.Scale，输出Impact.Damage，反伤来源来自Charge.HitId。Validate模式在位移前校验载荷与输入。
 - 分支摘要：HitEnemy控制目标预扫描和击退；UnitHit执行单位载荷，TerrainHit抽样无单位载荷；TerrainHit或HitMatchesTags启用反伤。森林与长柄策略均由共享Scan配置和图条件表达，效果节点不包含其特例。
-- Blackboard来源摘要：EffectBlackboard独立注入Range、PushDistance、DamagePerCell、Reflection（数值均为double）与ImpactAttackId（string）；Charge.*来自共享Scan，Push.*来自击退扫描，其余键由图内算术/伤害节点写入。扫描ID与坐标亦为精确int32数值的double族，提交节点校验整数性。
+- Blackboard来源摘要：CastEffectBlackboard 提供 Range，EffectBlackboard 提供 PushDistance、DamagePerCell、Reflection（数值均为double）与ImpactAttackId（string）；Charge.*来自共享Scan，Push.*来自击退扫描，其余键由图内算术/伤害节点写入。扫描ID与坐标亦为精确int32数值的double族，提交节点校验整数性。
 - 可能打开的关联图：TaskOnceRunImmediate调用CrownSkillChargeScan。
 
 ### 关联图：CrownSkillChargeScan
@@ -46,6 +46,8 @@
 - 后续图：无；不移动、不伤害、不抽随机、不设置Resolved。
 
 ### 入口图：CrownAnimationCharge
+
+恐蝠与飞龙骑士的 Pounce 技能动画也通过 PresentationTaskKey 选择此图。Lift.Seconds 和 Lift.Height 来自各自的 PresentationTaskParameters。未提供升空参数时保留普通冲锋轨迹。
 
 - json路径：`Assets/Resources/Crown/Task/CrownAnimationCharge.json`。
 - 驱动类型：行为树。

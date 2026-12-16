@@ -1,3 +1,13 @@
 # 冰封禁制
 
-CrownSkillFrostfall。绑定 TaskContextCrownSkill。读取数量区间、冰冻概率、追加伤害与升级权限，逐根写入战斗事件。角度、外形和目标足迹随事件保留。伤害、护盾和冰冻走正式战斗结算。
+## 1. Task图集概览
+
+入口图：CrownSkillFrostfall
+
+由技能表 EffectTask 同步调用，绑定 TaskContextCrownSkill。
+
+## 2. 入口图与关联图
+
+### 入口图：CrownSkillFrostfall
+
+行为树 `Assets/Resources/Crown/Task/CrownSkillFrostfall.json` 由 TaskBtRoot 执行 TaskOnceCrownFrostfall，无关联图。EffectBlackboard 提供 CountMin、CountMax、ExtraMin、ExtraMax、FreezeChance、FreezeBonus、FreezeOwnTurns 及英雄升级修正键。逐根判定并在战斗事件记录命中结果。

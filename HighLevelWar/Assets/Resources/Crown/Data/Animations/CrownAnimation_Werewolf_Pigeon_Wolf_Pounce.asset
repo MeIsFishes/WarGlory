@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Pigeon_Wolf_Pounce
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Pigeon_Wolf_Pounce
+  Script: "\u539F\u5730\u632F\u7FC5\u4E24\u6B21\u5347\u7A7A\uFF0C\u6536\u7FFC\u52A0\u901F\u4FEF\u51B2\u81F3\u76EE\u6807\u8EAB\u65C1\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: pigeon-terror-bat-idle-a
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.645, y: 0.603, z: 0.092}
+      Foot: {x: 0.46, y: 0.154, z: 0.39, w: 0.52}
+      FootEdgeYOffsets: {x: 0, y: 0.025}
+    - SpriteKey: pigeon-terror-bat-idle-b
+      Offset: {x: 0, y: -4.05}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.653, y: 0.711, z: 0.092}
+      Foot: {x: 0.46, y: 0.316, z: 0.395, w: 0.53}
+      FootEdgeYOffsets: {x: 0, y: 0.024}
+    - SpriteKey: pigeon-terror-bat-idle-a
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.645, y: 0.603, z: 0.092}
+      Foot: {x: 0.46, y: 0.154, z: 0.39, w: 0.52}
+      FootEdgeYOffsets: {x: 0, y: 0.025}
+    - SpriteKey: pigeon-terror-bat-idle-b
+      Offset: {x: 0, y: -4.05}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.115
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.653, y: 0.711, z: 0.092}
+      Foot: {x: 0.46, y: 0.316, z: 0.395, w: 0.53}
+      FootEdgeYOffsets: {x: 0, y: 0.024}
+    - SpriteKey: Crown_Wolf_TerrorBat_Dive
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.34
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.816, y: 0.414, z: 0.088}
+      Foot: {x: 0.7, y: 0.14, z: 0.57, w: 0.923}
+      FootEdgeYOffsets: {x: 0, y: 0}
+    DefaultFrameSeconds: 2.4
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_WyvernWingShort;Audio.Volume,float,0.55
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_WyvernWingShort;Audio.Volume,float,0.55
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Werewolf_Pigeon_Wolf_Pounce
+  VisualId: Werewolf_Pigeon_Wolf
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 1
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationCharge
+  PresentationTaskParameters: Charge.Delay,float,0.14;Charge.Duration,float,0.34;Echo.Scale,float,1.08;Lift.Seconds,float,0.46;Lift.Height,float,44
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

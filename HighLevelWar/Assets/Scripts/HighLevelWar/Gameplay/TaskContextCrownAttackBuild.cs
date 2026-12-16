@@ -39,7 +39,15 @@ namespace HighLevelWar
         {
             if(Data==null || Healing!=Data.Profile.Definition.IsHealing || IgnoreArmorPercent<0 || IgnoreArmorPercent>100)return EOnceState.Failed;
             var attack=Data.Profile;var target=Data.TargetStats;Data.Factors.Clear();Data.Explanations.Clear();Data.Bonus=Data.Reduction=Data.LastRoll=0;
-            Data.Minimum=attack.Minimum;Data.Maximum=attack.Maximum;Data.Strikes=attack.Strikes;Data.Healing=Healing;Data.IgnoreArmorPercent=IgnoreArmor?100:IgnoreArmorPercent;
+            Data.Minimum=attack.Minimum;Data.Maximum=attack.Maximum;Data.Strikes=attack.Strikes;Data.Healing=Healing;
+            Data.IgnoreArmorPercent=IgnoreArmor?100:IgnoreArmorPercent;
+            int penetration=Healing || Data.IgnoreArmorPercent==100?0:attack.ArmorPenetration;
+            if(penetration>Data.IgnoreArmorPercent)
+            {
+                Data.IgnoreArmorPercent=penetration;
+                Data.Explanations.Add(new CrownAttackExplanation{LocKey="CROWN_ATTACK_IGNORE_ARMOR_PERCENT",
+                    Amount=Data.IgnoreArmorPercent,Tone=ECrownAttackExplanationTone.Bonus});
+            }
             Data.Armor=Data.ArmorAgainst(Data.InputArmor);
             if(!Healing && Data.HasTarget)
             {
@@ -164,7 +172,7 @@ namespace HighLevelWar
                 var kind=i==0?ECrownAttackFactorKind.Advantage:ECrownAttackFactorKind.Disadvantage;
                 int amount=kind==ECrownAttackFactorKind.Advantage?entry.Advantage:entry.Disadvantage;if(amount==0)continue;
                 Data.AddFactor(new CrownAttackFactor{Kind=kind,Amount=amount,LocKey=LocKey,SourceId=source,SourceLocKey=key,
-                    TargetHpBelowPercent=rule.TargetHpBelowPercent,
+                    TargetHpBelowPercent=rule.TargetHpBelowPercent,TargetMinBaseArmor=rule.TargetMinBaseArmor,
                     TargetFromBehind=rule.TargetFromBehind,
                     TargetAnyTags=incoming?0:rule.TargetAnyTags,TargetAllTags=incoming?0:rule.TargetAllTags,TargetExcludedTags=incoming?0:rule.TargetExcludedTags});
             }

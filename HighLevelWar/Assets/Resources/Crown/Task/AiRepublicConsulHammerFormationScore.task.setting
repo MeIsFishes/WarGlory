@@ -26,7 +26,7 @@
         "Tasks": [
           "Budget",
           "ArmorTargets",
-          "ArmoredTargets"
+          "ShieldTargets"
         ]
       },
       "Conditions": {
@@ -141,14 +141,14 @@
       }
     },
     {
-      "Name": "ArmoredTargets",
+      "Name": "ShieldTargets",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "ArmoredTargetsRead",
-          "ArmoredTargetsMultiply",
-          "ArmoredTargetsAdd"
+          "ShieldTargetsRead",
+          "ShieldTargetsMultiply",
+          "ShieldTargetsAdd"
         ]
       },
       "Conditions": {
@@ -158,7 +158,7 @@
       }
     },
     {
-      "Name": "ArmoredTargetsRead",
+      "Name": "ShieldTargetsRead",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -171,7 +171,7 @@
         },
         "Value": {
           "Source": "Blackboard",
-          "Value": "Mobilization.Fact.EnemyTag.Armored"
+          "Value": "Mobilization.Fact.EnemyTag.ShieldBearer"
         }
       },
       "ConnectPoints": {},
@@ -182,7 +182,7 @@
       }
     },
     {
-      "Name": "ArmoredTargetsMultiply",
+      "Name": "ShieldTargetsMultiply",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -206,7 +206,7 @@
       }
     },
     {
-      "Name": "ArmoredTargetsAdd",
+      "Name": "ShieldTargetsAdd",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {

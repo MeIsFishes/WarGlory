@@ -15,8 +15,45 @@ namespace HighLevelWar
     {
         private static readonly Unity.Profiling.ProfilerMarker executeMarker=new("HighLevelWar.Logic.Skill");
         public static string Description(CrownSkillCsvData skill,string unitId=null)
-            =>CrownTechnologyText.Get(skill.DescriptionKey,skill.IsPassive?skill.PassiveBlackboard:skill.EffectBlackboard,
-                skill,string.IsNullOrEmpty(unitId)?null:DataApi.GetData<CrownUnitCsvData>(unitId));
+            =>DescriptionFor(skill,string.IsNullOrEmpty(unitId)?null:DataApi.GetData<CrownUnitCsvData>(unitId));
+        internal static string DescriptionFor(CrownSkillCsvData skill,ICrownUnitStats stats,CrownBattleState state=null,int owner=-1)
+        {
+            var data=skill.IsPassive?skill.PassiveBlackboard:skill.EffectBlackboard;
+            string effect=skill.IsPassive?data.GetString("EffectTask"):skill.EffectTask;
+            string capability=effect switch
+            {
+                "CrownPassiveRandomPairedEffects"=>"PairedGifts",
+                "CrownSkillWeaponLoadout"=>"LoadoutDuration",
+                "CrownDeathPathDamage"=>"DeathPathPercent",
+                "CrownDeathNextAttackBonus"=>"KillPairSp",
+                "CrownSkillAreaBarrier"=>"BarrierDispelFatigue",
+                _=>null
+            };
+            var modifier=state!=null && capability!=null?CrownTechnologyRules.Capability(state,owner,stats,capability):null;
+            var text=CrownTechnologyText.FormatForUnit(LocApi.GetLocText(skill.DescriptionKey),data,skill,stats,modifier);
+            if(modifier.HasValue && capability is "KillPairSp" or "BarrierDispelFatigue")
+                foreach(var id in state.Armies[owner].Progression.CompletedTechnologies)
+                {
+                    var tech=DataApi.GetData<CrownTechnologyCsvData>(id);
+                    if(tech.Modifier(capability,stats).HasValue)return text+"\n"+tech.Description;
+                }
+            return text;
+        }
+
+        // Explicit skill targets replace ordinary scatter selection. Apply the same modifiers
+        // once, using the skill's own base count and leaving the shared injection untouched.
+        internal static int? ScatterTargets(ICrownUnitStats stats,CrownSkillCsvData skill,TaskBlackboardInjection inputs)
+        {
+            if(stats==null || skill.SkillType!=ECrownSkillType.Attack || inputs.GetLong("Count")<1 ||
+                DataApi.GetData<CrownAttackCsvData>(skill.AttackId)?.Scatter!=true)return null;
+            return new CrownAttackProfile(stats,skill.AttackId).ScatterCountFrom(checked((int)inputs.GetLong("Count")));
+        }
+        private static void ApplyTargetInputs(TaskContextCrownSkill context,TaskBlackboardInjection inputs)
+        {
+            context.ApplyBlackBoardInjection(inputs);
+            if(inputs.GetLong("Count")>0 && ScatterTargets(CrownBoardRules.UnitData(context.Unit),context.Skill,inputs) is int count)
+                context.SetBlackBoardLongValue("Count",count);
+        }
         internal static bool OwnsPayload(CrownUnitState unit,string attackId)
         {
             if(string.IsNullOrEmpty(attackId))return false;
@@ -285,6 +322,16 @@ namespace HighLevelWar
             var c=QueryCells(state,unit,skill,unit.Cell,false);
             try{return c.TargetType==ECrownSkillTarget.Instant;}finally{c.CollectToPool();}
         }
+        internal static (int min,int max) AdjustedRange(CrownUnitState unit,CrownSkillCsvData skill,int min,int max,string modifier)
+        {
+            if(!string.IsNullOrEmpty(skill.AttackId))
+            {
+                var attack=new CrownAttackProfile(CrownBoardRules.UnitData(unit),skill.AttackId);
+                min=Math.Max(0,checked(min+attack.MinRange-attack.Definition.MinRange));
+                max=Math.Max(min,checked(max+attack.MaxRange-attack.Definition.MaxRange));
+            }
+            return (min,Math.Max(min,checked(max+CrownHeroRules.ModifierAmount(unit,modifier))));
+        }
         public static int MaximumRange(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill)
         {
             var c=QueryCells(state,unit,skill,unit.Cell,false);
@@ -369,7 +416,7 @@ namespace HighLevelWar
             {
                 c.State=state;c.Unit=unit;c.Skill=skill;c.Target=target;c.Cell=cell;
                 if(string.IsNullOrEmpty(skill.PreviewTargetTask))return c;
-                c.ApplyBlackBoardInjection(skill.PreviewTargetBlackboard);
+                ApplyTargetInputs(c,skill.PreviewTargetBlackboard);
                 if(TaskApi.RunImmediate(skill.PreviewTargetTask,c)!=ETaskRunState.Succeeded && c.Problem==null)
                     c.Problem=LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
                 return c;
@@ -474,7 +521,7 @@ namespace HighLevelWar
                     string error=TargetError(query,target);if(error!=null)return error;
                 }
                 var selected=supplied??new CastTarget(query,target,false);
-                // Cell-stage parameters never leak into target or effect task blackboards.
+                // Only explicitly shared CSV inputs recur across stages, never runtime writes.
                 var selection=TaskApi.CreateContext<TaskContextCrownSkill>();
                 bool facingBefore=unit.FacingLeft,committed=false;
                 try
@@ -486,7 +533,7 @@ namespace HighLevelWar
                     selection.HintCells.AddRange(selected.HintCells);
                     if(skill.SkillType!=ECrownSkillType.Other && !string.IsNullOrEmpty(skill.TargetTask))
                     {
-                        selection.ApplyBlackBoardInjection(skill.TargetBlackboard);
+                        ApplyTargetInputs(selection,skill.TargetBlackboard);
                         if(TaskApi.RunImmediate(skill.TargetTask,selection)!=ETaskRunState.Succeeded)return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
                     }
                     else if(skill.SkillType!=ECrownSkillType.Other)
@@ -502,6 +549,11 @@ namespace HighLevelWar
                         context.ChainSpec=selection.ChainSpec;context.ChainSteps.AddRange(selection.ChainSteps);
                         context.TargetCells.AddRange(selection.TargetCells);context.PoseSteps.AddRange(selection.PoseSteps);
                         context.Recovery=selection.Recovery;context.FacingLeft=selection.FacingLeft;context.ApplyBlackBoardInjection(skill.EffectBlackboard);
+                        string impact=skill.EffectBlackboard.GetString("ImpactAttackId");
+                        if(impact==CrownAttackCsvData.OwnMeleeDamageSource)
+                            context.SetBlackBoardObjectValue("ImpactAttackId",CrownAttackProfile.ResolveAttackId(CrownBoardRules.UnitData(unit),impact));
+                        if(!string.IsNullOrEmpty(skill.SummonId))context.SetBlackBoardObjectValue("SummonId",skill.SummonId);
+                        if(!string.IsNullOrEmpty(skill.RequiredBuff))context.SetBlackBoardLongValue("RequiredBuff",(int)Enum.Parse<CrownBuffKind>(skill.RequiredBuff));
                         context.CombatEvents=TaskApi.CreateContext<TaskContextCrownBuff>();
                         context.CombatEvents.State=state;context.CombatEvents.Unit=unit;context.CombatEvents.Player=unit.Owner;
                         context.CombatEvents.AttackId=skill.AttackId;context.CombatEvents.SkillId=skill.Id;
@@ -556,7 +608,15 @@ namespace HighLevelWar
                         owned.ReadyOwnTurn=checked(state.Armies[unit.Owner].Info.OwnTurn+skill.Cooldown);SetCooldown(unit,index,owned);
                         bool deferred=unit.Channel?.Kind==ECrownChannelKind.LifeDrain && unit.Channel.SkillId==skill.Id;
                         if(skill.UsesAttackAction && !deferred && !(skill.FreeAttackActionOnSelf && selected.Target==unit))unit.Acted=true;
-                        CrownBuffRules.Dispatch(state,CrownCombatEventKind.SkillCompleted,unit,target:selected.Target,skillId:skill.Id);
+                        CrownBuffRules.Dispatch(state,CrownCombatEventKind.SkillCompleted,unit,target:selected.Target,skillId:skill.Id,deaths:state.PendingAttackDeaths);
+                        if(unit.Hp>0 && selected.Target!=null && context.GetBlackBoardLongValue("RefreshActionOnKill")!=0)
+                            foreach(var death in state.PendingAttackDeaths)
+                                if(death.TargetId==selected.Target.Id && death.IsEnemyKillBy(state,unit))
+                                {
+                                    unit.Acted=false;unit.Moved=false;unit.MovementSpent=0;
+                                    CrownUnitChanges.Detail(unit);
+                                    break;
+                                }
                         committed=true;
                         return null;
                     }
@@ -572,7 +632,7 @@ namespace HighLevelWar
         }
         internal static CrownAction? AiAction(CrownBattleState state,CrownUnitState unit)
         {
-            var tactics=(state.PointScenario?.Tactics ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
+            var tactics=(state.PointScenario?.TacticsFor(unit.Owner) ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
             if(tactics?.StandoffSkill!=null)
             {
                 var shot=PlanBombardment(state,unit,DataApi.GetData<CrownSkillCsvData>(tactics.StandoffSkill));

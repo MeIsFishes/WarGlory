@@ -282,7 +282,7 @@ namespace HighLevelWar.Editor
                         Check(br.Points.Any(pt=>pt.Id=="N:neutral"),id+" nearby neutral creates a production objective");
                         Check((bool)Call("NeutralNeedsReinforcement",s,br.Points.Find(pt=>pt.Id=="N:neutral")),id+" remaining neutral force deficit is recruitable");
                         foreach(var t in DataApi.GetEnumerator<CrownTechnologyCsvData>())
-                            if(t.Faction==army.Info.Faction && !t.Placeholder)army.Progression.CompletedTechnologies.Add(t.Id);
+                            if(t.SupportsFaction(army.Info.Faction) && !t.Placeholder)army.Progression.CompletedTechnologies.Add(t.Id);
                         army.Info.OwnTurn=1000;br.Turn=1000;br.DevelopedTurn=-1;br.Random=1;
                         Call("Economy",context,br);
                         Check(army.Ai.AiPlan.HasGoal && army.Ai.AiPlan.GoalTier==2,id+" accepted old graph starts saving before funds exist");

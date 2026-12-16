@@ -4,11 +4,14 @@ from collections import Counter
 import math
 import sys
 
+import numpy as np
 import torch
 from torch.nn import functional as F
 
-from encoding import FEATURES, FORECAST_FIELDS, RADIUS, TOKEN_FIELDS, model_decision
+from encoding import (FEATURES, FORECAST_FIELDS, RADIUS, TOKEN_FIELDS, model_decision,
+                      TERRAIN_COLUMNS, OBJECTIVE_FEATURE, WINDOW_SIDE, TOKEN_TYPES)
 from policy import action_log_probs, actions_at_cell
+from rollout_batch import BoardRequest
 
 
 class _Projections:
@@ -25,6 +28,9 @@ class _Projections:
             biases.append(F.linear(layer.norm1.bias, weight, layer.self_attn.in_proj_bias[self.width:]))
         self.weight = torch.cat(weights)
         self.bias = torch.cat(biases)
+        self.bank = None
+        self.capture_stream = None
+        self.terrain_rows = 2 * len(TERRAIN_COLUMNS) * WINDOW_SIDE**2
 
     def kv(self, memory, board):
         end = 2 * self.width if board else len(self.weight)
@@ -37,52 +43,119 @@ class _Projections:
         rows = torch.as_tensor(game.board_tiles, dtype=torch.long, device=device)
         features = torch.as_tensor(game.terrain, dtype=torch.float32, device=device)
         memory = self.model.embed_rows(rows, features)
-        return memory, self.kv(memory, True)
+        return torch.cat((memory[None], self.kv(memory, True)))
+
+    def local_table(self, extra):
+        # Frozen relative terrain dictionary. It is independent of map dimensions and game identity.
+        device = self.weight.device
+        n = self.terrain_rows
+        # The rollout queue serializes replays. Stages can share the scratch rows after
+        # the immutable prefix. Growth must leave older graphs' addresses valid.
+        if self.bank is not None and len(self.bank) >= n + 1 + extra:
+            return self.bank[:n + 1 + extra]
+        bank = torch.zeros((n + 1 + max(1024, extra), 1 + 2 * len(self.model.layers), self.width), device=device)
+        if self.bank is not None:
+            bank[:n+1].copy_(self.bank[:n+1])
+            self.bank = bank
+            return bank[:n + 1 + extra]
+        index = torch.arange(n, device=device)
+        kinds = index // WINDOW_SIDE**2
+        tokens = torch.zeros((n, TOKEN_FIELDS), dtype=torch.long, device=device)
+        tokens[:, 0] = TOKEN_TYPES.index("<cell>")
+        tokens[:, 2] = index % WINDOW_SIDE - RADIUS
+        tokens[:, 3] = index // WINDOW_SIDE % WINDOW_SIDE - RADIUS
+        features = torch.zeros((n, FEATURES), device=device)
+        features[index, torch.tensor(list(TERRAIN_COLUMNS.values()), device=device)[kinds // 2]] = 1
+        features[:, OBJECTIVE_FEATURE] = kinds % 2
+        base = self.model.embed_rows(tokens, features)
+        bank[1:n+1, 0] = base
+        bank[1:n+1, 1:] = self.kv(base, False).movedim(0, 1)
+        self.bank = bank
+        return bank[:n + 1 + extra]
 
 
 class _Stage:
-    def __init__(self, engine, device, capacities, terrain_count, batch_size=1):
+    def __init__(self, engine, device, capacities, terrain_count, batch_size=1, dynamic=0):
         self.engine, self.model = engine, engine.model
         self.capacities = capacities
         self.terrain_count = terrain_count
         self.board = terrain_count > 0
+        self.dynamic = dynamic
         self.graph = self.outputs = self.mode = None
+        self.sparse = False
+        self.graphs = {}
+        # Capture the tiny reply transfer with the decision instead of allocating a
+        # pageable CPU tensor and submitting a second transfer after each replay.
+        self.pinned = torch.empty((batch_size, 3 if self.board else 2), dtype=torch.float64, pin_memory=True)
+        self.replies = self.pinned.numpy()
         rows, options, effects = capacities
         width = engine.width
-        fields = [("tokens", torch.long, (rows, TOKEN_FIELDS)), ("features", torch.float32, (rows, FEATURES))]
+        fields = [("tokens", torch.long, (dynamic or rows, TOKEN_FIELDS)), ("features", torch.float32, (dynamic or rows, FEATURES))]
         if self.board:
             total = rows + terrain_count
-            self.memory = torch.zeros((batch_size, total, width), dtype=torch.float32, device=device)
-            self.keys_values = torch.zeros((2, batch_size, total, width), dtype=torch.float32, device=device)
+            self.previous = [None] * batch_size
+            self.update_count = min(8, max(2, rows // 8))
+            fields.append(("updates", torch.long, (self.update_count,)))
+            storage = torch.zeros((3, batch_size, total, width), dtype=torch.float32, device=device)
+            self.memory, self.keys_values = storage[0], storage[1:]
+            self.tile_lanes = storage[:, :, :terrain_count].unbind(1)
             self.indices = torch.arange(total, device=device)
             self.lanes = torch.arange(batch_size, device=device)[:, None]
             self.terrain = [None] * batch_size
             fields.extend([("count", torch.long, ()), ("actor_rows", torch.long, (options,)),
                            ("selectable", torch.bool, (options,)), ("present", torch.bool, (options,))])
         else:
+            if dynamic:
+                self.bank = engine.local_table(batch_size * dynamic)
+                start = len(self.bank) - batch_size * dynamic
+                self.scratch = self.bank[start:]
+                self.slots = np.arange(start, len(self.bank)).reshape(batch_size, dynamic)
+                fields.append(("lookup", torch.long, (rows,)))
             fields.extend([("query", torch.long, ()), ("actor_logp", torch.float32, ()),
                            ("choices", torch.long, (options, 6)), ("geometry", torch.float32, (options, 8)),
                            ("valid", torch.bool, (options,)), ("effects", torch.long, (effects, 3)),
                            ("effect_features", torch.float32, (effects, FORECAST_FIELDS))])
-        offsets, size = [], 0
-        for _, dtype, shape in fields:
-            start = (size + 7) // 8 * 8
-            size = start + math.prod(shape) * dtype.itemsize
-            offsets.append((start, size))
-        stride = (size + 7) // 8 * 8
-        self.host = torch.empty((batch_size, stride), dtype=torch.uint8, pin_memory=True)
+        # Match the encoder's int32 and float16 arrays on the wire. Widen each
+        # contiguous group once on the GPU. The sampled log probability stays fp32.
+        groups = {}
+        for name, dtype, shape in fields:
+            packed = {torch.long: torch.int32, torch.float32: torch.float16}.get(dtype, dtype)
+            if name == "actor_logp":
+                packed = dtype
+            groups.setdefault((packed, dtype), []).append((name, shape))
+        stride = sum((sum(math.prod(shape) for _, shape in group) * packed.itemsize + 7) // 8 * 8
+                     for (packed, _), group in groups.items())
+        self.host = torch.zeros((batch_size, stride), dtype=torch.uint8, pin_memory=True)
         self.host_bytes = self.host.numpy()
         # A short batch leaves unused lanes alone; all indices must start in bounds.
         self.device = torch.zeros_like(self.host, device=device)
         self.inputs, self.batch = [{} for _ in range(batch_size)], {}
-        for (name, dtype, shape), (start, end) in zip(fields, offsets, strict=True):
-            for lane, inputs in enumerate(self.inputs):
-                inputs[name] = self.host[lane, start:end].view(dtype).reshape(shape).numpy()
-            self.batch[name] = self.device[:, start:end].view(dtype).reshape((batch_size, *shape))
+        self.expand = []
+        start = 0
+        for (packed, dtype), group in groups.items():
+            length = sum(math.prod(shape) for _, shape in group)
+            end = start + length * packed.itemsize
+            host = self.host[:, start:end].view(packed).numpy()
+            data = self.device[:, start:end].view(packed)
+            if packed != dtype:
+                expanded = torch.zeros(data.shape, dtype=dtype, device=device)
+                self.expand.append((expanded, data))
+                data = expanded
+            offset = 0
+            for name, shape in group:
+                section = slice(offset, offset + math.prod(shape))
+                for lane, inputs in enumerate(self.inputs):
+                    inputs[name] = host[lane, section].reshape(shape)
+                self.batch[name] = data[:, section].view(batch_size, *shape)
+                offset = section.stop
+            start = (end + 7) // 8 * 8
         if not self.board:
             self.batch["groups"] = options
         self.first_draw = torch.ones((batch_size, options), dtype=torch.float32, device=device)
         self.second_draw = None if self.board else torch.ones_like(self.first_draw)
+        # Views share the graph's storage. Only draw the actual choices for each game.
+        self.first_lanes = self.first_draw.unbind()
+        self.second_lanes = None if self.board else self.second_draw.unbind()
         self.zero = torch.zeros(batch_size, dtype=torch.float32, device=device)
         self.ready = torch.cuda.Event()
         self.uploaded = False
@@ -92,17 +165,36 @@ class _Stage:
         if self.board:
             terrain = sample["terrain"]
             if terrain is not self.terrain[lane]:
-                self.memory[lane, :self.terrain_count].copy_(terrain[0])
-                self.keys_values[:, lane, :self.terrain_count].copy_(terrain[1])
+                self.previous[lane] = None
+                self.tile_lanes[lane].copy_(terrain)
                 self.terrain[lane] = terrain
             tokens, features = sample["board"], sample["board_features"]
+            if self.sparse:
+                # Fill unused update slots with distinct unchanged rows for deterministic scatter.
+                changes = sample["transition"][3]
+                k = self.update_count
+                update = list(changes)
+                for j in range(k):
+                    if len(update) == k:
+                        break
+                    if j not in changes:
+                        update.append(j)
+                inputs["updates"][:] = update
+                tokens, features = tokens[update], features[update]
             actors = sample["actors"]
-            inputs["count"][()] = self.terrain_count + len(tokens)
+            inputs["count"][()] = self.terrain_count + len(sample["board"])
             inputs["actor_rows"][:len(actors)] = actors[:, 0]
             inputs["selectable"][:len(actors)] = actors[:, 1]
             inputs["present"][:len(actors)] = True
         else:
             tokens, features = sample["tokens"], sample["features"]
+            if self.dynamic:
+                keys = sample["terrain_indices"]
+                n = len(keys)
+                lookup = inputs["lookup"]
+                lookup[:n] = keys
+                lookup[n:len(tokens)] = self.slots[lane, :len(tokens)-n]
+                tokens, features = tokens[n:], features[n:]
             inputs["query"][()] = sample["query"]
             inputs["actor_logp"][()] = actor_logp
             for name in ("choices", "geometry", "effects", "effect_features"):
@@ -110,11 +202,27 @@ class _Stage:
                 inputs[name][:len(data)] = data
             inputs["valid"][:len(sample["choices"])] = True
         inputs["tokens"][:len(tokens)] = tokens
+        if self.dynamic:
+            parents = tokens[:, 1]
+            inputs["tokens"][:len(tokens), 1] = np.where(parents < 0, 0, lookup[parents])
         inputs["features"][:len(features)] = features
 
     def load(self, items):
+        if self.board:
+            self.sparse = True
+            for lane, (sample, _, _) in enumerate(items):
+                previous, _, side, changes = sample["transition"]
+                if (previous is None or self.previous[lane] != (previous, side) or
+                        len(changes) > self.update_count or len(sample["board"]) < self.update_count or
+                        self.terrain[lane] is not sample["terrain"]):
+                    self.sparse = False
+                    break
+            # Publish the new lineage only after a successful forward. Ignore stale
+            # lanes in a partial batch even if they belong to a previously seen game.
+            self.previous[:] = [None] * len(self.previous)
         if self.uploaded:
             self.ready.synchronize()
+            self.uploaded = False
         self.host_bytes[:len(items)].fill(0)
         for lane, (sample, generator, actor_logp) in enumerate(items):
             self.load_lane(lane, sample, actor_logp)
@@ -124,12 +232,14 @@ class _Stage:
                     count = len(sample["actors"])
                 else:
                     count = int(sample["choices"][:, 1].max()) + 1
-                self.first_draw[lane, :count].exponential_(1, generator=generator)
+                self.first_lanes[lane][:count].exponential_(1, generator=generator)
                 if not self.board:
-                    self.second_draw[lane, :len(sample["choices"])].exponential_(1, generator=generator)
-        self.device[:len(items)].copy_(self.host[:len(items)], non_blocking=True)
-        self.ready.record(torch.cuda.current_stream(self.device.device))
-        self.uploaded = True
+                    self.second_lanes[lane][:len(sample["choices"])].exponential_(1, generator=generator)
+
+    def upload(self):
+        self.device.copy_(self.host, non_blocking=True)
+        for expanded, packed in self.expand:
+            expanded.copy_(packed)
 
     def draw(self, scores, noise):
         if self.mode == "greedy":
@@ -143,13 +253,23 @@ class _Stage:
         batch = self.batch
         if self.board:
             tokens = batch["tokens"]
-            base = self.model.embed_rows(tokens, batch["features"])
+            features = batch["features"]
+            if self.sparse:
+                rows = batch["updates"]
+                tokens = tokens[:, :self.update_count]
+                features = features[:, :self.update_count]
+            base = self.model.embed_rows(tokens, features)
             parents = tokens[:, :, 1]
             terrain = self.memory[:, :self.terrain_count]
             parent = terrain[self.lanes, parents.clamp_min(0)].masked_fill(parents.unsqueeze(-1) < 0, 0)
             units = base + self.model.parent(parent)
-            self.memory[:, self.terrain_count:].copy_(units)
-            self.keys_values[:, :, self.terrain_count:].copy_(self.engine.kv(units, True))
+            if self.sparse:
+                offsets = rows + self.terrain_count
+                self.memory[self.lanes, offsets] = units
+                self.keys_values[:, self.lanes, offsets] = self.engine.kv(units, True)
+            else:
+                self.memory[:, self.terrain_count:].copy_(units)
+                self.keys_values[:, :, self.terrain_count:].copy_(self.engine.kv(units, True))
             encoded = self.memory, self.indices[None] >= batch["count"][:, None], self.keys_values
             actors, value = self.model.select_units(batch, encoded=encoded)
             if self.mode is None:
@@ -157,8 +277,19 @@ class _Stage:
             chosen, logp = self.draw(actors, self.first_draw)
             return torch.stack((chosen.double(), value, logp), dim=1)
 
-        memory, padding = self.model.memory(batch["tokens"], batch["features"])
-        encoded = memory, padding, self.engine.kv(memory, False)
+        if self.dynamic:
+            tokens = batch["tokens"]
+            base = self.model.embed_rows(tokens, batch["features"]).flatten(0, 1)
+            self.scratch[:, 0].copy_(base)
+            parents = self.bank[:, 0][tokens[:, :, 1].flatten()]
+            units = base + self.model.parent(parents)
+            self.scratch[:, 0].copy_(units)
+            self.scratch[:, 1:].copy_(self.engine.kv(units, False).movedim(0, 1))
+            packed = self.bank[batch["lookup"]]
+            encoded = packed[:, :, 0], batch["lookup"].eq(0), packed[:, :, 1:].movedim(2, 0)
+        else:
+            memory, padding = self.model.memory(batch["tokens"], batch["features"])
+            encoded = memory, padding, self.engine.kv(memory, False)
         options, opportunities = self.model.score_releases(batch, encoded=encoded)
         actions, places = self.model.unit_scores(batch, options, opportunities, batch["choices"][:, 0, 0])
         if self.mode is None:
@@ -168,14 +299,22 @@ class _Stage:
         return torch.stack((selected.double(), batch["actor_logp"] + p2 + p3), dim=1)
 
     def capture(self):
-        stream = torch.cuda.Stream(device=self.device.device)
+        # Captures run serially. Reuse the side stream and its matrix-multiply workspace
+        # across stage sizes, keeping graph buffers and replay state separate.
+        if self.engine.capture_stream is None:
+            self.engine.capture_stream = torch.cuda.Stream(device=self.device.device)
+        stream = self.engine.capture_stream
         stream.wait_stream(torch.cuda.current_stream(self.device.device))
         with torch.cuda.stream(stream):
+            self.upload()
             self.forward()
         stream.synchronize()
         graph = torch.cuda.CUDAGraph()
         with torch.cuda.graph(graph, stream=stream):
+            self.upload()
             self.outputs = self.forward()
+            if self.mode is not None:
+                self.pinned.copy_(self.outputs, non_blocking=True)
         self.graph = graph
 
 
@@ -196,6 +335,16 @@ class CudaRollout:
         self.disabled_reason = None
         self.stats = Counter()
 
+    def release_games(self):
+        """Called after the dispatcher joins. Keep only reusable frozen-policy workspaces."""
+        self.batcher = None
+        self.captures = 0
+        self.stats.clear()
+        for stage in self.stages.values():
+            if stage.board:
+                stage.previous[:] = [None] * len(stage.previous)
+                stage.terrain[:] = [None] * len(stage.terrain)
+
     def _current_projections(self):
         versions = tuple(p._version for p in self.parameters)
         if self.versions != versions:
@@ -204,10 +353,10 @@ class CudaRollout:
             self.stages.clear()
         return self.engine
 
-    def selection(self, game, obs, legal, projections=None):
+    def selection(self, game, obs, legal, projections=None, prepared=None):
         if projections is None:
             projections = self._current_projections()
-        sample, ids = game.selection(obs, legal, units_only=True)
+        sample, ids = prepared if prepared is not None else game.selection(obs, legal, units_only=True)
         cached = game.terrain_projections.get(self)
         if cached is None or cached[0] is not projections:
             cached = game.terrain_projections[self] = projections, projections.terrain(game)
@@ -219,34 +368,57 @@ class CudaRollout:
         result = self.score_batch([(sample, generator, actor_logp)], board, mode)
         return result[0] if mode is not None else result
 
+    def batch_size(self, count):
+        # Bound the number of graph shapes while padding less than a full extra batch
+        # of useful rows. The last size may be a non-power-of-two worker count.
+        if self.batcher is None or count >= self.batcher.capacity:
+            return count
+        return min(self.batcher.capacity, 1 << (count - 1).bit_length())
+
     def score_batch(self, items, board, mode):
         samples = [sample for sample, _, _ in items]
         tiles = len(samples[0]["terrain"][0]) if board else 0
-        size = self.batcher.capacity if self.batcher is not None and len(items) > 1 else len(items)
+        size = self.batch_size(len(items))
         key = board, size
         stage = self.stages.get(key)
         options = max(len(s["actors" if board else "choices"]) for s in samples)
         rows = max(len(s["board" if board else "tokens"]) for s in samples)
         effects = 0 if board else max(len(s["effects"]) for s in samples)
         needed = rows, options, effects
-        if stage is None or stage.terrain_count != tiles or any(n > cap for n, cap in zip(needed, stage.capacities)):
+        dynamic = 0 if board else max(len(s["tokens"]) - len(s["terrain_indices"]) for s in samples)
+        if stage is None or stage.terrain_count != tiles or dynamic > stage.dynamic or any(n > cap for n, cap in zip(needed, stage.capacities)):
             previous = stage.capacities if stage is not None else (0, 0, 0)
             step = (16, 16, 32) if board else (64, 64, 32)
             caps = tuple(max(b, (n + s - 1) // s * s) for n, b, s in zip(needed, previous, step))
             if not board:
                 caps = max(caps[0], max(s.get("window_capacity", 0) for s in samples)), caps[1], max(caps[2], step[2])
-            stage = self.stages[key] = _Stage(self.engine, self.device, caps, tiles, size)
+            cap = max(stage.dynamic if stage else 0, (dynamic+31)//32*32)
+            cold = cap and self.engine.bank is None
+            stage = self.stages[key] = _Stage(self.engine, self.device, caps, tiles, size, cap)
+            if cold:
+                self.stats["localTerrainRowsProjected"] += self.engine.terrain_rows
         with torch.cuda.device(self.device):
             stage.load(items)
-            self.stats["inputBytes"] += stage.host.shape[1] * len(items)
+            self.stats["inputBytes"] += stage.host.numel()
             if board:
                 self.stats["boardTerrainRowsRead"] += tiles * len(items)
+                self.stats["boardUnitRowsRead"] += sum(len(s["board"]) for s in samples)
+                k = stage.update_count if stage.sparse else stage.capacities[0]
+                self.stats["boardUnitRowsProjected"] += k * size
+                if stage.sparse:
+                    self.stats["boardUnitRowsReused"] += sum(len(s["board"]) - k for s in samples)
+            else:
+                self.stats["localTerrainRowsRead"] += sum(len(s["terrain_indices"]) for s in samples)
+                self.stats["localUnitAndAbilityRowsProjected"] += stage.dynamic * size
             if stage.mode != mode:
                 stage.mode, stage.graph, stage.outputs = mode, None, None
+                stage.graphs.clear()
             if self.disabled_reason is None:
                 try:
+                    stage.graph, stage.outputs = stage.graphs.get(stage.sparse, (None, None))
                     if stage.graph is None:
                         stage.capture()
+                        stage.graphs[stage.sparse] = stage.graph, stage.outputs
                         self.captures += 1
                     stage.graph.replay()
                 except RuntimeError as error:
@@ -256,9 +428,28 @@ class CudaRollout:
                     self.disabled_reason = str(error)
                     for allocated in self.stages.values():
                         allocated.graph = allocated.outputs = None
+                        allocated.graphs.clear()
                     print(f"CUDA graph unavailable. Continuing in eager CUDA. {error}", file=sys.stderr, flush=True)
-            result = stage.forward() if self.disabled_reason is not None else stage.outputs
+            if self.disabled_reason is not None:
+                stage.upload()
+                result = stage.forward()
+            else:
+                result = stage.outputs
+            if mode is None:
+                # Only tensor-returning callers can reuse the pinned input before
+                # the stream has completed. Decision calls wait for their reply.
+                stage.ready.record(torch.cuda.current_stream(self.device))
+                stage.uploaded = True
+            if board:
+                for lane, sample in enumerate(samples):
+                    stage.previous[lane] = sample["transition"][1:3]
             if mode is not None:
+                if self.disabled_reason is None:
+                    prepare = getattr(self.batcher, "prepare_ready", None)
+                    if prepare is not None:
+                        prepare()
+                    torch.cuda.current_stream(self.device).synchronize()
+                    return stage.replies[:len(items)].tolist()
                 return result[:len(items)].tolist()
         first, second = result
         if board:
@@ -270,7 +461,7 @@ class CudaRollout:
         mode = "greedy" if generator is None else noise
         request = game, obs, legal, generator
         if self.batcher is not None:
-            return self.batcher.submit(self, mode, request)
+            return self.batcher.submit(self, mode, BoardRequest(request))
         return self.decide_batch(mode, [request])[0]
 
     def choose_destination(self, game, sample, generator, noise):
@@ -288,8 +479,9 @@ class CudaRollout:
             return self.score_batch(items, False, mode[1])
         boards, unit_ids = [], []
         projections = self._current_projections()
-        for game, obs, legal, generator in requests:
-            board, ids = self.selection(game, obs, legal, projections)
+        for request in requests:
+            game, obs, legal, generator = request
+            board, ids = self.selection(game, obs, legal, projections, getattr(request, "board", None))
             if not board["actors"][:, 1].any():
                 raise ValueError("No selectable unit or end turn")
             boards.append((board, generator, 0.0))

@@ -60,7 +60,7 @@ def batches(cache, split, batch_size, seed, *, across_shards=True):
         yield samples
 
 
-def prefetched_batches(groups, device):
+def prefetched_batches(groups, device, *, upload_stream=None):
     cpu = torch.device("cpu")
     use_cuda = device.type == "cuda"
 
@@ -73,13 +73,24 @@ def prefetched_batches(groups, device):
             for name, value in batch.items():
                 if torch.is_tensor(value):
                     batch[name] = value.pin_memory()
+            if upload_stream is not None:
+                with torch.cuda.stream(upload_stream):
+                    batch = {k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
+                             for k, v in batch.items()}
         return batch
 
-    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="imitation-prefetch") as loader:
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="batch-prefetch") as loader:
         pending = loader.submit(prepare_next)
         while (batch := pending.result()) is not None:
+            if upload_stream is not None:
+                # Wait only for this batch. Its storage must survive work on the consumer stream.
+                compute = torch.cuda.current_stream(device)
+                compute.wait_stream(upload_stream)
+                for value in batch.values():
+                    if torch.is_tensor(value):
+                        value.record_stream(compute)
             pending = loader.submit(prepare_next)
-            if device.type != "cpu":
+            if upload_stream is None and device.type != "cpu":
                 batch = {name: value.to(device, non_blocking=use_cuda) if torch.is_tensor(value) else value
                          for name, value in batch.items()}
             yield batch

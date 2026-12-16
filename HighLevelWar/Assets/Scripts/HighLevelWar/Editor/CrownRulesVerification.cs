@@ -308,7 +308,7 @@ namespace HighLevelWar.Editor
                         "; enemy="+CrownTeamRules.IsEnemy(state,tower.Owner,enemy.Owner));
                     var stats=CrownBoardRules.UnitData(tower);var profile=new CrownAttackProfile(stats,attackId);
                     Check(stats.AttackIds.Length==1 && stats.AttackIds[0]==attackId,"unit inspection and AI expose only the inherited weapon "+suffix);
-                    if(choice==musket.Id)Check(profile.Minimum==4 && profile.Maximum==9 && profile.MaxRange==4,"musket adds damage 1 to 2 and one range");
+                    if(choice==musket.Id)Check(profile.Minimum==14 && profile.Maximum==21 && profile.MaxRange==4,"musket adds 2 to 4 damage and one range");
                     if(choice.Length>0)
                     {
                         Check(stats.VisualId=="Republic_Will_Watchtower_"+suffix+"Shot","weapon selects matching completed model "+suffix);
@@ -469,7 +469,10 @@ namespace HighLevelWar.Editor
                     Check(visuals.Add(stats.VisualId),"independent visual "+expected);
                     Check(stats.AttackIds.Length==1 && stats.AttackIds[0]=="Republic_Will_Watchtower_"+weaponName+"Shot","active weapon "+expected);
                     var attackProfile=new CrownAttackProfile(stats,stats.AttackIds[0]);
-                    Check(attackProfile.Minimum==(weapon=="MUSKET"?4:3) && attackProfile.Maximum==(weapon=="MUSKET"?9:7),"base and bonuses preserve damage "+expected);
+                    int penalty=(mask&2)!=0?6:0;
+                    Check(attackProfile.Minimum==(weapon=="MUSKET"?14:12)-penalty && attackProfile.Maximum==(weapon=="MUSKET"?21:17)-penalty,
+                        "weapon and firing ports determine per-shot damage "+expected);
+                    Check(tower.Summon.ExpiresOwnTurn==2+((mask&1)!=0?4:3),"only lookout extends tower lifetime "+expected);
                     Check(attackProfile.Strikes==((mask&2)!=0?3:1) && attackProfile.MaxRange==3+((mask&1)!=0?1:0)+(weapon=="MUSKET"?1:0),"base and bonuses preserve strikes and range "+expected);
                     Check(Mathf.Abs(attackProfile.Definition.StrikeInterval-.2f)<.0001f,"base and bonuses preserve interval "+expected);
                     var idle=CrownAnimationRules.Select("Idle",expected);
@@ -521,7 +524,7 @@ namespace HighLevelWar.Editor
                     int hp=stats.Hp,armor=stats.Armor;
                     var baseTower=DataApi.GetData<CrownUnitCsvData>("Republic_Will_Watchtower");
                     bool reinforced=(mask&4)!=0;
-                    Check(hp==baseTower.Hp+(reinforced?10:0) && armor==baseTower.Armor+(reinforced?5:0),
+                    Check(baseTower.Hp==30 && baseTower.Armor==4 && hp==baseTower.Hp+(reinforced?15:0) && armor==baseTower.Armor+(reinforced?5:0),
                         "reinforcement inheritance "+expected);
                     CrownPresentation.Capture(battle);
                     string mastery=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,
@@ -621,7 +624,8 @@ namespace HighLevelWar.Editor
             public double TotalThinkMs,MaxDecisionMs,MaxTurnThinkMs;
             public long InitialManagedBytes,PeakManagedBytes,FinalManagedBytes,PlanningAllocatedBytes;
             public int Gc0,Gc1,Gc2;public bool AllocationCounterAvailable;
-            public int[] Actions=new int[Enum.GetValues(typeof(CrownActionKind)).Length];
+            // Action IDs have gaps. Keep the numeric ID as the report index.
+            public int[] Actions=new int[Enum.GetValues(typeof(CrownActionKind)).Cast<CrownActionKind>().Max(kind=>(int)kind)+1];
             public int[] Recruited,Captured,Lost;
             public List<AiPurchaseSample> Purchases=new();
             public List<CrownBalanceSample> Balance;
@@ -1434,6 +1438,35 @@ namespace HighLevelWar.Editor
                 Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})==null && target.Hp>hp,
                     "common effect task applies configured healing payload");
             });
+            var shared=DataApi.GetData<CrownSkillCsvData>("empire-charge");
+            Check(shared.CastCellBlackboard.GetDouble("Range")==shared.EffectBlackboard.GetDouble("Range") &&
+                shared.CastEffectBlackboard.GetDouble("Range")>0,"one charge range feeds both stages");
+            var chain=DataApi.GetData<CrownSkillCsvData>("martin-healing-wave");
+            Check(chain.TargetBlackboard.Count>0 && ReferenceEquals(chain.PreviewTargetBlackboard,chain.TargetBlackboard),
+                "same deterministic task reuses immutable target inputs for preview");
+            Scenario(state=>
+            {
+                var priest=CrownEconomyRules.AddUnit(state,"Northern_OrthodoxPriest",0,new CrownCell(5,5),false);
+                var ally=CrownEconomyRules.AddUnit(state,"Empire_Archer",0,new CrownCell(6,5),false,hp:1);
+                var prayer=DataApi.GetData<CrownSkillCsvData>("northern-prayer");
+                prayer.EffectBlackboard=Inputs("DelayOwnTurns,int,3");
+                priest.Sp=100;
+                string problem=CrownSkillRules.Execute(state,new CrownAction{Unit=priest.Id,SkillId=prayer.Id,Target=ally.Id,Destination=ally.Cell});
+                Check(problem==null && priest.Channel.ReadyOwnTurn==state.Armies[0].Info.OwnTurn+3,"channel delay follows effect input");
+            });
+            Scenario(state=>
+            {
+                var unit=CrownEconomyRules.AddUnit(state,"Empire_Knight",0,new CrownCell(4,5),false);
+                var victim=CrownEconomyRules.AddUnit(state,"Empire_Archer",1,new CrownCell(8,5),false);
+                var skill=DataApi.GetData<CrownSkillCsvData>("nomad-scavenge");
+                skill.PassiveBlackboard=Inputs("Event,int,"+(int)CrownCombatEventKind.DeathsSettled+
+                    ";EffectTask,string,CrownNearbyDeathHeal;DeathRadius,int,4;SelfHeal,int,9");
+                CrownSkillRules.Grant(unit,skill.Id);CrownSkillRules.Grant(unit,skill.Id);
+                unit.Hp=10;victim.Hp=0;
+                var death=new CrownAttackDeath{TargetId=victim.Id,TargetOwner=victim.Owner};
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.DeathsSettled,unit,deaths:new List<CrownAttackDeath>{death,death});
+                Check(unit.Hp==19,"configured death radius and heal apply once across duplicate grants and deaths");
+            });
             return records.Count+" skill checks passed\n"+string.Join("\n",records);
         }
 
@@ -1447,11 +1480,11 @@ namespace HighLevelWar.Editor
             foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())foreach(var id in unit.AttackIds)
             {
                 var attack=new CrownAttackProfile(unit,id);
-                if((attack.Definition.Tags&ECrownAttackTag.Ranged)==0)continue;
-                Check(!CrownAttackRules.Select(unit,attack.MinRange,healing:attack.Definition.IsHealing,requestedId:id,counter:true,allowSkill:true).HasValue,
-                    "ranged attack cannot be explicitly selected for counter: "+id);
+                if(attack.MaxRange<2)continue;
+                Check(!CrownAttackRules.Select(unit,2,healing:attack.Definition.IsHealing,requestedId:id,counter:true,allowSkill:true).HasValue,
+                    "no counter at distance two: "+id);
             }
-            void Scenario(string defenderId,int distance,string counterId)
+            void Scenario(string defenderId,int distance,string counterId, bool reduceMinRange=false)
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="counter-verification",Width=12,Height=12};
@@ -1462,6 +1495,8 @@ namespace HighLevelWar.Editor
                     var state=battle.State;
                     var actor=CrownEconomyRules.AddUnit(state,distance==1?"Empire_Spearman":"Empire_Mage",0,new CrownCell(3,3),false);
                     var defender=CrownEconomyRules.AddUnit(state,defenderId,1,new CrownCell(3+distance,3),false);
+                    if(reduceMinRange)
+                        CrownAttributeRules.SetTemporary(defender,new CrownAttributeSource{Id="verification:range",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.MinRange,Flat=-1,Multiplier=1}}});
                     CrownAttributeRules.SetTemporary(defender,new CrownAttributeSource{Id="verification:survive",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=1000,Multiplier=1}}});
                     defender.Hp=CrownBoardRules.UnitData(defender).Hp;
                     uint rng=state.RandomState;int hp=defender.Hp,actorHp=actor.Hp,events=state.Events.Count;
@@ -1480,6 +1515,12 @@ namespace HighLevelWar.Editor
             Scenario("Shared_Priest",2,null);
             Scenario("Shared_Priest",1,"Shared_Staff_MeleeAttack");
             Scenario("Empire_Mage",2,null);
+            Scenario("Empire_Mage",1,"Shared_Staff_MeleeAttack");
+            Scenario("Empire_Mage",1,"Empire_Mage_PrimaryAttack",reduceMinRange:true);
+            Scenario("Northern_FrostDragon",1,"Northern_FrostDragon_Breath");
+            Scenario("Northern_FrostDragon",2,null);
+            Scenario("Northern_FrostWyvern",1,"Northern_FrostWyvern_Breath");
+            Scenario("Northern_FrostWyvern",2,null);
             Scenario("Empire_Archer",2,null);
             Scenario("Republic_PistolCavalry",2,null);
             Scenario("Republic_PistolCavalry",1,"Republic_PistolCavalry_Sabre");
@@ -1555,13 +1596,33 @@ namespace HighLevelWar.Editor
             CrownSummonRules.ValidateCatalog();
             Scenario(state=>
             {
+                var tech=DataApi.GetData<CrownTechnologyCsvData>("republic-smith-guild");
+                state.ActiveMap.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(10,10)});
+                state.Armies[0].Info.Faction=tech.Factions[0];
+                var halberd=CrownEconomyRules.AddUnit(state,"Republic_Halberdier",0,new CrownCell(2,2),false);
+                var hero=CrownEconomyRules.AddUnit(state,"Republic_Elliott",0,new CrownCell(3,2),false);
+                var enemy=CrownEconomyRules.AddUnit(state,"Republic_Halberdier",1,new CrownCell(4,2),false);
+                CrownAttributeRules.SetTemporary(hero,new CrownAttributeSource{Id="verification:armor",
+                    Changes={new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=2,Multiplier=1}}});
+                Check(CrownBoardRules.UnitData(halberd).Armor==5 && CrownBoardRules.UnitData(hero).Armor==6,"base and temporary armor before research");
+                state.Armies[0].Progression.Research.TechnologyId=tech.Id;
+                CrownTechnologyRules.Complete(state,new CrownBuildingState{Id="home",Owner=0});
+                var hammer=CrownEconomyRules.AddUnit(state,"Republic_WarhammerInfantry",0,new CrownCell(5,2),false);
+                Check(CrownBoardRules.UnitData(halberd).Armor==7 && CrownBoardRules.UnitData(hammer).Armor==7,"guild applies to existing and newly recruited troops");
+                Check(CrownBoardRules.UnitData(hero).Armor==6 && CrownBoardRules.UnitData(enemy).Armor==5,"temporary armor and opponents do not qualify");
+                var source=tech.Source();
+                foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
+                    Check(source.Applies(unit)==(unit.Armor>=5),"guild uses base armor for "+unit.Id);
+            });
+            Scenario(state=>
+            {
                 var hammer=CrownEconomyRules.AddUnit(state,"Republic_WarhammerInfantry",0,new CrownCell(3,3),false);
                 var target=CrownEconomyRules.AddUnit(state,"Empire_Swordsman",1,new CrownCell(4,3),false);
                 var profile=new CrownAttackProfile(CrownBoardRules.UnitData(hammer),"Republic_WarhammerInfantry_PrimaryAttack");
                 var payload=CrownAttackData.Create(profile,CrownBoardRules.UnitData(target),9);
                 try
                 {
-                    Check(payload.IgnoreArmorPercent==50 && payload.Armor==5 && payload.Bonus==0,"hammer ignores half armor with upward effective-armor rounding and no armored damage bonus");
+                    Check(payload.IgnoreArmorPercent==50 && payload.Armor==5 && payload.Bonus==0,"hammer ignores half armor with upward effective-armor rounding and no extra damage bonus");
                     Check(payload.Explanations.Count==1 && payload.Explanations[0].LocKey=="CROWN_ATTACK_IGNORE_HALF_ARMOR","half-armor explanation is separately registered");
                     int damage=payload.DamageMinimum;var roll=payload.RollInfo;
                     payload.Explanations.Add(new CrownAttackExplanation{LocKey="CROWN_ATTACK_IGNORE_ARMOR",Tone=ECrownAttackExplanationTone.Penalty});
@@ -1571,9 +1632,10 @@ namespace HighLevelWar.Editor
                     Check(payload.DamageMinimum==damage && payload.RollInfo.Mode==roll.Mode,"explanations do not modify damage or roll mode");
                     CrownSkillRules.Grant(hammer,"technology-republic-armor-shred");
                     profile=new CrownAttackProfile(CrownBoardRules.UnitData(hammer),"Republic_WarhammerInfantry_PrimaryAttack");payload.Build(profile);
-                    Check(payload.RollAgainst(ECrownUnitTag.Armored).Advantage==1 && payload.RollAgainst(ECrownUnitTag.ShieldBearer).Advantage==1 &&
-                        payload.RollAgainst(ECrownUnitTag.Armored|ECrownUnitTag.ShieldBearer).Advantage==1 && payload.RollAgainst(ECrownUnitTag.Infantry).Advantage==0,
-                        "hammer technology grants one advantage against armored or shield-bearing targets without double counting");
+                    Check(payload.RollAgainst(ECrownUnitTag.ShieldBearer,targetBaseArmor:4).Advantage==0 &&
+                        payload.RollAgainst(ECrownUnitTag.Infantry,targetBaseArmor:5).Advantage==1 &&
+                        payload.RollAgainst(ECrownUnitTag.ShieldBearer,targetBaseArmor:6).Advantage==1,
+                        "hammer technology checks original armor independently of shield tags");
                     Check(payload.Factors.Any(f=>f.SourceId=="skill:technology-republic-armor-shred"),"hammer passive preserves its explanation source");
                 }
                 finally{payload.CollectToPool();}
@@ -1594,8 +1656,8 @@ namespace HighLevelWar.Editor
             Scenario(state=>
             {
                 var actor=CrownEconomyRules.AddUnit(state,"Republic_Will",0,new CrownCell(3,5),false);
-                var target=CrownEconomyRules.AddUnit(state,"Republic_Will",1,new CrownCell(5,5),false);
-                CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="verification:target-tags",AddedTags=ECrownUnitTag.ShieldBearer|ECrownUnitTag.Armored});
+                var target=CrownEconomyRules.AddUnit(state,"Republic_WarhammerInfantry",1,new CrownCell(5,5),false);
+                CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="verification:target-tags",AddedTags=ECrownUnitTag.ShieldBearer});
                 uint rng=state.RandomState;int hp=target.Hp,shield=target.Shield,events=state.Events.Count,sp=actor.Sp;
                 void VerifyPayload(ICrownUnitStats owner,string id,bool skill)
                 {
@@ -1612,8 +1674,15 @@ namespace HighLevelWar.Editor
                     // Project the payload without granting it. Derived attacks require the matching weapon.
                     var basis=DataApi.GetData<CrownAttackCsvData>(skill.PayloadId).DamageSourceAttackId;
                     var owner=string.IsNullOrEmpty(basis) || basis==CrownAttackCsvData.OwnMeleeDamageSource?actor.UnitId:
-                        DataApi.GetEnumerator<CrownUnitCsvData>().First(u=>Array.IndexOf(u.AttackIds,basis)>=0).Id;
-                    VerifyPayload(CrownAttributeRules.ForPlayer(state,0,owner),skill.PayloadId,true);
+                        DataApi.GetEnumerator<CrownUnitCsvData>().FirstOrDefault(u=>Array.IndexOf(u.AttackIds,basis)>=0)?.Id;
+                    if(owner!=null)VerifyPayload(CrownAttributeRules.ForPlayer(state,0,owner),skill.PayloadId,true);
+                    else Scenario(formState=>
+                    {
+                        var model=DataApi.GetEnumerator<CrownUnitModelCsvData>().First(m=>m.AttackIdsOverride!=null && Array.IndexOf(m.AttackIdsOverride,basis)>=0);
+                        var form=CrownEconomyRules.AddUnit(formState,model.UnitId,0,new CrownCell(2,2),false);
+                        CrownAttributeRules.SetTemporary(form,new CrownAttributeSource{Id="verification:form",AttackIdsOverride=model.AttackIdsOverride});
+                        VerifyPayload(CrownBoardRules.UnitData(form),skill.PayloadId,true);
+                    });
                 }
                 CrownSkillRules.Grant(actor,"will-hammer");
                 Check(state.RandomState==rng && target.Hp==hp && target.Shield==shield && actor.Sp==sp && state.Events.Count==events,
@@ -1634,20 +1703,33 @@ namespace HighLevelWar.Editor
                             "magic task writes ignore-armor policy and explanation into payload");
                         Check(payload.RollInfo.Disadvantage==0,"magic task does not register shield disadvantage");
                         definition.BuildTask="CrownAttackMeleePhysical";payload.Build(profile,CrownBoardRules.UnitData(target),40);
-                        Check(!payload.IgnoreArmor && payload.Armor==40 && payload.Explanations.Count==0,"physical task restores armor policy and clears explanations on the same payload");
+                        Check(payload.IgnoreArmorPercent==50 && payload.Armor==20 && payload.Explanations.Count==1 && payload.Explanations[0].LocKey=="CROWN_ATTACK_IGNORE_ARMOR_PERCENT","physical task restores innate piercing and replaces the magic explanation");
                     }
                     finally{definition.BuildTask=original;}
                 }
                 finally{payload.CollectToPool();}
-                var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>("WILL-ARMOR_BREAK");CrownAttributeRules.SetTemporary(actor,upgrade.Source(actor.UnitId));
+                Check(actor.Skills.Count(x=>x.Id=="will-armor-piercing")==1,"Will has one innate piercing passive");
+                payload=CrownAttackData.Create(new CrownAttackProfile(CrownBoardRules.UnitData(actor),"Republic_Will_PrimaryAttack"),CrownBoardRules.UnitData(target),9);
+                try{Check(payload.Armor==5 && payload.RollInfo.Advantage==0,"unupgraded melee ignores half armor without an advantage against heavy armor");}
+                finally{payload.CollectToPool();}
+                var enemies=new List<CrownAiUnitInfo>();CrownAiObservation.ReadEnemies(state,enemies);
+                Check(enemies.Single(e=>e.Id==target.Id).Attacks[0].IgnoreArmorPercent==50,"AI observes innate piercing");
+                state.Phase=CrownPhase.Ready;actor.HeroUpgradePoints=1;
+                var purchase=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=state.Revision,
+                    Unit=actor.Id,HeroUpgradeId="WILL-ARMOR_BREAK"});
+                Check(purchase==null && actor.Skills.Count(x=>x.Id=="technology-republic-armor-shred")==1,"Will learns the shared armor break passive "+purchase);
                 payload=CrownAttackData.Create(new CrownAttackProfile(CrownBoardRules.UnitData(actor),"Republic_Will_Hammer"),CrownBoardRules.UnitData(target),40);
                 try
                 {
                     Check(payload.RollInfo.Advantage==1 && payload.RollInfo.Disadvantage==1 && payload.RollInfo.Mode==CrownAttackRollMode.Normal,
                         "source factors combine with graph factors in a single roll result");
-                    Check(payload.Factors.Any(f=>f.Kind==ECrownAttackFactorKind.Advantage && f.LocKey=="CROWN_ATTACK_FACTOR_SOURCE" && f.SourceLocKey==upgrade.NameKey),
+                    Check(payload.Factors.Any(f=>f.Kind==ECrownAttackFactorKind.Advantage && f.LocKey=="CROWN_ATTACK_FACTOR_SOURCE" && f.SourceLocKey=="CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME"),
                         "upgrade factor keeps node localization key and localized source key");
                 }
+                finally{payload.CollectToPool();}
+                payload=CrownAttackData.Create(new CrownAttackProfile(CrownBoardRules.UnitData(actor),"Republic_Will_PrimaryAttack"));
+                try{Check(payload.RollAgainst(ECrownUnitTag.ShieldBearer,targetBaseArmor:4).Advantage==0 && payload.RollAgainst(ECrownUnitTag.Infantry,targetBaseArmor:5).Advantage==1,
+                    "Will gains exactly one melee advantage from the same base armor condition");}
                 finally{payload.CollectToPool();}
                 state.AttackPreviewCache=ObjectPool<CrownAttackDataCache>.Alloc();var cache=state.AttackPreviewCache;cache.Select(actor.Id);
                 var first=cache.Get(state,actor,target,"Republic_Will_Hammer");
@@ -1655,7 +1737,7 @@ namespace HighLevelWar.Editor
                 var second=cache.Get(state,actor,other,"Republic_Will_Hammer");
                 Check(cache.Count==2 && !ReferenceEquals(first,second) && ReferenceEquals(first,cache.Get(state,actor,target,"Republic_Will_Hammer")),
                     "hover target switching retains and reuses both cached payload identities");
-                Check(second.RollInfo.Disadvantage==0,"new target does not inherit previous shield factors");
+                Check(second.RollInfo.Disadvantage==0 && second.RollInfo.Advantage==0,"new target does not inherit previous shield factors");
                 state.Revision++;var refreshed=cache.Get(state,actor,target,"Republic_Will_Hammer");
                 Check(ReferenceEquals(first,refreshed) && cache.Count==2,"state revision rebuilds cached contents without recycling objects");
                 var context=TaskApi.CreateContext<TaskContextCrownAttackBuild>();context.AttackData=first;

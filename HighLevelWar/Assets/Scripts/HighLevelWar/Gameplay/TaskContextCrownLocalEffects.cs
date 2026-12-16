@@ -31,7 +31,9 @@ namespace HighLevelWar
             bool useLanding=context.GetBlackBoardLongValue("UseRelocationCell")!=0;
             if(useLanding && !context.RelocationCell.HasValue)return EOnceState.Failed;
             var center=useLanding?context.RelocationCell.Value:context.Cell;
-            int radius=checked((int)context.GetBlackBoardLongValue("Radius"));
+            int radius=checked((int)context.GetBlackBoardLongValue(useLanding?"Radius":"AreaRadius"));
+            bool square=!useLanding && context.GetBlackBoardLongValue("Shape")== (int)ECrownSkillAreaShape.HoverDistance;
+            var origin=new CrownUnitFootprint(center,1,1);
             int damage=checked((int)context.GetBlackBoardLongValue("Damage"));
             int min=checked((int)context.GetBlackBoardLongValue("HealingMin"));
             int max=checked((int)context.GetBlackBoardLongValue("HealingMax"));
@@ -43,8 +45,12 @@ namespace HighLevelWar
             if(!useLanding)CrownSkillUtility.RequestAnimation(context,context.Target);
             using var lease=ListPool<CrownUnitState>.Get(out var recipients);
             foreach(var target in state.Units)
-                if(target.Hp>0 && CrownBoardRules.Footprint(target).DistanceTo(center)<=radius)
+            {
+                if(target.Hp<=0)continue;
+                var body=CrownBoardRules.Footprint(target);
+                if(body.Contains(center) || CrownSkillAreaRules.IsNeighbor(origin,body,square,radius))
                     recipients.Add(target);
+            }
             foreach(var target in recipients)
             {
                 if(damage>0)CrownCombatRules.ApplyEffectDamage(state,caster.Id,caster.Owner,target,damage,
@@ -84,6 +90,8 @@ namespace HighLevelWar
             int max=checked((int)context.GetBlackBoardLongValue(InputPrefix+"HealingMax"));
             int duration=checked((int)context.GetBlackBoardLongValue(InputPrefix+"DurationOwnTurns"));
             bool preferWounded=context.GetBlackBoardLongValue(InputPrefix+"PreferWounded")!=0;
+            var bonus=CrownTechnologyRules.Capability(state,source.Owner,CrownBoardRules.UnitData(source),"PairedGifts");
+            if(max>0 && bonus.HasValue){min+=bonus.Value.EffectAmount;max+=bonus.Value.SecondaryAmount;}
             if(radius<0 || min<0 || max<min || duration<0)
                 throw new ArgumentException("Invalid periodic effect specification.");
             using var lease=ListPool<CrownUnitState>.Get(out var candidates);
@@ -109,6 +117,14 @@ namespace HighLevelWar
             if(duration>0)
             {
                 var attributes=CrownTaskInputs.Source(context,context.SkillId,context.SourceName,InputPrefix);
+                if(bonus.HasValue)
+                    for(int i=0;i<attributes.Changes.Count;i++)
+                    {
+                        var change=attributes.Changes[i];
+                        if(change.Attribute is ECrownAttribute.DamageMin or ECrownAttribute.DamageMax)
+                            change.Multiplier+=bonus.Value.EffectMultiplier;
+                        attributes.Changes[i]=change;
+                    }
                 attributes.Id=CrownBuffRules.SkillStatusPrefix+context.SkillId+":"+source.Id+":"+InputPrefix;
                 int expires=checked(CrownBuffRules.OwnTurn(state,ally.Owner)+duration-(ally.Owner==state.CurrentPlayer?1:0));
                 CrownBuffRules.SetTimedAttributes(ally,attributes,source.Owner,expires,sourceActorId:source.Id);

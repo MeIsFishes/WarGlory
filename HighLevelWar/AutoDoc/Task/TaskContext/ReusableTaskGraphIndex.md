@@ -35,8 +35,8 @@
 | CrownSkillRequireWounded、CrownSkillRequireSpentAction | BehaviorTree | TaskContextCrownSkill | 检查施法者是否受伤或已经用过行动。 |
 | CrownSkillFindUnits | BehaviorTree | TaskContextCrownSkill | 按中心、欧氏半径与单位过滤条件查询。 |
 | CrownSkillAreaTargets | BehaviorTree | TaskContextCrownSkill | 从既有区域无放回抽取确定目标格。 |
-| CrownSkillDirectionalCells | BehaviorTree | TaskContextCrownSkill | 只读生成完整占地四侧固定2×2候选和选中侧区域，裁去界外格。 |
-| CrownSkillDirectionalTargets | BehaviorTree | TaskContextCrownSkill | 独立重算四侧固定区域，AllCells按稳定次序去重选取，不耗随机。 |
+| CrownSkillDirectionalCells | BehaviorTree | TaskContextCrownSkill | 只读生成完整占地四侧配置矩形候选和选中侧区域，裁去界外格。 |
+| CrownSkillDirectionalTargets | BehaviorTree | TaskContextCrownSkill | 独立重算四侧配置区域，AllCells按稳定次序去重选取，不耗随机。 |
 | CrownSkillChainTargets | BehaviorTree | TaskContextCrownSkill | 只读查询按最低生命比例或最近距离排序的确定性链，按单位Id去重并保留足迹值。 |
 | CrownSkillCatapult | BehaviorTree | TaskContextCrownSkill | 保留原 key 的公共技能攻击与治疗效果桥接，不重新抽样。 |
 | CrownAttackRangedPhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
@@ -65,9 +65,11 @@
 | AiPriestAfterMarchScore | BehaviorTree | TaskContextCrownAi | 牧师赶路后比较有效治疗与严格超过阈值的补刀机会，保留抽样竞争。 |
 | AiStrategicTargetDirectionScore | BehaviorTree | TaskContextCrownAi | 保留候选排除结果，追加归一化职责方向奖励及离开中立占领地的惩罚和日志。 |
 | CrownSkillTimedAttributes | BehaviorTree | TaskContextCrownSkill | 将标准临时属性来源施加给自身，并按所属回合配对到期，成功标记Resolved。 |
-| CrownSkillCrossCells | BehaviorTree | TaskContextCrownSkill | 只读查询施放格并生成按正交距离裁切的鼠标中心提示区。 |
+| CrownSkillCrossCells | BehaviorTree | TaskContextCrownSkill | 只读查询施放格并按 Shape 和 AreaRadius 生成鼠标中心提示区。 |
 | CrownAnimationChargePush | BehaviorTree | TaskContextCrownAnimationEvent | 从正式位移事件输出地面后退与可缩放的施放者随行虚影；参数由动画资产注入。 |
 | CrownDamageSplash | BehaviorTree | TaskContextCrownBuff | 将借用攻击完成事件的税前伤害按比例施加于主目标周围其他敌军。 |
 | CrownSkillAllCells | BehaviorTree | TaskContextCrownSkill | 原顺序去重复制已提供的范围格，不重算几何或抽随机数。 |
 | CrownSkillTimedWeaponAttributes | BehaviorTree | TaskContextCrownSkill | 配对登记同期限的普通来源和Weapon前缀筛选来源。 |
 | CrownSkillChargeScan | BehaviorTree | TaskContextCrownSkill | 预览与执行共享的平地直线扫描配置，输出Charge前缀距离和碰撞事实，不提交效果。 |
+| CrownSkillPounce | BehaviorTree | TaskContextCrownSkill | 从敌方目标推导落点、移动施法者并执行技能攻击。 |
+| CrownSkillKillCooldown | BehaviorTree | TaskContextCrownBuff | 按当次技能击杀归属调整已写入的冷却。 |

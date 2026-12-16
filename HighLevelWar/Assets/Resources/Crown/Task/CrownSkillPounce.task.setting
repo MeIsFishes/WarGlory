@@ -1,0 +1,89 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Steps"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Steps",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Find",
+          "Move",
+          "Hit"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Find",
+      "Type": "HighLevelWar.TaskOnceCrownAdjacentLanding",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Move",
+      "Type": "HighLevelWar.TaskOnceCrownSkillMove",
+      "Fields": {
+        "UnitId": {
+          "Source": "Value",
+          "Value": -1
+        },
+        "X": {
+          "Source": "Blackboard",
+          "Value": "Landing.X"
+        },
+        "Y": {
+          "Source": "Blackboard",
+          "Value": "Landing.Y"
+        },
+        "AnimationGroup": {
+          "Source": "Value",
+          "Value": "Pounce"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Hit",
+      "Type": "HighLevelWar.TaskOnceCrownSkillAttack",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

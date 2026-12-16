@@ -5,6 +5,7 @@
 Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊图保持独立入口。
 | Task图集文档 | 入口Task图 | 调用来源说明 |
 | --- | --- | --- |
+| CrownExpansion.md | AiExpansionUnitBehavior | 配置引用 `Assets/Resources/Crown/AI/shared/CrownAi_expansion.json` 的 `BehaviorTask=AiExpansionUnitBehavior`，为扩展兵种选择技能或常规行动。 |
 | CrownAnimationDirectionalAttack.md | CrownAnimationDirectionalAttack | 攻击动画可由 PresentationTaskKey 按结算格方向选姿态，保留显式技能姿态。 |
 | CrownFactionAbility.md | CrownFactionCastCells | CSV配置 CrownFactionSkillCsvData.csv / full-moon / CastCellTask 目标模式。 |
 | CrownFactionAbility.md | CrownFullMoonStart | CSV配置 CrownFactionSkillCsvData.csv / full-moon / EffectTask 开始变身并切换月夜地形。 |
@@ -41,7 +42,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownPresentationAudio.md | CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSound 系列 | 动画 CompanionTaskKey/InteractionTaskKey、CrownPresentationData.BattleSounds/CaptureFlagLandSoundTask、CrownFactionSkillCsvData.CastSoundTask（CrownSoundFullMoon）及语义提示入口；声音由实例或调用方作用域持有。 |
 | `CrownAttributeSourceSet.md` | `CrownAttributeSourceSet` | 待确认：配置位于 `Assets/Resources/Crown/Task/CrownAttributeSourceSet.task.setting`；开发检查已通过 TaskApi.RunImmediate 调用，尚无正式建筑业务调用入口。 |
 | CrownSkillCatapult.md | CrownSkillCatapult | CrownSkillCsvData 中攻击与治疗技能的默认 EffectTask；公共攻击与治疗载荷结算。 |
-| CrownSkillFrostBreath.md | CrownSkillFrostBreath | CrownSkillCsvData.csv / northern-frost-breath / EffectTask；实际技能命中后附加冻结。 |
+| CrownSkillFrostBreath.md | CrownSkillFrostBreath、CrownSkillDirectionalCells、CrownSkillDirectionalTargets | CrownSkillCsvData.csv / northern-frost-breath 的选格、选目标、预览与效果入口。 |
 | CrownSkillReload.md | CrownSkillReload | CSV配置：Assets/Resources/Crown/Data/CrownSkillCsvData.csv / Id=reload / EffectTask；重装填技能的独立结算入口。 |
 | CrownTechRestoreSp.md | CrownTechRestoreSp | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv / Id=republic-justification / HealCompleted对应TaskKeys；治疗完成恢复目标SP。 |
 | CrownTechCaptureSpawn.md | CrownTechCaptureSpawn | 科技 SettlementCaptured 响应。 |
@@ -56,11 +57,11 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | `CrownSkillCancelChannel.md` | `CrownSkillCancelChannel` | CSV配置：CrownSkillCsvData.csv / Id=will-cancel / EffectTask。 |
 | `CrownSkillFlyingHammer.md` | `CrownSkillFlyingHammer` | CSV配置：CrownSkillCsvData.csv / Id=will-hammer / EffectTask。 |
 | `CrownSummonWatchtower.md` | `CrownSummonWatchtower` | CSV配置：CrownSummonCsvData.csv / Id=WillWatchtower / BehaviorTask。 |
-| `CrownHeroSummonAttributes.md` | `CrownHeroSummonAttributes` | CSV配置：CrownHeroUpgradeCsvData.csv / WILL-LOOKOUT、WILL-PORTS、WILL-STONE、WILL-REINFORCE / SummonAttributes 对应 TaskKeys。 |
+| `CrownHeroSummonAttributes.md` | `CrownHeroSummonAttributes` | CSV配置：CrownHeroUpgradeCsvData.csv / WILL-LOOKOUT、WILL-PORTS、WILL-MUSKET、WILL-REINFORCE / SummonAttributes 对应 TaskKeys。 |
 | `CrownWillKillSp.md` | `CrownWillKillSp` | Task配置：CrownSkillFlyingHammer / Listen.EffectTask，技能死亡监听回调。 |
-| CrownSkillCells.md | CrownSkillCastCells、CrownSkillCrossCells | CSV配置：CrownSkillCsvData.csv / CastCellTask，全部技能的施放格入口。 |
+| CrownSkillCells.md | CrownSkillCastCells、CrownSkillCrossCells | CSV配置：CrownSkillCsvData.csv / CastCellTask，普通和按形状选格的技能入口。 |
 | CrownSkillTargets.md | CrownSkillAreaTargets | CSV配置：CrownSkillCsvData.csv / Id=catapult、goblin-mortar / TargetTask。 |
-| CrownSkillChainTargets.md | CrownSkillChainTargets | CSV配置：CrownSkillCsvData.csv / goblin-healing-wave、goblin-chain-lightning / TargetTask与显式PreviewTargetTask。 |
+| CrownSkillChainTargets.md | CrownSkillChainTargets | CSV配置：CrownSkillCsvData.csv / goblin-healing-wave、goblin-chain-lightning、martin-healing-wave / TargetTask与显式PreviewTargetTask。 |
 | CrownAttackRangedPhysical.md | CrownAttackRangedPhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackMammothSweep.md | CrownAttackMammothSweep | CSV配置：CrownAttackCsvData.csv / 半猛犸长矛和持剑军士换装人形、狼形普攻共用的 BuildTask。 |
 | CrownAttackMeleePhysical.md | CrownAttackMeleePhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
@@ -97,7 +98,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | [CrownSkillContactCharge](CrownSkillContactCharge.md) | CrownSkillContactChargeCells / CrownSkillContactCharge | northern-crushing-charge 的范围查询与正式结算。 |
 | [CrownSkillHornToss](CrownSkillHornToss.md) | CrownSkillHornCells / CrownSkillHornToss | northern-horn-toss CastCellTask / EffectTask |
 | CrownSkillCharge.md | CrownSkillChargeCells / CrownSkillCharge / CrownAnimationCharge / CrownAnimationChargePush | 冲锋查询与效果共享CrownSkillChargeScan，按图组合扫描、移动、伤害与反伤；正式动画表现入口。 |
-| CrownDamageSplash.md | CrownPassiveDamage | CSV配置：CrownSkillCsvData.csv / 半猛犸横扫和格里兹克融合部队的爆破被动，按 PassiveTask 和 PassiveBlackboard.EffectTask 接入。 |
+| CrownDamageSplash.md | CrownPassiveDamage | CSV配置：CrownSkillCsvData.csv / 半猛犸横扫、狼人军士的横扫、贯穿、霰弹扩散和格里兹克融合部队的爆破被动，按 PassiveTask 和 PassiveBlackboard.EffectTask 接入。 |
 | CrownDelayedAreaBurst.md | CrownDelayedAreaBurst | CSV配置：CrownSkillCsvData.csv / Id=goblin-chaos-orb / EffectBlackboard.AreaBurstTask；区域到期时按捕获等级解析炸裂动画。 |
 | CrownAttackDynamic.md | CrownAttackDynamicRanged | CSV配置：CrownAttackCsvData.csv，Empire_RobinHood_PrimaryAttack、Empire_RobinHood_Snipe与Empire_RobinHood_Volley的BuildTask；远程动态伤害构建。 |
 | CrownAttackDynamic.md | CrownAttackDynamicMelee | CSV配置：CrownAttackCsvData.csv，Empire_RobinHood_MeleeAttack.BuildTask；近战与反击动态伤害构建。 |
@@ -116,4 +117,13 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillDrainSp.md | CrownSkillDrainSp | CrownSkillCsvData.csv 中 martin-debate 的 EffectTask。 |
 | CrownSkillAttackTimedAttributes.md | CrownSkillAttackTimedAttributes | CrownSkillCsvData.csv 中 martin-tracer 的 EffectTask。 |
 
-| CrownSkillAreaBarrier.md | CrownSkillAreaBarrier | anna-ward 的 EffectTask。 |
+| CrownSkillLocalAreaEffects.md | CrownSkillLocalAreaEffects | CSV配置，CrownSkillCsvData.csv 中 werewolf-heal-potion、werewolf-power-potion、werewolf-fatigue-potion 的 EffectTask。 |
+| CrownSkillAreaBarrier.md | CrownSkillAreaBarrier | CSV配置，CrownSkillCsvData.csv 中 anna-ward 和 werewolf-spirits 的 EffectTask。 |
+| CrownSkillPounce.md | CrownSkillPounce | CSV配置：CrownSkillCsvData.csv / werewolf-pounce / EffectTask，恐蝠飞扑。 |
+| CrownSkillKillCooldown.md | CrownSkillKillCooldown | CSV配置：CrownSkillCsvData.csv / werewolf-blunderbuss / PassiveBlackboard.EffectTask，喇叭枪。 |
+| CrownSkillPounce.md | CrownSkillPounce | CSV配置：CrownSkillCsvData.csv / empire-hunt / EffectTask，飞龙骑士猎杀。 |
+| CrownSkillSummonUnit.md | CrownSkillSummonUnit | CSV配置：CrownSkillCsvData.csv / werewolf-outpost / EffectTask，直接建造。 |
+| CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CSV配置：CrownSkillCsvData.csv / werewolf-ward / EffectTask，施法方回合开始移除。 |
+| CrownKillRecovery.md | CrownKillRecovery | CSV配置：CrownSkillCsvData.csv / werewolf-hunger / PassiveBlackboard.EffectTask，亲自击杀回复。 |
+| CrownSkillCharge.md | CrownAnimationCharge | 配置引用：CrownAnimation_Empire_WyvernKnight_Pounce.asset 的 PresentationTaskKey，猎杀升空与俯冲。 |
+| CrownSkillCharge.md | CrownAnimationCharge | 配置引用：CrownAnimation_Werewolf_Pigeon_Wolf_Pounce.asset 的 PresentationTaskKey，恐蝠升空与俯冲。 |

@@ -72,7 +72,7 @@ namespace HighLevelWar
                 if(stats!=null)foreach(var pair in AttackBonusAttributes)
                 {
                     int index=Array.IndexOf(basis.BonusTags,pair.Item1),value=index<0?0:basis.BonusValues[index];
-                    AddModifiers(pair.Item2,pair.Item2,AttributeName(pair.Item2),value,value,basis.Tags);
+                    AddModifiers(pair.Item2,pair.Item2,AttributeName(pair.Item2),value,value,attack.DamageTags);
                 }
                 foreach(var tag in attack.BonusKinds)
                 {
@@ -93,7 +93,7 @@ namespace HighLevelWar
                     (definition.DamageMultiplier*100).ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)));
             AddModifiers(definition.IsHealing?ECrownAttribute.HealMin:ECrownAttribute.DamageMin,
                 definition.IsHealing?ECrownAttribute.HealMax:ECrownAttribute.DamageMax,damageLabel,basis.DamageMin,basis.DamageMax,
-                basis.EffectiveTags | (definition.SkillOnly ? ECrownAttackTag.Skill : 0),damage:true);
+                attack.DamageTags,damage:true);
             if(inlineDetails)AddConditionalBonuses();
             FlushDetails();
             if(formatRow!=null)AddBasic(attackTags);
@@ -138,6 +138,7 @@ namespace HighLevelWar
                         if(factor.TargetAllTags!=0){if(target.Length>0)target+=" "+LocApi.GetLocText("CROWN_ATTACK_TARGET_AND").Trim()+" ";target+=JoinTargetTags(factor.TargetAllTags,"CROWN_ATTACK_TARGET_AND");}
                         if(target.Length==0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_UNRESTRICTED");
                         if(factor.TargetExcludedTags!=0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_EXCLUDE_SUFFIX",target,JoinTargetTags(factor.TargetExcludedTags,"CROWN_ATTACK_TARGET_OR"));
+                        if(factor.TargetMinBaseArmor>0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_MIN_BASE_ARMOR",target,factor.TargetMinBaseArmor);
                         if(factor.TargetHpBelowPercent>0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_HP_BELOW",target,factor.TargetHpBelowPercent);
                         AppendRollLine(rolls,factor.Kind==ECrownAttackFactorKind.Advantage,target,factor.Text,factor.Amount,formatRoll);
                     }
@@ -149,7 +150,7 @@ namespace HighLevelWar
         }
 
         private static readonly (ECrownUnitTag,ECrownAttribute)[] AttackBonusAttributes={
-            (ECrownUnitTag.Infantry,ECrownAttribute.AntiInfantry),(ECrownUnitTag.Armored,ECrownAttribute.AntiArmor),
+            (ECrownUnitTag.Infantry,ECrownAttribute.AntiInfantry),
             (ECrownUnitTag.CavalryOrFlying,ECrownAttribute.AntiCavalryOrFlying),(ECrownUnitTag.Archer,ECrownAttribute.AntiArcher),
             (ECrownUnitTag.Mage,ECrownAttribute.AntiMage),(ECrownUnitTag.ArchersOrMages,ECrownAttribute.AntiArcherOrMage),
             (ECrownUnitTag.Ranged,ECrownAttribute.AntiRanged),(ECrownUnitTag.CavalryOrGiant,ECrownAttribute.AntiCavalryOrGiant)};

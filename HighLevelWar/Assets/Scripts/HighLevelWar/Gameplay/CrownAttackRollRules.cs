@@ -11,11 +11,12 @@ namespace HighLevelWar
         public string[] AttackIds;
         public ECrownUnitTag TargetAnyTags,TargetAllTags,TargetExcludedTags;
         public int Advantage,Disadvantage;
-        public int TargetHpBelowPercent;
+        public int TargetHpBelowPercent,TargetMinBaseArmor;
         public bool TargetFromBehind;
         public ECrownAttackTag IncomingAlternativeTags;
         public void Validate()
         {
+            if(TargetMinBaseArmor<0)throw new ArgumentException("Negative target base armor threshold");
             if(TargetHpBelowPercent<0 || TargetHpBelowPercent>100)
                 throw new ArgumentException("Roll target HP percentage must be 0 through 100");
             if(Advantage<0 || Disadvantage<0 || Advantage==0 && Disadvantage==0)
@@ -41,7 +42,7 @@ namespace HighLevelWar
         {
             if(TargetAnyTags!=other.TargetAnyTags || TargetAllTags!=other.TargetAllTags || TargetExcludedTags!=other.TargetExcludedTags ||
                 Advantage!=other.Advantage || Disadvantage!=other.Disadvantage || TargetHpBelowPercent!=other.TargetHpBelowPercent ||
-                TargetFromBehind!=other.TargetFromBehind || IncomingAlternativeTags!=other.IncomingAlternativeTags)return false;
+                TargetMinBaseArmor!=other.TargetMinBaseArmor || TargetFromBehind!=other.TargetFromBehind || IncomingAlternativeTags!=other.IncomingAlternativeTags)return false;
             int count=AttackIds?.Length??0;if(count!=(other.AttackIds?.Length??0))return false;
             if(AttackIds!=null)foreach(var id in AttackIds)if(Array.IndexOf(other.AttackIds,id)<0)return false;
             return true;
@@ -97,10 +98,10 @@ namespace HighLevelWar
     {
         private readonly CrownAttackFactor[] factors;
         internal CrownAttackRollTargetRules(CrownAttackFactor[] factors){this.factors=factors;}
-        public CrownAttackRollInfo Resolve(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false)
+        public CrownAttackRollInfo Resolve(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false,int targetBaseArmor=0)
         {
             long advantage=0,disadvantage=0;
-            foreach(var factor in factors)if(factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind))
+            foreach(var factor in factors)if(factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind,targetBaseArmor))
             {
                 if(factor.Kind==ECrownAttackFactorKind.Advantage)advantage+=factor.Amount;
                 if(factor.Kind==ECrownAttackFactorKind.Disadvantage)disadvantage+=factor.Amount;
@@ -161,7 +162,7 @@ namespace HighLevelWar
             var rows=value.Split('/');var rules=new CrownAttackRollModifier[rows.Length];
             for(int i=0;i<rows.Length;i++)
             {
-                var parts=rows[i].Split(':');if(parts.Length<6 || parts.Length>9)throw new ArgumentException("Invalid roll rule field count");
+                var parts=rows[i].Split(':');if(parts.Length<6 || parts.Length>10)throw new ArgumentException("Invalid roll rule field count");
                 if(parts.Length>=8 && parts[7]!="0" && parts[7]!="1")throw new ArgumentException("Roll rear condition must be 0 or 1");
                 var rule=new CrownAttackRollModifier{AttackIds=parts[0].Length==0?Array.Empty<string>():parts[0].Split('|'),
                     TargetAnyTags=CrownTaskInputs.Tags(parts[1]),TargetAllTags=CrownTaskInputs.Tags(parts[2]),TargetExcludedTags=CrownTaskInputs.Tags(parts[3]),
@@ -169,7 +170,8 @@ namespace HighLevelWar
                     Disadvantage=int.Parse(parts[5],NumberStyles.None,CultureInfo.InvariantCulture),
                     TargetHpBelowPercent=parts.Length>=7?int.Parse(parts[6],NumberStyles.None,CultureInfo.InvariantCulture):0,
                     TargetFromBehind=parts.Length>=8 && parts[7]=="1",
-                    IncomingAlternativeTags=parts.Length==9?CrownTaskInputs.AttackTags(parts[8]):ECrownAttackTag.None};
+                    IncomingAlternativeTags=parts.Length>=9?CrownTaskInputs.AttackTags(parts[8]):ECrownAttackTag.None,
+                    TargetMinBaseArmor=parts.Length>=10?int.Parse(parts[9],NumberStyles.None,CultureInfo.InvariantCulture):0};
                 rule.Validate();
                 foreach(var id in rule.AttackIds)if(DataApi.GetData<CrownAttackCsvData>(id)==null)throw new ArgumentException("Unknown roll attack: "+id);
                 rules[i]=rule;

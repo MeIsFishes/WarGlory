@@ -24,7 +24,7 @@
 
 ## 5. 天生技能
 
-- `hero-proficiency` 技巧娴熟。沿英雄等级重算基础属性和 SP 加成。
+- `morgan-proficiency` 技巧娴熟提高初始 SP 上限，一级默认以 60 SP 出场。每次升级提高生命、攻击、护盾、SP 上限和 SP 恢复量。
 - `hero-tenacity` 英雄坚韧。在己方回合提供生命恢复。
 - `goblin-poor-defense` 防守不周。降低格奥里发起的反击伤害。
 

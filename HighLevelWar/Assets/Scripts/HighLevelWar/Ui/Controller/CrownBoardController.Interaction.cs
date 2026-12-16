@@ -496,7 +496,7 @@ namespace HighLevelWar
                 if(error!=null){ShowSkillProblem(error);return;}
                 if(CrownSkillTossRules.Enabled(skill))
                 {
-                    int side=CrownSkillTossRules.Side(unit,cell);
+                    int side=CrownSkillTossRules.Side(unit,cell,skill);
                     if(side>=0 && tossSide!=side){tossSide=side;hovered=cell;Refresh();return;}
                 }
                 if(relocationRange>0)
@@ -668,7 +668,7 @@ namespace HighLevelWar
                 bool unavailable=!skill.IsPassive && CrownSkillRules.AvailabilityProblem(state,caster,skill)!=null;
                 m_View.Skills.GetItem<CrownSkillItemController>(i).Bind(skill,i,skill.Id==selectedSkill,SelectSkill,
                     ()=>SkillStatus(caster??unit,skill),unavailable,SkillHover,CrownSkillRules.Cost(unit,skill),unit.UnitId,
-                    CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id),hotkey,divided && !skill.IsPassive?CrownSkillItemView.GroupGap:0,caster??unit);
+                    CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id),hotkey,divided && !skill.IsPassive?CrownSkillItemView.GroupGap:0,caster??unit,state);
             }
         }
         private void LayoutSkillTray(int count,int leftCount=0)
@@ -820,7 +820,7 @@ namespace HighLevelWar
                     var target=state.Units.Find(x=>x.Id==caster.Channel.TargetUnitId);
                     var color=new Color(1,.88f,.43f,.35f);
                     var origin=CrownBoardRules.Footprint(caster);
-                    int range=CrownChannelRules.PrayerRange(caster,caster.Channel.AttackId);
+                    int range=CrownChannelRules.PrayerRange(caster,DataApi.GetData<CrownSkillCsvData>(caster.Channel.SkillId));
                     for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
                     {var cell=new CrownCell(x,y);if(origin.DistanceTo(cell)<=range)PaintTarget(map,cell,1,color);}
                     if(target!=null)
@@ -843,7 +843,7 @@ namespace HighLevelWar
                 var skill=DataApi.GetData<CrownSkillCsvData>(previewSkill);var unit=component.State.Units.Find(x=>x.Id==selected);
                 if(skill==null || unit==null || !CanAct() || unit.Owner!=component.State.CurrentPlayer)return;
                 var aim=previewFromIcon?null:hovered;
-                if(CrownSkillTossRules.Enabled(skill)){DrawTossHints(unit,aim,map,previewFromIcon);return;}
+                if(CrownSkillTossRules.Enabled(skill)){DrawTossHints(unit,aim,map,previewFromIcon,skill);return;}
                 int relocationRange=CrownSkillRelocationRules.Range(skill);
                 if(!previewFromIcon && relocationRange>0 && relocationTarget>=0)
                 {

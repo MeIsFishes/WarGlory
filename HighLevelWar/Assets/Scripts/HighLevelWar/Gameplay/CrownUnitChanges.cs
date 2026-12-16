@@ -27,8 +27,9 @@ namespace HighLevelWar
             CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if(unit.Channel!=null)CrownChannelRules.Cancel(state,unit,"control-changed");
             if(unit.HeroLevel>0 && unit.HeroRecruiter==0)unit.HeroRecruiter=unit.Owner+1;
+            int previousOwner=unit.Owner;
             unit.Owner=owner;unit.SpRecoveryBlockedOwnTurn=owner>=0?state.Armies[owner].Info.OwnTurn:0;
-            CrownBuffRules.RebaseFrozen(state,unit);
+            CrownBuffRules.RebaseFrozen(state,unit,previousOwner);
             unit.Strategy.Clear();CrownAttributeRules.Bind(state,unit);
             CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyJoined,unit);
             CrownChannelRules.Validate(state);

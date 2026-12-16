@@ -17,7 +17,7 @@ CrownAiStrategicPoint 保存位置、前线/临时标记、目标、桥路身份
 | CrownAiRoleCsvData及入口JSON | 角色、开局作弊、允许科技与主城上限、GrandStrategyTask；Core.StrategicPoints是默认支点评分与分配配置 |
 | CrownAiPointSettings | 局部半径、中立名额、温度、距离、目标/边界、相邻方向、驻留、承诺、路线缺口与接近集结参数；MultiRoute控制桥路需求 |
 | 角色roster | 允许兵种及正式训练时代限制；旧RecruitBias/GoldBonus和编制招募图不再驱动默认生产 |
-| 共享及角色tactics | 目标、位置、行为、行军与赶路后评分图；目标/位置温度及TargetGoalProgressWeight由兵种Parameters.Double注入 |
+| 共享及角色tactics | 目标、位置、行为、行军与赶路后评分图；目标/位置温度及TargetGoalProgressWeight由兵种Parameters.Double注入。VariantAttacks 按单位 ID 绑定各自的主攻击。铁冠王的近战与远程召唤物分别复用剑士和弓箭手的行为与评分参数，不加入征募名单 |
 | 单位/攻击/科技/地图配置 | 正式战力、训练、维护、克制、地形、桥路与研究资格 |
 
 支点参数需有限且满足范围约束，方向权重允许非负有限值，关闭权重不改变原有因素。执政官研究清单以募兵制衔接职业军人。主城进入第二时代起，支点选兵和编制征召按角色配置对带 Militia 标签且无 Crossbow 标签的候选扣分。兼有 Militia 和 Crossbow 标签的候选从第三时代起使用独立扣分值。通过征召预算检查的候选按角色名册加上 AffordableRecruitBonus，并从二本起扣除该条目的 TierTwoRecruitPenalty，可与标签扣分叠加。执政官从二本升三本时，升本评分图的初始分包含 TierThreeUpgradeBaseBonus，以及 TierThreeUpgradeBonusPerTurn 乘以处于二本的己方回合数。二本起始回合记录在主城 TierTwoStartOwnTurn，当回合计入；男爵升三本的回合评分因子也取同一回合数。名册 RecruitBaseMultiplier 缩放支点选兵的基础战力与机动分，也缩放征召图的基础分，未配置的条目按原值评分。角色 UpgradeScoreTask、UpgradeTechnologyTargets 和 DevelopmentTemperature 参与默认升本目标判定；AiSkipDevelopmentScore 提供跳过候选。原战线/编制及其他发展资产仍是兼容配置库，默认 GrandStrategyTask 使用支点规划。每回合发展资金来自角色的 DevelopmentFundFoodPerTurn 和 DevelopmentFundGoldPerTurn。DevelopmentIncomePercent 按回合实际粮金产出分别计算额外收入，向下取整。预测与结算共用计算，只有结算将额外入库额计入预留。
@@ -40,6 +40,8 @@ StageGroup就绪、身份横幅和UI阻挡允许后才规划。队列或移动�
 
 ### 2.3 关联Task启动入口
 
+[扩展单位对战](../expansion-match/expansion-match.md)通过独立配置选用 `AiExpansionUnitBehavior`。它复用 `TaskContextCrownUnit` 和战术评分，以技能评估与常规行动为两个分支。共享入口保留 `Plan`。
+
 角色Core.GrandStrategyTask继续指向AiFiveLayerDecision，绑定TaskContextCrownAi，经既有TaskOnceCrownAiPlan调用默认规划。单位行为由角色/兵种配置选取TaskContextCrownUnit图；单位目标、位置、行军及赶路后评分绑定TaskContextCrownAi。
 
 独立争点采集通过 `CrownAiPlanner.NextPointAction` 直接进入同一单位决策链。局部场景提供战术文档、行军参数与双方共用的支点，双方的角色 ID 为空。[模拟采集器](../point-simulator/point-simulator.md)
@@ -58,7 +60,7 @@ NeutralCaptureShortage 以己方已知中立目标到最近己方据点的真实
 
 科技保留原研究节奏，再按支点缺口与距离选择生产点；兵种比较战力/人口、行程、资源压力、克制、远程比例与治疗需求。训练支付/出生继续经过原经济入口；出生时按生产目标接入独立职责，目标失效则在后续回合重分配。关键入口为 CrownAiFiveLayers.Economy、RecruitResources、ReserveDevelopment；角色主城上限与名册资格继续生效。
 
-共享兵种战术中的 StandoffSkill 指定需要比较射击位置和散射区域的技能，ChainSkillWeights 为弹射技能的预览收益配置权重。CrownSkillRules.AiAction 使用可达格和技能预览选择目标，移动后重新判断。单位行动继续复用CrownAiSystem.BuildUnitActions及原射程、移动、站位和技能规则。相邻支点迁移、远目标接近集结与战斗机会均为软决策，不能保证每次行动净前进或所有桥路持续交战。
+共享兵种战术中的 StandoffSkill 指定需要比较射击位置和散射区域的技能，ChainSkillWeights 为弹射技能的预览收益配置权重。CrownSkillRules.AiAction 使用可达格和技能预览选择目标，移动后重新判断。普通与扩展行为树的臼炮都由 `CrownSkillRules.PlanBombardment` 规划。轰击中心按实际散布格、目标占格、预期伤害和击杀概率计算收益，友伤扣分。单格炮位由 `EstimateMortarExposure` 复用 `CrownThreatRules.FillUnit` 预测下回合普通攻击范围，累加覆盖该格的敌方基础伤害估计，略过冻结和眩晕单位。按自身生命与护盾对风险折价设置上限，结合最近敌人距离和附近近战支援选位。单位行动继续复用CrownAiSystem.BuildUnitActions及原射程、移动、站位和技能规则。相邻支点迁移、远目标接近集结与战斗机会均为软决策，不能保证每次行动净前进或所有桥路持续交战。
 
 ## 3. 所属GameStage
 

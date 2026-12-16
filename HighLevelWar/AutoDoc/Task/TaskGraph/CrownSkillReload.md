@@ -14,6 +14,5 @@
 - 驱动类型：行为树。
 - 图内职责：即时清除装填。
 - 节点摘要：Root（TaskBtRoot）→ Remove（TaskOnceCrownSkillRemoveBuff）。
-- 字段来源摘要：Kind ← Value.AttackBlocked。
-- Blackboard来源摘要：技能表 EffectBlackboard 注入，本图不读取额外黑板。
+- Remove.Kind 绑定黑板 RequiredBuff，由施放入口将技能独立列转换为 CrownBuffKind 整数，资格检查与实际移除同源。
 - 可能打开的关联图：无；动画组读取技能配置的AnimationGroup，由通用表现事件播放。

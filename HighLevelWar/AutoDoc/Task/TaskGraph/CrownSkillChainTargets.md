@@ -13,7 +13,7 @@
 - 节点：Root（BbxCommon.TaskBtRoot）、Chain（HighLevelWar.TaskOnceCrownSkillChainTargets）。
 - 结构：Root.Tasks→Chain，无多入口或共享节点实例。
 - 字段来源：Chain.MaxTargets←Blackboard.MaxTargets；Chain.BounceRange←Blackboard.BounceRange；Chain.Policy←Blackboard.Policy。
-- Blackboard：本阶段独立注入MaxTargets:int、BounceRange:int、Policy:int。预览不执行普通随机选格图。
+- Blackboard：目标黑板提供 MaxTargets、BounceRange 和 Policy。预览复用相同任务且未另配输入时读取同一组初值，各自生成独立结果。预览不执行普通随机选格图。
 
 ### 复用图：CrownSkillCatapult
 

@@ -15,5 +15,5 @@
 - 图内职责：同步登记持续治疗目标。
 - 节点摘要：Root（BbxCommon.TaskBtRoot）Tasks连接BeginPrayer（HighLevelWar.TaskOnceCrownPrayer）。
 - 字段来源摘要：无节点自定义字段；正式技能调用者提供State、Unit、Target、Skill。
-- Blackboard来源摘要：本效果图未读取Blackboard；施放范围由独立CrownSkillCastCells及技能表CastCellBlackboard提供。
+- EffectBlackboard 的 DelayOwnTurns 指定等待的施法者回合数。CastCellBlackboard 的 Range 和关联载荷的有效属性修正共同决定选格、持续距离和提示。
 - 可能打开的关联图：无。本图不启动持续等待；CrownChannelAnimation由已有单位表现作用域读取Channel独立挂载。

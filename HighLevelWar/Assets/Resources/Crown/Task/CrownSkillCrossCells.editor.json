@@ -319,9 +319,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Value"
+                        "Value": "Blackboard"
                     },
-                    "Value": "ManhattanDistance"
+                    "Value": "Shape"
                 }
             }
         }

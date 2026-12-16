@@ -31,3 +31,13 @@
 ### 关联图 CrownHolyFoolImpact
 
 行为树绑定 TaskContextCrownAnimationEvent。命中记录携带的 ImpactTask 在实际命中时间被播放一次。Root → Sequence → GoldLight（TaskOnceCrownShader）→ HolySound（TaskOnceFrameAnimationSound）。图中配置金光材质、宽高、竖向偏移、播放时长和战斗音效键。
+
+### 关联图：CrownNearbyDeathHeal
+
+- 行为树 `Assets/Resources/Crown/Task/CrownNearbyDeathHeal.json` 绑定 TaskContextCrownBuff，由 nomad-scavenge 的死亡结算监听调用。
+- 根执行 TaskOnceCrownKillReward，Operation 取 SelfHeal，DeathFilter 取 AnyWithinRadius。PassiveBlackboard 的 DeathRadius 和 SelfHeal 绑定同名字段，按死亡单位去重，结算后同步结束。
+
+### 关联图：CrownSkillKillCooldown
+
+- Assets/Resources/Crown/Task/CrownSkillKillCooldown.json，行为树。喇叭枪在 SkillCompleted 进入。
+- TaskOnceCrownSkillKillCooldown 读取事件携带的 TriggerSkillId 和 Deaths。无注册字段。Blackboard 的 RequiredSkill、Reduction 由被动效果参数注入。首次有效击杀时更新冷却，没有后续图。

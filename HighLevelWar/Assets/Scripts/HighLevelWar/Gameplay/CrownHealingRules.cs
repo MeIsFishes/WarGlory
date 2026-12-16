@@ -34,12 +34,17 @@ namespace HighLevelWar
                 !(CrownSkillRules.HasActiveSkill(target) && target.Sp<CrownBoardRules.UnitData(target).SpMax && CrownTechnologyRules.HasCapability(state,healer,"HealingSp")))return "CROWN_TEXT_0227";
             return null;
         }
+        private static CrownAttackData HealingEstimate(CrownUnitState healer,CrownUnitState target,CrownAttackProfile attack,CrownCell origin)
+            =>healer.ResourceState is { } state
+                ?CrownAttackData.CreateForTarget(state,healer,target,attack,origin:origin)
+                :CrownAttackData.Create(attack,CrownBoardRules.UnitData(target));
+
         public static CrownHealingPreview Preview(CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null)
         {
             var data=CrownBoardRules.UnitData(healer);int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
             var attack=CrownAttackRules.Select(data,Distance(healer,origin,target),true,attackId);
             if(!attack.HasValue)throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0228"));
-            var payload=CrownAttackData.Create(attack.Value,CrownBoardRules.UnitData(target));
+            var payload=HealingEstimate(healer,target,attack.Value,origin);
             try{return new CrownHealingPreview(Math.Min(missing,ReceivedHealing(target,payload.Minimum)),Math.Min(missing,ReceivedHealing(target,payload.Maximum)),target.Hp,Distance(healer,origin,target));}finally{payload.CollectToPool();}
         }
         public static float Expected(CrownUnitState healer,CrownUnitState target,string attackId=null)
@@ -47,7 +52,7 @@ namespace HighLevelWar
             var stats=CrownBoardRules.UnitData(healer);
             if(attackId==null)foreach(var id in stats.AttackIds)if(BbxCommon.DataApi.GetData<CrownAttackCsvData>(id).IsHealing){attackId=id;break;}
             if(attackId==null)return 0;
-            var payload=CrownAttackData.Create(new CrownAttackProfile(stats,attackId),CrownBoardRules.UnitData(target));
+            var payload=HealingEstimate(healer,target,new CrownAttackProfile(stats,attackId),healer.Cell);
             try
             {
                 int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp),minimum=payload.Minimum,maximum=payload.Maximum;

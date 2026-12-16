@@ -8,4 +8,4 @@ TaskOnceCrownPrayer；HighLevelWar.TaskOnceCrownPrayer。
 
 ## 3. 字段列表
 
-无自定义可配置字段。
+DelayOwnTurns 由效果黑板提供，正整数，按施法者所属回合登记到期时间。

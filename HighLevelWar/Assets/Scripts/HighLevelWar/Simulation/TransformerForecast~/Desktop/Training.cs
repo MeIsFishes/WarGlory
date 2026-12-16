@@ -54,7 +54,7 @@ namespace Crown.Transformer
         public Dictionary<string, string> build { get; set; }
         public Dictionary<string, double> ppo { get; set; }
         internal const int RewardVersion = 3;
-        internal const string InputLayout = "board-selection-local5-forecasts-v1";
+        internal const string InputLayout = "board-selection-local10-shared-forecasts-v3";
         internal bool CanResume { get { return format == 2 && inputLayout == InputLayout && trainingRewardVersion == RewardVersion; } }
     }
 

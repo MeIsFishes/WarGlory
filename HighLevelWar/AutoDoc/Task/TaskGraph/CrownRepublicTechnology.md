@@ -136,7 +136,7 @@
 
 - json路径：Assets/Resources/Crown/Task/CrownTechnologyApply.json。
 - 驱动类型：行为树，绑定TaskContextCrownTechnology。
-- 图内职责：共和国破甲锤通过Attributes响应授予重锤兵对装甲或持盾目标的优势，不再注册攻击前削甲效果。
+- 图内职责：共和国「破甲锤」通过 Attributes 响应授予战锤兵被动，攻击持盾单位时获得一层优势。「铁匠行会」用 MinimumBaseArmor 筛选单位并施加 Armor 加成。
 - 节点摘要：TaskBtRoot_0进入TaskOnceCrownTechnology_1（HighLevelWar.TaskOnceCrownTechnology）。
 - 字段来源摘要：节点从Context读取科技模式及来源信息。
 - Blackboard来源摘要：科技CSV TaskBlackboard注入UnitId与RollRules，使用TargetAnyTags合并目标身份；同时具备两种身份不重复计层。

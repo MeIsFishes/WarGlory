@@ -39,6 +39,9 @@ class RolloutBatcher:
             self.changed.notify()
         return reply.result()
 
+    def next_key(self):
+        return next(iter(self.pending))
+
     @torch.inference_mode()
     def run(self):
         while True:
@@ -48,7 +51,7 @@ class RolloutBatcher:
                     return
                 # Serve even a single request immediately. A busy policy with leftovers
                 # goes to the back so the other side can make progress.
-                key = next(iter(self.pending))
+                key = self.next_key()
                 queue = self.pending.pop(key)
                 batch = [queue.popleft() for _ in range(min(self.capacity, len(queue)))]
                 if queue:

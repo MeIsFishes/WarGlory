@@ -60,11 +60,20 @@ namespace HighLevelWar
                 context.Initialize(state);
                 CrownAiObservation.ReadEnemies(state,context.Enemies);
                 ReadFriendly(state,context);
+                if(state.PointScenario?.IsExpansion==true && ShouldStartFullMoon(state.Armies[state.CurrentPlayer]))
+                    return new CrownAction{Kind=CrownActionKind.FactionAbility,SkillId="full-moon",
+                        Player=state.CurrentPlayer,Revision=state.Revision,Unit=-1,Target=-1};
                 EnsureCandidates(context);
                 return context.Candidate;
             }
             finally {context.CollectToPool();}
         }
+        private static bool ShouldStartFullMoon(CrownArmyState army)
+        {
+            return army.Info.Faction==CrownFaction.Werewolf && army.Info.OwnTurn>=3 &&
+                CrownFactionAbilityRules.Problem(army,"full-moon")==null;
+        }
+
         private static void ReadFriendly(CrownBattleState s,TaskContextCrownAi context)
         {
             foreach(var unit in s.Units)

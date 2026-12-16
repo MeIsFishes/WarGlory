@@ -81,6 +81,7 @@ namespace HighLevelWar.Editor
                 new CrownHeadquartersCsvData().ReadFromString("CrownHeadquartersCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownHeadquartersCsvData.csv"));
                 new CrownFactionCsvData().ReadFromString("CrownFactionCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownFactionCsvData.csv"));
                 new CrownAttackCsvData().ReadFromString("CrownAttackCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownAttackCsvData.csv"));
+                DataApi.ReleaseAllData<CrownSkillCsvData>();
                 new CrownSkillCsvData().ReadFromString("CrownSkillCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSkillCsvData.csv"));
                 new CrownUnitCsvData().ReadFromString("CrownUnitCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownUnitCsvData.csv"));
                 DataApi.ReleaseAllData<CrownUnitModelCsvData>();
@@ -95,6 +96,7 @@ namespace HighLevelWar.Editor
                 new CrownHeroUpgradeCsvData().ReadFromString("CrownHeroUpgradeCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv"));
                 DataApi.SetData(AssetDatabase.LoadAssetAtPath<CrownHeroProgressionData>("Assets/Resources/Crown/Data/CrownHeroProgression.asset"));
                 new CrownTagEffectCsvData().ReadFromString("CrownTagEffectCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownTagEffectCsvData.csv"));
+                DataApi.ReleaseAllData<CrownTechnologyCsvData>();
                 new CrownTechnologyCsvData().ReadFromString("CrownTechnologyCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv"));
             }
             catch { Dispose(); throw; }

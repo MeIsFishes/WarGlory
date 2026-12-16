@@ -1906,6 +1906,14 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Werewolf_2_3.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Werewolf_1_2_FullMoon.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Werewolf_2_3_FullMoon.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Outpost_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Outpost_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Outpost_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Outpost_TowerShot.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Nun_Ward.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Pigeon_Wolf_Pounce.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_CheerFlash.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Empire_WyvernKnight_Pounce.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

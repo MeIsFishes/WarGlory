@@ -19,8 +19,8 @@ namespace HighLevelWar
     public struct CrownAiUnitInfo
     {
         public int Id, Owner, Hp, MaxHp, Shield, Attack, Strikes, Armor, ScatterCount, Move, MinRange, MaxRange;
-        public int EffectiveArmor, Reduction;
-        public bool Armored, Healer, Indirect, Reload, Scatter;
+        public int BaseArmor, EffectiveArmor, Reduction;
+        public bool Healer, Indirect, Reload, Scatter;
         public CrownUnitFootprint Footprint;
         public uint TerrainMask;
         // Optional presentation metadata. The decision code never reads this field.
@@ -54,7 +54,13 @@ namespace HighLevelWar
                 var cells=SimplePool<HashSet<CrownCell>>.Alloc();
                 result.Add(enemy.Id,cells);
                 CrownThreatRules.FillUnit(s,s.CurrentPlayer,unit,true,true,cells);
+                if(unit!=null && CrownBuffRules.IsFrozen(unit))cells.Clear();
             }
+        }
+        internal static void CollectThreats(Dictionary<int,HashSet<CrownCell>> threats)
+        {
+            foreach(var cells in threats.Values){cells.Clear();cells.CollectToPool();}
+            threats.Clear();threats.CollectToPool();
         }
         public static void ReadEnemies(CrownBattleState s,List<CrownAiUnitInfo> output,Func<int,string> labelReader=null)
         {
@@ -85,7 +91,7 @@ namespace HighLevelWar
                 output.Add(new CrownAiUnitInfo{
                     Tags=d.Tags,IncomingDamageListeners=(d as CrownUnitStats)?.IncomingDamageListeners,IncomingRollRules=CrownAttackRollRules.IncomingSnapshot(d),Attacks=attacks.ToArray(),CombatPower=CrownCombatPowerRules.Evaluate(d,unit.Hp,checked(unit.Shield+unit.TemporaryShield),CrownCombatRules.Armor(s,unit)),
                     Id=unit.Id,Owner=unit.Owner,Hp=unit.Hp,MaxHp=d.Hp,Shield=checked(unit.Shield+unit.TemporaryShield),Attack=d.Attack,Strikes=d.Strikes,
-                    Armor=d.Armor,ScatterCount=d.ScatterCount,Armored=(d.Tags & ECrownUnitTag.Armored)!=0,Move=d.Move,MinRange=d.MinRange,MaxRange=d.MaxRange,
+                    BaseArmor=CrownUnitStats.BaseArmorOf(d),Armor=d.Armor,ScatterCount=d.ScatterCount,Move=d.Move,MinRange=d.MinRange,MaxRange=d.MaxRange,
                     EffectiveArmor=CrownCombatRules.Armor(s,unit),Reduction=0,
                     Healer=d.Healer,Indirect=d.Indirect,Reload=d.Reload,Scatter=d.Scatter,
                     TerrainMask=CrownAttackData.TerrainMask(s,unit),Footprint=CrownBoardRules.Footprint(unit),Label=labelReader==null?null:labelReader(unit.Id)
@@ -164,7 +170,7 @@ namespace HighLevelWar
                 var payload=CrownAttackData.Create(attack);
                 try
                 {
-                    var mode=CrownAttackRollRules.Combine(payload.RollAgainst(target.Tags,target.TerrainMask,target.Hp,target.MaxHp),target.IncomingRollRules?.Resolve(attack.Tags,attacker.Tags,target.Hp,target.MaxHp)??default).Mode;
+                    var mode=CrownAttackRollRules.Combine(payload.RollAgainst(target.Tags,target.TerrainMask,target.Hp,target.MaxHp,targetBaseArmor:target.BaseArmor),target.IncomingRollRules?.Resolve(attack.Tags,attacker.Tags,target.Hp,target.MaxHp)??default).Mode;
                     long dynamicBonus=CrownAttackRules.Bonus(attack,target.Tags);
                     if(attacker is CrownUnitStats stats)dynamicBonus+=CrownAttackDynamicRules.HealthBonus(target.Hp,stats.CombatAttribute(ECrownAttribute.TargetHealthDamagePercent,attack.EffectiveTags))+
                         (mode==CrownAttackRollMode.Advantage?stats.CombatAttribute(ECrownAttribute.AdvantageDamage,attack.EffectiveTags):0);
@@ -180,7 +186,7 @@ namespace HighLevelWar
         }
 
         private static CrownAttackRollInfo ObservedRoll(CrownAiAttackInfo attack,ECrownUnitTag attackerTags,ICrownUnitStats target,int targetHp)
-            =>CrownAttackRollRules.Combine(attack.RollRules?.Resolve(target.Tags,targetHp:targetHp,targetMaxHp:target.Hp)??default,
+            =>CrownAttackRollRules.Combine(attack.RollRules?.Resolve(target.Tags,targetHp:targetHp,targetMaxHp:target.Hp,targetBaseArmor:CrownUnitStats.BaseArmorOf(target))??default,
                 CrownAttackRollRules.Incoming(attack.Tags,attackerTags,target,targetHp));
 
         public static CrownCombatPreview AttackPreview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,int targetId,int vacatingBlockerId=-1,string attackId=null)

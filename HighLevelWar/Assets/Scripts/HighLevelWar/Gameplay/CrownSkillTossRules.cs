@@ -24,10 +24,14 @@ namespace HighLevelWar
             foreach(var entry in skill.EffectBlackboard.Entries)if(entry.Key=="TossImpactAttackId")return true;
             return false;
         }
-        public static int Side(CrownUnitState caster,CrownCell selected)
+        internal static CrownUnitFootprint Grab(CrownUnitFootprint origin,int side,CrownSkillCsvData skill)
+            =>CrownSkillAreaRules.Side(origin,side,checked((int)skill.CastCellBlackboard.GetLong("AreaWidth")),
+                checked((int)skill.CastCellBlackboard.GetLong("AreaDepth")));
+
+        public static int Side(CrownUnitState caster,CrownCell selected,CrownSkillCsvData skill)
         {
             var origin=CrownBoardRules.Footprint(caster);
-            for(int i=0;i<4;i++)if(CrownSkillAreaRules.Side(origin,i,2,1).Contains(selected))return i;
+            for(int i=0;i<4;i++)if(Grab(origin,i,skill).Contains(selected))return i;
             return -1;
         }
         public static CrownCell Reflect(CrownUnitFootprint caster,CrownUnitFootprint target,int side)
@@ -36,14 +40,20 @@ namespace HighLevelWar
             return side%2==0?new CrownCell(target.Anchor.X,checked(2*caster.Anchor.Y-caster.Height-target.Anchor.Y+target.Height)):
                 new CrownCell(checked(2*caster.Anchor.X+caster.Width-target.Anchor.X-target.Width),target.Anchor.Y);
         }
-        public static string Plan(CrownBattleState state,CrownUnitState caster,CrownCell selected,List<Toss> targets)
+        public static string Plan(CrownBattleState state,CrownUnitState caster,CrownCell selected,List<Toss> targets,CrownSkillCsvData skill)
         {
             targets.Clear();
             if(caster==null || caster.Hp<=0)return LocApi.GetLocText("CROWN_SKILL_INVALID");
-            int side=Side(caster,selected);
+            int side=Side(caster,selected,skill);
             if(side<0)return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
-            var origin=CrownBoardRules.Footprint(caster);
-            var grab=CrownSkillAreaRules.Side(origin,side,2,1);
+            return PlanFrom(state,caster,CrownBoardRules.Footprint(caster),side,targets,skill);
+        }
+        // A projected approach vacates the caster's old cells. Never move a live unit to preview it.
+        internal static string PlanFrom(CrownBattleState state,CrownUnitState caster,CrownUnitFootprint origin,int side,
+            List<Toss> targets,CrownSkillCsvData skill)
+        {
+            targets.Clear();
+            var grab=Grab(origin,side,skill);
             for(int i=0;i<grab.Width*grab.Height;i++)
             {
                 var cell=grab.CellAt(i);
@@ -62,19 +72,22 @@ namespace HighLevelWar
                 if(entryProblem!=null)return LocApi.GetLocText(entryProblem);
                 if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(toss.Unit),toss.Landing)<0)
                     return LocApi.GetLocText(NoLandingLocKey);
-                var occupant=CrownBoardRules.Occupant(state,toss.Unit,toss.Landing);
-                if(occupant!=null)
-                    return LocApi.GetLocText(LandingOccupiedLocKey);
+                if(footprint.Overlaps(origin))return LocApi.GetLocText(LandingOccupiedLocKey);
+                foreach(var other in state.Units)
+                    if(other!=caster && other!=toss.Unit && other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)))
+                        return LocApi.GetLocText(LandingOccupiedLocKey);
             }
             return null;
         }
         internal static void Query(TaskContextCrownSkill c)
         {
-            c.TargetType=ECrownSkillTarget.Cell;c.MinimumRange=1;c.MaximumRange=1;c.GridColor=new Color(1,.7f,.2f,.45f);
+            c.TargetType=ECrownSkillTarget.Cell;c.MinimumRange=1;c.MaximumRange=checked((int)c.GetBlackBoardLongValue("AreaDepth"));
+            if(!ColorUtility.TryParseHtmlString(CrownTaskInputs.Text(c,"GridColor"),out c.GridColor))
+                throw new ArgumentException("Invalid toss grid color");
             c.Cells.Clear();c.HintCells.Clear();var origin=CrownBoardRules.Footprint(c.Unit);var map=CrownBoardRules.Map(c.State);
             for(int side=0;side<4;side++)
             {
-                var grab=CrownSkillAreaRules.Side(origin,side,2,1);
+                var grab=Grab(origin,side,c.Skill);
                 for(int i=0;i<grab.Width*grab.Height;i++)
                 {
                     var cell=grab.CellAt(i);
@@ -85,7 +98,7 @@ namespace HighLevelWar
             var targets=SimplePool<List<Toss>>.Alloc();
             try
             {
-                c.Problem=Plan(c.State,c.Unit,c.Cell,targets);
+                c.Problem=Plan(c.State,c.Unit,c.Cell,targets,c.Skill);
                 if(c.Problem!=null)return;
                 foreach(var toss in targets)
                 {
@@ -96,7 +109,7 @@ namespace HighLevelWar
             finally{targets.Clear();targets.CollectToPool();}
         }
     }
-    [TaskComment("只读选中侧两格内全部目标与完整轴对称落点，统一通行和占位校验")]
+    [TaskComment("只读选中侧配置区域内全部目标与完整轴对称落点，统一通行和占位校验")]
     public sealed class TaskOnceCrownSkillHornCells : TaskOnceBase
     {
         public enum EField { }
@@ -123,7 +136,7 @@ namespace HighLevelWar
             var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
             try
             {
-                if(CrownSkillTossRules.Plan(c.State,c.Unit,c.Cell,targets)!=null)return EOnceState.Failed;
+                if(CrownSkillTossRules.Plan(c.State,c.Unit,c.Cell,targets,c.Skill)!=null)return EOnceState.Failed;
                 int first=c.State.Events.Count,pendingFirst=c.State.PendingLog?.Entries.Count??-1;
                 CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
                     Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,AreaFlightSeconds=CrownSkillTossRules.FlightSeconds});

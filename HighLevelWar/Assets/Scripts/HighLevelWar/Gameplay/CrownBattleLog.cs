@@ -181,6 +181,7 @@ namespace HighLevelWar
                             lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+" · "+CrownLocalization.Token(DataApi.GetData<CrownTechnologyCsvData>(e.SubjectId).DisplayNameKey)+cell);break;
                         case "区域创建":case "区域注入":case "区域爆炸":lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+cell);break;
                         case "掠夺":lines.Add(BbxCommon.LocApi.GetLocText("CROWN_TECH_GOBLIN_PLUNDER_LOG",e.GoldDelta));break;
+                        case "击杀军粮":lines.Add(BbxCommon.LocApi.GetLocText("CROWN_WOLF_FOOD_LOG",e.FoodDelta));break;
                         case "炼金术":lines.Add(actor+CrownLocalization.Token("CROWN_TEXT_0122")+e.GoldDelta+CrownLocalization.Token("CROWN_TEXT_0123"));break;
                         case "主城升级":lines.Add(CrownLocalization.Token("CROWN_TEXT_0124")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0125")+cell);break;
                         case "疆域伤害":

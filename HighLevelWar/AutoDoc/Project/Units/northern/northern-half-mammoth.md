@@ -14,7 +14,7 @@
 
 ## 4. 攻击与特殊行为
 
-`Northern_HalfMammoth_Spear`为基础伤害18～26的长矛近战攻击，按完整占地计算距离，与持剑军士共用 `CrownAttackMammothSweep` 构建图，横扫覆盖正对自身的两格和两端各一格；仪式出生满生命/SP并沿普通招募当回合行动规则。
+`Northern_HalfMammoth_Spear`为长矛近战攻击，按完整占地计算距离，与持剑军士共用 `CrownAttackMammothSweep` 构建图，横扫覆盖正对自身的两格和两端各一格；仪式出生满生命/SP并沿普通招募当回合行动规则。
 
 ## 5. 天生技能
 

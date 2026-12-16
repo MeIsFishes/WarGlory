@@ -13,7 +13,7 @@ namespace HighLevelWar
         public readonly string UnitKey, UnavailableNameKey;
         public bool Available => Attribute.HasValue;
         public bool Integer => Available;
-        public int Maximum => Attribute==ECrownAttribute.Strikes ? MaximumAttackCount : Available ? int.MaxValue : 100;
+        public int Maximum => Attribute==ECrownAttribute.Strikes ? MaximumAttackCount : Available && Attribute!=ECrownAttribute.ArmorPenetration ? int.MaxValue : 100;
         public string Name => Attribute.HasValue ? CrownAttributeRules.AttributeName(Attribute.Value) : LocApi.GetLocText(UnavailableNameKey);
         public string Unit => LocApi.GetLocText(UnitKey);
         public string UnavailableReason => Available ? null : LocApi.GetLocText("CROWN_CONSTRUCTION_ProbabilityUnavailable");
@@ -29,6 +29,7 @@ namespace HighLevelWar
                     ECrownAttribute.HealRange => "CROWN_CONSTRUCTION_UnitCells",
                 ECrownAttribute.Food or ECrownAttribute.Gold or ECrownAttribute.Supply => "CROWN_CONSTRUCTION_UnitResource",
                 ECrownAttribute.Strikes or ECrownAttribute.ScatterCount or ECrownAttribute.ProductionCount => "CROWN_CONSTRUCTION_UnitCount",
+                ECrownAttribute.ArmorPenetration => "CROWN_CONSTRUCTION_UnitPercentagePoints",
                 _ => "CROWN_CONSTRUCTION_UnitPoints"
             };
         }

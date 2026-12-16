@@ -23,3 +23,4 @@
 - 字段来源摘要：两节点DurationOwnTurns读取同名Blackboard；Weapon.InputPrefix固定为Weapon，Apply沿空前缀。
 - Blackboard来源摘要：robinhood-aim的EffectBlackboard提供Changes以及WeaponChanges、WeaponAttackAllTags、WeaponRollRules。移动修正使用普通来源，武器射程及对盾优势使用独立远程筛选来源，避免射程影响近战。
 - 关联图：无；同期限来源由原Buff回合事件撤回。状态模型匹配普通前缀的技能Buff。
+- 暗夜祝福的 EffectBlackboard 提供 StatusIcon、TargetOverlay、Changes、DurationOwnTurns、ApplyToSelectedFriendly 和 ExpireAtCasterTurnStart。

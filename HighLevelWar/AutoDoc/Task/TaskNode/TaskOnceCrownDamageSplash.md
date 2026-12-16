@@ -17,3 +17,6 @@ TaskOnceCrownDamageSplash；HighLevelWar.TaskOnceCrownDamageSplash。
 - `HitType`，`CrownHitType`，命中时的受击表现。可空，默认 `Inherit`，沿用主目标命中类型。`Physical` 使用物理受击，`FireLight` 和 `FireHeavy` 为火焰轻重击，`FrostLight` 和 `FrostHeavy` 为冰霜轻重击，`LightningLight` 和 `LightningHeavy` 为闪电轻重击。
 - `ChainBlast`，技能黑板可选布尔键，默认为 false。开启时纳入友军并登记主击爆炸中心、受阻方向和副目标延迟表现。
 - `UseAttackArea`，bool，可选，默认false。开启时读取本击方向矩形，无方向攻击载荷时跳过结算。
+- `AttackId`，技能黑板可选字符串，默认空，指定时仅响应相同攻击。
+- `BehindPrimary`，技能黑板可选布尔键，默认 false。按攻击者到接触格的主轴选择主目标完整占地后方一格，横纵等距时取横向。
+- `FanBehindPrimary`，技能黑板可选布尔键，默认 false。将后方一格向两侧各扩一格，同时开启两种后方模式时取三格。

@@ -43,6 +43,7 @@
 | [野猪骑士](goblin/gob-boar.md) | Goblin_BoarRider | 普通单位 | 哥布林 |
 | [食人魔](goblin/gob-ogr.md) | Goblin_Ogre | 普通单位 | 哥布林 |
 | [哥布林萨满](goblin/gob-shm.md) | Goblin_GoblinShaman | 普通单位 | 哥布林 |
+| [格奥里 · 食人魔魔法师](goblin/geori.md) | Goblin_Geori | 英雄 | 哥布林 |
 | [猎人](northern/northern-hunter.md) | Northern_Hunter | 普通单位 | 北境之民 |
 | [苦修士](northern/northern-ascetic.md) | Northern_Ascetic | 普通单位 | 北境之民 |
 | [维京人战士](northern/northern-viking-warrior.md) | Northern_VikingWarrior | 普通单位 | 北境之民 |
@@ -104,3 +105,21 @@
 - [火箭食人魔](goblin/grizzik-rocket-ogre.md)
 - [食人魔猎手](goblin/grizzik-ogre-hunter.md)
 - [掷弹猎手](goblin/grizzik-grenadier-hunter.md)
+
+## 狼人
+
+- [拒马](werewolf/barricade.md)
+- [铁匠](werewolf/blacksmith.md)
+- [木匠](werewolf/carpenter.md)
+- [厨师](werewolf/cook.md)
+- [农夫](werewolf/farmer.md)
+- [火枪军士](werewolf/gunner-sergeant.md)
+- [追猎者](werewolf/hunter.md)
+- [酒馆老板](werewolf/innkeeper.md)
+- [市场摊主](werewolf/market-vendor.md)
+- [修女](werewolf/nun.md)
+- [信鸽](werewolf/pigeon.md)
+- [持矛军士](werewolf/spear-sergeant.md)
+- [持剑军士](werewolf/sword-sergeant.md)
+- [牵引式投石机](werewolf/trebuchet.md)
+- [前哨站](werewolf/outpost.md)

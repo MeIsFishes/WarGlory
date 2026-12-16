@@ -7,15 +7,17 @@ namespace HighLevelWar
     {
         public string Id,IconKey;
         public string[] Prerequisites=Array.Empty<string>(),Excludes=Array.Empty<string>();
-        public string BuildingKey;
-        public string Building { get => LocApi.GetLocText(BuildingKey); set => BuildingKey=value; }
+        public CrownFaction[] Factions;
+        public string[] BuildingKeys;
+        public bool SupportsFaction(CrownFaction faction)=>Array.IndexOf(Factions,faction)>=0;
+        public string BuildingKey(CrownFaction faction)=>BuildingKeys[Array.IndexOf(Factions,faction)];
+        public string Building(CrownFaction faction)=>LocApi.GetLocText(BuildingKey(faction));
         public string TargetsKey;
         public string Targets { get => CrownTechnologyText.Get(TargetsKey,Responses?.Blackboard); set => TargetsKey=value; }
         public string DescriptionKey;
         public string Description { get => CrownTechnologyText.Get(DescriptionKey,Responses?.Blackboard); set => DescriptionKey=value; }
         public string DisplayNameKey;
         public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
-        public CrownFaction Faction;
         public int Tier,Food,Gold,Turns;
         public bool Placeholder;
         public CrownTaskResponseBinding Responses;
@@ -25,11 +27,14 @@ namespace HighLevelWar
         protected override string UniqueKeyColumn=>nameof(Id);
         protected override void ReadLine()
         {
-            Id=GetStringFromKey(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));IconKey=GetStringFromKey(nameof(IconKey));
-            Description=GetStringFromKey(nameof(Description));Targets=GetStringFromKey(nameof(Targets));Building=GetStringFromKey(nameof(Building));
-            Faction=ParseEnumFromKey<CrownFaction>(nameof(Faction));Tier=ParseIntFromKey(nameof(Tier));
-            Food=ParseIntFromKey(nameof(Food));Gold=ParseIntFromKey(nameof(Gold));Turns=ParseIntFromKey(nameof(Turns));Placeholder=ParseIntFromKey(nameof(Placeholder))==1;
+            Id=GetStringFromKey(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));
+            Description=GetStringFromKey(nameof(Description));Targets=GetStringFromKey(nameof(Targets));
+            Factions=ParseEnumArrayFromKey<CrownFaction>(nameof(Factions));
+            BuildingKeys=GetStringArrayFromKey(nameof(BuildingKeys));
             Prerequisites=GetStringArrayFromKey(nameof(Prerequisites));Excludes=GetStringArrayFromKey(nameof(Excludes));
+
+            IconKey=GetStringFromKey(nameof(IconKey));Tier=ParseIntFromKey(nameof(Tier));
+            Food=ParseIntFromKey(nameof(Food));Gold=ParseIntFromKey(nameof(Gold));Turns=ParseIntFromKey(nameof(Turns));Placeholder=ParseIntFromKey(nameof(Placeholder))==1;
             Responses=CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),GetStringFromKey("TaskKeys"),GetStringFromKey("TaskBlackboard"));
             Validate();DataApi.SetData(Id,this);
         }
@@ -70,8 +75,11 @@ namespace HighLevelWar
         public void Validate()
         {
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(IconKey) ||
-               string.IsNullOrWhiteSpace(Building) || Responses==null || !Enum.IsDefined(typeof(CrownFaction),Faction) ||
+               Responses==null || Factions.Length==0 || Factions.Length!=BuildingKeys.Length ||
                Tier<1 || Tier>3 || Food<0 || Gold<0 || Turns!=1)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0478")+Id);
+            for(int i=0;i<Factions.Length;i++)
+                if(!Enum.IsDefined(typeof(CrownFaction),Factions[i]) || Array.IndexOf(Factions,Factions[i])!=i || string.IsNullOrWhiteSpace(BuildingKeys[i]))
+                    throw new ArgumentException("Invalid technology faction or building: "+Id);
             foreach(var entry in Responses.Blackboard.Entries)
                 if(double.IsNaN(entry.DoubleValue) || double.IsInfinity(entry.DoubleValue))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0479")+Id);
         }

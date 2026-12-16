@@ -10,4 +10,4 @@ TaskOnceCrownSkillFreezeHits；HighLevelWar.TaskOnceCrownSkillFreezeHits。
 
 ## 3. 字段列表
 
-无自定义字段。
+效果黑板 FreezeOwnTurns 为正整数，表示目标所属回合计数的增量，到期回合结束时解除。

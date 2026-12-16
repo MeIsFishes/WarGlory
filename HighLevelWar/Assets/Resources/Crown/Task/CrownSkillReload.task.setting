@@ -23,8 +23,8 @@
             "Type": "HighLevelWar.TaskOnceCrownSkillRemoveBuff",
             "Fields": {
                 "Kind": {
-                    "Source": "Value",
-                    "Value": "AttackBlocked"
+                    "Source": "Blackboard",
+                    "Value": "RequiredBuff"
                 }
             },
             "ConnectPoints": {},

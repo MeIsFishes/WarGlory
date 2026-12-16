@@ -18,15 +18,14 @@
 - 节点摘要：Root（BbxCommon.TaskBtRoot）；Grid（HighLevelWar.TaskOnceCrownSkillCells）。
 - 字段来源摘要：Grid.TargetType <- Blackboard.TargetType；Grid.MinRange <- Blackboard.MinRange；Grid.Range <- Blackboard.Range；Grid.AreaRadius <- Blackboard.AreaRadius；Grid.GridColor <- Blackboard.GridColor。
 - Blackboard 来源摘要：TargetType、MinRange、Range、AreaRadius、GridColor 由当前阶段对应的 CSV 黑板注入；回调图由监听节点转发。
-- 两种乔治授勋在 CastCellBlackboard 附加 TargetUnitId 和 ExcludedTargetSourceId，使范围查询只列出对应的未受勋友军。
+- 两种乔治授勋从 CastEffectBlackboard 读取 TargetUnitId，从 CastCellBlackboard 读取 ExcludedTargetSourceId，使范围查询只列出对应的未受勋友军。
 - Grid.OwnerOnly、Grid.WoundedOnly分别读取同名bool；缺省false，作为单位首目标过滤结果，不在范围图执行效果或抽样。
 
 ### 入口图：CrownSkillCrossCells
 
 - json路径：`Assets/Resources/Crown/Task/CrownSkillCrossCells.json`。
 - 驱动类型：行为树；绑定TaskContextCrownSkill。
-- 图内职责：范围查询沿用现有施放距离，悬停区域按正交距离裁切；不抽随机数。
+- 图内职责：范围查询沿用现有施放距离，悬停区域按配置的几何形状裁切；不抽随机数。
 - 节点摘要：TaskBtRoot_0（BbxCommon.TaskBtRoot）调用TaskOnceCrownSkillCells_1（HighLevelWar.TaskOnceCrownSkillCells）。
-- 字段来源摘要：Shape固定Value.ManhattanDistance；TargetType、MinRange、Range、AreaRadius、GridColor、OwnerOnly、WoundedOnly读取同名Blackboard。
-- Blackboard来源摘要：技能CSV的CastCellBlackboard注入；哥布林臼炮使用该入口。原CrownSkillCastCells不增加Shape黑板字段。
-- 后续图：范围图不主动启动关联图；技能执行入口随后运行CrownSkillAreaTargets和CrownSkillCatapult。
+- 字段来源摘要：Shape、TargetType、MinRange、Range、AreaRadius、GridColor、OwnerOnly、WoundedOnly读取同名Blackboard。
+- 输入由 CastCellBlackboard 和 CastEffectBlackboard 合并。药水和护盾的 Shape、AreaRadius 同时用于结算，连射和冰霜新星继续按技能配置执行目标图。

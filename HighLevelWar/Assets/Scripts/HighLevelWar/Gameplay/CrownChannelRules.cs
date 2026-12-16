@@ -33,20 +33,24 @@ namespace HighLevelWar
             =>unit.Channel!=null && unit.Channel.Kind!=ECrownChannelKind.LifeDrain ||
                 unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.PendingAttributeSource);
 
-        public static int PrayerRange(CrownUnitState caster,string attackId)
-            =>new CrownAttackProfile(CrownBoardRules.UnitData(caster),attackId).MaxRange;
+        public static int PrayerRange(CrownUnitState caster,CrownSkillCsvData skill)
+        {
+            var cells=skill.CastCellBlackboard;
+            return CrownSkillRules.AdjustedRange(caster,skill,checked((int)cells.GetLong("MinRange")),
+                checked((int)cells.GetLong("Range")),cells.GetString("SpellRangeModifier")).max;
+        }
         internal static bool BeginPrayer(CrownBattleState state,CrownUnitState caster,CrownUnitState target,CrownSkillCsvData skill)
         {
             if(state==null || caster==null || target==null || skill?.ChannelHealing!=true || caster.Channel!=null ||
                 caster.Acted || caster.Hp<=0 || target.Hp<=0 || caster.Owner!=state.CurrentPlayer ||
                 !state.Units.Contains(caster) || !state.Units.Contains(target) ||
                 !CrownTeamRules.SameTeam(state,caster.Owner,target.Owner) ||
-                CrownBoardRules.Distance(caster,caster.Cell,target)>PrayerRange(caster,skill.AttackId))return false;
+                CrownBoardRules.Distance(caster,caster.Cell,target)>PrayerRange(caster,skill))return false;
             int cost=CrownSkillRules.Cost(caster,skill);
             if(caster.Sp<cost)return false;
             caster.Channel=new CrownChannelState{Kind=ECrownChannelKind.Prayer,SkillId=skill.Id,AttackId=skill.AttackId,
                 TargetUnitId=target.Id,CasterOwner=caster.Owner,TargetOwner=target.Owner,PaidSp=cost,
-                OriginCell=caster.Cell,ReadyOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+1)};
+                OriginCell=caster.Cell,ReadyOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+(int)skill.EffectBlackboard.GetLong("DelayOwnTurns"))};
             caster.Acted=caster.Moved=true;
             Capture(state,caster);
             UnityEngine.Debug.Log("[CrownFlow] prayer-start caster="+caster.Id+" target="+target.Id+" paid="+cost+" ready="+caster.Channel.ReadyOwnTurn);
@@ -55,7 +59,7 @@ namespace HighLevelWar
         private static bool PrayerValid(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,CrownUnitState target)
             =>caster.Hp>0 && caster.Owner==channel.CasterOwner && caster.Cell.Equals(channel.OriginCell) &&
               target!=null && target.Hp>0 && CrownTeamRules.SameTeam(state,caster.Owner,target.Owner) &&
-              CrownBoardRules.Distance(caster,caster.Cell,target)<=PrayerRange(caster,channel.AttackId);
+              CrownBoardRules.Distance(caster,caster.Cell,target)<=PrayerRange(caster,DataApi.GetData<CrownSkillCsvData>(channel.SkillId));
         internal static void Capture(CrownBattleState state,CrownUnitState caster)
             =>CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true,ChannelAfter=caster.Channel?.Copy()});

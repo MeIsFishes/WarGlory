@@ -49,11 +49,12 @@ namespace HighLevelWar.Editor
                     CrownAttackRules.Select(stats,2)?.Definition.Id==bolt.Definition.Id &&
                     kick.EffectiveTags.HasFlag(ECrownAttackTag.Melee) && bolt.EffectiveTags.HasFlag(ECrownAttackTag.Ranged),
                     "adjacent attacks select the kick and distance two selects the spell");
-                Check(actor.Skills.Select(s=>s.Id).OrderBy(x=>x).SequenceEqual(new[]{"hero-proficiency","hero-tenacity","martin-healing-wave"}),
+                Check(actor.Skills.Select(s=>s.Id).OrderBy(x=>x).SequenceEqual(new[]{"hero-tenacity","martin-healing-wave","morgan-proficiency"}),
                     "initial skills");
                 friend.Hp=12;low.Hp=3;third.Hp=8;
+                Check(stats.SpMax==50 && actor.Sp==50,"proficiency adds ten starting SP");
                 int start=state.Events.Count;
-                Check(Cast(state,actor,friend,"healing-wave")==null && actor.Sp==10,"healing wave casts and pays once");
+                Check(Cast(state,actor,friend,"healing-wave")==null && actor.Sp==20,"healing wave casts and pays once");
                 var healed=state.Events.Skip(start).Where(e=>e.Kind=="治疗" && e.Actor==actor.Id).ToArray();
                 Check(healed.Length==3 && healed[0].Target==friend.Id && healed[1].Target==low.Id && healed[2].Target==third.Id &&
                     healed[0].DamageMinimum==14 && healed[1].DamageMinimum==10 && healed[2].DamageMinimum==7,
