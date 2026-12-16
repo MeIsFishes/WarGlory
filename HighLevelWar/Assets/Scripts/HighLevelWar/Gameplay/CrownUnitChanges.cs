@@ -46,6 +46,9 @@ namespace HighLevelWar
         public static void Notify(CrownBattleState state,CrownUnitChangeKind kind,CrownUnitState unit=null,int unitId=-1,string skillId=null)
         {
             if(state==null)return;
+            // Invalidate before any synchronous rule/observer can query the new footprint.
+            if((kind&(CrownUnitChangeKind.Position|CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Died))!=0)
+                state.Occupancy.Invalidate();
             if((kind&CrownUnitChangeKind.Removed)!=0 && unit?.ResourceState==state)
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if((kind&CrownUnitChangeKind.Position)!=0 && unit!=null && state.Units.Contains(unit))CrownChannelRules.Validate(state);

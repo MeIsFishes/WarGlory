@@ -40,6 +40,40 @@ namespace HighLevelWar
         }
     }
 
+    // A slot stores the unit's list index + 1. During transit two units may share a
+    // cell, so mark just that cell ambiguous and resolve it in original list order.
+    internal struct CrownBattleOccupancy
+    {
+        private int[] slots;
+        private int width,height,count;
+
+        internal void Invalidate()=>count=-1;
+
+        internal int[] Read(CrownBattleState state,CrownMapDefinition map)
+        {
+            var units=state.Units;
+            if(slots!=null && count==units.Count && width==map.Width && height==map.Height)return slots;
+            int length=checked(map.Width*map.Height);
+            if(slots==null || slots.Length<length)slots=new int[length];
+            else Array.Clear(slots,0,length);
+            width=map.Width;height=map.Height;
+            for(int i=0;i<units.Count;i++)
+            {
+                var unit=units[i];
+                if(unit.Hp<=0)continue;
+                var body=CrownBoardRules.Footprint(unit);
+                for(int y=Math.Max(0,body.Top);y<=Math.Min(height-1,body.Bottom);y++)
+                for(int x=Math.Max(0,body.Anchor.X);x<=Math.Min(width-1,body.Right);x++)
+                {
+                    int index=y*width+x;
+                    slots[index]=slots[index]==0?i+1:-1;
+                }
+            }
+            count=units.Count;
+            return slots;
+        }
+    }
+
     public static partial class CrownBoardRules
     {
         private static readonly Unity.Profiling.ProfilerMarker reachableMarker=new("HighLevelWar.Logic.Reachable");
@@ -59,13 +93,37 @@ namespace HighLevelWar
         internal static void FaceToward(CrownUnitState unit,CrownUnitState target)
             =>FaceHorizontally(unit,Footprint(target).Center.x-Footprint(unit).Center.x);
         public static CrownUnitState UnitAt(CrownBattleState s,CrownCell c)
-        {foreach(var unit in s.Units)if(unit.Hp>0 && Footprint(unit).Contains(c))return unit;return null;}
+            =>Occupant(s,null,new CrownUnitFootprint(c),false);
         public static int Distance(CrownUnitState a,CrownCell origin,CrownUnitState b)=>Footprint(a,origin).DistanceTo(Footprint(b));
         internal static bool CanTraverseEnemyUnits(ICrownUnitStats unit)
             =>(unit.Tags&ECrownUnitTag.Flying)!=0 || (unit.TagFlags&CrownUnitFlags.TraverseEnemies)!=0;
         public static CrownUnitState Occupant(CrownBattleState s,CrownUnitState unit,CrownCell anchor,bool enemiesOnly=false)
+            =>Occupant(s,unit,Footprint(unit,anchor),enemiesOnly);
+
+        private static CrownUnitState Occupant(CrownBattleState s,CrownUnitState unit,CrownUnitFootprint footprint,bool enemiesOnly)
         {
-            var footprint=Footprint(unit,anchor);
+            var map=s.ActiveMap;
+            if(!s.UntrackedUnitPositions && s.Units.Count>1 && map!=null && footprint.InBounds(map))
+            {
+                var slots=s.Occupancy.Read(s,map);
+                int first=int.MaxValue;
+                for(int y=footprint.Top;y<=footprint.Bottom;y++)
+                for(int x=footprint.Anchor.X;x<=footprint.Right;x++)
+                {
+                    int slot=slots[y*map.Width+x];
+                    if(slot<0)return ScanOccupant(s,unit,footprint,enemiesOnly);
+                    if(slot==0 || slot>=first)continue;
+                    var other=s.Units[slot-1];
+                    if(other!=unit && other.Hp>0 && (!enemiesOnly || !CrownTeamRules.SameTeam(s,other.Owner,unit.Owner)))
+                        first=slot;
+                }
+                return first==int.MaxValue?null:s.Units[first-1];
+            }
+            return ScanOccupant(s,unit,footprint,enemiesOnly);
+        }
+
+        private static CrownUnitState ScanOccupant(CrownBattleState s,CrownUnitState unit,CrownUnitFootprint footprint,bool enemiesOnly)
+        {
             foreach(var other in s.Units)
                 if(other!=unit && other.Hp>0 && (!enemiesOnly || !CrownTeamRules.SameTeam(s,other.Owner,unit.Owner)) &&
                     footprint.Overlaps(Footprint(other)))return other;
@@ -201,7 +259,7 @@ namespace HighLevelWar
                     if(result.TryGetValue(next,out int old) && old<=total)continue;
                     var footprint=shape.At(next);
                     if(footprint.Intersects(reserved) || SettlementEntryProblem(s,u.Owner,footprint)!=null)continue;
-                    if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,next,true)!=null))continue;
+                    if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,footprint,true)!=null))continue;
                     result[next]=total;
                     if(parents!=null)parents[next]=c;
                     if(!pending.Contains(next)) pending.Add(next);

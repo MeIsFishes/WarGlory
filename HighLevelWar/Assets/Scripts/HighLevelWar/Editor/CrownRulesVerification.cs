@@ -1828,6 +1828,36 @@ namespace HighLevelWar.Editor
         {foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();}
         private static long Cost(CrownBattleState s,CrownUnitState u,List<CrownCell> path)
         {long total=0;if(path==null)return -1;foreach(var at in path)total+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),at);return total;}
+        private static void VerifyOccupancy(Action<bool,string> check)
+        {
+            var s=State(16,12);
+            try
+            {
+                var mammoth=CrownEconomyRules.AddUnit(s,"Northern_HalfMammoth",0,new CrownCell(6,6),false);
+                var origin=new CrownCell(8,6);
+                var victim=CrownEconomyRules.AddUnit(s,"Empire_Spearman",1,origin,false);
+                victim.Hp=100;
+                mammoth.Sp=CrownBoardRules.UnitData(mammoth).SpMax;
+                check(CrownBoardRules.UnitAt(s,origin)==victim,"initial occupant");
+                string error=CrownSkillRules.Execute(s,new CrownAction{Kind=CrownActionKind.Skill,SkillId="northern-horn-toss",
+                    Unit=mammoth.Id,Player=0,Target=victim.Id,Destination=origin,Revision=s.Revision});
+                check(error==null && victim.Hp>0 && !victim.Cell.Equals(origin) && CrownBoardRules.UnitAt(s,origin)==null &&
+                    CrownBoardRules.UnitAt(s,victim.Cell)==victim,"toss moves occupancy before revision changes: "+error);
+                var ally=CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(4,6),false);
+                check(CrownBoardRules.Occupant(s,mammoth,ally.Cell)==victim &&
+                    CrownBoardRules.Occupant(s,mammoth,ally.Cell,true)==victim,"multi-cell collision retains unit order and team filter");
+                var landing=victim.Cell;
+                ally.Cell=landing;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,ally);
+                check(CrownBoardRules.UnitAt(s,landing)==victim && CrownBoardRules.Occupant(s,victim,landing)==ally &&
+                    CrownBoardRules.Occupant(s,ally,landing,true)==victim,"transit overlap respects self exclusion");
+                CrownTemporaryShieldRules.Absorb(victim,1000,true);
+                check(victim.Hp==0 && CrownBoardRules.UnitAt(s,landing)==ally,"dead unit vacates before removal");
+                ally.Cell=origin;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,ally);
+                check(CrownBoardRules.UnitAt(s,landing)==null && CrownBoardRules.UnitAt(s,origin)==ally &&
+                    CrownBoardRules.UnitAt(s,new CrownCell(-1,1))==null,"same-revision movement and out-of-board query");
+            }
+            finally{Release(s);}
+        }
         private static void VerifyFlyingTransit(Action<bool,string> check)
         {
             var goal=new CrownCell(5,0);
@@ -1879,6 +1909,7 @@ namespace HighLevelWar.Editor
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();var records=new List<string>();int compared=0,moreExpensive=0;double largestCostRatio=1;
             void Check(bool value,string name){if(!value)throw new InvalidOperationException(name);records.Add("PASS "+name);}
+            VerifyOccupancy(Check);
             VerifyFlyingTransit(Check);
             var rectangle=new CrownUnitFootprint(new CrownCell(3,4),2,2);
             Check(rectangle.Contains(new CrownCell(4,3)) && !rectangle.Contains(new CrownCell(3,5)) && rectangle.Center==new Vector2(3.5f,3.5f),"lower-left anchor and geometric center for general rectangles");

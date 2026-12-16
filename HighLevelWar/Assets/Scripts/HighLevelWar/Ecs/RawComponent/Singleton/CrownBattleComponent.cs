@@ -168,6 +168,8 @@ namespace HighLevelWar
         [NonSerialized] public CrownMapDefinition ActiveMap;
         [NonSerialized] internal CrownPointScenario PointScenario;
         [NonSerialized] public CrownNavigationCache Navigation;
+        [NonSerialized] internal CrownBattleOccupancy Occupancy;
+        [NonSerialized] internal bool UntrackedUnitPositions;
         [NonSerialized] public CrownFrontTopology FrontTopology;
         [NonSerialized] public CrownAttackDataCache AttackPreviewCache;
         public string MapId;

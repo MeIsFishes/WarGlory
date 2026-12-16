@@ -320,7 +320,8 @@ namespace HighLevelWar
         }
         internal sealed class PreviewSnapshot : PooledObject
         {
-            internal readonly CrownBattleState State=new();
+            // Planner hypotheses move copies and change HP without publishing battle changes.
+            internal readonly CrownBattleState State=new(){UntrackedUnitPositions=true};
             internal void Read(CrownBattleState source)
             {
                 
