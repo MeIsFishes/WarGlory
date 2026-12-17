@@ -45,7 +45,10 @@ namespace HighLevelWar
             if(!ReferenceEquals(map,current) || width!=current.Width || height!=current.Height ||
                 terrain.Count!=current.Terrain.Count || buildings.Count!=current.Buildings.Count ||
                 ((validate || revision!=currentRevision) && !Matches(current)))
-            {if(!TryRestore(current))Build(current);}
+            {
+                footFields.Clear();
+                if(!TryRestore(current))Build(current);
+            }
             revision=currentRevision;
         }
         private bool Matches(CrownMapDefinition current)
@@ -218,8 +221,20 @@ namespace HighLevelWar
 
         public int[] Distances(ICrownUnitStats unit,List<CrownCell> goals,bool firing,int? minimum=null,int? maximum=null)
             =>Distances(new CrownNavigationQuery(unit),goals,firing,firing?(minimum??unit.MinRange):0,firing?(maximum??unit.MaxRange):0);
+        // Terrain-only fields are shared read-only. Bound both the number of goals and retained cell data.
+        private readonly Dictionary<(CrownCell goal,bool firing,int minimum,int maximum),int[]> footFields=new();
         public int[] FootDistances(List<CrownCell> goals,bool firing=false,int minimum=0,int maximum=0)
-            =>Distances(CrownNavigationQuery.Foot,goals,firing,minimum,maximum);
+        {
+            const int maxFields=32,maxCells=1024*1024/sizeof(int);
+            int cells=width*height;
+            if(goals.Count!=1 || cells>maxCells)return Distances(CrownNavigationQuery.Foot,goals,firing,minimum,maximum);
+            var key=(goals[0],firing,minimum,maximum);
+            if(footFields.TryGetValue(key,out var field))return field;
+            field=Distances(CrownNavigationQuery.Foot,goals,firing,minimum,maximum);
+            if(footFields.Count>=maxFields || (footFields.Count+1)*cells>maxCells)footFields.Clear();
+            footFields.Add(key,field);
+            return field;
+        }
         private int[] Distances(CrownNavigationQuery query,List<CrownCell> goals,bool firing,int minimum,int maximum)
         {
             if(!firing && !query.ForestPassage && query.IsSingleCell && query.Layer==(int)CrownMovement.Foot)

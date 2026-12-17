@@ -4,6 +4,91 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
+    // Per army, in research order. No references to a battle or pooled unit.
+    internal sealed class CrownTechnologyIndex
+    {
+        private readonly Dictionary<ECrownTaskResponse,List<CrownTechnologyCsvData>> responses=new();
+        private readonly List<(string Kind,CrownTechnologyCsvData Source,CrownTechnologyModifier Value)> modifiers=new();
+        private readonly int count;
+
+        internal static CrownTechnologyIndex For(CrownArmyState army)
+        {
+            var progression=army.Progression;
+            var completed=progression.CompletedTechnologies;
+            if(progression.TechnologyIndex==null || progression.TechnologyIndex.count!=completed.Count)
+                progression.TechnologyIndex=new CrownTechnologyIndex(completed);
+            return progression.TechnologyIndex;
+        }
+
+        private CrownTechnologyIndex(List<string> completed)
+        {
+            count=completed.Count;
+            foreach(var id in completed)
+            {
+                var data=DataApi.GetData<CrownTechnologyCsvData>(id);
+                if(data==null)continue;
+                foreach(var target in data.Responses.Targets)
+                {
+                    if(!responses.TryGetValue(target,out var entries))responses.Add(target,entries=new());
+                    entries.Add(data);
+                }
+                if(!data.Responses.Has(ECrownTaskResponse.UnitModifiers))continue;
+                string kind=data.Responses.Blackboard.GetString("Kind");
+                // Resolve values once. Equipment and tags can change eligibility independently.
+                if(data.Modifier(kind) is { } modifier)modifiers.Add((kind,data,modifier));
+            }
+        }
+
+        internal List<CrownTechnologyCsvData> Responders(ECrownTaskResponse target)
+            =>responses.TryGetValue(target,out var entries)?entries:null;
+
+        // The same modifier kind can have different beneficiaries. Preserve first matching source.
+        internal sealed class UnitEffects
+        {
+            internal readonly CrownTechnologyIndex Index;
+            internal readonly CrownIncomingDamageListeners Incoming;
+            private readonly Dictionary<string,(CrownTechnologyCsvData Source,CrownTechnologyModifier Value)> modifiers=new();
+            private readonly string id,model;
+            private readonly ECrownUnitTag tags;
+            private readonly string[] attacks,skills;
+
+            internal UnitEffects(CrownTechnologyIndex index,ICrownUnitStats unit)
+            {
+                Index=index;
+                id=unit.Id;model=unit.VisualId;tags=unit.Tags;
+                // A summon's selected attack lives in a mutable single-element array.
+                attacks=(string[])unit.AttackIds.Clone();
+                skills=(unit as CrownUnitStats)?.SpawnSkillIds;
+                Incoming=CrownIncomingDamageListeners.Create(index.Responders(ECrownTaskResponse.IncomingDamage),unit);
+                foreach(var entry in index.modifiers)
+                    if(!modifiers.ContainsKey(entry.Kind) && entry.Source.Applies(unit))
+                        modifiers.Add(entry.Kind,(entry.Source,entry.Value));
+            }
+
+            internal bool Matches(CrownTechnologyIndex index,ICrownUnitStats unit)
+            {
+                if(Index!=index || id!=unit.Id || model!=unit.VisualId || tags!=unit.Tags ||
+                    skills!=(unit as CrownUnitStats)?.SpawnSkillIds)return false;
+                var current=unit.AttackIds;
+                if(current.Length!=attacks.Length)return false;
+                for(int i=0;i<current.Length;i++)if(current[i]!=attacks[i])return false;
+                return true;
+            }
+
+            internal (CrownTechnologyCsvData Source,CrownTechnologyModifier Value)? Find(string kind)
+                =>modifiers.TryGetValue(kind,out var entry)?entry:null;
+        }
+
+        internal (CrownTechnologyCsvData Source,CrownTechnologyModifier Value)? Find(ICrownUnitStats unit,string kind)
+        {
+            if(unit is CrownUnitStats stats && stats.Technology?.Index==this)return stats.Technology.Find(kind);
+            // Player-wide queries and detached catalog projections have no bound unit.
+            foreach(var entry in modifiers)
+                if(entry.Kind==kind && (unit==null || entry.Source.Applies(unit)))return (entry.Source,entry.Value);
+            return null;
+        }
+    }
+
     public static class CrownTechnologyRules
     {
         public const string SourcePrefix="technology:";
@@ -212,8 +297,11 @@ namespace HighLevelWar
             army.Progression.CompletedTechnologies??=new List<string>();army.Progression.CompletedTechnologies.Add(technology.Id);
             CrownResourceRules.Changed(state);
             army.Progression.AttributeCache?.Clear();
-            foreach(var unit in state.Units)if(unit.Owner==player)unit.AttributesReady=false;
-            CrownFormationRules.Refresh(state);
+            foreach(var unit in state.Units)if(unit.Owner==player)
+            {
+                unit.AttributesReady=false;
+                CrownAttributeRules.ForUnit(unit);
+            }
         }
         private static void Record(CrownBattleState state,CrownBuildingState home,CrownTechnologyCsvData technology,string kind)
         {
@@ -261,13 +349,7 @@ namespace HighLevelWar
         public static CrownTechnologyModifier? Capability(CrownBattleState state,int owner,ICrownUnitStats unit,string capability)
         {
             if(owner<0)return null;
-            foreach(var id in state.Armies[owner].Progression.CompletedTechnologies)
-            {
-                var technology=DataApi.GetData<CrownTechnologyCsvData>(id);
-                var result=technology?.Modifier(capability,unit);
-                if(result.HasValue)return result;
-            }
-            return null;
+            return CrownTechnologyIndex.For(state.Armies[owner]).Find(unit,capability)?.Value;
         }
         internal static void DispatchDeathRewards(TaskContextCrownBuff source)
         {
@@ -276,15 +358,16 @@ namespace HighLevelWar
             {
                 var army=state.Armies[player];
                 if(army==null)continue;
-                foreach(var id in army.Progression.CompletedTechnologies)
+                var listeners=CrownTechnologyIndex.For(army).Responders(ECrownTaskResponse.DeathsSettled);
+                if(listeners==null)continue;
+                foreach(var data in listeners)
                 {
-                    var data=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(data==null || data.Placeholder || !data.Responses.Has(ECrownTaskResponse.DeathsSettled))continue;
+                    if(data.Placeholder)continue;
                     var c=TaskApi.CreateContext<TaskContextCrownBuff>();
                     try
                     {
                         c.State=state;c.Player=player;c.Event=source.Event;c.Deaths=source.Deaths;
-                        c.SourceId=SourcePrefix+id;c.SourceName=data.DisplayName;
+                        c.SourceId=SourcePrefix+data.Id;c.SourceName=data.DisplayName;
                         data.Responses.Run(ECrownTaskResponse.DeathsSettled,c);
                     }
                     finally{c.CollectToPool();}
@@ -296,10 +379,11 @@ namespace HighLevelWar
         {
             if(source.Unit==null || source.Unit.Owner<0)return;
             if(!Enum.TryParse(source.Event.ToString(),out ECrownTaskResponse target))return;
-            foreach(var id in source.State.Armies[source.Unit.Owner].Progression.CompletedTechnologies)
+            var listeners=CrownTechnologyIndex.For(source.State.Armies[source.Unit.Owner]).Responders(target);
+            if(listeners==null)return;
+            foreach(var data in listeners)
             {
-                var data=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(data==null || data.Placeholder || !data.Responses.Has(target))continue;
+                if(data.Placeholder)continue;
                 var c=TaskApi.CreateContext<TaskContextCrownBuff>();
                 try
                 {

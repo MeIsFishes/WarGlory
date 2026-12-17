@@ -26,6 +26,166 @@ namespace HighLevelWar
         public CrownAttributeSource ScheduledSource;
     }
 
+    // One contiguous slab for a variable number of entries per row. Buffs and attack
+    // factors keep stable views when a slab grows. Slots are private to one battle.
+    internal sealed class CrownRowBank<T> where T:struct
+    {
+        internal T[] Items=Array.Empty<T>();
+        internal int Stride=2;
+        internal void Ensure(int rows,int minimum)
+        {
+            int capacity=Items.Length/Stride;
+            if(capacity>=rows && Stride>=minimum)return;
+            int stride=minimum>Stride?Math.Max(Stride*2,minimum):Stride;
+            int size=rows>capacity?Math.Max(rows,Math.Max(4,capacity*2)):capacity;
+            var next=new T[checked(size*stride)];
+            for(int i=0;i<capacity;i++)Array.Copy(Items,i*Stride,next,i*stride,Stride);
+            Items=next;Stride=stride;
+        }
+        internal void RemoveRow(int index,int tail)
+        {
+            if(tail>0)Array.Copy(Items,(index+1)*Stride,Items,index*Stride,tail*Stride);
+            Array.Clear(Items,(index+tail)*Stride,Stride);
+        }
+    }
+
+    public sealed class CrownRowList<T> : IReadOnlyList<T> where T:struct
+    {
+        private readonly CrownUnitState owner;
+        private CrownRowBank<T> bank;
+        internal int Slot;
+        private T[] local=Array.Empty<T>();
+        internal CrownRowList(CrownUnitState owner=null){this.owner=owner;}
+        private void Changed(){if(owner!=null)owner.CombatStatus=default;}
+        public int Count {get;private set;}
+        private T[] Data=>bank?.Items??local;
+        private int Start=>bank==null?0:Slot*bank.Stride;
+        internal void Attach(CrownRowBank<T> table,int slot)
+        {
+            table.Ensure(slot+1,Count);
+            // FromJsonOverwrite can reuse an already attached unit from the old roster.
+            Array.Copy(Data,Start,table.Items,slot*table.Stride,Count);
+            Array.Clear(Data,Start,Count);
+            local=Array.Empty<T>();
+            bank=table;Slot=slot;
+        }
+        internal void Detach()
+        {
+            if(local.Length<Count)Array.Resize(ref local,Count);
+            Array.Copy(Data,Start,local,0,Count);
+            bank=null;Slot=0;
+        }
+        private void Ensure(int length)
+        {
+            if(bank!=null)bank.Ensure(Slot+1,length);
+            else if(local.Length<length)Array.Resize(ref local,Math.Max(length,Math.Max(2,local.Length*2)));
+        }
+        public T this[int index]
+        {
+            get
+            {
+                if((uint)index>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(index));
+                return Data[Start+index];
+            }
+            set
+            {
+                if((uint)index>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(index));
+                Data[Start+index]=value;Changed();
+            }
+        }
+        public void Add(T item)
+        {
+            Ensure(Count+1);Data[Start+Count++]=item;Changed();
+        }
+        internal void CopyTo(ref T[] snapshot)
+        {
+            if(Count==0){snapshot=Array.Empty<T>();return;}
+            if(snapshot==null || snapshot.Length!=Count)snapshot=new T[Count];
+            Array.Copy(Data,Start,snapshot,0,Count);
+        }
+        internal void Restore(T[] snapshot)
+        {
+            Clear();
+            if(snapshot==null || snapshot.Length==0)return;
+            if(bank==null)local=snapshot;
+            else
+            {
+                Ensure(snapshot.Length);
+                Array.Copy(snapshot,0,Data,Start,snapshot.Length);
+            }
+            Count=snapshot.Length;
+        }
+        public void AddRange(CrownRowList<T> source)
+        {
+            Ensure(Count+source.Count);
+            Array.Copy(source.Data,source.Start,Data,Start+Count,source.Count);
+            Count+=source.Count;Changed();
+        }
+        public void Clear()
+        {
+            Array.Clear(Data,Start,Count);Count=0;Changed();
+        }
+        public int FindIndex(Predicate<T> test)
+        {
+            var data=Data;int start=Start;
+            for(int i=0;i<Count;i++)if(test(data[start+i]))return i;
+            return -1;
+        }
+        public bool Exists(Predicate<T> test)=>FindIndex(test)>=0;
+        public T Find(Predicate<T> test)
+        {
+            int i=FindIndex(test);return i<0?default:this[i];
+        }
+        public void RemoveAt(int index)
+        {
+            if((uint)index>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(index));
+            var data=Data;int start=Start;
+            Array.Copy(data,start+index+1,data,start+index,Count-index-1);
+            data[start+--Count]=default;Changed();
+        }
+        public int RemoveAll(Predicate<T> test)
+        {
+            var data=Data;int start=Start,kept=0;
+            for(int i=0;i<Count;i++)
+            {
+                var item=data[start+i];
+                if(!test(item))data[start+kept++]=item;
+            }
+            int removed=Count-kept;
+            if(removed>0){Array.Clear(data,start+kept,removed);Count=kept;Changed();}
+            return removed;
+        }
+        public ArraySegment<T>.Enumerator GetEnumerator()=>new ArraySegment<T>(Data,Start,Count).GetEnumerator();
+        IEnumerator<T> IEnumerable<T>.GetEnumerator()=>GetEnumerator();
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()=>GetEnumerator();
+    }
+
+    // Derived from the serialized list. Zero countPlusOne also covers a fresh or recycled unit.
+    internal struct CrownCombatStatus
+    {
+        private int countPlusOne;
+        internal int Received,Counter;
+        internal bool Magical,Bypasses;
+        internal void Refresh(CrownRowList<CrownUnitBuff> buffs)
+        {
+            if(countPlusOne==buffs.Count+1)return;
+            this=default;
+            bool foundCounter=false;
+            foreach(var buff in buffs)
+            {
+                switch(buff.Kind)
+                {
+                    case CrownBuffKind.Fatigue:
+                        Received=buff.ReceivedAttackRounds;Bypasses=buff.BypassesFatigueImmunity;break;
+                    case CrownBuffKind.MeleeCounterRounds when !foundCounter:
+                        Counter=buff.ReceivedAttackRounds;foundCounter=true;break;
+                    case CrownBuffKind.NextAttackMagical:Magical=true;break;
+                }
+            }
+            countPlusOne=buffs.Count+1;
+        }
+    }
+
     public static partial class CrownBuffRules
     {
         public const string EventTaskKey="CrownBuffEvents";
@@ -45,7 +205,7 @@ namespace HighLevelWar
                     or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.PendingAttributeSource))continue;
                 if(!string.IsNullOrEmpty(buff.SourceId))unit.AttributeSources.RemoveAll(source=>source.Id==buff.SourceId);
                 if(buff.Kind==CrownBuffKind.Bloodlust)unit.AttributeSources.RemoveAll(source=>source.Id==BloodlustAttackSource);
-                unit.Buffs.RemoveAt(i);
+                unit.Buffs.RemoveAt(i);unit.CombatStatus=default;
             }
             unit.AttributeSources.RemoveAll(source=>source.Id==CrownFormationRules.SourceId || source.Id==CrownTechnologyEffects.SpawnSource);
         }
@@ -53,17 +213,17 @@ namespace HighLevelWar
             =>unit!=null && !string.IsNullOrEmpty(unit.UnitId) && (CrownBoardRules.UnitData(unit).Tags&ECrownUnitTag.Construct)!=0;
         public static int ReceivedAttackRounds(CrownUnitState unit)
         {
-            if(unit!=null)foreach(var buff in unit.Buffs)
-                if(buff.Kind==CrownBuffKind.Fatigue && (buff.BypassesFatigueImmunity || !IsFatigueImmune(unit)))
-                    return buff.ReceivedAttackRounds;
-            return 0;
+            if(unit==null)return 0;
+            unit.CombatStatus.Refresh(unit.Buffs);
+            var status=unit.CombatStatus;
+            return status.Received==0 || status.Bypasses || !IsFatigueImmune(unit)?status.Received:0;
         }
         public static bool IsFatigued(CrownUnitState unit)=>ReceivedAttackRounds(unit)>=FatigueAttackRounds;
         internal static void DispelFatigue(CrownUnitState unit)
         {
             if(!IsFatigued(unit))return;
-            unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue);
-            CrownAttributeRules.RemoveTemporary(unit,FatigueSourceId);
+            unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue);unit.CombatStatus=default;
+            RemoveFatigueRoll(unit);
             CrownUnitChanges.Detail(unit);
         }
         internal static void RecordAttackRound(CrownUnitState unit) => AddFatigueRounds(unit,1);
@@ -77,30 +237,47 @@ namespace HighLevelWar
             buff.BypassesFatigueImmunity|=bypassImmunity;
             buff.ReceivedAttackRounds=Math.Min(FatigueAttackRounds,buff.ReceivedAttackRounds+rounds);
             if(index<0)unit.Buffs.Add(buff);else unit.Buffs[index]=buff;
-            CrownUnitChanges.Detail(unit);
-            if(buff.ReceivedAttackRounds==FatigueAttackRounds)
-                CrownAttributeRules.SetTemporary(unit,new CrownAttributeSource{Id=FatigueSourceId,
-                    Description=LocApi.GetLocText(FatigueSourceId),Duration=LocApi.GetLocText("CROWN_STATUS_FATIGUE_DURATION"),
-                    IncomingRollRules=new[]{new CrownAttackRollModifier{Advantage=1}}});
+            unit.CombatStatus=default;
+            if(buff.ReceivedAttackRounds!=FatigueAttackRounds || unit.AttributeSources.Exists(s=>s.Id==FatigueSourceId))
+            {
+                CrownUnitChanges.Detail(unit);
+                return;
+            }
+            // Fatigue only adds an incoming roll. Keep its declaration for saves, UI and
+            // future rebuilds, and update the live projection without reapplying other sources.
+            var source=new CrownAttributeSource{Id=FatigueSourceId,
+                Description=LocApi.GetLocText(FatigueSourceId),Duration=LocApi.GetLocText("CROWN_STATUS_FATIGUE_DURATION"),
+                IncomingRollRules=new[]{new CrownAttackRollModifier{Advantage=1}}};
+            unit.AttributeSources.Add(source);
+            if(unit.AttributesReady)unit.Attributes.Add(source);
+            CrownUnitChanges.Detail(unit,CrownUnitChangeKind.Stats|CrownUnitChangeKind.AttackProfile);
+        }
+        private static void RemoveFatigueRoll(CrownUnitState unit)
+        {
+            if(unit.AttributeSources.RemoveAll(s=>s.Id==FatigueSourceId)==0)return;
+            if(unit.AttributesReady)unit.Attributes.RemoveFatigueRoll();
+            CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
         }
         // Attribute binding also covers late grants and restored snapshots carrying old fatigue.
         internal static void ReconcileFatigue(CrownUnitState unit)
         {
             if(!unit.AttributesReady || unit.Attributes==null || (unit.Attributes.Tags&ECrownUnitTag.Construct)==0)return;
             if(unit.Buffs.Exists(b=>b.Kind==CrownBuffKind.Fatigue && b.BypassesFatigueImmunity))return;
-            if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue)>0)CrownUnitChanges.Detail(unit);
-            if(unit.AttributeSources.Exists(s=>s.Id==FatigueSourceId))CrownAttributeRules.RemoveTemporary(unit,FatigueSourceId);
+            if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue)>0)
+            {unit.CombatStatus=default;CrownUnitChanges.Detail(unit);}
+            RemoveFatigueRoll(unit);
         }
         internal static void ArmMagicalAttack(CrownUnitState unit)
         {
             if(unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.NextAttackMagical))return;
+            unit.CombatStatus=default;
             unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.NextAttackMagical,SourceId="CROWN_GEORGE_HOLY_LANCE",ExpiresOnOwnTurn=int.MaxValue});
             CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
         }
         internal static void ConsumeNextAttackMagical(CrownUnitState attacker)
         {
             if(attacker.Buffs.RemoveAll(buff=>buff.Kind==CrownBuffKind.NextAttackMagical)>0)
-                CrownUnitChanges.Detail(attacker,CrownUnitChangeKind.AttackProfile);
+            {attacker.CombatStatus=default;CrownUnitChanges.Detail(attacker,CrownUnitChangeKind.AttackProfile);}
         }
         internal static void CompleteAttackRound(TaskContextCrownAttack context)
         {
@@ -120,11 +297,14 @@ namespace HighLevelWar
             {
                 var actor=context.Attacker;
                 if(!actor.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds))
+                {
                     actor.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.MeleeCounterRounds,ReceivedAttackRounds=1});
+                    actor.CombatStatus=default;
+                }
             }
         }
         internal static int MeleeCounterRounds(CrownUnitState unit)
-        {foreach(var buff in unit.Buffs)if(buff.Kind==CrownBuffKind.MeleeCounterRounds)return buff.ReceivedAttackRounds;return 0;}
+        {unit.CombatStatus.Refresh(unit.Buffs);return unit.CombatStatus.Counter;}
         internal static bool HasMeleeGuard(CrownBattleState state,CrownUnitState unit,ECrownAttackTag tags)
             =>(tags&ECrownAttackTag.Melee)!=0 && unit.HeroUpgrades.Count>0 &&
                 !unit.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeGuardSpent && b.ExpiresOnOwnTurn==state.Round) &&
@@ -140,11 +320,12 @@ namespace HighLevelWar
             foreach(var unit in state.Units)
             {
                 if(unit.Owner!=player)continue;
-                if(IsFatigued(unit))CrownAttributeRules.RemoveTemporary(unit,FatigueSourceId);
-                if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue || b.Kind==CrownBuffKind.MeleeCounterRounds)>0)CrownUnitChanges.Detail(unit);
+                if(IsFatigued(unit))RemoveFatigueRoll(unit);
+                if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue || b.Kind==CrownBuffKind.MeleeCounterRounds)>0)
+                {unit.CombatStatus=default;CrownUnitChanges.Detail(unit);}
             }
             foreach(var hero in state.FallenHeroes)
-                if(hero.Owner==player)hero.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.MeleeCounterRounds);
+                if(hero.Owner==player && hero.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.MeleeCounterRounds)>0)hero.CombatStatus=default;
         }
         public static bool IsFrozen(CrownUnitState unit)=>unit!=null && unit.Buffs.Exists(x=>x.Kind==CrownBuffKind.Frozen);
         public static void ApplyFrozen(CrownBattleState state,CrownUnitState unit,CrownUnitState caster=null,int ownTurns=1)
@@ -309,7 +490,7 @@ namespace HighLevelWar
 
         internal static void AddLayer(CrownUnitState unit,CrownUnitBuff buff)
         {
-            unit.Buffs.Add(buff);
+            unit.Buffs.Add(buff);unit.CombatStatus=default;
             CrownUnitChanges.Detail(unit);
         }
 
@@ -330,7 +511,7 @@ namespace HighLevelWar
         private static void RemoveAt(CrownUnitState unit,int index)
         {
             var buff=unit.Buffs[index];
-            unit.Buffs.RemoveAt(index);
+            unit.Buffs.RemoveAt(index);unit.CombatStatus=default;
             if(buff.Kind is CrownBuffKind.TimedAttributes or CrownBuffKind.Frozen or CrownBuffKind.Stunned
                 or CrownBuffKind.ArmorShred or CrownBuffKind.DelayedDamage or CrownBuffKind.Bloodlust or CrownBuffKind.Fatigue)
             {
@@ -343,6 +524,7 @@ namespace HighLevelWar
         internal static void ClearSource(CrownUnitState unit,string id)
         {
             int removed=unit.Buffs.RemoveAll(buff=>buff.SourceId==id);
+            if(removed>0)unit.CombatStatus=default;
             if(removed==0 && !unit.AttributeSources.Exists(source=>source.Id==id))return;
             CrownAttributeRules.RemoveTemporary(unit,id);
             CrownUnitChanges.Detail(unit);

@@ -32,8 +32,19 @@ namespace HighLevelWar
         private readonly int cheapestPrice=int.MaxValue;
         internal readonly Dictionary<string,double> UnitScores=new();
         internal readonly double[] InitialScores=new double[2], StepRewards=new double[2];
-        private readonly Dictionary<int,(int Side,double Score)> unclaimedUnits=new();
-        private readonly Dictionary<int,int> attacksThisTurn=new();
+        // Scenarios generate IDs sequentially from 1. Preserve the order of first hits for observers.
+        private struct UnitCounters
+        {
+            internal int SidePlusOne,Attacks,ZoneSidePlusOne;
+            internal double Score;
+        }
+        private UnitCounters[] counters=Array.Empty<UnitCounters>();
+        private readonly List<int> hitOrder=new();
+        private ref UnitCounters Counters(int id)
+        {
+            if(id>=counters.Length)Array.Resize(ref counters,Math.Max(id+1,Math.Max(32,counters.Length*2)));
+            return ref counters[id];
+        }
         internal readonly int Seed,Budget;
         internal readonly bool Vertical;
         internal readonly int LowSide;
@@ -137,7 +148,7 @@ namespace HighLevelWar
                     var unit=CrownEconomyRules.AddUnit(state,army[i],p,cell,false);
                     double score=UnitScores[army[i]];
                     InitialScores[p]+=score;
-                    unclaimedUnits.Add(unit.Id,(p,score));
+                    Counters(unit.Id)=new UnitCounters{SidePlusOne=p+1,Score=score};
                     unit.Strategy.Owner=p;
                     unit.Strategy.Kind=ECrownStrategicTask.Attack;
                     unit.Strategy.Stance=ECrownBattleStance.Hurry;
@@ -146,6 +157,7 @@ namespace HighLevelWar
             }
             CrownNavigationCache.For(state,true);
             observedState=state;
+            foreach(var unit in state.Units)UpdateZone(unit.Id,unit);
             // The battle removes all listeners when it returns to the pool.
             state.UnitChanges.MessageDispatcher.AddListener((int)EListenableVariableEvent.Dirty,this);
             CrownEconomyRules.BeginTurn(state);
@@ -252,20 +264,58 @@ namespace HighLevelWar
             return bands;
         }
 
+        // Keep only slots, never pooled unit references. Slot order is the action tie-breaker.
+        private readonly List<int>[] sides={new(),new()};
+        private readonly List<int>[] enemies={new(),new()};
+        private bool rosterDirty=true;
+        internal List<int> ActiveSlots(CrownBattleState state)
+        {
+            if(rosterDirty)
+            {
+                sides[0].Clear();sides[1].Clear();
+                enemies[0].Clear();enemies[1].Clear();
+                for(int i=0;i<state.Units.Count;i++)
+                {
+                    if(state.HpAt(i)<=0)continue;
+                    int owner=state.OwnerAt(i);
+                    if(owner>=0)sides[owner].Add(i);
+                    for(int side=0;side<2;side++)
+                        if(CrownTeamRules.IsEnemy(state,owner,side))enemies[side].Add(i);
+                }
+                rosterDirty=false;
+            }
+            return sides[state.CurrentPlayer];
+        }
+
+        // The two contenders have distinct teams. Neutral units can be targeted by either.
+        internal List<int> TargetSlots(int player,bool direct)=>direct?enemies[player]:sides[player];
+
+        private readonly int[] inside=new int[2];
+        private void UpdateZone(int id,CrownUnitState unit)
+        {
+            ref int previous=ref Counters(id).ZoneSidePlusOne;
+            if(previous!=0)inside[previous-1]--;
+            previous=0;
+            if(unit==null || unit.Hp<=0 || unit.Owner<0 || !CrownBoardRules.Footprint(unit).Overlaps(Zone))return;
+            previous=unit.Owner+1;
+            inside[unit.Owner]++;
+        }
         internal int Occupants(CrownBattleState state)
         {
+            if(!IsExpansion && state==observedState)
+                return (inside[0]>0?1:0)|(inside[1]>0?2:0);
             int mask=0;
-            foreach(var unit in state.Units)
-                if(unit.Hp>0 && unit.Owner>=0 && CrownBoardRules.Footprint(unit).Overlaps(Zone))mask|=1<<unit.Owner;
+            for(int i=0;i<state.Units.Count;i++)
+                if(state.HpAt(i)>0 && state.OwnerAt(i)>=0 && CrownBoardRules.Footprint(state.Units[i]).Overlaps(Zone))mask|=1<<state.OwnerAt(i);
             return mask;
         }
-        internal int AttacksReceived(int unit)=>attacksThisTurn.TryGetValue(unit,out int count)?count:0;
+        internal int AttacksReceived(int unit)=>(uint)unit<(uint)counters.Length?counters[unit].Attacks:0;
 
         internal void CountAttacks(HashSet<int> targets)
         {
             foreach(int id in targets)
             {
-                attacksThisTurn[id]=AttacksReceived(id)+1;
+                if(Counters(id).Attacks++==0)hitOrder.Add(id);
                 if(observedState.ObserveUnitDetails)CrownUnitChanges.Notify(observedState,CrownUnitChangeKind.Stats,unitId:id);
             }
         }
@@ -273,8 +323,9 @@ namespace HighLevelWar
         internal void ResetAttackCounts(CrownBattleState state)
         {
             if(state.ObserveUnitDetails)
-                foreach(int id in attacksThisTurn.Keys)CrownUnitChanges.Notify(state,CrownUnitChangeKind.Stats,unitId:id);
-            attacksThisTurn.Clear();
+                foreach(int id in hitOrder)CrownUnitChanges.Notify(state,CrownUnitChangeKind.Stats,unitId:id);
+            foreach(int id in hitOrder)counters[id].Attacks=0;
+            hitOrder.Clear();
         }
 
         internal void BeginTurn(CrownBattleState state)
@@ -288,9 +339,21 @@ namespace HighLevelWar
             const CrownUnitChangeKind affectsOccupancy=CrownUnitChangeKind.Position|CrownUnitChangeKind.Died|
                 CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Ownership;
             var change=observedState.UnitChanges.Value;
-            if((change.Kind&CrownUnitChangeKind.Died)!=0 && unclaimedUnits.Remove(change.UnitId,out var lost) && InitialScores[lost.Side]>0)
-                StepRewards[1-lost.Side]+=KillRewardCap*lost.Score/InitialScores[lost.Side];
-            if((change.Kind&affectsOccupancy)!=0)Observe(observedState);
+            if((change.Kind&CrownUnitChangeKind.Died)!=0 && (uint)change.UnitId<(uint)counters.Length)
+            {
+                ref var lost=ref counters[change.UnitId];
+                int side=lost.SidePlusOne-1;
+                if(side>=0 && InitialScores[side]>0)StepRewards[1-side]+=KillRewardCap*lost.Score/InitialScores[side];
+                lost.SidePlusOne=0;
+            }
+            if((change.Kind&affectsOccupancy)==0)return;
+            if(!IsExpansion)
+            {
+                if((change.Kind&(affectsOccupancy&~CrownUnitChangeKind.Position))!=0)rosterDirty=true;
+                bool gone=(change.Kind&(CrownUnitChangeKind.Died|CrownUnitChangeKind.Removed))!=0;
+                UpdateZone(change.UnitId,gone?null:observedState.UnitById(change.UnitId));
+            }
+            Observe(observedState);
         }
         internal void Observe(CrownBattleState state)
         {

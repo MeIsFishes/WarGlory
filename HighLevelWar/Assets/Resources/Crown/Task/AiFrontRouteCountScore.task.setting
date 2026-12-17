@@ -46,8 +46,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "preference_add",
-          "preference_log"
+          "preference_add"
         ]
       },
       "Conditions": {
@@ -85,37 +84,12 @@
       }
     },
     {
-      "Name": "preference_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "preference"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "routes_seq",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "routes_add",
-          "routes_log"
+          "routes_add"
         ]
       },
       "Conditions": {
@@ -153,37 +127,12 @@
       }
     },
     {
-      "Name": "routes_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "routes"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "neutral_routes",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "neutral_routes_add",
-          "neutral_routes_log"
+          "neutral_routes_add"
         ]
       },
       "Conditions": {
@@ -237,30 +186,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Front.Config.NeutralRoutePenalty"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "neutral_routes_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "neutral_extra_routes"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},

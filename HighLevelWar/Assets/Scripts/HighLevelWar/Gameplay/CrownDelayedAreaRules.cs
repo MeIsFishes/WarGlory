@@ -67,7 +67,10 @@ namespace HighLevelWar
     {
         public static bool Eligible(CrownUnitState unit)=>unit!=null && unit.Hp>0 && unit.Owner>=0 && (CrownBoardRules.UnitData(unit).Tags&ECrownUnitTag.Building)==0;
         public static CrownDelayedAreaState At(CrownBattleState state,CrownCell cell)
-            =>state.DelayedAreas.Find(x=>x.Cell.Equals(cell));
+            {
+            foreach(var area in state.DelayedAreas)if(area.Cell.Equals(cell))return area;
+            return null;
+        }
         public static void Cells(CrownMapDefinition map,CrownCell center,CrownDelayedAreaSpec spec,int injections,List<CrownCell> output)
         {
             output.Clear();var stage=spec.Stage(injections);int radius=stage.Radius;
@@ -111,6 +114,7 @@ namespace HighLevelWar
                 state.DelayedAreas.Add(area);state.NextAreaId=next;
             }
             else area.Injections++;
+            CrownResourceRules.RepairsChanged(state);
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind=created?"区域创建":"区域注入",Actor=caster.Id,Target=-1,Player=caster.Owner,Cell=cell,
                 Area=area.Copy(),HasEffectOrigin=true,EffectOrigin=CrownBoardRules.Footprint(caster).Center});
             return true;

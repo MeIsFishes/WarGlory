@@ -97,7 +97,7 @@ namespace HighLevelWar
             {
                 // Terrain-only costs do not treat a temporary friendly occupant as a broken route.
                 var map=CrownBoardRules.Map(c.State);
-                var costs=CrownBoardRules.Reachable(c.State,u,out _,map.Width*map.Height*10,true);
+                using var costs=CrownBoardRules.ReachableCells(c.State,u,map.Width*map.Height*10,true);
                 var infantryG=CrownAiPlanner.InfantryGField(c.State,u.Cell);
                 int best=int.MaxValue;
                 for(int i=0;i<route.Count;i++)

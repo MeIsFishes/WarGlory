@@ -36,7 +36,6 @@ namespace HighLevelWar
             }
             finally{victims.Clear();victims.CollectToPool();}
             // References in the batch have been released before dead pooled units are collected.
-            CrownFormationRules.Refresh(state);
             CrownCombatRules.CollectDead(state);
         }
     }

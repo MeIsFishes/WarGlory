@@ -15,8 +15,8 @@ namespace HighLevelWar
         public readonly struct Toss
         {
             public readonly CrownUnitState Unit;
-            public readonly CrownCell Landing;
-            public Toss(CrownUnitState unit,CrownCell landing){Unit=unit;Landing=landing;}
+            public readonly CrownCell Origin,Landing;
+            public Toss(CrownUnitState unit,CrownCell landing){Unit=unit;Origin=unit.Cell;Landing=landing;}
         }
         public static bool Enabled(CrownSkillCsvData skill)
         {
@@ -145,7 +145,7 @@ namespace HighLevelWar
                         Target=toss.Unit.Id,Cell=toss.Landing,HasDisplacement=true,DisplacementOrigin=toss.Unit.Cell});
                 foreach(var toss in targets)toss.Unit.Cell=toss.Landing;
                 foreach(var toss in targets)CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,toss.Unit);
-                CrownFormationRules.Refresh(c.State);
+                foreach(var toss in targets)c.State.NotifyEntry(toss.Unit,toss.Origin);
                 foreach(var toss in targets)
                     if(toss.Unit.Hp>0)CrownCombatRules.SkillImpact(c.State,c.Unit,toss.Unit,TossImpactAttackId,hitType:hitType,preserveFacing:true);
                 CrownBattleLog.CompleteAreaBurst(c.State,first,pendingFirst);

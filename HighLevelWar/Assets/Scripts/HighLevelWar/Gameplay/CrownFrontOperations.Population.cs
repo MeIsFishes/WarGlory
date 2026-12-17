@@ -22,7 +22,7 @@ namespace HighLevelWar
                     if(slot==null)continue;
                     CrownAiFiveLayers.RecruitResources(s,player,out long food,out long gold);
                     var candidates=new List<(CrownAiRosterEntry entry,CrownBuildingState producer)>();
-                    var scores=new List<double>();var ids=new List<string>();
+                    var scores=new List<double>();
                     foreach(var entry in roster.Units)
                     {
                         if(Array.IndexOf(entry.Positions,slot.Position)<0)continue;
@@ -43,11 +43,11 @@ namespace HighLevelWar
                             if(gap<distance || gap==distance && string.CompareOrdinal(b.Id,producer?.Id)<0){producer=b;distance=gap;}
                         }
                         if(producer==null)continue;
-                        ids.Add(q.MobilizationId+"/"+slot.Position+"/"+d.Id);candidates.Add((entry,producer));
-                        scores.Add(CrownAiRecruitment.ScoreCandidate(c,entry,d,gold,"formation-recruit",ids[ids.Count-1]));
+                        candidates.Add((entry,producer));
+                        scores.Add(CrownAiRecruitment.ScoreCandidate(c,entry,d,gold));
                     }
                     uint random=q.FormationRandom;
-                    int pick=CrownAiScoring.Choose(c,scores,ids,"formation-recruit",roster.Temperature,ref random,minimum:double.MinValue,retention:1);
+                    int pick=CrownAiSystem.Softmax(scores,roster.Temperature,double.MinValue,ref random,retention:1);
                     if(pick<0)continue;
                     var selected=candidates[pick];var plan=army.Ai.AiPlan;
                     plan.PendingUnit=selected.entry.UnitId;plan.PendingObjective=batch.Target;plan.PendingKind=ECrownStrategicTask.Capture;

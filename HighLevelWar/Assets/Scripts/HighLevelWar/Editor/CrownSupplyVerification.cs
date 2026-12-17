@@ -234,7 +234,7 @@ namespace HighLevelWar.Editor
                     finally
                     {
                         home.Order=CrownOrderKind.None;home.UnitId=null;home.ProductionRemaining=home.ProductionTotal=home.Remaining=0;
-                        state.Units.Remove(hero);hero.CollectToPool();
+                        state.RemoveUnitAt(state.Units.IndexOf(hero));hero.CollectToPool();
                     }
                 }
                 var militia=CrownEconomyRules.AddUnit(state,"Republic_SpearMilitia",0,new CrownCell(3,3),false);
@@ -390,7 +390,7 @@ namespace HighLevelWar.Editor
                 var blocker=CrownEconomyRules.AddUnit(state,"Republic_SpearMilitia",1,new CrownCell(1,1),false);
                 CrownEconomyRules.BeginTurn(state);
                 Check(army.Progression.Research.TechnologyId==technology.Id && army.Progression.Research.Remaining==technology.Turns && army.Progression.Research.PauseReason!=null,"enemy occupation still pauses research");
-                state.Units.Remove(blocker);blocker.CollectToPool();
+                state.RemoveUnitAt(state.Units.IndexOf(blocker));blocker.CollectToPool();
                 CrownEconomyRules.BeginTurn(state);
                 Check(CrownTechnologyRules.Completed(army,technology.Id) && army.Progression.Research.TechnologyId==null,"own turn completes and clears independent research");
                 Check(home.Tier==3 && home.Order==CrownOrderKind.None,"research completion leaves the upgraded headquarters intact");

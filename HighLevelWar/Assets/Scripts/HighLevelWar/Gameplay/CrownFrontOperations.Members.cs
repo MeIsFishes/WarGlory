@@ -8,9 +8,9 @@ namespace HighLevelWar
     {
         private static void TemplateAvailability(TaskContextCrownAi c,CrownAiSquadData template,CrownOperationRoute route,string source,string target,CrownOperationProposal prefix=null)
         {
-            Fact(c,"IsNeutral",Owner(c.State,target)==-1?1:0);
-            Fact(c,"TemplateNeutralOnly",template.NeutralOnly?1:0);
-            Fact(c,"TemplateScoreBias",template.ScoreBias);
+            c.SetBlackBoardDoubleValue("Front.Fact.IsNeutral",Owner(c.State,target)==-1?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateNeutralOnly",template.NeutralOnly?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateScoreBias",template.ScoreBias);
             var requests=prefix==null?new List<(CrownSquadState squad,CrownOperationRoute route,string source)>():MemberRequests(prefix);
             var q=new CrownSquadState{TemplateId=template.Id,FormationSlots=BaseSlots(template)};
             requests.Add((q,route,source));FitMembers(c,requests,true);
@@ -23,7 +23,7 @@ namespace HighLevelWar
                 if(CrownFrontTopology.Gap(CrownBoardRules.Footprint(unit),Building(s,source))<=Policy(s,s.CurrentPlayer).AssemblyRadius)ready+=d.Supply;
             }
             long minimum=ConfirmedPopulation(s,s.CurrentPlayer,q,route);
-            Fact(c,"TemplateExisting",q.Members.Count);Fact(c,"TemplateReadyRatio",minimum>0?(double)ready/minimum:0);Fact(c,"TemplateAssemblyTurns",turns);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateExisting",q.Members.Count);c.SetBlackBoardDoubleValue("Front.Fact.TemplateReadyRatio",minimum>0?(double)ready/minimum:0);c.SetBlackBoardDoubleValue("Front.Fact.TemplateAssemblyTurns",turns);
         }
         private static long FreeRecruitPopulation(TaskContextCrownAi c)
         {

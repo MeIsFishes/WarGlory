@@ -54,7 +54,7 @@ namespace HighLevelWar
                     bool assembling=CrownAiMobilization.Assembling(q);
                     if(assembling)defended=q.Rally;
                     var ideal=assembling?q.Rally:new CrownCell(defended.X+fx*policy.CenterOffset,defended.Y+fy*policy.CenterOffset);
-                    var reachable=CrownBoardRules.Reachable(c.State,leader,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                    using var reachable=CrownBoardRules.ReachableCells(c.State,leader,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
                     var leaderG=CrownAiPlanner.InfantryGField(c.State,leader.Cell);
                     CrownCell center=leader.Cell;long best=long.MaxValue;bool found=false;
                     // Prefer distinct squad sectors; only relax spacing when terrain leaves no alternative.
@@ -75,7 +75,8 @@ namespace HighLevelWar
                     {
                         bool support=(u.SquadRole&policy.RearRoles)!=0;
                         var slot=new CrownCell(center.X-(support?fx*policy.RearOffset:0),center.Y-(support?fy*policy.RearOffset:0));
-                        var cells=u==leader?reachable:CrownBoardRules.Reachable(c.State,u,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                        using var otherCells=u==leader?null:CrownBoardRules.ReachableCells(c.State,u,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                        var cells=otherCells??reachable;
                         var memberG=u==leader?leaderG:CrownAiPlanner.InfantryGField(c.State,u.Cell);
                         CrownCell selected=u.Cell;best=long.MaxValue;bool hasPost=false;
                         foreach(var pair in cells)

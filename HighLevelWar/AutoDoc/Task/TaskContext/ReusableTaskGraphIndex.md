@@ -22,8 +22,8 @@
 | AiSharedCommonNeutralCaptureDemand | BehaviorTree | TaskContextCrownAi | 按实际已派军力与配置守军倍率计算0/1增援需求，空村至少需要一支实际小队。 |
 | AiSharedCommonCaptureSquad | BehaviorTree | TaskContextCrownAi | 保持占领目标直至己方或盟友易主；之后评分选择下一目标。 |
 | AiSharedCommonTacticsModifiers | BehaviorTree | TaskContextCrownAi | 按命令权重和局部态势写三项姿态分数。 |
-| AiSharedCommonTargetScore | BehaviorTree | TaskContextCrownAi | 单个候选攻击目标的收益、克制、职责与姿态评分，零分拒绝。 |
-| AiSharedCommonPositionScore | BehaviorTree | TaskContextCrownAi | 单个合法站位的进展、支援、射程评分及Allowed/KeepCurrent。 |
+| AiSharedCommonTargetScore | BehaviorTree | TaskContextCrownAi | 按收益、克制、有效盾、疲劳、职责与姿态选敌，零分拒绝。 |
+| AiSharedCommonPositionScore | BehaviorTree | TaskContextCrownAi | 单个合法站位的进展、支援、射程和疲劳邻敌评分及Allowed/KeepCurrent。 |
 | AiSharedCommonAssemblyExpansion | BehaviorTree | TaskContextCrownAi | 为当前集结队选择或维护临时中立村庄目标，不解除生产绑定。 |
 | AiSharedCommonVillagePreference | BehaviorTree | TaskContextCrownAi | 累加邻近中立点奖励和近己方、远敌方主城的敌村奖励。 |
 | `CrownAttributeSourceSet` | BehaviorTree | `TaskContextCrownAttributeSourceSet` | 原子替换或撤回限定命名空间的持续属性来源集，不补即时生命和护盾。 |
@@ -45,7 +45,7 @@
 | CrownAttackMagical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
 | CrownAttackHealing | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
 | CrownAttackArmorPiercing | BehaviorTree | TaskContextCrownAttackBuild | 构建部分忽略护甲的攻击，并通过独立节点注册加成说明。 |
-| AiFrontPositionFactors | BehaviorTree | TaskContextCrownAi | 对全部合法赶路落点，按到反向 B* 基准格的距离累计指数衰减奖励，并保留集结到位偏好；有攻击目标时调用机会因素。 |
+| AiFrontPositionFactors | BehaviorTree | TaskContextCrownAi | 对全部合法赶路落点，按到反向 B* 基准格的距离累计指数衰减奖励，并保留集结到位偏好；有攻击目标时调用机会因素，疲劳时按相邻敌军扣分。 |
 | AiFrontSourceScore | BehaviorTree | TaskContextCrownAi | 目标确定后，按统一单格步兵 G 与兵员位置比较空闲己方前线；同时严格超过最近合法来源的配置倍数及平地步兵 G 换算下限时覆盖为强惩罚分；新提案和筹备迁移共用。 |
 | AiFrontProductionSupportScore | BehaviorTree | TaskContextCrownAi | 比较为集结点产兵或不参与生产，累计 G 接近度、前线与已分配因素；新提案及归属变化后的支援复核共用。 |
 | AiMayorRecruitScore | BehaviorTree | TaskContextCrownAi | 镇长普通、扩编及应急征兵共用，读取本角色兵种基础分和黄金奖励，不评估通用战斗力或资源性价比。 |
@@ -63,7 +63,7 @@
 | CrownAnimationAreaOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 主体持帧与喷口至捕获区域的独立特效，支持末帧渐隐。 |
 | AiRepublicTechnologyScore | BehaviorTree | TaskContextCrownAi | 由角色科技优先级、受益及净收入事实评分，供共和国角色研发共用。 |
 | AiPriestAfterMarchScore | BehaviorTree | TaskContextCrownAi | 牧师赶路后比较有效治疗与严格超过阈值的补刀机会，保留抽样竞争。 |
-| AiStrategicTargetDirectionScore | BehaviorTree | TaskContextCrownAi | 保留候选排除结果，追加归一化职责方向奖励及离开中立占领地的惩罚和日志。 |
+| AiStrategicTargetDirectionScore | BehaviorTree | TaskContextCrownAi | 保留候选排除结果，按职责方向、占领驻留、伤势、有效盾和疲劳调整目标分数。 |
 | CrownSkillTimedAttributes | BehaviorTree | TaskContextCrownSkill | 将标准临时属性来源施加给自身，并按所属回合配对到期，成功标记Resolved。 |
 | CrownSkillCrossCells | BehaviorTree | TaskContextCrownSkill | 只读查询施放格并按 Shape 和 AreaRadius 生成鼠标中心提示区。 |
 | CrownAnimationChargePush | BehaviorTree | TaskContextCrownAnimationEvent | 从正式位移事件输出地面后退与可缩放的施放者随行虚影；参数由动画资产注入。 |

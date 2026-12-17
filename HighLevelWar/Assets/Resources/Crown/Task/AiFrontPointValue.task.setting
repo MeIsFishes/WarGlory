@@ -46,8 +46,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "food_add",
-          "food_log"
+          "food_add"
         ]
       },
       "Conditions": {
@@ -85,37 +84,12 @@
       }
     },
     {
-      "Name": "food_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Value"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "food"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "gold_seq",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "gold_add",
-          "gold_log"
+          "gold_add"
         ]
       },
       "Conditions": {
@@ -153,37 +127,12 @@
       }
     },
     {
-      "Name": "gold_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Value"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "gold"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "upgrades_seq",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "upgrades_add",
-          "upgrades_log"
+          "upgrades_add"
         ]
       },
       "Conditions": {
@@ -211,30 +160,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Front.Config.UpgradeWeight"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "upgrades_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Value"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrades"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},

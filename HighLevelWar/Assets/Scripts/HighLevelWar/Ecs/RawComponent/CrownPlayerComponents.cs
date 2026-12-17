@@ -44,6 +44,7 @@ namespace HighLevelWar
             }
         }
         [NonSerialized] public Dictionary<string,CrownUnitStats> AttributeCache;
+        [NonSerialized] internal CrownTechnologyIndex TechnologyIndex;
     }
     [Serializable] public sealed class CrownPlayerAi
     {

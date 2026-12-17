@@ -14,15 +14,27 @@ CrownUnitCsvData.csv 的 Supply 严格按整数读取，拒绝小数配置；ICr
 当前队伍关系由CrownTeamRules集中提供，Team与Faction/ColorRgb相互独立。控制与经济仍按Owner；中立位位不归任何友军队伍。
 ### 1.1 Component
 
-战局用 `CrownBattleComponent.UnitEntities` 按单位 ID 索引战场实体。`CrownPlayerEntities.Initialize` 为场上单位（含中立单位）挂载 `CrownUnitBuffComponent`，生成与离场经 `UpdateUnits` 维护。死亡先移出玩家名册，移出战场时销毁实体，战局释放时统一清理。组件的 `Buffs` 与可序列化的 `CrownUnitState.Buffs` 共用同一列表，组件只读暴露，回收时解除引用。推演单位与演出快照使用各自的副本。
+战局用 `CrownBattleComponent.UnitEntities` 按单位 ID 索引战场实体。`CrownPlayerEntities.Initialize` 为场上单位（含中立单位）挂载 `CrownUnitBuffComponent`，生成与离场经 `UpdateUnits` 维护。死亡先移出玩家名册，移出战场时销毁实体，战局释放时统一清理。组件通过只读接口访问 `CrownUnitState.Buffs` 的同一行，回收时解除引用。推演单位与演出快照使用各自的副本。
 
-`CrownArmyState.Progression.AttributeCache` 按玩家与兵种复用 `CrownUnitStats`，战场实例通过 `CrownUnitState.Attributes/AttributesReady` 保存含个人修正的投影。每个 `CrownAttribute` 同时缓存最终整数结果，查询键包含最低值、额外倍率、有效基础值、攻击标签及向下取整模式；相同条件复用结果，不再重复遍历修正。首个查询直接使用属性内字段，出现其他查询条件时才建立附加字典，缓存随属性对象复用。
+`CrownArmyState.Progression.AttributeCache` 按玩家与兵种复用 `CrownUnitStats`，战场实例通过 `CrownUnitState.Attributes/AttributesReady` 保存含个人修正的投影。`CrownAttribute.Value` 在修正列表为空且额外倍率为单位倍率时直接按基础值和最低值返回。普通取整的零基础值按最低值处理，向下取整仍比较下限。其他查询缓存最终整数结果，查询键包含最低值、额外倍率、有效基础值、攻击标签及向下取整模式；相同条件复用结果，不再重复遍历修正。首个查询直接使用属性内字段，额外条件保存在有容量上限的数组中。属性内部遍历原修正列表，外部调用仍通过只读集合访问。
 
-基础值实际变化、追加或清空修正、复制其他属性时统一清除最终值缓存；修正列表只读暴露，写入集中在属性内部。科技、Buff、成长和建筑修正继续沿原属性重建入口应用，重建、快照复制及单位回池均使受影响的缓存失效；缓存不改变原分层计算、舍入或攻击分类条件。地形与建筑位置等查询外部情境继续由原规则结算。关键入口：`CrownAttribute.Value`、`CrownUnitStats.CopyFrom`、`CrownAttributeRules.ForUnit`。
+最终值缓存按基础值、下限、倍率、攻击标签和舍入方式匹配。标签使用整数编码，空选择器与零标签分开。首个查询值单独保存，另外最多缓存 16 组查询，未命中时按原公式计算。通过属性包装器改动基础值或修改修正列表时清除缓存。按行复制基础值时，无修正的属性按实际基础值匹配已有查询结果。修正列表只读暴露，写入集中在属性内部。科技、Buff、成长和建筑修正继续沿原属性重建入口应用，重建、快照复制及单位回池沿用相同的分层计算、舍入和攻击分类条件。地形与建筑位置等查询外部情境继续由原规则结算。关键入口：`CrownAttribute.Value`、`CrownUnitStats.CopyFrom`、`CrownAttributeRules.ForUnit`。
+
+`CrownUnitStats` 按 `ECrownAttribute` 存放连续基础值。无修正的直接读取走整数分支，添加修正或读取明细时按需创建共享该值的 `CrownAttribute`。实例复制按行复制基础值，修正列表各自持有。疲劳、近战反击轮数和下一击魔法化从 Buff 列表一次读取。更新这些状态、绑定投影或回收时清除派生记录，列表长度变化也会触发重读。已绑定单位的占地查询直接读取尺寸。
+
+`CrownBattleState.UnitById` 按实例 ID 索引单位列表序号，命中时校验当前 ID。单位增删使索引失效，首次查询按当前列表重建，超出数组范围的稀疏 ID 回查原列表。`CrownBattleOccupancy` 按列表序号保存占地矩形，格位记录序号加一，重叠格回查原序。移动、出生、死亡和移除在通知前使占用失效。索引和派生记录不写入存档。
+
+普通游戏和独立模拟器共用 `CrownUnitTable`。生命与护盾、位置与朝向、行动状态分别按战场单位顺序紧凑排列，基础属性和修正对象索引按行连续存放。单位列表保留实例引用，供技能、策略和规则上下文使用。出生和归队经 `CrownBattleState.AddUnit` 绑定行，离场经 `RemoveUnitAt` 按原顺序前移后续行并重绑属性。预览、演出副本和离场英雄独立持有数据。
+
+在场单位的 Buff 按单位行存放，攻击数值按同时持有的攻击数据对象分配槽位，攻击修正和说明按同一槽位读取。缓冲区扩容时保留各行内容，攻击数据回池时释放槽位，战场回收时清空持有的引用。
+
+`JsonUtility` 写出单位时，`CrownUnitState` 将在场数值和 Buff 复制到原字段名对应的快照，保留原有 JSON 结构。读入时按单位列表顺序重建战场表，离场英雄保留独立数据。表引用、行号及派生属性缓存不写入快照，运行时属性按原有规则重新绑定。
+
+`CrownBoardRules.FillReachable` 在池化工作区内按格序号维护距离和待访问顺序。AI 使用 `ReachableCells` 枚举首次发现的坐标，结束查询后回收工作区。需要字典的界面和规则调用方通过 `ReachableCosts` 取得独立结果。`MarchPositions` 对同一单位、同一棋盘的一批候选落点共用 B* 阻挡数组，每格分别标记不可停留与不可通过。每次查询独立设置保留格、目标和搜索标记，重算通道路径后再次校验路径。
 
 `CrownArmyState.Economy.Resources` 是每玩家独立的 `ListenableVariable<CrownResourceTotals>`，保存粮食、金币、整数人口占用/上限以及下回合收入、维修和期末库存预测。既有 Food/Gold 字段仍是运行时余额权威，通知值由真实战局生成，不从演出知识快照生成。派生资源在每次战局初始化后重建。人口汇总使用宽整数中间值并检查转为 int 的范围。
 
-资源链路：相关玩法修改调用 `CrownResourceRules.Changed`，命令与回合等复合操作通过 `Batch` 在最外层结束时合并计算，最终只对值有变化的玩家发送 Dirty。初始化入口为 `CrownResourceRules.Initialize`，发布入口为 `CrownResourceRules.Changed`，界面监听入口为 `CrownBoardController.InitListeners`。单位生成/伤亡/治疗/移动、订单开始/取消/部署、建筑归属/繁荣/建设/升级、科技及属性变化均在真实结算边界更新。稳定状态的人口与预测查询读取缓存，事务中规则验证仍读取当前真实状态，避免用旧缓存校验招募。单纯演出推进不重算资源；本地玩家或观战对象变化由 ResourceObserver 通知换绑。战斗回收时使每玩家资源变量与观察者变量失效，单位回池清空经济归属引用。
+资源快照由库存、供给和收支预估的变动触发。命令成功本身不触发重算。复合操作通过 `Batch` 合并变动，最外层结束时只对快照值有变化的玩家发送 Dirty。初始化入口为 `CrownResourceRules.Initialize`，发布入口为 `CrownResourceRules.Changed`，界面监听入口为 `CrownBoardController.InitListeners`。单位生成、死亡、归属、人口修正、技能扣费、击杀奖励、订单、建筑及科技结算会影响资源。有据点时，移动、受伤、治疗和延迟区域变化还会影响维修或村庄预估。无据点时跳过维修预测，仍结算收入、人口和维护费。稳定状态的人口与预测查询读取缓存，事务中规则验证仍读取当前真实状态，避免用旧缓存校验招募。单纯演出推进不重算资源；本地玩家或观战对象变化由 ResourceObserver 通知换绑。战斗回收时使每玩家资源变量与观察者变量失效，单位回池清空经济归属引用。
 
 `CrownArmyState.Info.Identity` 是战斗入口创建的名称、头像资源键、队伍、颜色与玩家槽位快照。`CrownBattleComponent.AnnouncedTurnPlayer/AnnouncedOwnTurn` 仅记录表现确认，`TurnBannerPending` 比较当前己方回合，终局自动解除；不改变回合规则或新增战斗阶段。UiBlockers继续暂缓指令；TurnBannerUiBlockers记录横幅份额，MapNavigationBlocked只把其他UI份额视为镜头阻挡，Component回收清零。
 
@@ -201,7 +213,7 @@ Unity Profiler 的 `HighLevelWar.Logic.Commands` 覆盖战斗指令更新，包�
 
 狼人科技使用 CrownTechnologyCsvData 的响应图。CrownTechnologyApply 经 TaskContextCrownTechnology 写入属性来源及技能，IncludedModelIds 与 ExcludedModelIds 在模型切换时重新判定。CrownTechnologyModifier 经 TaskContextCrownModifier 只读查询技能增量。CrownSkillCsvData 的 EffectTask 以 TaskContextCrownSkill 运行 CrownSkillPounce，先求敌军占地外沿最近合法邻格，再移动并执行引用普攻的技能攻击。CrownPassiveDamage 通过 PassiveBlackboard.EffectTask 在 SkillCompleted 时以 TaskContextCrownBuff 运行 CrownSkillKillCooldown。
 
-普通攻击的同步攻击组通过 Unity Profiler 的 `HighLevelWar.Attack.Resolve`、`Attack.Task`、`Attack.ExecuteGroup` 和 `Attack.ApplyStrike` 分别观察攻击结算、Task 调用、节点结算与逐击载荷。`BbxCommon.Task.Definition.Miss` 记录缓存未命中的定义加载，其下有 `Read`、`Parse` 与 `Bridge`。节点实例化、即时执行和退出回收对应 `BbxCommon.Task.Build`、`Task.Immediate.Execute` 和 `Task.Immediate.Release`。这些包含式采样在时间线上按调用层级读取。
+普通攻击的同步攻击组通过 Unity Profiler 的 `HighLevelWar.Attack.Resolve`、`Attack.Task`、`Attack.ExecuteGroup` 和 `Attack.ApplyStrike` 分别观察攻击结算、Task 调用、节点结算与逐击载荷。`BbxCommon.Task.Definition.Miss` 记录缓存未命中的定义加载，其下有 `Read`、`Parse` 与 `Bridge`。节点实例化、即时执行和退出回收对应 `BbxCommon.Task.Build`、`Task.Immediate.Execute` 和 `Task.Immediate.Release`。这些包含式采样在时间线上按调用层级读取。仅包含标准根和一个无条件一次性节点的即时图可直接租用子节点，仍按当次上下文绑定字段并执行节点完整生命周期。已有整树复用的图保留原路径。重新注册后按新定义识别结构。
 
 主动技能可通过 `CrownSkillCsvData.CastConditionTask` 配置同步施放条件图。该入口以独立的 `TaskContextCrownSkill` 注入 `CastConditionBlackboard`，由 `CrownSkillRules.AvailabilityProblem` 读取结果，拒绝的施放不扣费用或进入冷却。施放格与区域提示继续由 `CastCellTask` 查询。自动施放模式从 `CastMode` 读取，`Self` 提供施法者作为单位目标，`SelfCell` 提供其当前格。正式执行重新解析施法者当前位置并校验施放条件。
 
@@ -209,7 +221,7 @@ CrownSkillRules.QueryCells 从技能表 CastCellTask 读取施放格入口，绑
 
 召唤技能沿CrownSkillCsvData.EffectTask创建TaskContextCrownSkill，即时TaskOnceCrownSummon登记或取消持久施工，Context随本次技能回收。CrownSummonRules.OwnTurnStarted读取召唤表BehaviorTask，创建TaskContextCrownSummon；CrownSummonWatchtower在Sequence中运行选可见合法目标与正式攻击节点，无候选安全完成。SummonAttributes响应读取升级行Task和Blackboard，复用TaskOnceCrownTechnology.InputPrefix描述实例属性，非空前缀不回退个人输入；不注册玩家全局来源。CrownModelMatch以TaskContextCrownUnitModel读取只读模型事实。
 
-角色入口为 AiFiveLayerDecision。发展、资源、战略点、生产和位位决策及其配置、任务完成再分配与评分日志详见[An 决策](../../Gameplay/ai-decision/ai-decision.md)。
+角色入口为 AiFiveLayerDecision。发展、资源、战略点、生产和单位决策及其配置、任务完成再分配与候选评分详见[AI 决策](../../Gameplay/ai-decision/ai-decision.md)。
 
 CrownEconomyRules.Buildingnncome通过固定入口键CrownVillagenncome调用TaskApi.Runnmmediate，绑定TaskContextCrownVillagenncome。配置源Assets/Resources/Crown/Task/CrownVillagenncome.task.setting，经项目转换脚本生成运行与编辑器文件；每村两种资源共用一次回调，结束后finally回池。
 
@@ -320,6 +332,8 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 升级时播放建筑图集，Upgrade-Mallet与Upgrade-Smoke循环，完成后播放Upgrade-Fireworks；村庄庆典复用同一礼花资产。静态Rawnmage读取通用帧的图集区域和配准；木槌柄端配准保存在各帧Offset中。图集保持原尺寸，以归一化SourceUv保留非整数像素边界。独立的帧间隔常量、硬编码握点和直接播放锤击/烟花的分支已移除。
 
 ### 3.3 伤害与治疗结算
+
+战斗预演通过 `CrownCombatRules.PreviewSnapshot.Read` 创建独立的单位副本。`CrownAttributeRules.BindPreview` 将已就绪且归属一致的有效属性复制到副本，保留副本的战场关联，属性失效或来源不匹配时仅重建副本。预演沿路径更新朝向和坐标，保留当前回合已经结算的枪阵护盾。
 
 威尔的 `will-armor-piercing` 通过 `CrownPassiveAttributes` 对物理攻击提供 `ArmorPenetration`。攻击构建取该比例与攻击图配置的较大值，剩余护甲向上取整。预览、反击和 AI 快照共用攻击构建结果。战锤兵的科技与威尔的升级共同授予 `technology-republic-armor-shred`。威尔的升级设置 MountSkillSourceOnly，优势只来自被动。破甲锤的 `RollRules` 筛选战锤兵普攻、威尔普攻和飞锤，目标原始护甲达到5点时提供一层优势。出站 `RollRules` 的可选第十段 `TargetMinBaseArmor` 默认为0，表示没有护甲门槛。`CrownUnitStats.BaseArmorOf` 读取护甲属性的基础值，未投影的单位使用配置护甲。攻击预览、实际结算和 AI 观察均使用该值。地形、科技、临时护甲及本次攻击的破甲比例不改变判定。
 
@@ -440,6 +454,12 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 
 ### 3.4 Buff与状态结算
 
+`CrownBattleState.CellEntered` 按地图坐标订阅。普通移动逐步提交位置，冲锋按实际步进、抛掷和传送按落点结算。占用索引失效后，同步监听者通过 `MessageData.GetData<CrownUnitState>()` 读取移动单位。多格单位仅通知新覆盖的格子。技能离场时应解除订阅，战斗回收时统一释放。
+
+枪阵由 `CrownFormationRules.BeginTurn` 在所属方回合恢复护盾前判定。出生、研究完成、移动及邻居死亡均不触发重算。变更归属时移除该单位的枪阵来源。疲劳达到阈值时保留可序列化的属性来源，只更新受击掷骰规则和观察缓存。
+
+`CrownBuffRules.Dispatch` 通过 `TaskApi.RunImmediate` 派发战斗事件。纯静态订阅序列首次按完整图执行，之后按事件键选择响应。没有匹配项时跳过响应，有动态输入、条件、同键多个监听或当前上下文已挂载相应监听时沿用完整图。被动和科技独立响应。永久属性来源替换按新旧来源限定兵种的并集校验场上单位和招募投影，有无条件来源时校验全部兵种。
+
 暗夜祝福与精良武器复用 CrownBuffRules.SetTimedAttributes。ExpiresAtSourceTurnStart 按 SourcePlayer 判定，重复应用覆盖同一来源。旧换装来源缺少时限时，CrownAttributeRules.Bind 按持有者与当前科技补登记期限。解除疲劳仅清理疲劳层和属性来源。零工期自动召唤物按 LastActedOwnTurn 防止重复行动，最后一次自动攻击机会结束后由 OwnTurnEnded 撤离。
 
 `CrownBuffRules.AddTimed` 接收单层属性来源、施加单位、回合数、图标、说明、增减益标志和层数上限。每个目标按 `buff:` 加来源 ID 合并，默认一层。重复施加沿用较晚的到期时间，按上限累层并记录最近施加者。固定值按层数相乘，Legacy 倍率连乘，其他层的百分比按层累加。按目标的所属回合末到期，在自己回合获得时计入当前回合。通过 `SetTimedAttributes` 与 `CrownAttributeRules.SetTemporary` 只登记一条生效来源。`RemoveTimed` 按原始 ID 移除，驱散或到期同时撤销对应属性修正。已有技能继续使用 `skill-status:` 来源以及各自的施法方开始、目标方结束或攻击后消耗规则。
@@ -474,9 +494,11 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 
 持续施法锁定移动与攻击；普通受伤保留，位移偏离原点、施法者死亡或塔架丢失会经Validate清除并移除未完工塔，不返还已付SP。威尔的初始技能表只授予施工，技能配置不再提供主动取消施工项；中断仍复用CrownChannelRules.Cancel。开始、结束及中断事件用ChannelStateCaptured/ChannelAfter在各自事件边界更新视觉状态，不直接泄漏最终权威状态。升级提交时仅刷新施法者正在引导的未完工召唤物，已应用的升级按标识去重，生命增量按属性差额应用。
 
-强行军出生响应登记SpawnMovement与ConsumeSpawnMovement双Buff及临时属性来源，到期记录首个可行动己方回合。CrownAtOwnTurnEnd通过ConsumeSpawnMovement清理到期配对与来源；移动及受阻不清理。CrownAfterMove为空基础序列，真实移动结算通过MoveCompleted同步派发并支持全局同名CSV响应；零位移不派发。普通装填到期仅处理AttackBlocked。恢复只读取当前配对Buff记录，不重放出生事件。An下一己方回合威胁预测保留新兵奖励，排除将在当前己方回合末到期的奖励。
+强行军出生响应登记SpawnMovement与ConsumeSpawnMovement双Buff及临时属性来源，到期记录首个可行动己方回合。CrownAtOwnTurnEnd通过ConsumeSpawnMovement清理到期配对与来源；移动及受阻不清理。普通移动按实际进入的格子派发事件，零位移和受阻未进入的格子不派发。普通装填到期仅处理AttackBlocked。恢复只读取当前配对Buff记录，不重放出生事件。An下一己方回合威胁预测保留新兵奖励，排除将在当前己方回合末到期的奖励。
 攻击表的 ReloadTurns 指定需要装填的攻击会被禁用几个完整己方回合。Reload 必须与 ReloadTurns 是否大于零一致，射击军火枪及手枪骑兵的手枪均读取各自攻击行的配置。单位的 Buffs 保存装填状态，NextAttackTurn 投影最晚到期时刻。CrownBuffEvents 在攻击完成后执行 CrownAfterAttack，该图按上下文 AttackId 读取当前攻击的 ReloadTurns，到期回合为 OwnTurn + ReloadTurns + 1。射击后进入装填，按所属回合推进并在到期时移除；小刀不触发也不被装填禁止。CrownExpireBuffs在所属回合触发，中立按Round处理。图同步执行、关联Context独立池化；状态、表现及An复制Buffs，回池清空。
 ### 3.5 位位创建与销毁
+
+单位出生或重新绑定时，`CrownAttributeRules.Rebuild` 从所属玩家的 `CrownTechnologyIndex` 取得科技修正和受伤响应。研发完成后，`CrownTechnologyRules.InitializeCompletedTechnology` 使该玩家的招募投影失效，更新己方现存单位，再结算阵型。科技索引不写入存档，按已完成科技的次序生成，同类修正以首个符合条件的来源为准。预演和普通数值变化复用已有结果，标签、模型或攻击配置变化时重新筛选适用项。位置、存活状态和本次攻击的命中条件仍在结算时判断。
 
 出生、移除、死亡、位置提交和移动演出开始/结束通过 `CrownUnitChanges.Notify` 更新战局持有的非序列化 `UnitChanges`。出生在单位加入正式集合后通知，死亡在伤害结算到零生命时通知，撤离及死亡清理在回池前通知，移动到达或异常终止在移除飞行记录后通知。负载只保存单位标识，预览副本不绑定权威战局。`CrownBattleComponent` 回收时先 MakeInvalid，再释放单位与地图；UI 沿 ModelWrapper 的 Show 生命周期消费，不参与规则结算。
 

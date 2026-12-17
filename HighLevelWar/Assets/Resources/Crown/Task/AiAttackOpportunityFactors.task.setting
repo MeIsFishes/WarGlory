@@ -71,8 +71,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_4",
-          "TaskOnceCrownAiScoreLog_5"
+          "TaskOnceBlackboardNumber_4"
         ]
       },
       "Conditions": {
@@ -112,30 +111,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_5",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "free_attack"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_6",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -165,8 +140,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_8",
-          "TaskOnceCrownAiScoreLog_9"
+          "TaskOnceBlackboardNumber_8"
         ]
       },
       "Conditions": {
@@ -206,37 +180,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_9",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "advantage_attack"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_10",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_12",
-          "TaskOnceCrownAiScoreLog_13"
+          "TaskOnceBlackboardNumber_12"
         ]
       },
       "Conditions": {
@@ -300,37 +249,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_13",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "assembly_disruption"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "damage_fraction_seq",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "damage_fraction_add",
-          "damage_fraction_log"
+          "damage_fraction_add"
         ]
       },
       "Conditions": {
@@ -358,34 +282,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Tactics.Unit.DamageFractionWeight"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "damage_fraction_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "damage_fraction"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Tactics.Fact.DamageFraction"
         }
       },
       "ConnectPoints": {},

@@ -44,8 +44,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "SkipDevelopmentAdd",
-          "SkipDevelopmentLog"
+          "SkipDevelopmentAdd"
         ]
       },
       "Conditions": {
@@ -73,34 +72,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "SkipDevelopmentLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "skipdevelopment"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_SKIPDEVELOPMENT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},

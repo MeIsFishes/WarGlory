@@ -87,7 +87,7 @@ namespace HighLevelWar.Editor
                 Check(CrownSkillRules.Execute(sniperState,new CrownAction{Unit=sniper.Id,SkillId="robinhood-snipe",Target=wounded.Id,Destination=wounded.Cell})==null && sniper.Sp==0 && sniper.Acted,"sniper real cast at range four pays action and SP");
                 var preset=CrownEconomyRules.AddUnit(sniperState,"Empire_RobinHood",0,new CrownCell(8,8),false,startup:new CrownUnitStartupData{HeroLevel=5,HeroUpgradeIds=new[]{"ROBINHOOD-GIANT_SLAYER","ROBINHOOD-SNIPE"}});
                 Check(preset.Skills.Count(x=>x.Id=="robinhood-snipe")==1 && CrownBoardRules.UnitData(preset).CombatAttribute(ECrownAttribute.TargetHealthDamagePercent)==6,"startup grants skills and attributes once");
-                var restored=UnityEngine.JsonUtility.FromJson<CrownUnitState>(UnityEngine.JsonUtility.ToJson(preset));restored.Id=999;sniperState.Units.Add(restored);CrownAttributeRules.Bind(sniperState,restored);
+                var restored=UnityEngine.JsonUtility.FromJson<CrownUnitState>(UnityEngine.JsonUtility.ToJson(preset));restored.Id=999;sniperState.AddUnit(restored);CrownAttributeRules.Bind(sniperState,restored);
                 Check(restored.HeroUpgrades.SequenceEqual(preset.HeroUpgrades) && CrownBoardRules.UnitData(restored).CombatAttribute(ECrownAttribute.TargetHealthDamagePercent)==6 && restored.Skills.Count(x=>x.Id=="robinhood-snipe")==1,"serialized upgrade restore retains one instance source/skill");
                 var defense=State();var dodger=Hero(defense);Buy(defense,dodger,"ROBINHOOD-DODGE");
                 var bow=CrownEconomyRules.AddUnit(defense,"Empire_Archer",1,new CrownCell(4,2),false);

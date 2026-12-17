@@ -30,6 +30,22 @@ namespace BbxCommon
     }
 
 
+    /// <summary>Optional contract for a once node whose only effect is to subscribe until collection.
+    /// A compiled callback must capture only constant configuration, never the pooled node or context.
+    /// Return null to keep normal graph execution.</summary>
+    public interface IImmediateEventListener
+    {
+        Action<TaskContextBase> CompileListener(out int key);
+    }
+
+    /// <summary>Terminal dispatch paired with one listener type. The selector must be independent
+    /// of the node instance and return null when runtime listeners require ordinary dispatch.</summary>
+    public interface IImmediateEventDispatch
+    {
+        Type ListenerType { get; }
+        Func<TaskContextBase, int?> EventSelector { get; }
+    }
+
     public static class TaskApi
     {
         private static readonly Unity.Profiling.ProfilerMarker immediateExecuteMarker = new("BbxCommon.Task.Immediate.Execute");
@@ -39,6 +55,9 @@ namespace BbxCommon
         {
             TaskManager.Instance.RegisterTask(key, value);
         }
+
+        /// <summary>Identity of the loaded, inspectable definition. Zero means metadata cannot be cached.</summary>
+        public static long DefinitionVersion(string key) => TaskManager.Instance.DefinitionVersion(key);
 
         public static void RunTask(TaskBase task)
         {
@@ -104,22 +123,37 @@ namespace BbxCommon
         /// </summary>
         public static ETaskRunState RunImmediate(string key, TaskContextBase context)
         {
-            var task = TaskManager.Instance.CreateImmediateTask(key, context);
+            var task = TaskManager.Instance.CreateImmediateTask(key, context, out var registration, out var callback);
+            if (callback != null)
+            {
+                using var profile = immediateExecuteMarker.Auto();
+                callback(context);
+                return ETaskRunState.Succeeded;
+            }
             if (task == null) throw new InvalidOperationException("Cannot load immediate task: " + key);
+            bool completed = false, entered = false;
             try
             {
                 using var profile = immediateExecuteMarker.Auto();
                 task.Enter();
+                entered = true;
                 var result = task.Update(0);
                 if (result == ETaskRunState.Running)
                     throw new InvalidOperationException("Immediate task did not finish: " + key);
+                completed = true;
                 return result;
             }
             finally
             {
                 using var profile = immediateReleaseMarker.Auto();
-                try { task.Exit(); }
-                finally { task.CollectToPool(); }
+                bool exited = false;
+                // A normal root exits its leaf only after the leaf entered successfully.
+                try { if (entered || !registration.IsDirectLeaf(task)) task.Exit(); exited = true; }
+                finally
+                {
+                    if (completed && exited) registration.Release(task);
+                    else task.CollectToPool();
+                }
             }
         }
 

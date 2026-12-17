@@ -53,7 +53,7 @@ namespace HighLevelWar
                 OriginCell=caster.Cell,ReadyOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+(int)skill.EffectBlackboard.GetLong("DelayOwnTurns"))};
             caster.Acted=caster.Moved=true;
             Capture(state,caster);
-            UnityEngine.Debug.Log("[CrownFlow] prayer-start caster="+caster.Id+" target="+target.Id+" paid="+cost+" ready="+caster.Channel.ReadyOwnTurn);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-start caster="+caster.Id+" target="+target.Id+" paid="+cost+" ready="+caster.Channel.ReadyOwnTurn);
             return true;
         }
         private static bool PrayerValid(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,CrownUnitState target)
@@ -81,7 +81,7 @@ namespace HighLevelWar
                     string error=CrownHealingRules.Resolve(state,caster,target,channel.AttackId,true,true);
                     if(error!=null){Cancel(state,caster,"invalid-target");continue;}
                     caster.SpRecoveryBlockedOwnTurn=turn;caster.Channel=null;Capture(state,caster);
-                    UnityEngine.Debug.Log("[CrownFlow] prayer-complete caster="+caster.Id+" target="+target.Id+" ownTurn="+turn+" hp="+target.Hp+" sp="+caster.Sp);
+                    if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-complete caster="+caster.Id+" target="+target.Id+" ownTurn="+turn+" hp="+target.Hp+" sp="+caster.Sp);
                 }
             }
             finally{due.Clear();due.CollectToPool();}
@@ -101,7 +101,7 @@ namespace HighLevelWar
             caster.Acted=caster.Moved=true;
             Capture(state,caster);
             CrownSummonRules.RecordSpawn(state,summon);
-            UnityEngine.Debug.Log("[CrownFlow] channel-start caster="+caster.Id+" summon="+summon.Id+" ready="+ready+" cell="+summon.Cell);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] channel-start caster="+caster.Id+" summon="+summon.Id+" ready="+ready+" cell="+summon.Cell);
             return true;
         }
         public static void Cancel(CrownBattleState state,CrownUnitState caster,string reason)
@@ -127,13 +127,12 @@ namespace HighLevelWar
                         SpChange=caster.Sp-before,SpAfter=caster.Sp,SpFeedbackLocKey="CROWN_PRAYER_INTERRUPTED"});
                     state.LastMessage=LocApi.GetLocText("CROWN_PRAYER_INTERRUPTED",caster.Sp-before);
                 }
-                CrownResourceRules.Changed(state);
-                UnityEngine.Debug.Log("[CrownFlow] prayer-cancel caster="+caster.Id+" reason="+reason+" alive="+(caster.Hp>0)+" sp="+caster.Sp);
+                if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-cancel caster="+caster.Id+" reason="+reason+" alive="+(caster.Hp>0)+" sp="+caster.Sp);
                 return;
             }
             var tower=state.Units.Find(u=>u.Id==channel.TargetUnitId && u.Summon?.Completed==false);
             if(tower!=null)CrownSummonRules.Remove(state,tower,reason);
-            UnityEngine.Debug.Log("[CrownFlow] channel-cancel caster="+caster.Id+" reason="+reason);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] channel-cancel caster="+caster.Id+" reason="+reason);
         }
         public static void Validate(CrownBattleState state)
         {

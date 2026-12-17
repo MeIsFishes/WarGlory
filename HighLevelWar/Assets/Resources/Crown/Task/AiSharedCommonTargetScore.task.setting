@@ -49,6 +49,9 @@
           "TaskOnceBlackboardNumber_24",
           "TaskOnceBlackboardNumber_25",
           "TaskOnceBlackboardNumber_26",
+          "ShieldCost",
+          "FatigueFocus",
+          "NearFatigueFocus",
           "TaskNodeSelector_31",
           "TaskNodeSelector_36",
           "TaskNodeSelector_41",
@@ -736,13 +739,10 @@
     {
       "Name": "TaskNodeSequence_30",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -833,13 +833,10 @@
     {
       "Name": "TaskNodeSequence_35",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -930,13 +927,10 @@
     {
       "Name": "TaskNodeSequence_40",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1027,13 +1021,10 @@
     {
       "Name": "TaskNodeSequence_45",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1124,13 +1115,10 @@
     {
       "Name": "TaskNodeSequence_50",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1246,13 +1234,10 @@
     {
       "Name": "TaskNodeSequence_56",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1393,13 +1378,10 @@
     {
       "Name": "TaskNodeSequence_63",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1540,13 +1522,10 @@
     {
       "Name": "TaskNodeSequence_70",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1687,13 +1666,10 @@
     {
       "Name": "TaskNodeSequence_77",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1784,13 +1760,10 @@
     {
       "Name": "TaskNodeSequence_82",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1926,6 +1899,160 @@
           "Village_4"
         ]
       },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HeavyShield",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetShield"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldCap",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": -10
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "HeavyShield"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldPoints",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetShield"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": -0.5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldCost",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ShieldCap",
+          "ShieldPoints"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FatigueFocus",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetFatigued"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 8
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearFatigueFocus",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetNearFatigue"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 4
+        }
+      },
+      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],

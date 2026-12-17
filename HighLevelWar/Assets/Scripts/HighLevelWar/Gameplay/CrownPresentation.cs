@@ -176,7 +176,7 @@ namespace HighLevelWar
                 CrownHeroRules.CopyProgression(source,u);
                 u.Sp=source.Sp;u.Skills.Clear();foreach(var skill in source.Skills)u.Skills.Add(new CrownUnitSkillState{Id=skill.Id,ReadyOwnTurn=skill.ReadyOwnTurn,SlotKey=skill.SlotKey,SlotOrder=skill.SlotOrder});
                 u.FormationShieldRemaining=source.FormationShieldRemaining;u.FormationShieldGrantedTurn=source.FormationShieldGrantedTurn;
-                u.CaptureProgress=source.CaptureProgress;u.CaptureBuilding=source.CaptureBuilding;u.Healed=source.Healed;u.Buffs.Clear();u.Buffs.AddRange(source.Buffs);u.TemporaryArmor=source.TemporaryArmor;u.TemporaryMove=source.TemporaryMove;component.VisualUnits.Add(u);
+                u.CaptureProgress=source.CaptureProgress;u.CaptureBuilding=source.CaptureBuilding;u.Healed=source.Healed;u.CombatStatus=default;u.Buffs.Clear();u.Buffs.AddRange(source.Buffs);u.TemporaryArmor=source.TemporaryArmor;u.TemporaryMove=source.TemporaryMove;component.VisualUnits.Add(u);
             }
             var initial=ObjectPool<BattleFrame>.Alloc();initial.Read(s,0);component.Frames.Add(initial);component.VisualFrame=initial;
             s.PresentationFrames=component.Frames;
@@ -209,7 +209,7 @@ namespace HighLevelWar
                 visual.Hp=actual.Hp;visual.Shield=actual.Shield;visual.Sp=actual.Sp;
                 visual.CaptureProgress=actual.CaptureProgress;visual.CaptureBuilding=actual.CaptureBuilding;
                 visual.TemporaryArmor=actual.TemporaryArmor;visual.TemporaryMove=actual.TemporaryMove;
-                visual.Buffs.Clear();visual.Buffs.AddRange(actual.Buffs);
+                visual.CombatStatus=default;visual.Buffs.Clear();visual.Buffs.AddRange(actual.Buffs);
             }
             if(component.Frames.Count>0)
             {var frame=component.Frames[component.Frames.Count-1];frame.Read(component.State,id);ApplyFrame(component,frame);}
@@ -825,7 +825,7 @@ namespace HighLevelWar
             {
                 if(!component.PresentationEvents.Exists(e=>e.Actor==unit.Id || e.Target==unit.Id))continue;
                 var final=component.State.Units.Find(u=>u.Id==unit.Id);if(final==null)continue;
-                unit.Acted=final.Acted;unit.Moved=final.Moved;unit.MovementSpent=final.MovementSpent;unit.Healed=final.Healed;unit.Buffs.Clear();unit.Buffs.AddRange(final.Buffs);
+                unit.Acted=final.Acted;unit.Moved=final.Moved;unit.MovementSpent=final.MovementSpent;unit.Healed=final.Healed;unit.CombatStatus=default;unit.Buffs.Clear();unit.Buffs.AddRange(final.Buffs);
                 unit.Sp=final.Sp;unit.TemporaryShield=final.TemporaryShield;unit.PhysicalBarrier=final.PhysicalBarrier;unit.MagicalBarrier=final.MagicalBarrier;unit.TemporaryShieldExpiresOnOwnTurn=final.TemporaryShieldExpiresOnOwnTurn;
                 unit.FormationShieldRemaining=final.FormationShieldRemaining;unit.FormationShieldGrantedTurn=final.FormationShieldGrantedTurn;
                 unit.CaptureProgress=final.CaptureProgress;unit.CaptureBuilding=final.CaptureBuilding;

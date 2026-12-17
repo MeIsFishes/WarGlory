@@ -48,8 +48,7 @@ namespace HighLevelWar
             if(sources.Count==0)return;
             for(int i=0;i<sources.Count;i++)scores.Add(SourceScore(c,sources[i],batch.Target,sourceFacts[i].distance,sourceFacts[i].travel,nearestG));
             uint random=campaign.PlanningRandom==0?unchecked(s.InitialSeed^(uint)(player+1)*2246822519u):campaign.PlanningRandom;
-            var ids=new List<string>();foreach(var source in sources)ids.Add(source+"/"+batch.Target);
-            int selected=CrownAiScoring.Choose(c,scores,ids,"operation-source",policy.SourceTemperature,ref random,minimum:double.MinValue,retention:policy.CandidateRetention);
+            int selected=CrownAiSystem.Softmax(scores,policy.SourceTemperature,double.MinValue,ref random,retention:policy.CandidateRetention);
             if(selected<0)return;
             var replacement=alternatives[selected];
             // All routes have been validated before the persistent source or any route is touched.

@@ -51,7 +51,8 @@
           "TaskNodeSelector_82",
           "TaskNodeSelector_91",
           "SpacingBranch",
-          "SpacingKeepBranch"
+          "SpacingKeepBranch",
+          "FatigueChoice"
         ]
       },
       "Conditions": {
@@ -563,13 +564,10 @@
     {
       "Name": "TaskNodeSequence_26",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -710,13 +708,10 @@
     {
       "Name": "TaskNodeSequence_33",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -857,13 +852,10 @@
     {
       "Name": "TaskNodeSequence_40",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1004,13 +996,10 @@
     {
       "Name": "TaskNodeSequence_47",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1176,13 +1165,10 @@
     {
       "Name": "TaskNodeSequence_55",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1298,13 +1284,10 @@
     {
       "Name": "TaskNodeSequence_61",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1420,13 +1403,10 @@
     {
       "Name": "TaskNodeSequence_67",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1567,13 +1547,10 @@
     {
       "Name": "TaskNodeSequence_74",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1690,13 +1667,10 @@
     {
       "Name": "TaskNodeSequence_80",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1788,13 +1762,10 @@
     {
       "Name": "TaskNodeSequence_85",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -1894,13 +1865,10 @@
     {
       "Name": "TaskNodeSequence_90",
       "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {
-        "Tasks": {
-          "Source": "Value",
-          "Value": ""
-        }
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
       },
-      "ConnectPoints": {},
       "Conditions": {
         "Enter": [],
         "During": [],
@@ -2202,6 +2170,89 @@
         "Tasks": [
           "SpacingRelease",
           "SpacingKeepNo"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Exposed",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.ActorFatigued"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FatigueExposure",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.AdjacentEnemies"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": -8
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "Exposed"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FatigueSkip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FatigueChoice",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FatigueExposure",
+          "FatigueSkip"
         ]
       },
       "Conditions": {

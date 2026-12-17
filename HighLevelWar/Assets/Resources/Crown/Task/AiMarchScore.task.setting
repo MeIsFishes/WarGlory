@@ -47,8 +47,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor0Add",
-          "Factor0Log"
+          "Factor0Add"
         ]
       },
       "Conditions": {
@@ -76,34 +75,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Factor0Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "march_base"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_MARCH_BASE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -143,8 +114,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor1Add",
-          "Factor1Log"
+          "Factor1Add"
         ]
       },
       "Conditions": {
@@ -184,34 +154,6 @@
       }
     },
     {
-      "Name": "Factor1Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "march_goal"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_MARCH_GOAL"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Tactics.Fact.GoalDistance"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "Factor2Condition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -241,8 +183,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor2Add",
-          "Factor2Log"
+          "Factor2Add"
         ]
       },
       "Conditions": {
@@ -282,34 +223,6 @@
       }
     },
     {
-      "Name": "Factor2Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "march_retreat"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_MARCH_RETREAT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "Factor3Condition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -339,8 +252,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor3Add",
-          "Factor3Log"
+          "Factor3Add"
         ]
       },
       "Conditions": {
@@ -370,34 +282,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Factor3Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "march_capture"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_MARCH_CAPTURE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},

@@ -70,7 +70,6 @@ namespace HighLevelWar
             var owned=caster.Skills[index];
             owned.ReadyOwnTurn=CrownBuffRules.OwnTurn(state,caster.Owner);
             CrownSkillRules.SetCooldown(caster,index,owned);
-            CrownResourceRules.Changed(state);
         }
 
         public static void OwnTurnEnded(CrownBattleState state)
@@ -177,7 +176,6 @@ namespace HighLevelWar
             CrownSkillRules.Restore(caster,sp);
             if(caster.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",Actor=caster.Id,
                 Target=caster.Id,Cell=caster.Cell,SpChange=caster.Sp-before,SpAfter=caster.Sp});
-            CrownResourceRules.Changed(state);
         }
     }
 

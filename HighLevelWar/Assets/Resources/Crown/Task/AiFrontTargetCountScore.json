@@ -111,7 +111,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "2%||%5%||%10%||%13%||%17%||%"
+                    "Value": "2%||%4%||%8%||%10%||%13%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -171,7 +171,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "3%||%4%||%"
+                    "Value": "3%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -311,7 +311,7 @@
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "FullTypeName": "BbxCommon.TaskNodeSequence",
             "FieldInfos": {
                 "Default.TypeInfo": {
                     "SpecialType": "List",
@@ -323,40 +323,14 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
-                    "FieldName": "ScoreKey",
+                    "FieldName": "Tasks",
                     "ValueSource": {
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
                         "Value": "Value"
                     },
-                    "Value": "Front.Score"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "FactorId",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "preference"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LocKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "CROWN_AI_SCORE_TOTAL"
+                    "Value": "5%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -394,66 +368,6 @@
         },
         "5, Key": 5,
         "5, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "BbxCommon.TaskNodeSequence",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "Tasks",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "6%||%7%||%"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "6, Key": 6,
-        "6, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -551,94 +465,8 @@
                 }
             }
         },
-        "7, Key": 7,
-        "7, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownAiScoreLog",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "ScoreKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Front.Score"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "FactorId",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "dispersion"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LocKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "CROWN_AI_SCORE_TOTAL"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "8, Key": 8,
-        "8, Value": {
+        "6, Key": 6,
+        "6, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -723,8 +551,8 @@
                 }
             }
         },
-        "9, Key": 9,
-        "9, Value": {
+        "7, Key": 7,
+        "7, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -809,8 +637,8 @@
                 }
             }
         },
-        "10, Key": 10,
-        "10, Value": {
+        "8, Key": 8,
+        "8, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -833,7 +661,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "11%||%12%||%"
+                    "Value": "9%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -843,9 +671,9 @@
                         "SpecialType": "int"
                     }
                 },
-                "0": 8,
-                "1": 9,
-                "2": 16
+                "0": 6,
+                "1": 7,
+                "2": 12
             },
             "ConditionReferences": {
                 "Default.TypeInfo": {
@@ -872,8 +700,8 @@
                 }
             }
         },
-        "11, Key": 11,
-        "11, Value": {
+        "9, Key": 9,
+        "9, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -971,94 +799,8 @@
                 }
             }
         },
-        "12, Key": 12,
-        "12, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownAiScoreLog",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "ScoreKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Front.Score"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "FactorId",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "initial_opportunity"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LocKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "CROWN_AI_SCORE_TOTAL"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "13, Key": 13,
-        "13, Value": {
+        "10, Key": 10,
+        "10, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1081,7 +823,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "14%||%15%||%"
+                    "Value": "11%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -1117,8 +859,8 @@
                 }
             }
         },
-        "14, Key": 14,
-        "14, Value": {
+        "11, Key": 11,
+        "11, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1216,94 +958,8 @@
                 }
             }
         },
-        "15, Key": 15,
-        "15, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownAiScoreLog",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "ScoreKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Front.Score"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "FactorId",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "retained_preparation"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LocKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "CROWN_AI_SCORE_TOTAL"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "16, Key": 16,
-        "16, Value": {
+        "12, Key": 12,
+        "12, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1388,8 +1044,8 @@
                 }
             }
         },
-        "17, Key": 17,
-        "17, Value": {
+        "13, Key": 13,
+        "13, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1412,7 +1068,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "18%||%19%||%"
+                    "Value": "14%||%"
                 }
             },
             "EnterConditionReferences": {
@@ -1422,9 +1078,9 @@
                         "SpecialType": "int"
                     }
                 },
-                "0": 20,
-                "1": 21,
-                "2": 22
+                "0": 15,
+                "1": 16,
+                "2": 17
             },
             "ConditionReferences": {
                 "Default.TypeInfo": {
@@ -1451,8 +1107,8 @@
                 }
             }
         },
-        "18, Key": 18,
-        "18, Value": {
+        "14, Key": 14,
+        "14, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1550,94 +1206,8 @@
                 }
             }
         },
-        "19, Key": 19,
-        "19, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.TaskValueInfo"
-            },
-            "FullTypeName": "HighLevelWar.TaskOnceCrownAiScoreLog",
-            "FieldInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "ScoreKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "Front.Score"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "FactorId",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "front_continuation"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskFieldInfo"
-                    },
-                    "FieldName": "LocKey",
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "CROWN_AI_SCORE_TOTAL"
-                }
-            },
-            "EnterConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "ExitConditionReferences": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    }
-                }
-            },
-            "TimelineItemInfos": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskTimelineItemInfo"
-                    }
-                }
-            }
-        },
-        "20, Key": 20,
-        "20, Value": {
+        "15, Key": 15,
+        "15, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1722,8 +1292,8 @@
                 }
             }
         },
-        "21, Key": 21,
-        "21, Value": {
+        "16, Key": 16,
+        "16, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },
@@ -1808,8 +1378,8 @@
                 }
             }
         },
-        "22, Key": 22,
-        "22, Value": {
+        "17, Key": 17,
+        "17, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.TaskValueInfo"
             },

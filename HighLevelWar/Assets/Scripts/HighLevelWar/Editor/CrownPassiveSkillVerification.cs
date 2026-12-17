@@ -246,7 +246,7 @@ namespace HighLevelWar.Editor
                 Check(view.Select.interactable && view.Icon.material==view.Grayscale,"pooled entry rebind restores active interaction");
                 item.Bind(reload,0,false,null,null,false,null);
                 Check(view.Icon.material==view.Icon.defaultMaterial,"available active skill restores its original colors");
-                s.Units.Remove(hero);hero.CollectToPool();
+                s.RemoveUnitAt(s.Units.IndexOf(hero));hero.CollectToPool();
                 Check(hero.Skills.Count==0,"unit recycling clears stored ownership");
                 string result=string.Join("\n",records);File.WriteAllText("AutoDoc/Temp/2026-10-19-PassiveSkills-verification.txt",result);return result;
             }

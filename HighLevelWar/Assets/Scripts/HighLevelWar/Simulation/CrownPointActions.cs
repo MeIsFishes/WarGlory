@@ -1,10 +1,25 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using BbxCommon;
 
 namespace HighLevelWar
 {
+    // One reusable coordinate row per offered route. Only a model turn needs predecessors.
+    internal sealed class CrownPointPaths
+    {
+        private readonly List<CrownCell[]> rows=new();
+        internal CrownCell[] Row(int index,int length)
+        {
+            if(index==rows.Count)rows.Add(new CrownCell[length]);
+            if(rows[index].Length<length)rows[index]=new CrownCell[length];
+            return rows[index];
+        }
+        internal CrownCell[] this[int index]=>rows[index];
+        internal void Clear()=>rows.Clear();
+    }
+
     // The policy selects a landing. The same reachability query supplies its execution path.
     internal sealed class CrownPointActions
     {
@@ -57,6 +72,109 @@ namespace HighLevelWar
             internal int target;
             internal CrownSkillRules.CastTarget cast;
         }
+        // Version 1 matches encoding.Episode.local_options. One block per actor in
+        // actors order. Only the live connection uses it; replay owns the full legal data.
+        internal sealed class ActionRows
+        {
+            private const int Radius=10;
+            private const int Wait=1,AttackKind=2,Heal=3,Scatter=4,SkillKind=5;
+            private readonly List<object> blocks=new();
+            private readonly Dictionary<int,int> objects=new(),byAim=new();
+            private readonly List<(int choice,int mode,int victim,Forecast value)> outcomes=new();
+            private readonly List<int> references=new();
+            private int left,top,width,x,y,count;
+            private int Tile(int cell)
+            {
+                int tx=cell%CrownPointScenario.Size,ty=cell/CrownPointScenario.Size;
+                return Math.Abs(tx-x)>Radius || Math.Abs(ty-y)>Radius?-1:(ty-top)*width+tx-left;
+            }
+            // Zero denotes no object, positive keys are unit IDs, negative keys are local tiles.
+            private int Reference(int key)
+            {
+                if(objects.TryGetValue(key,out int index))return index;
+                objects.Add(key,references.Count);
+                references.Add(key);
+                return references.Count-1;
+            }
+            private void Choice(BinaryWriter writer,int landing,int group,int kind,int mode,int obj,int aim,bool source=false)
+            {
+                int square=Tile(landing),from=source?aim:landing;
+                int lx=from%CrownPointScenario.Size,ly=from/CrownPointScenario.Size;
+                int tx=aim%CrownPointScenario.Size,ty=aim/CrownPointScenario.Size;
+                // Eight int16 command fields and eight signed bytes of geometry in tenths.
+                checked
+                {
+                    writer.Write((short)landing);writer.Write((short)group);writer.Write((short)kind);
+                    writer.Write((short)mode);writer.Write((short)Reference(obj));writer.Write((short)square);
+                    writer.Write((short)aim);writer.Write((short)(source?1:0));
+                    writer.Write((sbyte)(lx-x));writer.Write((sbyte)(ly-y));
+                    writer.Write((sbyte)(tx-x));writer.Write((sbyte)(ty-y));
+                    writer.Write((sbyte)(tx-lx));writer.Write((sbyte)(ty-ly));
+                    writer.Write((byte)(square<0?0:Radius));writer.Write((byte)(obj==0?0:Radius));
+                }
+                count++;
+            }
+            internal object Pack(CrownPointActions legal,BinaryWriter writer,Func<MemoryStream,object> store)
+            {
+                var buffer=(MemoryStream)writer.BaseStream;
+                buffer.SetLength(0);blocks.Clear();
+                int moveIndex=0,skillIndex=0;
+                foreach(int id in legal.actors)
+                {
+                    var unit=legal.state.UnitById(id);
+                    var attacks=CrownBoardRules.UnitData(unit).AttackIds;
+                    int origin=Cell(unit.Cell),groups=0,home=-1;
+                    x=unit.Cell.X;y=unit.Cell.Y;
+                    left=Math.Max(0,x-Radius);top=Math.Max(0,y-Radius);
+                    width=Math.Min(CrownPointScenario.Size,x+Radius+1)-left;
+                    objects.Clear();references.Clear();outcomes.Clear();count=0;
+                    int offset=checked((int)buffer.Position);
+                    while(moveIndex<legal.moves.Count && legal.moves[moveIndex].unit==id)
+                    {
+                        var move=legal.moves[moveIndex++];
+                        int landing=move.cell,group=groups++;
+                        if(landing==origin)home=group;
+                        Choice(writer,landing,group,Wait,0,0,landing);
+                        foreach(var attack in move.attacks)
+                        {
+                            int mode=1+Array.IndexOf(attacks,attack.id);
+                            if(mode==0)throw new InvalidDataException("Unlisted policy attack");
+                            int kind=attack.kind=="Scatter"?Scatter:attack.kind=="Heal"?Heal:AttackKind;
+                            byAim.Clear();
+                            foreach(int target in attack.targets)
+                            {
+                                byAim.Add(target,count);
+                                int aim=kind==Scatter?target:Cell(legal.state.UnitById(target).Cell);
+                                Choice(writer,landing,group,kind,mode,kind==Scatter?0:target,aim);
+                            }
+                            foreach(var f in attack.forecasts)
+                                outcomes.Add((byAim[f.aim],mode,Reference(f.target),f));
+                        }
+                    }
+                    while(skillIndex<legal.skills.Count && legal.skills[skillIndex].unit==id)
+                    {
+                        var skill=legal.skills[skillIndex++];
+                        int index=unit.Skills.FindIndex(s=>s.Id==skill.id);
+                        if(index<0)throw new InvalidDataException("Unlisted policy skill");
+                        if(home<0)home=groups++;
+                        Choice(writer,origin,home,SkillKind,1+attacks.Length+index,~Tile(skill.cell),
+                            skill.cell,skill.destinations!=null);
+                    }
+                    foreach(var row in outcomes)
+                    {
+                        var f=row.value;
+                        writer.Write(row.choice);writer.Write(row.mode);writer.Write(row.victim);
+                        writer.Write(f.hpMin/32.0);writer.Write(f.hpMax/32.0);
+                        writer.Write(f.shieldMin/32.0);writer.Write(f.shieldMax/32.0);
+                        writer.Write((double)f.roll);writer.Write(f.expected/32.0);
+                        writer.Write(f.healing?1.0:0.0);writer.Write(f.chance);
+                    }
+                    blocks.Add(new{offset,count,groups,effects=outcomes.Count,refs=references.ToArray()});
+                }
+                return new{legal.endTurn,legal.actors,blocks,actionRows=store==null?buffer.ToArray():store(buffer)};
+            }
+        }
+
         internal IEnumerable<object> PolicySkills()
         {
             foreach(var skill in skills)
@@ -85,16 +203,16 @@ namespace HighLevelWar
         public readonly List<Routes> routes=new();
         private readonly CrownBattleState state;
         private readonly int revision;
-        private readonly Dictionary<int,Dictionary<CrownCell,CrownCell>> paths;
+        private readonly CrownPointPaths paths;
         internal static int Cell(CrownCell c)=>c.Y*CrownPointScenario.Size+c.X;
         internal static bool CanAct(CrownUnitState unit)=>!unit.Acted && !CrownChannelRules.BlocksActions(unit) && !CrownSummonRules.ActionBlocked(unit);
 
-        internal CrownPointActions(CrownBattleState state,Dictionary<int,Dictionary<CrownCell,CrownCell>> paths)
+        internal CrownPointActions(CrownBattleState state,CrownPointPaths paths)
         {
             this.state=state;this.paths=paths;revision=state.Revision;
-            foreach(var unit in state.Units)
+            foreach(int slot in state.PointScenario.ActiveSlots(state))
             {
-                if(unit.Owner!=state.CurrentPlayer || unit.Hp<=0)continue;
+                var unit=state.Units[slot];
                 int firstSkill=skills.Count;
                 ReadSkills(unit);
                 if(!CanAct(unit))
@@ -103,15 +221,11 @@ namespace HighLevelWar
                     continue;
                 }
                 int firstMove=moves.Count;
-                Dictionary<CrownCell,CrownCell> parents=null;
-                if(paths!=null)
-                {
-                    if(!paths.TryGetValue(unit.Id,out parents))
-                        paths.Add(unit.Id,parents=SimplePool<Dictionary<CrownCell,CrownCell>>.Alloc());
-                    parents.Clear();
-                }
-                var reachable=CrownBoardRules.ReachableCosts(state,unit,parents:parents);
-                var cells=reachable.Keys.OrderBy(Cell).ToArray();
+                var map=CrownBoardRules.Map(state);
+                var parents=paths?.Row(routes.Count,checked(map.Width*map.Height));
+                using var reachable=CrownBoardRules.ReachableCells(state,unit,predecessors:parents);
+                var cells=reachable.Keys;
+                cells.Sort((a,b)=>Cell(a).CompareTo(Cell(b)));
                 var data=CrownBoardRules.UnitData(unit);
                 routes.Add(new Routes{unit=unit.Id,start=Cell(unit.Cell),budget=CrownBoardRules.MovementRemaining(unit),
                     cells=cells.Select(Cell).ToArray(),costs=cells.Select(at=>CrownBoardRules.FootprintCost(state,data,at)).ToArray()});
@@ -134,6 +248,7 @@ namespace HighLevelWar
                 int minimum=attack.MinRange,maximum=attack.MaxRange;
                 bool direct=!attack.Definition.IsHealing && !attack.Definition.Scatter;
                 if(direct && (data.Strikes<=0 || !CrownAttackRules.Available(state,unit,minimum,requestedId:id,scatter:false).HasValue))continue;
+                var targets=state.PointScenario.TargetSlots(unit.Owner,direct);
                 for(int i=firstMove;i<moves.Count;i++)
                 {
                     var move=moves[i];
@@ -167,8 +282,9 @@ namespace HighLevelWar
                             }
                         }
                     }
-                    else foreach(var target in state.Units)
+                    else foreach(int slot in targets)
                     {
+                        var target=state.Units[slot];
                         if(direct)
                         {
                             if(CrownCombatRules.AttackTargetProblem(state,unit,target)!=null ||
@@ -265,10 +381,18 @@ namespace HighLevelWar
             if(action.Kind!=CrownActionKind.EndTurn && skill==null)
             {
                 int id=action.Unit;
-                var start=state.Units.Find(u=>u.Id==id).Cell;
-                var parents=paths[id];
+                var start=state.UnitById(id).Cell;
+                int route=0;
+                while(route<routes.Count && routes[route].unit!=id)route++;
+                if(route==routes.Count)throw new InvalidOperationException("Missing model route");
+                var parents=paths[route];
+                int width=CrownBoardRules.Map(state).Width;
                 var path=new List<CrownCell>();
-                for(var cell=action.Destination;!cell.Equals(start);cell=parents[cell])path.Add(cell);
+                for(var cell=action.Destination;!cell.Equals(start);cell=parents[cell.Y*width+cell.X])
+                {
+                    if(path.Count>=parents.Length)throw new InvalidOperationException("Invalid model predecessor chain");
+                    path.Add(cell);
+                }
                 path.Reverse();action.Path=path;
             }
             return CrownActionRules.Execute(state,action,true,attack?.weapon,skill?.cast);

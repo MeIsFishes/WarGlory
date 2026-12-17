@@ -29,14 +29,10 @@ namespace HighLevelWar
                 "CrownSkillAreaBarrier"=>"BarrierDispelFatigue",
                 _=>null
             };
-            var modifier=state!=null && capability!=null?CrownTechnologyRules.Capability(state,owner,stats,capability):null;
-            var text=CrownTechnologyText.FormatForUnit(LocApi.GetLocText(skill.DescriptionKey),data,skill,stats,modifier);
-            if(modifier.HasValue && capability is "KillPairSp" or "BarrierDispelFatigue")
-                foreach(var id in state.Armies[owner].Progression.CompletedTechnologies)
-                {
-                    var tech=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(tech.Modifier(capability,stats).HasValue)return text+"\n"+tech.Description;
-                }
+            var entry=state!=null && owner>=0 && capability!=null?CrownTechnologyIndex.For(state.Armies[owner]).Find(stats,capability):null;
+            var text=CrownTechnologyText.FormatForUnit(LocApi.GetLocText(skill.DescriptionKey),data,skill,stats,entry?.Value);
+            if(entry.HasValue && capability is "KillPairSp" or "BarrierDispelFatigue")
+                return text+"\n"+entry.Value.Source.Description;
             return text;
         }
 
@@ -248,7 +244,7 @@ namespace HighLevelWar
         }
         private static void DispatchMounted(TaskContextCrownPassive mount,TaskContextCrownBuff source)
         {
-            if(mount.Root==null || !MatchesModel(mount.Unit,mount.Skill))return;
+            if(mount.Root==null || !mount.Events.HasListeners(source.Event) || !MatchesModel(mount.Unit,mount.Skill))return;
             var previous=mount.CurrentEvent;
             mount.CurrentEvent=source;
             try { mount.Events.Dispatch(source.Event); }
@@ -603,6 +599,7 @@ namespace HighLevelWar
                             var economy=state.Armies[unit.Owner].Economy;
                             economy.Gold-=skill.GoldCost;
                             economy.Food-=skill.FoodCost;
+                            CrownResourceRules.Changed(state);
                         }
                         unit.Sp-=Cost(unit,skill);int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);var owned=unit.Skills[index];
                         owned.ReadyOwnTurn=checked(state.Armies[unit.Owner].Info.OwnTurn+skill.Cooldown);SetCooldown(unit,index,owned);

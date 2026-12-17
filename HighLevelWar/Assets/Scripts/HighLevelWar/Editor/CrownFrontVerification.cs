@@ -11,6 +11,120 @@ namespace HighLevelWar.Editor
 {
     public static class CrownFrontVerification
     {
+        public static string RunImmediateReuse()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            const string key="CrownVerifyImmediateReuse",child="CrownVerifyImmediateChild";
+            TaskGroupInfo Tree(TaskValueInfo leaf)
+            {
+                var tree=TaskApi.CreateTaskInfo<TaskContextCrownAi>(0);
+                var root=new TaskValueInfo{FullTypeName=typeof(TaskBtRoot).FullName};
+                root.AddFieldInfo(TaskBtRoot.EField.Tasks,new List<int>{1});
+                tree.TaskInfos.Add(0,root);tree.TaskInfos.Add(1,leaf);
+                return tree;
+            }
+            TaskGroupInfo Numeric(double scale)
+            {
+                var leaf=new TaskValueInfo{FullTypeName=typeof(TaskOnceBlackboardNumber).FullName};
+                leaf.AddFieldInfo(TaskOnceBlackboardNumber.EField.Key,"out");
+                leaf.AddFieldInfo(TaskOnceBlackboardNumber.EField.Value,ETaskFieldValueSource.Blackboard,"input");
+                leaf.AddFieldInfo(TaskOnceBlackboardNumber.EField.Scale,scale);
+                return Tree(leaf);
+            }
+            var nested=new TaskValueInfo{FullTypeName=typeof(TaskOnceRunImmediate).FullName};
+            nested.AddFieldInfo(TaskOnceRunImmediate.EField.TaskKey,child);
+            var a=TaskApi.CreateContext<TaskContextCrownAi>();var b=TaskApi.CreateContext<TaskContextCrownAi>();
+            void Check(TaskContextCrownAi c,double input,double expected)
+            {
+                c.SetBlackBoardDoubleValue("input",input);
+                if(TaskApi.RunImmediate(key,c)!=ETaskRunState.Succeeded || c.GetBlackBoardDoubleValue("out")!=expected)
+                    throw new InvalidOperationException("Stale immediate graph, context or slot");
+            }
+            try
+            {
+                b.SetBlackBoardDoubleValue("padding",99);
+                TaskApi.RegisterTask(key,Tree(nested));TaskApi.RegisterTask(child,Numeric(2));
+                Check(a,3,6);Check(b,4,8);Check(a,5,10);
+                TaskApi.RegisterTask(child,Numeric(3));Check(b,5,15);
+                var ordinary=TaskApi.CreateTask(key,a);
+                try{Check(b,6,18);}
+                finally{ordinary.CollectToPool();}
+                TaskApi.RegisterTask(child,Tree(nested));
+                bool recursion=false;
+                try{TaskApi.RunImmediate(key,a);}
+                catch(InvalidOperationException e) when(e.Message.Contains("Recursive immediate")){recursion=true;}
+                if(!recursion)throw new InvalidOperationException("Recursive immediate execution was accepted");
+                TaskApi.RegisterTask(child,Tree(new TaskValueInfo{FullTypeName=typeof(TaskTimeline).FullName}));
+                bool rejected=false;
+                try{TaskApi.RunImmediate(key,b);}
+                catch(InvalidOperationException e) when(e.Message.Contains("Non-immediate node")){rejected=true;}
+                if(!rejected)throw new InvalidOperationException("Validation survived incompatible re-registration");
+                TaskApi.RegisterTask(child,Numeric(4));Check(a,7,28);
+                var dynamicLeaf=new TaskValueInfo{FullTypeName=typeof(TaskOnceRunImmediate).FullName};
+                dynamicLeaf.AddFieldInfo(TaskOnceRunImmediate.EField.TaskKey,ETaskFieldValueSource.Blackboard,"child");
+                TaskApi.RegisterTask(key,Tree(dynamicLeaf));
+                a.SetBlackBoardObjectValue("child",child);
+                Check(a,3,12);
+                if(TaskApi.RunImmediate(key,b)!=ETaskRunState.Failed)throw new InvalidOperationException("Leaked dynamic key");
+                b.SetBlackBoardObjectValue("child",key);
+                recursion=false;
+                try{TaskApi.RunImmediate(key,b);}
+                catch(InvalidOperationException e) when(e.Message.Contains("Recursive immediate")){recursion=true;}
+                if(!recursion)throw new InvalidOperationException("Recursive direct leaf was accepted");
+                b.SetBlackBoardObjectValue("child",child);Check(b,5,20);
+                VerifyEventDispatch();
+                return "PASS immediate contexts, graph replacement, ordinary task isolation, recursion, recovery and event dispatch";
+            }
+            finally{a.CollectToPool();b.CollectToPool();}
+        }
+
+        private static void VerifyEventDispatch()
+        {
+            const string key="CrownVerifyEvents",ok="CrownVerifyEventsOk",fail="CrownVerifyEventsFail";
+            TaskGroupInfo Effect(bool succeeds)
+            {
+                var tree=TaskApi.CreateTaskInfo<TaskContextCrownBuff>(9);
+                tree.CreateTaskValueInfo<TaskBtRoot>(9).AddFieldInfo(TaskBtRoot.EField.Tasks,new List<int>{4});
+                if(succeeds)tree.CreateTaskValueInfo<TaskNodeSequence>(4);
+                else tree.CreateTaskValueInfo<TaskOnceRunImmediate>(4);
+                return tree;
+            }
+            TaskGroupInfo Events(CrownCombatEventKind kind,bool dynamic)
+            {
+                var tree=TaskApi.CreateTaskInfo<TaskContextCrownBuff>(7);
+                tree.CreateTaskValueInfo<TaskOnceCrownDispatchCombatEvent>(3);
+                var listener=tree.CreateTaskValueInfo<TaskOnceCrownListenCombatEvent>(8);
+                listener.AddFieldInfo(TaskOnceCrownListenCombatEvent.EField.Event,ETaskFieldValueSource.Value,kind.ToString());
+                listener.AddFieldInfo(TaskOnceCrownListenCombatEvent.EField.EffectTask,
+                    dynamic?ETaskFieldValueSource.Blackboard:ETaskFieldValueSource.Value,dynamic?"effect":ok);
+                tree.CreateTaskValueInfo<TaskNodeSequence>(2).AddFieldInfo(TaskNodeSequence.EField.Tasks,new List<int>{8,3});
+                tree.CreateTaskValueInfo<TaskBtRoot>(7).AddFieldInfo(TaskBtRoot.EField.Tasks,new List<int>{2});
+                return tree;
+            }
+            void Run(string effect,bool shouldFail)
+            {
+                var c=TaskApi.CreateContext<TaskContextCrownBuff>();
+                try
+                {
+                    c.SetBlackBoardObjectValue("effect",effect);
+                    if(TaskApi.RunImmediate(key,c)!=ETaskRunState.Succeeded)throw new InvalidOperationException("Event sequence failed");
+                    if(shouldFail)throw new InvalidOperationException("Expected failing event response");
+                }
+                catch(InvalidOperationException e) when(shouldFail && e.Message.StartsWith("Buff effect graph failed: ",StringComparison.Ordinal)){}
+                finally{c.CollectToPool();}
+            }
+            // A fresh buff context defaults to AttackCompleted. Change definitions after warm-up.
+            TaskApi.RegisterTask(ok,Effect(true));TaskApi.RegisterTask(fail,Effect(false));
+            TaskApi.RegisterTask(key,Events(CrownCombatEventKind.AttackCompleted,false));
+            Run(ok,false);Run(ok,false);
+            TaskApi.RegisterTask(ok,Effect(false));Run(ok,true);
+            TaskApi.RegisterTask(key,Events(CrownCombatEventKind.AttackStarted,false));
+            Run(ok,false);Run(ok,false);
+            TaskApi.RegisterTask(ok,Effect(true));
+            TaskApi.RegisterTask(key,Events(CrownCombatEventKind.AttackCompleted,true));
+            Run(ok,false);Run(fail,true);Run(ok,false);
+        }
+
         public static string RunProjectedFrontMaps()
         {
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();var rows=new List<string>();
@@ -162,6 +276,22 @@ namespace HighLevelWar.Editor
                 {var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=owner;u.Cell=cell;u.UnitId="Empire_PeasantLevy";u.Hp=CrownBoardRules.UnitData(u).Hp;s.Units.Add(u);return u;}
                 var home=Unit(0,new CrownCell(2,4));var first=Unit(0,site.Anchor);var second=Unit(0,new CrownCell(7,5));
                 var enemy=Unit(1,new CrownCell(10,4));var neutral=Unit(-1,new CrownCell(15,8));
+                var lookup=new CrownBattleState();
+                lookup.Units.AddRange(new[]{first,second});
+                Check(lookup.UnitById(first.Id)==first && lookup.UnitById(home.Id)==null,"unit ID lookup with gap");
+                lookup.Units.Reverse();
+                Check(lookup.UnitById(second.Id)==second && lookup.UnitById(first.Id)==first,"unit ID lookup after reorder");
+                lookup.Units[0]=home;
+                Check(lookup.UnitById(home.Id)==home && lookup.UnitById(second.Id)==null,"same-size roster replacement");
+                lookup.Units.RemoveAt(0);
+                Check(lookup.UnitById(first.Id)==first && lookup.UnitById(home.Id)==null,"unit ID removal");
+                var sparse=ObjectPool<CrownUnitState>.Alloc();
+                try
+                {
+                    sparse.Id=int.MaxValue;lookup.Units.Add(sparse);
+                    Check(lookup.UnitById(sparse.Id)==sparse,"sparse ID does not allocate an ID-sized array");
+                }
+                finally{lookup.Units.Clear();sparse.CollectToPool();}
                 var building=s.Buildings[1];
                 CrownActionRules.SettleVillageCapture(s);
                 Check(building.CapturePoints==1 && building.CaptureOwner==0,"turn start advances once with friendly residents");
@@ -194,16 +324,52 @@ namespace HighLevelWar.Editor
                 second.Cell=new CrownCell(7,5);CrownActionRules.RefreshVillagePresence(s);
                 Check(CrownBoardRules.Footprint(first).Intersects(site) && CrownBoardRules.Footprint(second).Intersects(site),"committed units can occupy settlement cells simultaneously");
 
-                second.Cell=new CrownCell(4,7);first.Cell=site.Anchor;first.Acted=first.Moved=false;
-                var traces=new List<CrownAiPlanner.TacticalEvaluation>();s.Armies[0].Ai.AiPlan.Trace.Clear();
-                CrownAiPlanner.ExplainTactics(s,traces);
-                Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="target" && r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta==-120),"target scoring penalizes an attack that requires leaving the settlement");
-                foreach(var cell in new[]{site.Anchor}.Concat(site.Members))
-                    Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="position" && r.Candidate==first.Id+"/"+cell.X+","+cell.Y && r.FactorId=="capture_village_cell" && r.Delta==120),"every settlement cell receives its capture position bonus: "+cell);
-                enemy.Cell=new CrownCell(8,4);s.Armies[0].Ai.AiPlan.Trace.Clear();CrownAiPlanner.ExplainTactics(s,traces);
-                Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="target" && r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta==0),"target with a legal attack cell inside the settlement is not penalized");
-                first.Strategy.Clear();s.Armies[0].Ai.AiPlan.Trace.Clear();CrownAiPlanner.ExplainTactics(s,traces);
-                Check(!s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta<0),"ordinary units do not receive the capture duty penalty");
+                var context=TaskApi.CreateContext<TaskContextCrownAi>();
+                try
+                {
+                    context.Initialize(s);
+                    var row=CrownSetupRules.Role(s.Armies[0].Info.RoleId).Tactics.Unit(first.UnitId);
+                    context.ApplyBlackBoardInjection(row.Blackboard);
+                    double Evaluate(string task,string fact,double value)
+                    {
+                        context.SetBlackBoardDoubleValue("Tactics.Score",0);
+                        context.SetBlackBoardDoubleValue(fact,value);
+                        if(TaskApi.RunImmediate(task,context)!=ETaskRunState.Succeeded)throw new InvalidOperationException(task);
+                        return context.GetBlackBoardDoubleValue("Tactics.Score");
+                    }
+                    const string direction="AiStrategicTargetDirectionScore",leave="Tactics.Fact.TargetLeavesCaptureSite";
+                    Check(Evaluate(direction,leave,1)-Evaluate(direction,leave,0)==-120,"leaving capture site penalizes the target");
+                    const string shield="Tactics.Fact.TargetShield",tired="Tactics.Fact.TargetFatigued",near="Tactics.Fact.TargetNearFatigue";
+                    double baseScore=Evaluate(direction,shield,0);
+                    Check(Evaluate(direction,shield,8)==baseScore-4 && Evaluate(direction,shield,50)==baseScore-10,
+                        "remaining effective shield reduces target priority with a cap");
+                    Evaluate(direction,shield,0);
+                    Check(Evaluate(direction,near,1)==baseScore+4,"a target one round from fatigue gets focus priority");
+                    Evaluate(direction,near,0);
+                    Check(Evaluate(direction,tired,1)==baseScore+8,"an exhausted target gets higher priority");
+                    Evaluate(direction,tired,0);
+                    const string fatigue="Tactics.Fact.ActorFatigued";
+                    context.SetBlackBoardDoubleValue("Tactics.Fact.AdjacentEnemies",2);
+                    Check(Evaluate("AiFrontPositionFactors",fatigue,1)-Evaluate("AiFrontPositionFactors",fatigue,0)==-16,
+                        "fatigue discourages landing next to multiple enemies");
+                    context.SetBlackBoardDoubleValue("Tactics.Fact.AdjacentEnemies",0);
+                    const string capture="Tactics.Fact.CaptureObjectiveCell";
+                    context.SetBlackBoardDoubleValue("Tactics.Fact.InRange",1);
+                    Check(Evaluate(row.PositionTask,capture,1)-Evaluate(row.PositionTask,capture,0)==120,"capture cell receives the position bonus");
+                }
+                finally{context.CollectToPool();}
+                var next=typeof(CrownAiPlanner).GetMethod("NextPointAction",flags);
+                CrownAction Decide()=>(CrownAction)next.Invoke(null,new object[]{s});
+                home.Moved=first.Moved=second.Moved=true;
+                Check(Decide().Kind==CrownActionKind.EndTurn && !first.Acted && !second.Acted,
+                    "units without actions leave their action flags alone and end the turn");
+                enemy.Cell=new CrownCell(8,5);s.Revision++;
+                var attack=Decide();
+                Check(attack.Kind==CrownActionKind.Attack && attack.Unit==second.Id && attack.Target==enemy.Id,
+                    "a later unit can attack from its cell after earlier units have no action");
+                var wait=new CrownAction{Kind=CrownActionKind.Wait,Player=0,Unit=first.Id,Revision=s.Revision,
+                    Destination=first.Cell,Path=new List<CrownCell>()};
+                Check(CrownActionRules.Execute(s,wait)==null && first.Acted,"explicit stationary wait remains a legal command");
                 return "PASS "+records.Count+" capture commitment checks";
             }
             finally{battle.CollectToPool();File.WriteAllLines("AutoDoc/Temp/2026-11-05-CaptureCommitment-Verification.txt",records);}
@@ -254,7 +420,7 @@ namespace HighLevelWar.Editor
                         guard.Hp=0;Check(Shortage()==0,id+" unguarded settlements do not penalize upgrades");guard.Hp=4;
 
                         foreach(string fact in new[]{"CompletedTechnologies","CompletedCurrentTierTechnologies","RequiredCurrentTierTechnologies","Affordable","IncomeGold","OwnTurn","Emergency","NeutralCaptureShortage"})context.SetBlackBoardDoubleValue("Ai.Fact."+fact,0);
-                        double Score()=>(double)typeof(CrownAiScoring).GetMethod("Evaluate",flags).Invoke(null,new object[]{context,role.UpgradeScoreTask,"upgrade","tier:2","Ai.Score"});
+                        double Score()=>(double)typeof(CrownAiScoring).GetMethod("Evaluate",flags).Invoke(null,new object[]{context,role.UpgradeScoreTask,"Ai.Score",0d});
                         double baseline=Score();context.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage",1);
                         Check(Math.Abs(Score()-baseline+35)<1e-8,id+" old graph applies the neutral shortage penalty");
                         context.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage",.5);
@@ -265,7 +431,6 @@ namespace HighLevelWar.Editor
                         var invader=Unit(1,10,new CrownCell(3,4));
                         Call("Economy",context,br);
                         Check(!army.Ai.AiPlan.HasGoal && army.Ai.AiPlan.ReserveFood==0,id+" graph rejection creates no savings goal");
-                        Check(army.Ai.AiPlan.Trace.Any(r=>r.Stage=="development" && r.FactorId=="upgrade_base"),id+" economy actually evaluates the old role graph");
                         army.Ai.AiPlan.HasGoal=true;army.Ai.AiPlan.GoalTier=2;
                         Call("ReserveDevelopment",s);var rules=DataApi.GetData<CrownRulesData>();
                         Check(army.Ai.AiPlan.ReserveFood==rules.UpgradeFood[0] && army.Ai.AiPlan.ReserveGold==rules.UpgradeGold[0],id+" accepted goal protects full cost despite deficit");
@@ -287,14 +452,14 @@ namespace HighLevelWar.Editor
                         Call("Economy",context,br);
                         Check(army.Ai.AiPlan.HasGoal && army.Ai.AiPlan.GoalTier==2,id+" accepted old graph starts saving before funds exist");
                         Check(army.Ai.AiPlan.ReserveFood==rules.UpgradeFood[0],id+" accepted old graph reserves full official cost");
-                        int evaluations=army.Ai.AiPlan.NextEvaluation;
+                        uint previousRandom=br.Random;
                         Call("Economy",context,br);
-                        Check(army.Ai.AiPlan.NextEvaluation==evaluations,id+" same turn does not evaluate upgrade again");
+                        Check(br.Random==previousRandom,id+" same turn does not redraw the upgrade decision");
                         army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
                         army.Info.OwnTurn++;br.Turn++;
                         var action=Call("Economy",context,br);
                         Check(action is CrownAction a && a.Kind==CrownActionKind.Upgrade,id+" saved exact cost submits upgrade next turn");
-                        Check(army.Ai.AiPlan.NextEvaluation==evaluations,id+" saving goal does not rerun the score graph");
+                        Check(br.Random==previousRandom,id+" saving goal does not draw again");
                     }
                     finally{context.CollectToPool();battle.CollectToPool();}
                 }
@@ -372,15 +537,15 @@ namespace HighLevelWar.Editor
                     foreach(var expected in new[]{CrownActionKind.Upgrade,CrownActionKind.Research,CrownActionKind.Construction})
                     {
                         var nextAction=(CrownAction?)economy.Invoke(null,new object[]{context,points});
-                        if(nextAction?.Kind!=expected)throw new InvalidOperationException("Expected same-turn "+expected+", got "+nextAction?.Kind+" phase="+s.Phase+" trace="+string.Join(",",memory.Trace.Where(r=>r.FactorId=="selected").Select(r=>r.Candidate)));
+                        if(nextAction?.Kind!=expected)throw new InvalidOperationException("Expected same-turn "+expected+", got "+nextAction?.Kind+" phase="+s.Phase);
                         string error=CrownActionRules.Execute(s,nextAction.Value);
                         if(error!=null)throw new InvalidOperationException(error);
                         if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     }
-                    int evaluations=memory.NextEvaluation;
+                    uint previousRandom=points.Random;
                     var repeat=(CrownAction?)economy.Invoke(null,new object[]{context,points});
                     if(repeat?.Kind is CrownActionKind.Upgrade or CrownActionKind.Research or CrownActionKind.Construction ||
-                        memory.NextEvaluation!=evaluations)throw new InvalidOperationException("Repeated development decision");
+                        points.Random!=previousRandom)throw new InvalidOperationException("Repeated development decision");
                 }
                 finally{context.CollectToPool();}
                 return "PASS resource weights, resource stage draw, payment gate and independent upgrade, research and construction orders on turn three";
@@ -602,7 +767,7 @@ namespace HighLevelWar.Editor
                                 optionType.GetField("Distance").SetValue(target,sample.Key*context.GetBlackBoardDoubleValue("Front.Fact.InfantryPlainG"));
                                 double score=Evaluate();
                                 Check(Math.Abs(score-front.Parameters.Double["Front.Config.NeutralBonus"]-sample.Value)<1e-8,
-                                    id+" distance="+sample.Key+" turn="+turn+" score="+score);
+                                    id+" distance="+sample.Key+" turn="+turn);
                                 Check(context.GetBlackBoardDoubleValue("Front.Fact.NeutralDistanceReward")==sample.Value,id+" reward fact");
                             }
                         }
@@ -614,7 +779,6 @@ namespace HighLevelWar.Editor
                         Check(context.GetBlackBoardDoubleValue("Front.Fact.NeutralDistanceReward")==0,id+" clears neutral fact for enemy");
                         CrownSettlementChanges.Set(state,state.Buildings[0],-1,state.Buildings[0].Prosperity);
                         Check(Evaluate()==front.Parameters.Double["Front.Config.NeutralBonus"]+50,id+" neutral/enemy context reuse");
-                        Check(state.Armies[0].Ai.AiPlan.Trace.Exists(t=>t.FactorId=="neutral_distance"),id+" actual reward score trace");
                         double baseline=Evaluate();
                         var unit=CrownEconomyRules.AddUnit(state,"Republic_SpearMilitia",0,new CrownCell(3,1),false);friendly.Add(unit);
                         var squad=new CrownSquadState{MobilizationId=1};squad.Members.Add(unit.Id);state.Armies[0].Ai.Squads.Add(squad);
@@ -637,7 +801,7 @@ namespace HighLevelWar.Editor
                             finally{front.Parameters.Double[parameter]=saved;}
                             Check(rejected,id+" rejects negative "+parameter);
                         }
-                        records.Add("PASS "+id+": actual TargetScore and Task graph; distance rewards, zero floor, turns, competitors, enemy scoring, context reuse, departed power, current guard power and casualties, trace and parameter validation");
+                        records.Add("PASS "+id+": actual TargetScore and Task graph; distance rewards, zero floor, turns, competitors, enemy scoring, context reuse, departed power, current guard power and casualties, parameter validation");
                     }
                     finally{context.CollectToPool();}
                 }
@@ -746,8 +910,7 @@ namespace HighLevelWar.Editor
                     var action=CrownAiPlanner.Next(s);
                     Check(action.Kind==CrownActionKind.Recruit && army.Ai.AiPlan.PendingKind==ECrownStrategicTask.Defend && army.Ai.AiPlan.PendingSquadId==0,
                         "threat recruits an independent defender while an offensive formation is assembling");
-                    Check(army.Ai.AiPlan.Trace.Any(t=>t.Stage=="recruit" && t.TaskKey==CrownSetupRules.Role(army.Info.RoleId).UnitRoster.Unit(action.RecruitId).RecruitScoreTask),
-                        "defender uses the role's configured unit score graph");
+                    Check(CrownSetupRules.Role(army.Info.RoleId).UnitRoster.Unit(action.RecruitId)!=null,"defender is in the role roster");
                     int nextUnit=s.NextUnitId;Settle(battle,action);var defender=s.Units.Find(u=>u.Id==nextUnit);
                     Check(defender!=null && defender.Strategy.Kind==ECrownStrategicTask.Defend && defender.Strategy.OperationId==0 &&
                         army.Ai.Squads.All(q=>!q.Members.Contains(defender.Id)),"spawned defender has a defense duty and no formation");
@@ -818,7 +981,7 @@ namespace HighLevelWar.Editor
                     foreach(string fact in new[]{"CompletedTechnologies","CompletedCurrentTierTechnologies","RequiredCurrentTierTechnologies","Affordable","IncomeGold","Emergency","NeutralCaptureShortage"})
                         context.SetBlackBoardDoubleValue("Ai.Fact."+fact,0);
                     var evaluate=typeof(CrownAiScoring).GetMethod("Evaluate",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-                    double Score()=>(double)evaluate.Invoke(null,new object[]{context,role.UpgradeScoreTask,"upgrade","tier:3","Ai.Score"});
+                    double Score()=>(double)evaluate.Invoke(null,new object[]{context,role.UpgradeScoreTask,"Ai.Score",0d});
                     double scale=role.Parameters.Double["Personality.UpgradeTurnScale"];
                     Check(double.IsFinite(scale) && scale>0,"positive finite upgrade turn scale");
                     foreach(int turn in new[]{1,10,50})
@@ -826,8 +989,6 @@ namespace HighLevelWar.Editor
                         last.Armies[0].Info.OwnTurn=turn;context.SetBlackBoardDoubleValue("Ai.Fact.OwnTurn",turn);
                         context.SetBlackBoardDoubleValue("Ai.Fact.Emergency",0);
                         double score=Score();
-                        var factor=last.Armies[0].Ai.AiPlan.Trace.Last(r=>r.FactorId=="upgrade_turns");
-                        Check(Math.Abs(factor.Delta-turn*scale)<.000001,"logged turn bonus at own turn "+turn);
                         if(previousTurn>0)Check(Math.Abs(score-previous-(turn-previousTurn)*scale)<.000001,"upgrade score grows linearly through turn "+turn);
                         previous=score;previousTurn=turn;
                     }
@@ -869,7 +1030,6 @@ namespace HighLevelWar.Editor
             }
             double baseline=1/(1+Math.Exp((rear.ScoreBias-front.ScoreBias)/role.FrontPolicy.TemplateTemperature));
             Check(baseline>.69 && baseline<.71,"equal-context frontline probability is approximately seventy percent");
-            records.Add("BASELINE frontline="+baseline.ToString("P4",System.Globalization.CultureInfo.InvariantCulture));
             var battle=ObjectPool<CrownBattleComponent>.Alloc();
             try
             {
@@ -889,17 +1049,26 @@ namespace HighLevelWar.Editor
                 CrownEconomyRules.AddUnit(state,"Empire_PeasantLevy",1,new CrownCell(16,4),false);
                 CrownFrontTopology.Initialize(state);CrownResourceRules.Initialize(state);
                 var action=CrownAiPlanner.Next(state);
-                var trace=state.Armies[0].Ai.AiPlan.Trace;
-                Check(trace.Any(r=>r.Stage=="operation-template" && r.Candidate.EndsWith("/"+front.Id) && r.FactorId=="template_preference" && Math.Abs(r.Delta-front.ScoreBias)<.000001) &&
-                    trace.Any(r=>r.Stage=="operation-template" && r.Candidate.EndsWith("/"+rear.Id) && r.FactorId=="template_preference" && Math.Abs(r.Delta-rear.ScoreBias)<.000001),
-                    "real planner records each configured template bias without stale candidate facts");
-                var f=trace.Last(r=>r.Stage=="operation-template" && r.Candidate.EndsWith("/"+front.Id) && (r.FactorId=="selected" || r.FactorId=="candidate"));
-                var rearRecord=trace.Last(r=>r.Stage=="operation-template" && r.Candidate.EndsWith("/"+rear.Id) && (r.FactorId=="selected" || r.FactorId=="candidate"));
-                double probability=f.Probability/(f.Probability+rearRecord.Probability);
-                double expected=1/(1+Math.Exp((rearRecord.After-f.After)/role.FrontPolicy.TemplateTemperature));
-                Check(Math.Abs(probability-expected)<.000001,"actual softmax probabilities follow configured score difference and temperature");
-                Check(probability>.65 && probability<.75,"fresh neutral expansion selects frontline approximately seventy percent of the time");
-                records.Add("PLANNER frontline="+probability.ToString("P4",System.Globalization.CultureInfo.InvariantCulture)+" scores="+f.After+"/"+rearRecord.After);
+                var context=TaskApi.CreateContext<TaskContextCrownAi>();
+                try
+                {
+                    context.Initialize(state);
+                    context.SetBlackBoardDoubleValue("Front.Fact.IsNeutral",1);
+                    context.SetBlackBoardDoubleValue("Front.Fact.TemplateNeutralOnly",1);
+                    double TemplateScore(double bias)
+                    {
+                        context.SetBlackBoardDoubleValue("Front.Score",0);
+                        context.SetBlackBoardDoubleValue("Front.Fact.TemplateScoreBias",bias);
+                        if(TaskApi.RunImmediate(role.FrontPolicy.TemplateTask,context)!=ETaskRunState.Succeeded)
+                            throw new InvalidOperationException("Template score failed");
+                        return context.GetBlackBoardDoubleValue("Front.Score");
+                    }
+                    double difference=TemplateScore(rear.ScoreBias)-TemplateScore(front.ScoreBias);
+                    Check(Math.Abs(difference-(rear.ScoreBias-front.ScoreBias))<.000001,"template graph applies each bias independently");
+                    Check(Math.Abs(1/(1+Math.Exp(difference/role.FrontPolicy.TemplateTemperature))-baseline)<.000001,
+                        "template scores preserve configured relative probability");
+                }
+                finally{context.CollectToPool();}
                 Check(action.Kind==CrownActionKind.Recruit,"solo operation submits a normal recruitment command");
                 Check(state.Armies[0].Ai.Squads.Count>0 && state.Armies[0].Ai.Squads.All(q=>q.FormationSlots.Count==1 && !q.FormationSlots[0].Optional),
                     "committed neutral squads contain exactly one confirmed slot");
@@ -937,7 +1106,7 @@ namespace HighLevelWar.Editor
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             Directory.CreateDirectory(Path.GetDirectoryName(output));ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
-            var battle=ObjectPool<CrownBattleComponent>.Alloc();var records=new List<string>{"decision,revision,kind,think_ms,march_searches,march_builds,template_scores"};
+            var battle=ObjectPool<CrownBattleComponent>.Alloc();var records=new List<string>{"decision,revision,kind,think_ms,march_searches,march_builds"};
             double total=0,first=0,maximum=0;int calls=0,searches=0;
             try
             {
@@ -956,13 +1125,11 @@ namespace HighLevelWar.Editor
                 {
                     if(calls>=512)throw new InvalidOperationException("Snapshot turn did not finish");
                     int revision=state.Revision,before=state.FrontTopology.MarchSearchCount,builds=state.FrontTopology.MarchBuildCount;
-                    state.Armies[player].Ai.AiPlan.Trace.Clear();
                     var timer=System.Diagnostics.Stopwatch.StartNew();var action=CrownAiPlanner.Next(state);timer.Stop();
                     double ms=timer.Elapsed.TotalMilliseconds;total+=ms;maximum=Math.Max(maximum,ms);if(calls++==0)first=ms;
                     searches+=state.FrontTopology.MarchSearchCount-before;
                     records.Add(calls+","+revision+","+action.Kind+","+ms.ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+","+
-                        (state.FrontTopology.MarchSearchCount-before)+","+(state.FrontTopology.MarchBuildCount-builds)+","+
-                        state.Armies[player].Ai.AiPlan.Trace.Count(r=>r.Stage=="operation-template" && r.Revision==revision));
+                        (state.FrontTopology.MarchSearchCount-before)+","+(state.FrontTopology.MarchBuildCount-builds));
                     string error=CrownActionRules.Execute(state,action);if(error!=null)throw new InvalidOperationException(error);
                     if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                 }

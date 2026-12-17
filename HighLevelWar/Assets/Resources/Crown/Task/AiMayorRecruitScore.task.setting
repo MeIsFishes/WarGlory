@@ -25,9 +25,7 @@
       "ConnectPoints": {
         "Tasks": [
           "BaseScore",
-          "BaseLog",
-          "GoldBonus",
-          "GoldLog"
+          "GoldBonus"
         ]
       },
       "Conditions": {
@@ -65,30 +63,6 @@
       }
     },
     {
-      "Name": "BaseLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit-base"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "GoldBonus",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
@@ -107,30 +81,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Recruit.Fact.GoldAffordable"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "GoldLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit-gold"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},

@@ -45,8 +45,8 @@
 | TaskOnceCrownPassiveAttributes.md | HighLevelWar.TaskOnceCrownPassiveAttributes | TaskOnceBase | 单位被动 | 一次性登记单位实例属性及按等级重算的成长来源，描述模式只返回来源。 |
 | TaskOnceCrownIncomingDamage.md | HighLevelWar.TaskOnceCrownIncomingDamage | TaskOnceBase | 受击响应 | 根据攻击来源标签累计本次减伤，不修改战局。 |
 | TaskOnceCrownAiBranch.md | HighLevelWar.TaskOnceCrownAiBranch | TaskOnceBase | AI规划 | 按通用属性尝试一种策略分支。 |
-| TaskOnceCrownListenCombatEvent.md | HighLevelWar.TaskOnceCrownListenCombatEvent | TaskOnceBase | 战斗Buff | 本次同步图内监听战斗事件并执行效果图。 |
-| TaskOnceCrownDispatchCombatEvent.md | HighLevelWar.TaskOnceCrownDispatchCombatEvent | TaskOnceBase | 战斗Buff | 同步派发本次战斗事件。 |
+| TaskOnceCrownListenCombatEvent.md | HighLevelWar.TaskOnceCrownListenCombatEvent | TaskOnceBase | 战斗Buff | 在本次同步图内按事件匹配效果图并注入回调黑板。 |
+| TaskOnceCrownDispatchCombatEvent.md | HighLevelWar.TaskOnceCrownDispatchCombatEvent | TaskOnceBase | 战斗Buff | 同步派发本次战斗事件，无匹配订阅时直接成功。 |
 | TaskOnceCrownBuff.md | HighLevelWar.TaskOnceCrownBuff | TaskOnceBase | 战斗Buff | 按固定或实际武器回合数施加装填，或移除到期装填Buff。 |
 | TaskConditionCrownRecruit.md | HighLevelWar.TaskConditionCrownRecruit | TaskConditionBase | AI生产 | 生产阶段、候选身份、数量与整批后比例条件。 |
 | TaskOnceCrownRecruitUnit.md | HighLevelWar.TaskOnceCrownRecruitUnit | TaskOnceBase | AI生产 | 经可选资格子树过滤，指定兵种或按资源比较真实需求候选。 |
@@ -54,7 +54,7 @@
 | TaskOnceCrownAssignStrategy.md | HighLevelWar.TaskOnceCrownAssignStrategy | TaskOnceBase | AI战略 | 应用并消费已准备的单位任务。 |
 | TaskOnceCrownFindStrategyTarget.md | HighLevelWar.TaskOnceCrownFindStrategyTarget | TaskOnceBase | AI战略 | 搜索目标候选，保持持久任务不变。 |
 | TaskConditionCrownStrategy.md | HighLevelWar.TaskConditionCrownStrategy | TaskConditionBase | AI战略 | 判断基地危机、成员职责与锚点、小队阶段和驻防需求。 |
-| TaskOnceCrownUnitAction.md | HighLevelWar.TaskOnceCrownUnitAction | TaskOnceBase | 战棋单位AI | 按策略规划技能、攻击、治疗和行军，或从已有候选中筛选行动。 |
+| TaskOnceCrownUnitAction.md | HighLevelWar.TaskOnceCrownUnitAction | TaskOnceBase | 战棋单位AI | 按策略选择技能、攻击、治疗或实际移动，无可用行动时失败。 |
 | TaskOnceCrownAttack.md | HighLevelWar.TaskOnceCrownAttack | TaskOnceBase | 战斗结算 | 按条件伤害抽样规则结算一个主动、反击或散射组。 |
 
 | TaskOnceCrownTechnology.md | HighLevelWar.TaskOnceCrownTechnology | TaskOnceBase | 科技属性 | 登记或描述玩家永久来源，并按配置技能ID赋予受益单位技能。 |
@@ -103,7 +103,6 @@
 | TaskOnceCrownMobilization.md | HighLevelWar.TaskOnceCrownMobilization | TaskOnceBase | AI动员 | 系统逐点评分与逐模板评分，经softmax提交持久生产编成。 |
 
 | `TaskOnceCrownAiPlan.md` | `HighLevelWar.TaskOnceCrownAiPlan` | `TaskOnceBase` | AI | 运行独立战略支点规划并输出一个普通行动。 |
-| `TaskOnceCrownAiScoreLog.md` | `HighLevelWar.TaskOnceCrownAiScoreLog` | `TaskOnceBase` | 评分日志 | 记录因素本地化参数与实际分数变化。 |
 | `TaskOnceCrownAttributeSourceSet.md` | `HighLevelWar.TaskOnceCrownAttributeSourceSet` | `TaskOnceBase` | 属性来源 | 原子替换限定命名空间的来源集，空集合撤回且不补生命护盾。 |
 | TaskOnceCrownSkillAttack.md | HighLevelWar.TaskOnceCrownSkillAttack | TaskOnceBase | 技能效果 | 将既定目标交给共享攻击或治疗结算并派发技能局部死亡回调。 |
 | TaskOnceCrownSkillAnimation.md | HighLevelWar.TaskOnceCrownSkillAnimation | TaskOnceBase | 技能表现 | 复核资格后提交施法者姿态或独立叠层事件。 |

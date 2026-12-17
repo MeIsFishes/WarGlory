@@ -19,7 +19,6 @@ namespace HighLevelWar
             try
             {
                 string error=ExecuteCore(s,action,fromPointCandidates,weapon,cast);result=error??"accepted";
-                if(error==null)CrownResourceRules.Changed(s);
                 return error;
             }
             finally{s.PendingAttackDeaths.Clear();CrownRuleDiagnostics.Action(s,action,revision,"after",result);}
@@ -33,7 +32,8 @@ namespace HighLevelWar
             s.LastMessage=null;
             s.HeroFeedbackMessage=null;
             s.Events.Clear();CrownBattleLog.Begin(s,action);string error;
-            var actor=s.Units.Find(x=>x.Id==action.Unit && x.Owner==action.Player && x.Hp>0);
+            var actor=s.UnitById(action.Unit);
+            if(actor!=null && (actor.Owner!=action.Player || actor.Hp<=0))actor=null;
             bool trackUnit=actor!=null && actor.Strategy!=null && actor.Strategy.Kind!=ECrownStrategicTask.None &&
                 (action.Kind<=CrownActionKind.Heal || action.Kind==CrownActionKind.AttackSettlementDefense);
             var originalCell=trackUnit?actor.Cell:default;
@@ -77,9 +77,9 @@ namespace HighLevelWar
 
             if(trackUnit)CrownAiUnitBehavior.RecordOutcome(s,action,originalCell,originalDistance);
             CrownBattleLog.PresentConstructionCompletions(s);
-            if(s.Events.Count>0)CrownPresentation.RecordFrame(s,default);
-            if(s.Events.Count>0)
+            if(s.PointScenario==null && s.Events.Count>0)
             {
+                CrownPresentation.RecordFrame(s,default);
                 // Use the incoming player for turn-start presentation and private UI.
                 s.PresentationPlayer=CrownObserver.IsSpectating(s) || action.Kind==CrownActionKind.EndTurn && CrownObserver.IsLocal(s,s.CurrentPlayer)?s.CurrentPlayer:action.Player;
                 s.PhaseAfterPresentation=s.Phase;
@@ -91,7 +91,7 @@ namespace HighLevelWar
         }
         private static string UnitAction(CrownBattleState s,CrownAction a,CrownUnitState u,bool fromPointCandidates,CrownAttackProfile? weapon)
         {
-            var target=s.Units.Find(x=>x.Id==a.Target);
+            var target=s.UnitById(a.Target);
             var fortification=a.Kind==CrownActionKind.AttackSettlementDefense
                 ?CrownBoardRules.Map(s).Buildings.Find(site=>site.Id==a.Building):null;
             var center=a.Kind==CrownActionKind.Scatter?new CrownCell(a.Target%CrownBoardRules.Map(s).Width,a.Target/CrownBoardRules.Map(s).Width):default;
@@ -162,7 +162,7 @@ namespace HighLevelWar
         }
         private static bool Move(CrownBattleState s,CrownUnitState u,CrownAction action)
         {
-            var original=u.Cell;var lastEmpty=u.Cell;
+            var lastEmpty=u.Cell;
             bool canTraverse=CrownBoardRules.CanTraverseEnemyUnits(CrownBoardRules.UnitData(u));
             for(int i=0;i<action.Path.Count;i++)
             {
@@ -170,8 +170,7 @@ namespace HighLevelWar
                 string entryProblem=CrownBoardRules.SettlementEntryProblem(s,u.Owner,CrownBoardRules.Footprint(u,cell));
                 if(entryProblem!=null)
                 {
-                    u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;CrownFormationRules.Refresh(s);
-                    if(!u.Cell.Equals(original))CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);
+                    u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;
                     s.LastMessage=LocApi.GetLocText(entryProblem);return false;
                 }
                 u.Moved=true;u.MovementSpent+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),cell);
@@ -179,25 +178,26 @@ namespace HighLevelWar
                 var other=canTraverse && i<action.Path.Count-1?null:CrownBoardRules.Occupant(s,u,cell,!canTraverse);
                 if(other!=null)
                 {
-                    u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;CrownFormationRules.Refresh(s);
-                    if(!u.Cell.Equals(original)){u.CaptureProgress=0;u.CaptureBuilding=null;CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);}
+                    u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="遭遇阻挡",Actor=u.Id,Target=other.Id,Cell=other.Cell});
                     s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0017");return false;
                 }
-                CrownBoardRules.FaceHorizontally(u,cell.X-u.Cell.X);u.Cell=cell;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);CrownFormationRules.Refresh(s);
+                var previous=u.Cell;
+                CrownBoardRules.FaceHorizontally(u,cell.X-previous.X);u.Cell=cell;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);
                 CrownFrontOperations.RecordMovementCell(s,u,cell);
                 if(CrownBoardRules.Occupant(s,u,cell)==null)lastEmpty=cell;
-                if(!original.Equals(cell)){u.CaptureProgress=0;u.CaptureBuilding=null;}
+                u.CaptureProgress=0;u.CaptureBuilding=null;
                 if(!action.SkipMovementPresentation)CrownBattleLog.Add(s,new CrownBattleEvent{Kind="移动",Actor=u.Id,Target=u.Id,Cell=cell});
+                s.NotifyEntry(u,previous);
+                if(u.Hp<=0 || !u.Cell.Equals(cell) || s.UnitById(action.Unit)!=u || u.Owner!=action.Player || u.Acted)return false;
             }
-            if(!original.Equals(u.Cell)){u.CaptureProgress=0;u.CaptureBuilding=null;CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);}
             return true;
         }
         private static void Capture(CrownBattleState s,CrownUnitState u,CrownBuildingDefinition def)
         {
             var b=CrownBoardRules.Building(s,def.Id);
             if(b.CaptureOwner!=u.Owner){b.CaptureOwner=u.Owner;b.CapturePoints=0;}
-            b.CapturePoints++;u.CaptureBuilding=b.Id;u.CaptureProgress=b.CapturePoints;
+            b.CapturePoints++;CrownResourceRules.Changed(s);u.CaptureBuilding=b.Id;u.CaptureProgress=b.CapturePoints;
             if(b.CapturePoints>=3)
             {
                 int former=b.Owner;
@@ -325,7 +325,7 @@ namespace HighLevelWar
                 {
                     var unit=s.Units[i];
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="撤离",Target=unit.Id,Cell=unit.Cell});
-                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.Units.RemoveAt(i);
+                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.RemoveUnitAt(i);
                     CrownHeroRules.SettleRemovedUnit(s,unit);
                 }
             foreach(var building in s.Buildings)

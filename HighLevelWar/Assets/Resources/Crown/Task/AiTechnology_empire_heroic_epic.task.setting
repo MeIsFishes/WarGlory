@@ -73,8 +73,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TechBaseAdd",
-          "TechBaseLog"
+          "TechBaseAdd"
         ]
       },
       "Conditions": {
@@ -114,34 +113,6 @@
       }
     },
     {
-      "Name": "TechBaseLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "techbase"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_TECHBASE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TechCoverageCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -171,8 +142,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TechCoverageAdd",
-          "TechCoverageLog"
+          "TechCoverageAdd"
         ]
       },
       "Conditions": {
@@ -212,34 +182,6 @@
       }
     },
     {
-      "Name": "TechCoverageLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "techcoverage"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_TECHCOVERAGE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TechFitCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -269,8 +211,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TechFitAdd",
-          "TechFitLog"
+          "TechFitAdd"
         ]
       },
       "Conditions": {
@@ -310,34 +251,6 @@
       }
     },
     {
-      "Name": "TechFitLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "techfit"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_TECHFIT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TechCostCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -367,8 +280,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TechCostAdd",
-          "TechCostLog"
+          "TechCostAdd"
         ]
       },
       "Conditions": {
@@ -408,34 +320,6 @@
       }
     },
     {
-      "Name": "TechCostLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "techcost"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_TECHCOST"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "NoBeneficiaryCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -465,8 +349,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "NoBeneficiaryAdd",
-          "NoBeneficiaryLog"
+          "NoBeneficiaryAdd"
         ]
       },
       "Conditions": {
@@ -506,34 +389,6 @@
       }
     },
     {
-      "Name": "NoBeneficiaryLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "nobeneficiary"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_NOBENEFICIARY"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "EmergencyCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -563,8 +418,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "EmergencyAdd",
-          "EmergencyLog"
+          "EmergencyAdd"
         ]
       },
       "Conditions": {
@@ -594,34 +448,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "EmergencyLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "emergency"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_EMERGENCY"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},

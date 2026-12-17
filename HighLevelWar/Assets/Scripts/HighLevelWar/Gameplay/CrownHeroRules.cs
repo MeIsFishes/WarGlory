@@ -141,10 +141,9 @@ namespace HighLevelWar
             hero.Sp=Math.Clamp(hero.Sp,0,current.SpMax);
             hero.Cell=destination.Value;hero.Acted=true;hero.Moved=hero.Healed=false;
             hero.HeroDeathOwnTurn=0;
-            state.FallenHeroes.Remove(hero);state.Units.Add(hero);
+            state.FallenHeroes.Remove(hero);state.AddUnit(hero);
             army.Economy.Gold-=cost;
             CrownUnitChanges.Notify(state,CrownUnitChangeKind.Spawned,hero);
-            CrownFormationRules.Refresh(state);
             CrownResourceRules.Changed(state);
             CrownPresentation.RecordRecruitment(state,hero);
             return null;

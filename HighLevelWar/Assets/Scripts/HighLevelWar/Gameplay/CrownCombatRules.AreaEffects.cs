@@ -36,7 +36,7 @@ namespace HighLevelWar
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=-1,Target=target.Id,Cell=target.Cell});
                 }
             }
-            finally{damage.CollectToPool();CrownResourceRules.Changed(state);}
+            finally{damage.CollectToPool();CrownResourceRules.RepairsChanged(state);}
         }
 
         /// <summary>A fixed magical effect keeps attribution after its creator dies; it is not an attack or counter.</summary>
@@ -164,12 +164,11 @@ namespace HighLevelWar
                         TargetOwner=target.Owner,Tags=CrownBoardRules.UnitData(target).Tags,TargetCell=target.Cell,
                         TargetMaxHp=CrownBoardRules.UnitData(target).Hp});
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=creatorId,Target=target.Id,Cell=target.Cell});
-                    CrownFormationRules.Refresh(state);
                 }
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,actor,player:owner,target:target,skillId:skillId,attackId:damage.AttackId,damage:damage);
                 return hit.HpLoss;
             }
-            finally{damage.CollectToPool();CrownResourceRules.Changed(state);}
+            finally{damage.CollectToPool();CrownResourceRules.RepairsChanged(state);}
         }
     }
     public static partial class CrownHealingRules
@@ -186,7 +185,7 @@ namespace HighLevelWar
             if(missing>0)target.Healed=true;
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域治疗",Player=target.Owner,Actor=creatorId,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
                 HitPresentation=burning?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None});
-            CrownResourceRules.Changed(state);
+            CrownResourceRules.RepairsChanged(state);
             return amount;
         }
     }

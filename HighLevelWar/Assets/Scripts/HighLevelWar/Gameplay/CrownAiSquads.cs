@@ -16,11 +16,17 @@ namespace HighLevelWar
                 if(a.Info.Defeated){a.Ai.Squads.Clear();continue;}
                 foreach(var q in a.Ai.Squads)
                 {
-                    q.Members.RemoveAll(id=>!s.Units.Exists(u=>u.Id==id && u.Owner==p && u.Hp>0));
+                    for(int i=q.Members.Count-1;i>=0;i--)
+                    {
+                        var member=s.UnitById(q.Members[i]);
+                        if(member==null || member.Owner!=p || member.Hp<=0)q.Members.RemoveAt(i);
+                    }
                     if(q.FormationSlots!=null)CrownFrontOperations.RefreshSlots(s,p,q);
                 }
             }
-            foreach(var u in s.Units)if(u.Owner<0 || u.Hp<=0 || Find(s,u)==null)u.SquadRole=ECrownSquadMemberRole.None;
+            foreach(var u in s.Units)
+                if(u.SquadRole!=ECrownSquadMemberRole.None && (u.Owner<0 || u.Hp<=0 || Find(s,u)==null))
+                    u.SquadRole=ECrownSquadMemberRole.None;
         }
         public static void Validate(CrownBattleState s,int player)
         {
@@ -60,7 +66,12 @@ namespace HighLevelWar
             }
             foreach(var u in s.Units)if(u.Owner==player && !used.Contains(u.Id))u.SquadRole=ECrownSquadMemberRole.None;
         }
-        internal static CrownSquadState Find(CrownBattleState s,CrownUnitState u)=>s.Armies[u.Owner].Ai.Squads?.Find(q=>q.Members.Contains(u.Id));
+        internal static CrownSquadState Find(CrownBattleState s,CrownUnitState u)
+        {
+            var squads=s.Armies[u.Owner].Ai.Squads;
+            if(squads!=null)foreach(var squad in squads)if(squad.Members.Contains(u.Id))return squad;
+            return null;
+        }
         internal static bool AvoidsCombat(CrownBattleState s,CrownUnitState u)
         {var q=Find(s,u);return q!=null && Template(q).AvoidCombat;}
         public static string ContentProblem(CrownAiRoleData role)
@@ -128,9 +139,10 @@ namespace HighLevelWar
             switch(branch)
             {
                 case ECrownStrategyBranch.SquadMedical:
+                {
                     var patient=c.Friendly.Find(x=>x.Id==q.TargetUnit && x.Hp>0);
                     var target=patient?.Cell??q.Destination;
-                    var cells=CrownBoardRules.Reachable(c.State,u,out _,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
+                    using var cells=CrownBoardRules.ReachableCells(c.State,u,CrownBoardRules.Map(c.State).Width*CrownBoardRules.Map(c.State).Height*10);
                     var infantryG=CrownAiPlanner.InfantryGField(c.State,u.Cell);
                     CrownCell post=u.Cell;double best=double.PositiveInfinity;
                     foreach(var pair in cells)
@@ -144,6 +156,7 @@ namespace HighLevelWar
                     }
                     // With no safe reachable post, hold; ordinary healing can still act in place.
                     CrownAiStrategy.PrepareIntent(c,ECrownStrategicTask.Reinforce,stance,post,null,0,row.Priority);break;
+                }
                 case ECrownStrategyBranch.SquadTemporaryObjective:
                     var temp=CrownBoardRules.Map(c.State).Buildings.Find(b=>b.Id==q.AssemblyObjective);
                     if(!CrownAiMobilization.Assembling(q) || temp==null || CrownBoardRules.Building(c.State,temp.Id).Owner!=-1)return false;

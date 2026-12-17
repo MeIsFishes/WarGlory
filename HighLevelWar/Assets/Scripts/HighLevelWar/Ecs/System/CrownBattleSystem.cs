@@ -68,7 +68,7 @@ namespace HighLevelWar
                 if(action.Player!=s.CurrentPlayer || action.QueuedOwnTurn!=s.Armies[s.CurrentPlayer].Info.OwnTurn || !CrownActionScheduling.CanSchedule(c))
                 {c.Commands.Clear();return;}
                 action.Revision=s.Revision;
-                var actor=s.Units.Find(u=>u.Id==action.Unit);
+                var actor=s.UnitById(action.Unit);
                 if(actor==null || actor.Hp<=0 || (action.Kind is CrownActionKind.Attack or CrownActionKind.Heal) && !s.Units.Exists(x=>x.Id==action.Target && x.Hp>0))return;
                 if(action.Kind!=CrownActionKind.Skill && action.Kind!=CrownActionKind.BuyHeroUpgrade && actor!=null)action.Path=CrownBoardRules.Path(s,actor,action.Destination);
             }

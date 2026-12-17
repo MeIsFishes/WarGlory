@@ -73,9 +73,9 @@ namespace HighLevelWar
         internal static void Move(CrownBattleState state,CrownUnitState unit,CrownCell cell)
         {
             if(unit.Cell.Equals(cell))return;
-            unit.Cell=cell;unit.Moved=true;unit.CaptureBuilding=null;unit.CaptureProgress=0;
+            var previous=unit.Cell;unit.Cell=cell;unit.Moved=true;unit.CaptureBuilding=null;unit.CaptureProgress=0;
             CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,unit);
-            CrownFormationRules.Refresh(state);
+            state.NotifyEntry(unit,previous);
         }
         internal static void RequireEffect(TaskContextCrownSkill c)
         {if(c.ScanPreview)throw new InvalidOperationException("A preview graph cannot submit effects");}

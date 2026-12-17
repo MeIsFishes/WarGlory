@@ -1,4 +1,5 @@
 using System;
+using BbxCommon;
 using System.Collections.Generic;
 namespace HighLevelWar
 {
@@ -29,19 +30,25 @@ namespace HighLevelWar
             var attack=new CrownAttackProfile(data,id);if(attack.Definition.IsHealing || attack.Definition.SkillOnly)continue;
             if(nextOwnTurn && attack.Definition.Reload && state.Armies[unit.Owner].Info.OwnTurn+1<unit.NextAttackTurn)continue;
             if(!nextOwnTurn && attack.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))continue;
-            var ranges=nextOwnTurn && attack.Definition.Scatter?new HashSet<CrownCell>():result;
-            if(afterMove && unit.Owner>=0)
-            {
-                var origins=CrownBoardRules.Reachable(state,unit,out _,nextOwnTurn?(int?)CrownTechnologyEffects.MovementNextOwnTurn(state,unit):null,nextOwnTurn);
-                foreach(var origin in origins.Keys)
-                {
-                    if(!nextOwnTurn && CrownBoardRules.Occupant(state,unit,origin)!=null)continue;
-                    AddRange(map,CrownBoardRules.Footprint(unit,origin),attack.MinRange,attack.MaxRange,ranges);
-                }
-            }
-            else AddRange(map,CrownBoardRules.Footprint(unit),attack.MinRange,attack.MaxRange,ranges);
+            var ranges=result;
             if(nextOwnTurn && attack.Definition.Scatter)
-                foreach(var center in ranges)foreach(var cell in CrownCombatRules.ScatterArea(state,center))result.Add(cell);
+            {ranges=SimplePool<HashSet<CrownCell>>.Alloc();ranges.Clear();}
+            try
+            {
+                if(afterMove && unit.Owner>=0)
+                {
+                    using var origins=CrownBoardRules.ReachableCells(state,unit,nextOwnTurn?(int?)CrownTechnologyEffects.MovementNextOwnTurn(state,unit):null,nextOwnTurn);
+                    foreach(var origin in origins.Keys)
+                    {
+                        if(!nextOwnTurn && CrownBoardRules.Occupant(state,unit,origin)!=null)continue;
+                        AddRange(map,CrownBoardRules.Footprint(unit,origin),attack.MinRange,attack.MaxRange,ranges);
+                    }
+                }
+                else AddRange(map,CrownBoardRules.Footprint(unit),attack.MinRange,attack.MaxRange,ranges);
+                if(nextOwnTurn && attack.Definition.Scatter)
+                    foreach(var center in ranges)foreach(var cell in CrownCombatRules.ScatterArea(state,center))result.Add(cell);
+            }
+            finally{if(ranges!=result){ranges.Clear();ranges.CollectToPool();}}
             }
         }
         private static void AddRange(CrownMapDefinition map,CrownUnitFootprint footprint,int min,int max,HashSet<CrownCell> result)

@@ -12,10 +12,10 @@ LIVE_SCHEMA = 12
 TRAINING_REPLAY_SCHEMAS = (10, 11, LIVE_SCHEMA)
 
 
-def policy_episode(initial, identity):
+def policy_episode(initial, identity, episode_type=Episode):
     if initial["catalog"] != identity["catalog"]:
         raise ValueError("Unit/ability definitions differ from this checkpoint")
-    return Episode(initial, identity["vocab"])
+    return episode_type(initial, identity["vocab"])
 
 
 def receipt_file(directory, seed):

@@ -74,11 +74,11 @@ namespace HighLevelWar
         private static void TemplatePopulationFacts(TaskContextCrownAi c,CrownAiSquadData template,long budget)
         {
             var range=EstimatePopulation(c.State,c.State.CurrentPlayer,template);double available=Math.Max(1,budget);
-            Fact(c,"TemplateMinimum",range.Minimum);Fact(c,"TemplateBaseMaximum",range.BaseMaximum);Fact(c,"TemplateMaximum",range.Maximum);Fact(c,"TemplateExpected",range.Expected);
-            Fact(c,"TemplatePopulationBudget",budget);Fact(c,"EmergencyPopulationReserve",DefenseReserve(c.State,c.State.CurrentPlayer));
-            Fact(c,"TemplateExpectedBurden",range.Expected/available);
-            Fact(c,"TemplateEra",Math.Max(0,template.UnlockTier-1));
-            Fact(c,"TemplateBaseRisk",Math.Max(0,range.BaseMaximum-budget)/available);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateMinimum",range.Minimum);c.SetBlackBoardDoubleValue("Front.Fact.TemplateBaseMaximum",range.BaseMaximum);c.SetBlackBoardDoubleValue("Front.Fact.TemplateMaximum",range.Maximum);c.SetBlackBoardDoubleValue("Front.Fact.TemplateExpected",range.Expected);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplatePopulationBudget",budget);c.SetBlackBoardDoubleValue("Front.Fact.EmergencyPopulationReserve",DefenseReserve(c.State,c.State.CurrentPlayer));
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateExpectedBurden",range.Expected/available);
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateEra",Math.Max(0,template.UnlockTier-1));
+            c.SetBlackBoardDoubleValue("Front.Fact.TemplateBaseRisk",Math.Max(0,range.BaseMaximum-budget)/available);
         }
     }
 }

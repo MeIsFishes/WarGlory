@@ -55,6 +55,7 @@ namespace HighLevelWar.Editor
                         Check(CrownAttributeRules.ForPlayer(state,0,"Werewolf_Farmer").Gold==DataApi.GetData<CrownUnitCsvData>("Werewolf_Farmer").Gold,
                             "unrelated profession unaffected");
                     }
+                    var unaffected=CrownAttributeRules.ForPlayer(state,0,"Werewolf_Farmer");
                     Prices(0);
                     for(int i=0;i<trades.Length;i++)
                     {
@@ -64,6 +65,61 @@ namespace HighLevelWar.Editor
                     }
                     CrownUnitChanges.ChangeOwner(state,state.Units[0],-1);
                     Prices(3);
+                    Check(ReferenceEquals(unaffected,CrownAttributeRules.ForPlayer(state,0,"Werewolf_Farmer")),
+                        "trade changes preserve unrelated recruitment projections");
+                }
+                {
+                    var map=new CrownMapDefinition{Id="formation-test",Width=12,Height=12};
+                    map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(10,10)});
+                    var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,
+                        Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Republic,Control=CrownPlayerControl.Local,OwnTurn=1,Team=0}},
+                            new CrownArmyState{Info={Control=CrownPlayerControl.Local,OwnTurn=1,Team=1}}}};
+                    states.Add(state);
+                    state.Buildings.Add(new CrownBuildingState{Id="home",Owner=0});
+                    const string spear="Republic_SpearMilitia";
+                    var first=CrownEconomyRules.AddUnit(state,spear,0,new CrownCell(2,2),false);
+                    Check(!CrownTechnologyRules.HasCapability(state,first,"PikeFormation"),"no formation before research");
+                    state.Armies[0].Progression.Research.TechnologyId="republic-pike-formation";
+                    CrownTechnologyRules.Complete(state,state.Buildings[0]);
+                    Check(CrownTechnologyRules.HasCapability(state,first,"PikeFormation") && first.FormationShieldRemaining==0,
+                        "existing spear gains capability but still requires an adjacent ally");
+                    var second=CrownEconomyRules.AddUnit(state,spear,0,new CrownCell(3,2),false);
+                    Check(first.FormationShieldRemaining==0 && second.FormationShieldRemaining==0,"spawn does not grant formation");
+                    CrownEconomyRules.AddUnit(state,spear,1,new CrownCell(9,9),false);
+                    CrownEconomyRules.BeginTurn(state);
+                    int granted=first.FormationShieldRemaining;
+                    Check(granted>0 && second.FormationShieldRemaining==granted,"turn start grants adjacent spears formation");
+                    var step=new CrownCell(4,2);var end=new CrownCell(5,2);
+                    int entered=0;
+                    void Enter(MessageData message)
+                    {
+                        var mover=message.GetData<CrownUnitState>();
+                        var expected=entered++==0?step:end;
+                        Check(mover==second && mover.Cell.Equals(expected) && CrownBoardRules.UnitAt(state,expected)==second,
+                            "cell callback reads committed occupancy "+expected);
+                        state.CellEntered.RemoveCallback(expected,Enter);
+                    }
+                    state.CellEntered.AddCallback(step,Enter);
+                    state.CellEntered.AddCallback(end,Enter);
+                    string error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Revision=state.Revision,
+                        Player=0,Unit=second.Id,Path=new List<CrownCell>{step,end},Destination=end,SkipMovementPresentation=true});
+                    Check(error==null && entered==2 && !state.CellEntered.HasListeners(step) && !state.CellEntered.HasListeners(end),
+                        "one notification per step, unsubscribe while dispatching: "+error);
+                    Check(first.FormationShieldRemaining==granted && second.FormationShieldRemaining==granted,"moving apart preserves formation");
+                    CrownFormationRules.Validate(state);
+                    state.CurrentPlayer=1;CrownEconomyRules.BeginTurn(state);
+                    Check(first.FormationShieldRemaining==granted,"opponent turn does not resample formation");
+                    state.CurrentPlayer=0;CrownEconomyRules.BeginTurn(state);
+                    Check(first.FormationShieldRemaining==0 && second.FormationShieldRemaining==0,"next owner turn expires separated shields");
+                    second.Cell=new CrownCell(3,2);CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,second);
+                    CrownEconomyRules.BeginTurn(state);
+                    Check(first.FormationShieldRemaining==granted && second.FormationShieldRemaining==granted,"new turn restores formation");
+                    CrownUnitChanges.ChangeOwner(state,second,1);
+                    Check(!CrownTechnologyRules.HasCapability(state,second,"PikeFormation") &&
+                        first.FormationShieldRemaining==granted && second.FormationShieldRemaining==0,"ownership clears only transferred unit");
+                    CrownUnitChanges.ChangeOwner(state,second,0);
+                    Check(second.FormationShieldRemaining==0,"no grant on re-entry");
+                    CrownFormationRules.Validate(state);
                 }
                 var cases=new[]{
                     ("empire-sniping","Empire_LongbowGuard","Empire_LongbowGuard_PrimaryAttack",ECrownUnitTag.ShieldBearer,0),

@@ -1,7 +1,7 @@
 """Exercise the per-game queue while seven of the original eight games are still running."""
 from concurrent.futures import Future, ThreadPoolExecutor
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import multiprocessing
 from pathlib import Path
 import socket
@@ -38,6 +38,60 @@ class RolloutQueueTest(unittest.TestCase):
         self.assertEqual(calls, [(0.05, (1, 2)), ("greedy", (0,)), ("greedy", (4, 5)), (0.05, (3,))])
         self.assertEqual([reply.result(timeout=0) for reply in replies], list(range(6)))
 
+    def test_mixed_input_formats_keep_fifo_and_separate_batches(self):
+        from rollout_batch import RolloutBatcher
+        model = Mock()
+        model.decide_batch.side_effect = lambda mode, requests: [r[1] for r in requests]
+        batcher = RolloutBatcher(8)
+        replies = [Future() for _ in range(5)]
+        for index, compiled in enumerate((True, True, False, False, True)):
+            game = SimpleNamespace(compiled=object() if compiled else None)
+            batcher.pending[model, "greedy", 256].append(((game, index, {}, None), replies[index]))
+        with batcher:
+            pass
+        self.assertEqual([r.result(timeout=0) for r in replies], list(range(5)))
+        self.assertEqual([len(c.args[1]) for c in model.decide_batch.call_args_list], [2, 2, 1])
+
+    def test_pipeline_drains_errors_and_fences_local_reuse_on_skill_requests(self):
+        from rollout_batch import RolloutBatcher
+
+        events = []
+
+        class Model:
+            def start_batch(self, mode, requests, board_submitted):
+                index, = requests
+                if index == 2:
+                    raise ValueError("board failed")
+                if not isinstance(mode, tuple):
+                    events.append(("board", index))
+                    board_submitted()
+                events.append(("local", index))
+
+                def read():
+                    events.append(("read", index))
+                    if index == 1:
+                        raise ValueError("local failed")
+                    return [index]
+
+                return read
+
+        batcher = RolloutBatcher(1)
+        model = Model()
+        replies = [Future() for _ in range(5)]
+        for i, reply in enumerate(replies):
+            mode = ("skillDestination", "greedy") if i == 4 else "greedy"
+            batcher.pending[model, mode, i].append((i, reply))
+        with batcher:
+            pass
+        self.assertEqual(events, [("board", 0), ("local", 0), ("board", 1), ("read", 0), ("local", 1),
+                                  ("read", 1), ("board", 3), ("local", 3), ("read", 3), ("local", 4), ("read", 4)])
+        self.assertEqual(batcher.pipelined, 1)
+        for i in (0, 3, 4):
+            self.assertEqual(replies[i].result(timeout=0), i)
+        for i, error in ((1, "local failed"), (2, "board failed")):
+            with self.assertRaisesRegex(ValueError, error):
+                replies[i].result(timeout=0)
+
     def test_preparing_a_board_once_isolates_errors_and_skips_skill_requests(self):
         from rollout_batch import BoardRequest, RolloutBatcher
 
@@ -60,6 +114,63 @@ class RolloutQueueTest(unittest.TestCase):
         batcher.prepare_ready()
         self.assertEqual(game.selection.call_count, 2)
 
+    def test_default_shared_transport_negotiates_model_layout_and_can_be_disabled(self):
+        import os
+        from ppo_rollouts import shared_inputs
+
+        section = bytearray(128)
+        with (patch.dict(os.environ, {}, clear=True),
+              patch("ppo_rollouts.os.name", "nt"),
+              patch("managed_batch.backend") as backend,
+              patch("ppo_rollouts.mmap.mmap", return_value=Mock()) as allocate):
+            allocate.return_value.__enter__ = Mock(return_value=section)
+            allocate.return_value.__exit__ = Mock(return_value=False)
+            with shared_inputs(Counter()) as (request, frame):
+                self.assertEqual(request["featureWidth"], 40)
+                self.assertTrue(request["sharedActions"])
+                self.assertTrue(frame.compiled)
+            allocate.return_value.__exit__.assert_called_once()
+            os.environ["CROWN_CSHARP_BATCH"] = "0"
+            with shared_inputs(Counter()) as (request, frame):
+                self.assertEqual(request["featureWidth"], 40)
+                self.assertFalse(frame.compiled)
+            backend.assert_called_once()
+            os.environ["CROWN_CSHARP_BATCH"] = "1"
+            backend.return_value = None
+            with shared_inputs(Counter()) as (request, frame):
+                self.assertFalse(frame.compiled)
+            os.environ["CROWN_SHARED_INPUTS"] = "1"
+            with shared_inputs(Counter()) as (request, frame):
+                self.assertNotIn("featureWidth", request)
+            os.environ["CROWN_SHARED_INPUTS"] = "0"
+            with shared_inputs(Counter()) as result:
+                self.assertEqual(result, ({}, None))
+            os.environ["CROWN_SHARED_INPUTS"] = "40"
+            allocate.side_effect = OSError("unavailable")
+            with shared_inputs(Counter()) as result:
+                self.assertEqual(result, ({}, None))
+
+    def test_shared_frame_rejects_stale_and_oversized_blocks_and_keeps_snapshot(self):
+        import struct
+        from ppo_rollouts import SharedFrame
+
+        section = bytearray(struct.pack("<ii", 10, 3) + b"unitmoves")
+        reader = SharedFrame(section, Counter())
+        for seed, revision in [(9, 3), (10, 4)]:
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                reader.read(seed, revision, {}, {})
+        for size in (-1, 6, True, None):
+            with self.assertRaisesRegex(ValueError, "size"):
+                reader.read(10, 3, dict(tokenRows=4), dict(actionRows=size))
+        obs, legal = dict(tokenRows=4), dict(actionRows=5)
+        reader.read(10, 3, obs, legal)
+        self.assertEqual(reader.stats, dict(sharedFrames=1, sharedBytes=9))
+        section[8:] = b"overwrite"
+        self.assertEqual((obs["tokenRows"], legal["actionRows"]), (b"unit", b"moves"))
+        obs, legal = dict(tokenRows="inline"), dict(actionRows=4)
+        reader.read(10, 3, obs, legal)
+        self.assertEqual((obs["tokenRows"], legal["actionRows"]), ("inline", b"over"))
+
     def test_resident_slots_survive_shorter_generations_and_all_stop_together(self):
         stopped = []
 
@@ -81,6 +192,32 @@ class RolloutQueueTest(unittest.TestCase):
                 self.assertFalse(stopped)
             self.assertCountEqual(stopped, ["player-1.log", "player-2.log"])
             self.assertTrue(all(slot.fileno() == -1 for slot in slots))
+
+    def test_four_lanes_per_player_reuse_idle_connections_and_stop_every_lane(self):
+        groups = {}
+
+        @contextmanager
+        def start(player, log, options, *, lanes):
+            with ExitStack() as stack:
+                sockets = [socket.socketpair() for _ in range(lanes)]
+                groups[log.name] = [stack.enter_context(local) for local, _ in sockets]
+                streams = []
+                for _, remote in sockets:
+                    stack.enter_context(remote)
+                    streams.append(stack.enter_context(remote.makefile("rb")))
+                    send(remote, dict(type="hello", protocol=WORKER_PROTOCOL, schema=LIVE_SCHEMA))
+                yield groups[log.name]
+                for stream in streams:
+                    self.assertEqual(receive(stream), {"type": "stop"})
+
+        with tempfile.TemporaryDirectory() as tmp, patch("ppo_rollouts.player_connection", side_effect=start) as launch:
+            with resident_players(None, Path(tmp), lanes=4) as reserve:
+                first = reserve(6)
+                self.assertEqual(len(set(first)), 6)
+                self.assertEqual(reserve(2), [groups[f"player-{i}.log"][0] for i in (1, 2)])
+                self.assertEqual(reserve(8)[:6], first)
+                self.assertEqual(launch.call_count, 2)
+            self.assertTrue(all(s.fileno() == -1 for group in groups.values() for s in group))
 
     def test_failed_resident_startup_releases_the_other_workers(self):
         sockets = []
@@ -205,6 +342,28 @@ class RolloutQueueTest(unittest.TestCase):
         self.assertEqual(learner.receipts, {})
         self.assertEqual(metrics["cudaRolloutGraphs"], {"learner": 2, "opponent": 2})
         self.assertEqual(metrics["cudaRolloutTokens"]["inputBytes"], 38)
+
+    def test_only_same_checkpoint_shares_rollout_for_one_collection(self):
+        def frozen(sha):
+            rollout = SimpleNamespace(captures=2, disabled_reason=None, stats=Counter(inputBytes=19))
+            return SimpleNamespace(sha=sha, device="cuda", rollout=rollout, receipts={}, prepare_rollout=lambda: None)
+
+        for sha in ("a", "b"):
+            learner, opponent = frozen("a"), frozen(sha)
+            original = learner.rollout
+            def simulate(controller, player, directory, side, seed, count, other, **kwargs):
+                self.assertEqual(controller.rollout is other.rollout, sha == "a")
+                self.assertEqual(controller.rollout.batcher.mixed_mode is not None, sha == "a")
+                return {seed: [0, 0]}
+
+            with (tempfile.TemporaryDirectory() as tmp,
+                  patch("ppo_rollouts.RolloutPolicy", return_value=learner),
+                  patch("ppo_rollouts.Policy", return_value=opponent),
+                  patch("ppo_rollouts.run_player", side_effect=simulate)):
+                _, metrics = collect_games(None, Path(tmp), 100, 2, None, None, "a", sha, 1, "cuda", .05)
+            self.assertIs(learner.rollout, original)
+            self.assertEqual(metrics["cudaRolloutGraphs"], {"shared": 2} if sha == "a" else {"learner": 2, "opponent": 2})
+            self.assertEqual(metrics["cudaRolloutTokens"]["inputBytes"], 19 if sha == "a" else 38)
 
     def test_published_game_reaches_encoder_while_another_game_is_still_running(self):
         released = threading.Event()

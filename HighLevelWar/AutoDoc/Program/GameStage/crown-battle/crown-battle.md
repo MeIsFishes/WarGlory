@@ -89,4 +89,4 @@ UI编辑源为Assets/Scenes/UI/CrownBattleUI.unity，由UiSceneExporter导出。
 通过CrownBaseStage的Crown数据组和DataApi读取CrownRulesData、CrownMapCatalogData、CrownUnitCsvData及CrownPresentationData。Stage保存的StartupData只包含入口选择，不复制完整配置。单位图像、地形、音频等资源通过既有ResourceApi和AudioApi消费；UiScene资产按UI导出规范使用精确Resources路径加载。
 
 
-AI从角色CSV索引载入JSON策略与战术，读取正式兵种/科技配置；单位默认树与覆盖、评分日志和支点指派记忆由既有规划入口管理。
+AI从角色CSV索引载入JSON策略与战术，读取正式兵种/科技配置；单位默认树与覆盖和支点指派记忆由既有规划入口管理。

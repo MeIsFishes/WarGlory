@@ -21,8 +21,6 @@ namespace HighLevelWar
         public bool HasGoal, HomeEmergency, Emergency;
         public double Pressure;
         public uint Random;
-        public int NextEvaluation;
-        public readonly List<CrownAiScoreRecord> Trace = new();
     }
 
     [Serializable]
@@ -245,8 +243,7 @@ namespace HighLevelWar
             var site = s.ActiveMap.Buildings.Find(x => x.Id == home.Id);
             c.SetBlackBoardDoubleValue("Ai.Fact.Emergency", s.Units.Any(u => u.Owner >= 0 && Enemy(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= Settings(s).LocalRadius) ? 1 : 0);
             c.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage", NeutralCaptureShortage(s));
-            return CrownAiScoring.EvaluateFromBase(c, role.UpgradeScoreTask, "development", "tier:" + (home.Tier + 1),
-                "Ai.Score", home.Tier == 2 ? role.TierThreeUpgradeBaseBonus + (double)upgradeTurns * role.TierThreeUpgradeBonusPerTurn : 0);
+            return CrownAiScoring.Evaluate(c, role.UpgradeScoreTask, "Ai.Score", home.Tier == 2 ? role.TierThreeUpgradeBaseBonus + (double)upgradeTurns * role.TierThreeUpgradeBonusPerTurn : 0);
         }
 
         static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
@@ -779,7 +776,7 @@ namespace HighLevelWar
                 plan.DecisionTurn = br.Turn;
                 if (home != null && home.Order != CrownOrderKind.Upgrade && home.Tier < role.MaxBaseTier)
                 {
-                    if (!plan.HasGoal && ChooseNow("tier:" + (home.Tier + 1), UpgradeScore(c, home, role)))
+                    if (!plan.HasGoal && ChooseNow(UpgradeScore(c, home, role)))
                     {
                         plan.HasGoal = true;
                         plan.GoalTier = home.Tier + 1;
@@ -807,7 +804,7 @@ namespace HighLevelWar
                         if (tech == null || tech.Food > food || tech.Gold > gold ||
                             (!surplus && (tech.Food > plan.SavedFood || tech.Gold > plan.SavedGold)) ||
                             CrownTechnologyRules.Problems(s, player, tech).Count != 0) continue;
-                        if (ChooseNow(id, role.ResearchPriorities.TryGetValue(id, out double priority) ? priority : 100))
+                        if (ChooseNow(role.ResearchPriorities.TryGetValue(id, out double priority) ? priority : 100))
                         {
                             var action = Action(s, CrownActionKind.Research);
                             action.Building = home.Id;
@@ -821,25 +818,17 @@ namespace HighLevelWar
             br.DevelopedTurn = br.Turn;
             return NextConstruction(s, player, Math.Min(food, plan.SavedFood), Math.Min(gold, plan.SavedGold));
 
-            bool ChooseNow(string id, double score)
+            bool ChooseNow(double score)
             {
                 var scores = SimplePool<List<double>>.Alloc();
-                var ids = SimplePool<List<string>>.Alloc();
-                scores.Clear(); ids.Clear();
+                scores.Clear();
                 try
                 {
-                    scores.Add(score); ids.Add(id);
-                    string skip = "skip:" + id;
-                    scores.Add(CrownAiScoring.Evaluate(c, "AiSkipDevelopmentScore", "development", skip));
-                    ids.Add(skip);
-                    return CrownAiScoring.Choose(c, scores, ids, "development", role.DevelopmentTemperature,
-                        ref br.Random, retention:1) == 0;
+                    scores.Add(score);
+                    scores.Add(CrownAiScoring.Evaluate(c, "AiSkipDevelopmentScore"));
+                    return CrownAiSystem.Softmax(scores, role.DevelopmentTemperature, -999, ref br.Random, retention: 1) == 0;
                 }
-                finally
-                {
-                    scores.Clear(); scores.CollectToPool();
-                    ids.Clear(); ids.CollectToPool();
-                }
+                finally { scores.Clear(); scores.CollectToPool(); }
             }
         }
 

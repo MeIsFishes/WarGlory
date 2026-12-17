@@ -5,7 +5,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 
 ## 2. 使用场景
 
-承载一次AI规划的观察信息、候选分数及普通行动输出。评分作用域区分层级、候选和因素；日志记录是独立快照，Context回池不影响已记录内容。默认支点、指派、生产目标和规划随机记忆保存在军队AiPlan.Points，单位职责保存在单位状态；候选集合按单次规划复用并清理。默认发展和征兵共用真实库存，征召只使用发展预留以外的资源。
+承载一次AI规划的观察信息、候选分数及普通行动输出。评分图在黑板中累计当前候选的分数，选择完成后随临时上下文清理。默认支点、指派、生产目标和规划随机记忆保存在军队AiPlan.Points，单位职责保存在单位状态；候选集合按单次规划复用并清理。默认发展和征兵共用真实库存，征召只使用发展预留以外的资源。
 
 当前角色入口使用独立战略支点和岛间通路规划。下列旧FrontCandidates、Mobilization、Military*、Strategy*等字段仍服务兼容图与独立查询，不作为默认入口的第二套目标或预算来源；旧批次与小队在首次进入新规划时清理。
 
@@ -53,6 +53,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - Tactics.Fact.AssemblyDisruption，double；条件可空，默认零；未出发的成员，其目标没有任何保持集结推进的合法攻击落点时为一；落点评分逐格检查。来源集结区内或不劣于当回合可达最佳集结目标距离的格子视为保持推进。治疗、已出发单位为零；用作配置的有限代价，不替代B*排名或路径。
 - State，CrownBattleState；不可空，默认null；本次正式规则查询状态。
 - Enemies，List<CrownAiUnitInfo>；可空集合，默认空；敌军数值、能力、实例标识及占地，Label可为null且不参与决策，不包含兵种配置键。
+- EnemyAttacks，CrownAiAttackBuffer，内部只读引用，初始化为空。保存 Enemies 本次观察的攻击、标签加值和掷骰修正，读取下一批敌军或回收时清空。
 - Friendly，List<CrownUnitState>；可空集合，默认空；当前己方部队。
 - WaitingDeployments，List<CrownBuildingDefinition>；可空集合，默认空；尚不能合法部署的已完成订单建筑。
 - Candidate，CrownAction；条件可空，CandidatesReady为false时无效；最佳单位行动。
@@ -69,7 +70,6 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - EmergencyProduction，bool；可空，默认false；true只处理紧急叶，false允许普通叶。
 - ProductionResult，CrownAction；条件可空，HasProductionResult为true时有效；独立于外层行动输出。
 - HasProductionResult，bool；可空，默认false；true表示子图候选成功。
-- ProductionTrace，List<CrownAiRecruitEvaluation>；可空，默认null；调用方诊断列表记录实际候选维护及安全，旧战斗评分字段不再填写；回池只清引用，不回收调用方列表。
 - StrategyUnit，CrownUnitState；条件可空，默认null；战略子图必需的当前己军，调图后清空。
 - StrategyHome/StrategyTarget/StrategyEmergency，CrownBuildingDefinition；可空，默认null；本军基地、从Intel选定的共同目标、已知紧急危机基地；没有对应目标时相关分支失败。
 - StrategyRole，CrownAiRoleData；不可空，默认null；角色战略引用与等待、无进展、侧翼限制。驻守名额由节点配置。
@@ -121,20 +121,15 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 
 战术事实PrimaryRanged根据单位主攻击射程判断，不依赖当前攻击目标；AdjacentEnemies逐站位统计与候选占地相邻的已知存活敌人数，包含当前攻击目标。Tactics.Unit.AdjacentEnemyWeight由各单位战术CSV注入；上下文回池沿现有黑板清理生命周期。
 
-- `ScoreStage`，`string`，当前评分层级；条件可空，评分中不可空，默认 null。
-- `ScoreCandidate`，`string`，当前候选标识；条件可空，评分中不可空，默认 null。
-- `ScoreTask`，`string`，当前评分图标识；条件可空，因素评分中不可空，汇总记录可空，默认 null。
-- `ScoreLast`，`double`，本候选上一因素记录后的累计分数；可空，默认 0，允许有限正负数。
-
-- `ScoreEvaluation`，`int`，本次候选评分的序号；可空，默认 0，未评分的固定候选使用 0，其余使用递增正数。
-
 - `Ai.Fact.HalberdCount/PriestCount/MeleeCount`，double 黑板事实，不可空；当前焦点附近、在途及剩余生产订单中的友方戟兵、牧师和近战数量，空集合为零，不重复计数。近战不含飞行、远程或治疗者。
 - `Ai.Fact.Neutral/EnemyVillage`，double 黑板事实，不可空；中立或敌方非大本营归属标记，假为零、真为一，盟友不满足。
 - `Ai.Fact.AssignedCount/AssignedPower/NeutralGuardPower/AssignedGuardRatio`，double 黑板事实，不可空；分别为已明确派往焦点的存活部队与剩余订单人数、合计战力、占据该点的中立守军战力及两者比值。订单战力按生产中口径折算，无守军时比值不用于增援奖励。
 - `Personality.PointDistance/PointNeutral/PointEnemy/NeutralReinforcementBonus`，double 黑板参数，不可空；分别为寻路距离系数、中立据点和敌方普通据点基础偏好，以及已派中立攻占部队战力不足时的增援偏好，零表示该项无偏好。
+- `Tactics.Fact.TargetShield`、`TargetFatigued`、`TargetNearFatigue` 都是 double，条件可空。直接攻击时由 TargetFacts 写入普通盾加适用临时盾总量、已疲劳标记和距离疲劳还差一轮且可叠加的标记。非直接攻击或无目标时归零。
+- `Tactics.Fact.ActorFatigued` 为 double，条件可空。直接攻击与无目标移动时写入行动者疲劳标记，其他候选归零。站位图结合 AdjacentEnemies 判断相邻威胁。
 - `Tactics.Fact.TargetShieldBroken`，double 黑板事实，条件可空；目标评分时不可空，真为一、假为零；仅有效护盾上限为正且当前盾耗尽时成立，默认无盾单位不满足。
 - `Tactics.Fact.TargetValue`，double 黑板事实，条件可空；目标或攻击位置评分时不可空，完整单位战斗价值，非负；无目标时清零。
-- `Tactics.Fact.DamageFraction`，double 黑板事实，条件可空；目标或攻击位置评分时不可空，主目标期望损耗除以当前生命、护盾与临时护盾之和，截断至零到一；治疗或无目标时为零，散射只计主目标。
+- `Tactics.Fact.DamageFraction`，double 黑板事实，条件可空；目标或攻击位置评分时不可空，主目标期望损耗除以当前生命、普通盾与适用临时盾之和，截断至零到一；治疗或无目标时为零，散射只计主目标。
 - `Tactics.Fact.EffectivePower`，double 黑板事实，条件可空；目标或攻击位置评分时不可空，完整目标价值乘损耗比例，表示本次攻击的价值收益；治疗或无目标时为零。
 - `Tactics.Unit.DamageFractionWeight`，double 黑板参数，条件可空；当前单位攻击收益评分时不可空，来自单位战术参数的比例权重；零表示不奖励此因素。
 

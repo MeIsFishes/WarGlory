@@ -60,7 +60,7 @@ def batches(cache, split, batch_size, seed, *, across_shards=True):
         yield samples
 
 
-def prefetched_batches(groups, device, *, upload_stream=None):
+def prefetched_batches(groups, device, *, upload_stream=None, make_batch=collate):
     cpu = torch.device("cpu")
     use_cuda = device.type == "cuda"
 
@@ -68,7 +68,7 @@ def prefetched_batches(groups, device, *, upload_stream=None):
         examples = next(groups, None)
         if examples is None:
             return None
-        batch = collate(examples, cpu)
+        batch = make_batch(examples, cpu)
         if use_cuda:
             for name, value in batch.items():
                 if torch.is_tensor(value):

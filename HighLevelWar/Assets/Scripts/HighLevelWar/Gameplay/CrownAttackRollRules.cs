@@ -94,15 +94,25 @@ namespace HighLevelWar
     }
 
     /// <summary>Observed per-weapon facts; no definition keys or live state escape to the planner.</summary>
-    public sealed class CrownAttackRollTargetRules
+    public readonly struct CrownAttackRollTargetRules
     {
-        private readonly CrownAttackFactor[] factors;
-        internal CrownAttackRollTargetRules(CrownAttackFactor[] factors){this.factors=factors;}
+        private readonly IReadOnlyList<CrownAttackFactor> factors;
+        private readonly int start,end;
+        internal CrownAttackRollTargetRules(IReadOnlyList<CrownAttackFactor> factors,int start=0)
+        {this.factors=factors;this.start=start;end=factors.Count;}
+        internal CrownAttackRollTargetRules CopyTo(List<CrownAttackFactor> destination)
+        {
+            int first=destination.Count;
+            for(int i=start;i<end;i++)destination.Add(factors[i]);
+            return new CrownAttackRollTargetRules(destination,first);
+        }
         public CrownAttackRollInfo Resolve(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false,int targetBaseArmor=0)
         {
             long advantage=0,disadvantage=0;
-            foreach(var factor in factors)if(factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind,targetBaseArmor))
+            for(int i=start;i<end;i++)
             {
+                var factor=factors[i];
+                if(!factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind,targetBaseArmor))continue;
                 if(factor.Kind==ECrownAttackFactorKind.Advantage)advantage+=factor.Amount;
                 if(factor.Kind==ECrownAttackFactorKind.Disadvantage)disadvantage+=factor.Amount;
             }

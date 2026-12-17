@@ -41,9 +41,11 @@
       "ConnectPoints": {
         "Tasks": [
           "Add",
-          "Log",
           "CaptureLeaveAdd",
-          "CaptureLeaveLog"
+          "ShieldCost",
+          "FatigueFocus",
+          "NearFatigueFocus",
+          "WoundChoice"
         ]
       },
       "Conditions": {
@@ -107,30 +109,6 @@
       }
     },
     {
-      "Name": "Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "target-goal-progress"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "Keep",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
@@ -183,27 +161,236 @@
       }
     },
     {
-      "Name": "CaptureLeaveLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Name": "HeavyShield",
+      "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Tactics.Score"
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetShield"
         },
-        "FactorId": {
+        "CompareType": {
           "Source": "Value",
-          "Value": "capture-leave-site"
+          "Value": "Greater"
         },
-        "LocKey": {
+        "RightValue": {
           "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Tactics.Fact.TargetLeavesCaptureSite"
+          "Value": 20
         }
       },
       "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldCap",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": -10
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "HeavyShield"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldPoints",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetShield"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": -0.5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ShieldCost",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ShieldCap",
+          "ShieldPoints"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FatigueFocus",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetFatigued"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 8
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearFatigueFocus",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.TargetNearFatigue"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 4
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Offense",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.IsHealing"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WoundFocus",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.Wounded"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 12
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "Offense"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WoundSkip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WoundChoice",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "WoundFocus",
+          "WoundSkip"
+        ]
+      },
       "Conditions": {
         "Enter": [],
         "During": [],

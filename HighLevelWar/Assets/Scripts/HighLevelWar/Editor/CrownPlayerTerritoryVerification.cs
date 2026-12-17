@@ -166,13 +166,13 @@ namespace HighLevelWar.Editor
                 Ward(1);
                 CrownTemporaryShieldRules.Absorb(unit,unit.Hp+unit.Shield+unit.TemporaryShield);
                 Check(units.Units.Count==0,"authoritative fatal damage removes the unit from its player's roster before pool reuse");
-                CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();
+                CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.RemoveUnitAt(state.Units.IndexOf(unit));unit.CollectToPool();
                 Check(battle.UnitEntities.Count==0 && component.Buffs==null,"withdrawal releases the buff component");
                 unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",4,new CrownCell(10,5),false);
                 Check(!unit.Buffs.Exists(x=>x.SourceId=="buff:proof-ward") &&
                     ReferenceEquals(battle.UnitEntities[unit.Id].GetRawComponent<CrownUnitBuffComponent>().Buffs,unit.Buffs),
                     "pooled unit and component retain no old buffs");
-                CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();
+                CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.RemoveUnitAt(state.Units.IndexOf(unit));unit.CollectToPool();
                 Check(units.Units.Count==0,"withdrawal removes roster references before the pooled unit is collected");
                 unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(10,5),false);
                 CrownActionRules.Retire(state,1);Flush();

@@ -36,7 +36,7 @@ namespace BbxCommon
         internal List<TaskBase> CurrentTickEnterTasks = new();
         internal List<RunningTaskInfo> RunningTasks = new();
 
-        private Dictionary<string, TaskBridgeGroupInfo> m_Tasks = new();
+        private readonly Dictionary<string, Registration> m_Tasks = new();
         private readonly Dictionary<string, TaskGroupInfo> m_Definitions = new();
         private readonly Dictionary<string, TaskBlackboardSchema> m_BlackboardSchemas = new();
 
@@ -48,7 +48,10 @@ namespace BbxCommon
                 m_BlackboardSchemas.Add(key, schema);
             }
             value.BlackboardSchema = schema;
-            m_Tasks[key] = value;
+            if (m_Tasks.TryGetValue(key, out var previous))
+                previous.Invalidate();
+            m_Definitions.Remove(key);
+            m_Tasks[key] = new Registration(value);
         }
 
         internal void RegisterTask(string key, TaskGroupInfo value)
@@ -58,6 +61,9 @@ namespace BbxCommon
             RegisterTask(key, bridge);
             m_Definitions[key] = value;
         }
+
+        internal long DefinitionVersion(string key)
+            => TryGetTaskDefinition(key,out var registration) && m_Definitions.ContainsKey(key) ? registration.Version : 0;
 
         internal string ValidateImmediateDefinition(string key, Type contextType,
             Func<Type, IReadOnlyList<TaskFieldInfo>, string> validateNode)
@@ -89,8 +95,36 @@ namespace BbxCommon
 
         internal TaskBase CreateTask(string key, TaskContextBase context, bool run)
         {
-            if (!TryGetTaskDefinition(key, out var taskGroupInfo))
-                return null;
+            return TryGetTaskDefinition(key, out var registration)
+                ? BuildTask(key, context, registration, run, false) : null;
+        }
+
+        private static TaskBase RentNode(TaskBridgeValueInfo info, TaskContextBase context, TaskBlackboardBinding binding)
+        {
+            var node = (TaskBase)TaskDeserialiser.GetTaskPool(info.TaskTypeId, info.TaskType).AllocObj();
+            try
+            {
+                node.TaskValueInfo = info;
+                node.TaskContext = context;
+                node.BindBlackboard(binding);
+                for (int i = 0; i < info.FieldInfos.Count; i++)
+                {
+                    var field = info.FieldInfos[i];
+                    node.ReadFieldInfo(field.FieldEnumValue, field, context);
+                    field.Inited = true;
+                }
+                return node;
+            }
+            catch
+            {
+                node.CollectToPool();
+                throw;
+            }
+        }
+
+        private TaskBase BuildTask(string key, TaskContextBase context, Registration registration, bool run, bool immediate)
+        {
+            var taskGroupInfo = registration.Definition;
             if (taskGroupInfo.BindingContextType != context.GetType())
             {
                 DebugApi.LogError("Context doesn't match! You pass in " + context.GetType().FullName + ", but the task " + key +
@@ -101,23 +135,19 @@ namespace BbxCommon
             // generate tasks
             context.Init(taskGroupInfo);
             var blackboardBinding = context.GetBlackboardBinding(taskGroupInfo.BlackboardSchema);
+            if (immediate && registration.IdleRoot != null)
+            {
+                var cached = registration.IdleRoot;
+                registration.IdleRoot = null;
+                cached.BindImmediateTree(context, blackboardBinding);
+                return cached;
+            }
+            if (immediate && registration.DirectLeaf != null)
+                return RentNode(registration.DirectLeaf, context, blackboardBinding);
+
             var taskList = SimplePool<List<TaskBase>>.Alloc();
             for (int i = 0; i < taskGroupInfo.TaskValueInfos.Count; i++)
-            {
-                // deserialize tasks
-                var taskValueInfo = taskGroupInfo.TaskValueInfos[i];
-                var task = TaskDeserialiser.GetTaskPool(taskValueInfo.TaskTypeId, taskValueInfo.TaskType).AllocObj() as TaskBase;
-                task.TaskValueInfo = taskValueInfo;
-                task.TaskContext = context;
-                task.BindBlackboard(blackboardBinding);
-                for (int j = 0; j < taskValueInfo.FieldInfos.Count; j++)
-                {
-                    var fieldInfo = taskValueInfo.FieldInfos[j];
-                    task.ReadFieldInfo(fieldInfo.FieldEnumValue, fieldInfo, context);
-                    fieldInfo.Inited = true;
-                }
-                taskList.Add(task);
-            }
+                taskList.Add(RentNode(taskGroupInfo.TaskValueInfos[i], context, blackboardBinding));
             for (int i = 0; i < taskGroupInfo.TaskValueInfos.Count; i++)
             {
                 taskList[i].InitConnectPoint(taskList);
@@ -206,21 +236,160 @@ namespace BbxCommon
             return TryGetTaskDefinition(key, out _);
         }
 
-        internal TaskBase CreateImmediateTask(string key, TaskContextBase context)
+        // A registration owns at most one idle synchronous tree. Nested calls always rent a
+        // different tree. Replacing a definition also retires any trees still executing.
+        internal sealed class Registration
         {
-            if (!TryGetTaskDefinition(key, out var definition)) return null;
-            foreach (var node in definition.TaskValueInfos)
+            private static long nextVersion;
+            internal readonly long Version = System.Threading.Interlocked.Increment(ref nextVersion);
+            internal readonly TaskBridgeGroupInfo Definition;
+            internal TaskBase IdleRoot;
+            private bool m_Checked;
+            private bool m_Reusable;
+            internal bool Inspected { get; private set; }
+            internal TaskBridgeValueInfo DirectLeaf { get; private set; }
+            private Func<TaskContextBase, int?> m_EventKey;
+            private Action<TaskContextBase>[] m_Handlers;
+            private static readonly Action<TaskContextBase> NoOp = _ => { };
+
+            internal bool IsDirectLeaf(TaskBase task) => DirectLeaf != null && task.TaskValueInfo == DirectLeaf;
+
+            // Inspect resolved connections once, without assuming that node IDs are execution order.
+            // Only the definition and detached callbacks survive the first full execution.
+            internal void Inspect(TaskBase root)
             {
-                var type = node.TaskType;
-                if (type != typeof(TaskBtRoot) && type != typeof(TaskNodeSelector) &&
-                    type != typeof(TaskNodeSequence) && type != typeof(TaskNodeParallel) && !typeof(TaskOnceBase).IsAssignableFrom(type) &&
-                    !typeof(TaskConditionBase).IsAssignableFrom(type))
-                    throw new InvalidOperationException("Non-immediate node in " + key + ": " + type.FullName);
+                Inspected = true;
+                if (root.GetType() != typeof(TaskBtRoot) || !StaticNode(root.TaskValueInfo)) return;
+                var children = ((TaskBtRoot)root).Tasks.Tasks;
+                if (children.Count != 1) return;
+                var child = children[0];
+                if (Definition.TaskValueInfos.Count == 2 && child is TaskOnceBase && !child.TaskValueInfo.HasCondition)
+                {
+                    // Built-ins eligible for whole-tree reuse are already cheaper than renting a node.
+                    if (!m_Reusable && !child.TaskValueInfo.IsTimeline)
+                        DirectLeaf = child.TaskValueInfo;
+                    return;
+                }
+                if (child.GetType() != typeof(TaskNodeSequence) || !StaticNode(child.TaskValueInfo)) return;
+                var steps = ((TaskNodeSequence)child).Tasks.Tasks;
+                if (steps.Count + 2 != Definition.TaskValueInfos.Count) return;
+                if (steps.Count == 0)
+                {
+                    m_Handlers = Array.Empty<Action<TaskContextBase>>();
+                    m_Reusable = false;
+                    return;
+                }
+                if (!(steps[steps.Count - 1] is IImmediateEventDispatch dispatch) ||
+                    !StaticNode(steps[steps.Count - 1].TaskValueInfo)) return;
+                var handlers = Array.Empty<Action<TaskContextBase>>();
+                for (int i = 0; i < steps.Count - 1; i++)
+                {
+                    var step = steps[i];
+                    if (step.GetType() != dispatch.ListenerType || !(step is IImmediateEventListener listener) ||
+                        !StaticNode(step.TaskValueInfo)) return;
+                    var callback = listener.CompileListener(out int key);
+                    // Bound the dense table. Keep the original listener ordering for duplicate keys.
+                    if (callback == null || (uint)key >= 1024) return;
+                    if (key >= handlers.Length) Array.Resize(ref handlers, Math.Max(key + 1, handlers.Length * 2));
+                    if (handlers[key] != null) return;
+                    handlers[key] = callback;
+                }
+                var selector = dispatch.EventSelector;
+                if (selector == null) return;
+                m_EventKey = selector;
+                m_Handlers = handlers;
             }
-            return CreateTask(key, context, false);
+
+            private static bool StaticNode(TaskBridgeValueInfo node)
+            {
+                if (node.HasCondition || node.IsTimeline || node.BlackboardFieldInfos.Count != 0) return false;
+                foreach (var field in node.FieldInfos)
+                    if (field.ValueSource != ETaskFieldValueSource.Value) return false;
+                return true;
+            }
+
+            internal Action<TaskContextBase> SelectCallback(TaskContextBase context)
+            {
+                if (m_Handlers == null || context.GetType() != Definition.BindingContextType) return null;
+                if (m_EventKey == null) return NoOp;
+                int? key = m_EventKey(context);
+                if (!key.HasValue) return null;
+                return (uint)key.Value < m_Handlers.Length ? m_Handlers[key.Value] ?? NoOp : NoOp;
+            }
+
+            internal Registration(TaskBridgeGroupInfo definition) => Definition = definition;
+
+            internal void ValidateImmediate(string key)
+            {
+                if (m_Checked) return;
+                bool reusable = true;
+                foreach (var node in Definition.TaskValueInfos)
+                {
+                    var type = node.TaskType;
+                    bool control = type == typeof(TaskBtRoot) || type == typeof(TaskNodeSelector) ||
+                        type == typeof(TaskNodeSequence) || type == typeof(TaskNodeParallel);
+                    if (!control && !typeof(TaskOnceBase).IsAssignableFrom(type) && !typeof(TaskConditionBase).IsAssignableFrom(type))
+                        throw new InvalidOperationException("Non-immediate node in " + key + ": " + type.FullName);
+
+                    // Only these exact built-ins reset their execution state on Enter/Exit and
+                    // contain no user callbacks, retained context fields or rollback snapshots.
+                    if (!control && type != typeof(TaskOnceBlackboardNumber) && type != typeof(TaskConditionCompare) &&
+                        type != typeof(TaskOnceRunImmediate))
+                        reusable = false;
+                    if (!reusable) continue;
+                    foreach (var field in node.FieldInfos)
+                        if (field.ValueSource != ETaskFieldValueSource.Value) reusable = false;
+                    // Numeric operands are refreshed on Enter. Dynamic strings could retain
+                    // context data, and dynamic control fields could change the connections.
+                    foreach (var field in node.BlackboardFieldInfos)
+                        if (type != typeof(TaskConditionCompare) && !(type == typeof(TaskOnceBlackboardNumber) &&
+                            (field.FieldEnumValue == (int)TaskOnceBlackboardNumber.EField.Value ||
+                             field.FieldEnumValue == (int)TaskOnceBlackboardNumber.EField.Scale)))
+                            reusable = false;
+                }
+                m_Reusable = reusable;
+                m_Checked = true;
+            }
+
+            internal void Release(TaskBase root)
+            {
+                if (!m_Reusable || IdleRoot != null)
+                {
+                    root.CollectToPool();
+                    return;
+                }
+                root.BindImmediateTree(null, null);
+                IdleRoot = root;
+            }
+
+            internal void Invalidate()
+            {
+                m_Reusable = false;
+                IdleRoot?.CollectToPool();
+                IdleRoot = null;
+            }
         }
 
-        private bool TryGetTaskDefinition(string key, out TaskBridgeGroupInfo taskGroupInfo)
+        internal TaskBase CreateImmediateTask(string key, TaskContextBase context, out Registration registration,
+            out Action<TaskContextBase> callback)
+        {
+            callback = null;
+            if (!TryGetTaskDefinition(key, out registration)) return null;
+            registration.ValidateImmediate(key);
+            callback = registration.SelectCallback(context);
+            if (callback != null)
+            {
+                context.Init(registration.Definition);
+                return null;
+            }
+            var root = BuildTask(key, context, registration, false, true);
+            if (root == null || registration.Inspected) return root;
+            try { registration.Inspect(root); }
+            catch { root.CollectToPool(); throw; }
+            return root;
+        }
+
+        private bool TryGetTaskDefinition(string key, out Registration taskGroupInfo)
         {
             if (string.IsNullOrWhiteSpace(key))
             {
@@ -249,7 +418,7 @@ namespace BbxCommon
                 bridge.FromTaskGroupInfo(readTaskGroupInfo);
             RegisterTask(key, bridge);
             m_Definitions[key] = readTaskGroupInfo;
-            taskGroupInfo = bridge;
+            taskGroupInfo = m_Tasks[key];
             return true;
         }
     }

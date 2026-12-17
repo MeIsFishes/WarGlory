@@ -46,8 +46,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor0Add",
-          "Factor0Log"
+          "Factor0Add"
         ]
       },
       "Conditions": {
@@ -75,34 +74,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 0.25
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Factor0Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "capacity_cells"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_CAPACITY_CELLS"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.Cells"
         }
       },
       "ConnectPoints": {},
@@ -142,8 +113,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor1Add",
-          "Factor1Log"
+          "Factor1Add"
         ]
       },
       "Conditions": {
@@ -183,41 +153,12 @@
       }
     },
     {
-      "Name": "Factor1Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "capacity_front"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_CAPACITY_FRONT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.Cells"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "Factor2",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "Factor2Add",
-          "Factor2Log"
+          "Factor2Add"
         ]
       },
       "Conditions": {
@@ -245,34 +186,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 0.0125
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Factor2Log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "capacity_value"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_CAPACITY_VALUE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.Value"
         }
       },
       "ConnectPoints": {},

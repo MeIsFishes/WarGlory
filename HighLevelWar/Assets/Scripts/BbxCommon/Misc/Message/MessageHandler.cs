@@ -19,14 +19,22 @@ namespace BbxCommon
         #region Callback
         private Dictionary<TMessageKey, UnityAction<MessageData>> m_Callbacks = new();
 
+        public bool HasListeners(TMessageKey messageKey)
+            => (m_Callbacks.TryGetValue(messageKey, out var callback) && callback != null)
+                || (Listeners.TryGetValue(messageKey, out var set) && set.Count != 0);
+
         public void AddCallback(TMessageKey messageKey, UnityAction<MessageData> callback)
         {
-            m_Callbacks[messageKey] += callback;
+            m_Callbacks.TryGetValue(messageKey, out var existing);
+            m_Callbacks[messageKey] = existing + callback;
         }
 
         public void RemoveCallback(TMessageKey messageKey, UnityAction<MessageData> callback)
         {
-            m_Callbacks[messageKey] -= callback;
+            if (!m_Callbacks.TryGetValue(messageKey, out var existing)) return;
+            existing -= callback;
+            if (existing == null) m_Callbacks.Remove(messageKey);
+            else m_Callbacks[messageKey] = existing;
         }
 
         /// <summary>
@@ -35,10 +43,11 @@ namespace BbxCommon
         /// </summary>
         public void Dispatch(TMessageKey messageKey, object data)
         {
+            if (!HasListeners(messageKey)) return;
             var messageData = ObjectPool<MessageData>.Alloc();
             messageData.Data = data;
-            Dispatch(messageKey, messageData);
-            messageData.CollectToPool();
+            try { Dispatch(messageKey, messageData); }
+            finally { messageData.Data = null; messageData.CollectToPool(); }
         }
 
         public void Dispatch(TMessageKey messageKey, MessageData messageData = null)
@@ -47,7 +56,7 @@ namespace BbxCommon
             {
                 callback?.Invoke(messageData);
             }
-            if (Listeners.TryGetValue(messageKey, out var set))
+            if (Listeners.TryGetValue(messageKey, out var set) && set.Count != 0)
             {
                 // UI callbacks may hide a page and unsubscribe during notification.
                 // Each nested dispatch owns a pooled snapshot; removed listeners are skipped.

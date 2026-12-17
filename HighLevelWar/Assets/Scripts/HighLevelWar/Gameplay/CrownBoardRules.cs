@@ -17,11 +17,13 @@ namespace HighLevelWar
             width=map.Width;
             int length=width*map.Height;
             if(cells.Length<length)cells=new byte[length];else Array.Clear(cells,0,length);
-            foreach(var other in state.Units)
+            if(!state.UntrackedUnitPositions)state.Occupancy.Read(state,map);
+            for(int i=0;i<state.Units.Count;i++)
             {
-                if(other==mover || other.Hp<=0)continue;
-                var footprint=CrownBoardRules.Footprint(other);
-                byte flags=CrownTeamRules.SameTeam(state,other.Owner,mover.Owner)?Occupied:(byte)(Occupied|Enemy);
+                var other=state.Units[i];
+                if(other==mover || state.HpAt(i)<=0)continue;
+                var footprint=state.UntrackedUnitPositions?CrownBoardRules.Footprint(other):state.Occupancy.Body(i,other);
+                byte flags=CrownTeamRules.SameTeam(state,state.OwnerAt(i),mover.Owner)?Occupied:(byte)(Occupied|Enemy);
                 int left=Math.Max(0,footprint.Anchor.X),right=Math.Min(width-1,footprint.Right);
                 int bottom=Math.Min(map.Height-1,footprint.Bottom);
                 for(int y=Math.Max(0,footprint.Top);y<=bottom;y++)
@@ -45,6 +47,12 @@ namespace HighLevelWar
     internal struct CrownBattleOccupancy
     {
         private int[] slots;
+        private CrownUnitFootprint[] bodies;
+        internal CrownUnitFootprint Body(int index,CrownUnitState unit)
+        {
+            if(index<count && bodies[index].Width>0 && bodies[index].Anchor.Equals(unit.Cell))return bodies[index];
+            return CrownBoardRules.Footprint(unit);
+        }
         private int width,height,count;
 
         internal void Invalidate()=>count=-1;
@@ -57,11 +65,12 @@ namespace HighLevelWar
             if(slots==null || slots.Length<length)slots=new int[length];
             else Array.Clear(slots,0,length);
             width=map.Width;height=map.Height;
+            if(bodies==null || bodies.Length<units.Count)bodies=new CrownUnitFootprint[Math.Max(8,units.Count*2)];
             for(int i=0;i<units.Count;i++)
             {
                 var unit=units[i];
-                if(unit.Hp<=0)continue;
-                var body=CrownBoardRules.Footprint(unit);
+                if(unit.Hp<=0){bodies[i]=default;continue;}
+                var body=bodies[i]=CrownBoardRules.Footprint(unit);
                 for(int y=Math.Max(0,body.Top);y<=Math.Min(height-1,body.Bottom);y++)
                 for(int x=Math.Max(0,body.Anchor.X);x<=Math.Min(width-1,body.Right);x++)
                 {
@@ -84,7 +93,7 @@ namespace HighLevelWar
         }
         public static CrownUnitStats UnitData(CrownUnitState u) => CrownAttributeRules.ForUnit(u);
         public static CrownUnitFootprint Footprint(CrownUnitState unit) => Footprint(unit,unit.Cell);
-        public static CrownUnitFootprint Footprint(CrownUnitState unit,CrownCell anchor) => new(anchor,UnitData(unit));
+        public static CrownUnitFootprint Footprint(CrownUnitState unit,CrownCell anchor) => new(anchor,unit.AttributesReady?unit.Attributes:UnitData(unit));
         internal static bool HorizontalFacing(bool left,float deltaX)=>deltaX==0?left:deltaX<0;
         internal static void FaceHorizontally(CrownUnitState unit,float deltaX)
         {
@@ -241,31 +250,55 @@ namespace HighLevelWar
         internal static Dictionary<CrownCell,int> ReachableCosts(CrownBattleState s,CrownUnitState u,CrownMovementOccupancy occupancy=null,
             Dictionary<CrownCell,CrownCell> parents=null,int? movementBudget=null,bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null)
         {
+            using var work=ObjectPool<CrownReachableSearch>.Alloc();
+            FillReachable(work,s,u,movementBudget,occupancy,parents,ignoreUnitOccupancy,reserved);
+            var result=new Dictionary<CrownCell,int>(work.Count);
+            foreach(var cell in work.Keys)result.Add(cell,work[cell]);
+            return result;
+        }
+
+        internal static CrownReachableSearch ReachableCells(CrownBattleState s,CrownUnitState u,int? movementBudget=null,
+            bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null,CrownCell[] predecessors=null)
+        {
+            var work=ObjectPool<CrownReachableSearch>.Alloc();
+            try{FillReachable(work,s,u,movementBudget,ignoreUnitOccupancy:ignoreUnitOccupancy,reserved:reserved,predecessors:predecessors);return work;}
+            catch{work.CollectToPool();throw;}
+        }
+
+        internal static void FillReachable(CrownReachableSearch work,CrownBattleState s,CrownUnitState u,int? movementBudget=null,
+            CrownMovementOccupancy occupancy=null,Dictionary<CrownCell,CrownCell> parents=null,bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null,CrownCell[] predecessors=null)
+        {
             using var profile=reachableMarker.Auto();
             var data=UnitData(u);bool ignoreTransitOccupancy=ignoreUnitOccupancy || CanTraverseEnemyUnits(data);
-            var shape=new CrownNavigationQuery(data);var navigation=CrownNavigationCache.For(s);var map=Map(s); var result=new Dictionary<CrownCell,int>{{u.Cell,0}};
-            var pending=new List<CrownCell>{u.Cell};
-            int budget=movementBudget??(MovementRemaining(u));
-            while(pending.Count>0)
+            var shape=new CrownNavigationQuery(data);var navigation=CrownNavigationCache.For(s);var map=Map(s);
+            work.Reset(map,u.Cell);
+            if(!map.InBounds(u.Cell))return;
+            var pending=work.Pending;var distance=work.Distance;
+            int size=1,origin=u.Cell.Y*map.Width+u.Cell.X,budget=movementBudget??MovementRemaining(u);
+            pending[0]=origin;distance[origin]=0;
+            while(size>0)
             {
-                int best=0; for(int i=1;i<pending.Count;i++) if(result[pending[i]]<result[pending[best]]) best=i;
-                var c=pending[best]; pending.RemoveAt(best);
+                int best=0; for(int i=1;i<size;i++) if(distance[pending[i]]<distance[pending[best]]) best=i;
+                int index=pending[best];
+                // Keep FIFO ordering on ties, including when a pending cost decreases.
+                size--;if(best<size)Array.Copy(pending,best+1,pending,best,size-best);
+                var c=new CrownCell(index%map.Width,index/map.Width);
                 for(int n=0;n<4;n++)
                 {
-                    int nextIndex=navigation.Neighbor(c.Y*map.Width+c.X,n);if(nextIndex<0)continue;
+                    int nextIndex=navigation.Neighbor(index,n);if(nextIndex<0)continue;
                     var next=new CrownCell(nextIndex%map.Width,nextIndex/map.Width);int cost=navigation.Cost(shape,next);
-                    if(cost<0 || (long)result[c]+cost>budget)continue;
-                    int total=result[c]+cost;
-                    if(result.TryGetValue(next,out int old) && old<=total)continue;
+                    if(cost<0 || (long)distance[index]+cost>budget)continue;
+                    int total=distance[index]+cost;
+                    int old=distance[nextIndex];if(old>=0 && old<=total)continue;
                     var footprint=shape.At(next);
                     if(footprint.Intersects(reserved) || SettlementEntryProblem(s,u.Owner,footprint)!=null)continue;
                     if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,footprint,true)!=null))continue;
-                    result[next]=total;
                     if(parents!=null)parents[next]=c;
-                    if(!pending.Contains(next)) pending.Add(next);
+                    if(predecessors!=null)predecessors[nextIndex]=c;
+                    distance[nextIndex]=total;
+                    if(old<0){pending[size++]=nextIndex;work.Keys.Add(next);}
                 }
             }
-            return result;
         }
         public static int MovementRemaining(CrownUnitState unit)
         {
@@ -291,7 +324,7 @@ namespace HighLevelWar
             string Error(CrownCell cell)=>healing?CrownHealingRules.Error(s,unit,cell,target,attackId):CrownCombatRules.AttackError(s,unit,cell,target,attackId);
             if(!Footprint(unit,origin).Intersects(reserved) && Error(origin)==null)return true;
             if(target==null || (healing?!CrownTeamRules.SameTeam(s,target.Owner,unit.Owner):!CrownTeamRules.IsEnemy(s,target.Owner,unit.Owner)))return false;
-            var cells=Reachable(s,unit,out _,reserved:reserved);int best=int.MaxValue;bool found=false;
+            using var cells=ReachableCells(s,unit,reserved:reserved);int best=int.MaxValue;bool found=false;
             foreach(var pair in cells)
             {
                 if(pair.Value>best || Occupant(s,unit,pair.Key)!=null || Error(pair.Key)!=null)continue;
@@ -320,10 +353,49 @@ namespace HighLevelWar
             return Occupant(s,u,c)!=null?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0163"):null;
         }
     }
+    // Only coordinates leave the search. Distances are scratch data used by planners during this lease.
+    internal sealed class CrownReachableSearch : PooledObject,IDisposable
+    {
+        internal int[] Pending=Array.Empty<int>(),Distance=Array.Empty<int>();
+        internal readonly List<CrownCell> Keys=new();
+        private int width,height;
+        private CrownCell origin;
+        internal int Count=>Keys.Count;
+        internal bool ContainsKey(CrownCell cell)=>cell.Equals(origin) ||
+            (uint)cell.X<(uint)width && (uint)cell.Y<(uint)height && Distance[cell.Y*width+cell.X]>=0;
+        internal int this[CrownCell cell]=>cell.Equals(origin)?0:Distance[cell.Y*width+cell.X];
+        internal void Reset(CrownMapDefinition map,CrownCell origin)
+        {
+            width=map.Width;height=map.Height;
+            int count=checked(width*map.Height);
+            if(Distance.Length<count){Pending=new int[count];Distance=new int[count];}
+            Array.Fill(Distance,-1,0,count);this.origin=origin;Keys.Clear();Keys.Add(origin);
+        }
+        public Enumerator GetEnumerator()=>new(this);
+        internal struct Enumerator
+        {
+            private readonly CrownReachableSearch search;
+            private int index;
+            internal Enumerator(CrownReachableSearch search){this.search=search;index=-1;}
+            public bool MoveNext()=>++index<search.Count;
+            public KeyValuePair<CrownCell,int> Current
+            {
+                get{var cell=search.Keys[index];return new KeyValuePair<CrownCell,int>(cell,search[cell]);}
+            }
+        }
+        public void Dispose()=>CollectToPool();
+        protected override void OnCollect()=>Keys.Clear();
+    }
+
     /// <summary>Pooled per-query workspace. Arrays survive collection; battle and unit references do not.</summary>
     internal sealed class CrownBStarSearch : PooledObject
     {
-        private int[] marks=Array.Empty<int>(),g=Array.Empty<int>(),parent=Array.Empty<int>(),blocked=Array.Empty<int>(),occupied=Array.Empty<int>();
+        private int[] marks=Array.Empty<int>(),g=Array.Empty<int>(),parent=Array.Empty<int>();
+        private const byte Occupied=1,Blocked=2;
+        private byte[] obstacles=Array.Empty<byte>();
+        private CrownNavigationQuery shape;
+        private CrownMapDefinition map;
+        private CrownCell anchor;
         private readonly Queue<(int cell,int cost)> branches=new(),recovery=new();
         private int stamp,width,height;
         private int[] lowerBounds;
@@ -335,17 +407,17 @@ namespace HighLevelWar
         private bool nearest,footprintRange;
         private int arrivalRadius;
         protected override void OnCollect()
-        {data=null;navigation=null;reserved=null;lowerBounds=null;branches.Clear();recovery.Clear();}
+        {map=null;data=null;navigation=null;reserved=null;lowerBounds=null;branches.Clear();recovery.Clear();}
         private CrownCell Cell(int index)=>new(index%width,index/width);
-        private bool Free(int index)=>occupied[index]!=stamp && !new CrownUnitFootprint(Cell(index),data).Intersects(reserved);
+        private bool Free(int index)=>(obstacles[index]&Occupied)==0 && !shape.At(Cell(index)).Intersects(reserved);
         private int Step(int index)
         {
-            if(index<0 || blocked[index]==stamp)return -1;
-            return navigation.Cost(data,Cell(index));
+            if(index<0 || (obstacles[index]&Blocked)!=0)return -1;
+            return navigation.Cost(shape,Cell(index));
         }
         private void Consider(int index,int cost)
         {
-            var cell=Cell(index);int distance=footprintRange?new CrownUnitFootprint(cell,data).DistanceTo(goal):cell.Distance(goal);
+            var cell=Cell(index);int distance=footprintRange?shape.At(cell).DistanceTo(goal):cell.Distance(goal);
             if(!Free(index) || (!nearest && distance>arrivalRadius))return;
             if(distance<nearestDistance || distance==nearestDistance && (cost<nearestCost || cost==nearestCost && (endpoint<0 || index<endpoint)))
             {endpoint=index;nearestDistance=distance;nearestCost=cost;}
@@ -362,23 +434,27 @@ namespace HighLevelWar
             for(int n=0;n<4;n++)
             {
                 int next=navigation.Neighbor(index,n),value=Step(next);
-                if(value>=0 && (long)cost+value<=budget && !new CrownUnitFootprint(Cell(next),data).Intersects(reserved))return false;
+                if(value>=0 && (long)cost+value<=budget && !shape.At(Cell(next)).Intersects(reserved))return false;
             }
             return true;
         }
         public List<CrownCell> Find(CrownBattleState s,CrownUnitState u,CrownCell target,int movement,ISet<CrownCell> reservations,bool closest,CrownCell? origin=null,bool ignoreUnitOccupancy=false,int radius=0,bool useFootprintRange=false,bool materialize=true,bool limitToMovementFrontier=false)
         {
-            data=CrownBoardRules.UnitData(u);navigation=CrownNavigationCache.For(s);reserved=reservations;
-            navigation.LastExpandedCells=0;
-            var map=CrownBoardRules.Map(s);width=map.Width;height=map.Height;int count=width*height;
-            if(marks.Length!=count){marks=new int[count];g=new int[count];parent=new int[count];blocked=new int[count];occupied=new int[count];stamp=0;}
-            if(stamp==int.MaxValue){Array.Clear(marks,0,count);Array.Clear(blocked,0,count);Array.Clear(occupied,0,count);stamp=0;}stamp++;
-            goal=target;arrivalRadius=radius;footprintRange=useFootprintRange;budget=Math.Max(0,movement);nearest=closest;lowerBounds=nearest || arrivalRadius>0 || footprintRange?null:navigation.CachedLowerBounds(data,target);endpoint=-1;nearestDistance=nearestCost=int.MaxValue;
-            var source=origin??u.Cell;start=source.Y*width+source.X;
-            if(!map.InBounds(source))return null;
-            if(limitToMovementFrontier && nearest && map.InBounds(goal) && navigation.Cost(data,goal)<0 &&
-                navigation.TryNearestAvailable(data,goal,out var land) && navigation.SameRegion(data,source,land))goal=land;
-            bool remote=limitToMovementFrontier && nearest && (long)source.Distance(goal)>budget;
+            Prepare(s,u,ignoreUnitOccupancy);
+            return FindPrepared(target,movement,reservations,closest,origin,radius,useFootprintRange,materialize,limitToMovementFrontier);
+        }
+
+        // Valid only for one mover and an unchanged board. Reservations are checked per route.
+        internal void Prepare(CrownBattleState s,CrownUnitState u,bool ignoreUnitOccupancy=false)
+        {
+            data=CrownBoardRules.UnitData(u);shape=new CrownNavigationQuery(data);anchor=u.Cell;
+            navigation=CrownNavigationCache.For(s);map=CrownBoardRules.Map(s);
+            width=map.Width;height=map.Height;int count=checked(width*height);
+            if(marks.Length<count)
+            {
+                marks=new int[count];g=new int[count];parent=new int[count];obstacles=new byte[count];stamp=0;
+            }
+            else Array.Clear(obstacles,0,count);
             // Project every known unit cell onto all anchors whose footprint would overlap it.
             for(int i=0;i<s.Buildings.Count;i++)
             {
@@ -391,18 +467,35 @@ namespace HighLevelWar
                     var cell=n<0?home.Anchor:home.Members[n];
                     for(int y=cell.Y;y<=Math.Min(height-1,cell.Y+data.FootprintHeight-1);y++)
                     for(int x=Math.Max(0,cell.X-data.FootprintWidth+1);x<=cell.X;x++)
-                        occupied[y*width+x]=blocked[y*width+x]=stamp;
+                        obstacles[y*width+x]=Occupied|Blocked;
                 }
             }
+            if(ignoreUnitOccupancy)return;
             bool canTraverse=CrownBoardRules.CanTraverseEnemyUnits(data);
-            foreach(var other in s.Units)
+            for(int i=0;i<s.Units.Count;i++)
             {
-                if(ignoreUnitOccupancy || other==u || other.Hp<=0)continue;
-                var footprint=CrownBoardRules.Footprint(other);bool blocksTransit=!canTraverse && !CrownTeamRules.SameTeam(s,u.Owner,other.Owner);
+                var other=s.Units[i];
+                if(other==u || s.HpAt(i)<=0)continue;
+                var footprint=s.UntrackedUnitPositions?CrownBoardRules.Footprint(other):s.Occupancy.Body(i,other);
+                bool blocksTransit=!canTraverse && !CrownTeamRules.SameTeam(s,u.Owner,s.OwnerAt(i));
                 for(int y=Math.Max(0,footprint.Top);y<=Math.Min(height-1,footprint.Bottom+data.FootprintHeight-1);y++)
                 for(int x=Math.Max(0,footprint.Anchor.X-data.FootprintWidth+1);x<=Math.Min(width-1,footprint.Right);x++)
-                {int index=y*width+x;occupied[index]=stamp;if(blocksTransit)blocked[index]=stamp;}
+                    obstacles[y*width+x]|=blocksTransit?(byte)(Occupied|Blocked):Occupied;
             }
+        }
+
+        internal List<CrownCell> FindPrepared(CrownCell target,int movement,ISet<CrownCell> reservations,bool closest=false,
+            CrownCell? origin=null,int radius=0,bool useFootprintRange=false,bool materialize=true,bool limitToMovementFrontier=false)
+        {
+            branches.Clear();recovery.Clear();reserved=reservations;navigation.LastExpandedCells=0;
+            if(stamp==int.MaxValue){Array.Clear(marks,0,marks.Length);stamp=0;}
+            stamp++;
+            goal=target;arrivalRadius=radius;footprintRange=useFootprintRange;budget=Math.Max(0,movement);nearest=closest;lowerBounds=nearest || arrivalRadius>0 || footprintRange?null:navigation.CachedLowerBounds(data,target);endpoint=-1;nearestDistance=nearestCost=int.MaxValue;
+            var source=origin??anchor;start=source.Y*width+source.X;
+            if(!map.InBounds(source))return null;
+            if(limitToMovementFrontier && nearest && map.InBounds(goal) && navigation.Cost(shape,goal)<0 &&
+                navigation.TryNearestAvailable(data,goal,out var land) && navigation.SameRegion(data,source,land))goal=land;
+            bool remote=limitToMovementFrontier && nearest && (long)source.Distance(goal)>budget;
             if(!nearest && arrivalRadius==0 && !footprintRange && (!map.InBounds(target) || Step(target.Y*width+target.X)<0 || !Free(target.Y*width+target.X)))return null;
             if(!Admit(start,0,-1))return null;branches.Enqueue((start,0));
             while(branches.Count>0 || recovery.Count>0)
@@ -419,13 +512,13 @@ namespace HighLevelWar
                     var at=Cell(current);int dx=goal.X-at.X,dy=goal.Y-at.Y;
                     int direction=Math.Abs(dx)>=Math.Abs(dy) && dx!=0?(dx>0?0:1):(dy>0?2:3);
                     int preferred=navigation.Neighbor(current,direction),step=Step(preferred);
-                    bool direct=step>=0 && (long)cost+step<=budget && !new CrownUnitFootprint(Cell(preferred),data).Intersects(reserved);
+                    bool direct=step>=0 && (long)cost+step<=budget && !shape.At(Cell(preferred)).Intersects(reserved);
                     // A probe travels freely toward the goal; only collisions activate the branching queue.
                     // Deferred side exits guarantee recovery from concave obstacles and cheaper weighted routes.
                     for(int turn=1;turn<=3;turn++)
                     {
                         int n=(direction+turn)%4,next=navigation.Neighbor(current,n),value=Step(next);
-                        if(value<0 || (long)cost+value>budget || new CrownUnitFootprint(Cell(next),data).Intersects(reserved))continue;
+                        if(value<0 || (long)cost+value>budget || shape.At(Cell(next)).Intersects(reserved))continue;
                         int total=cost+value;
                         if(Admit(next,total,current))
                         {if(direct)recovery.Enqueue((next,total));else branches.Enqueue((next,total));}
@@ -441,7 +534,7 @@ namespace HighLevelWar
             result=default;if(endpoint<0)return false;
             int current=endpoint,steps=0;long cost=0;
             while(current!=start && steps<marks.Length)
-            {cost+=navigation.Cost(data,Cell(current));steps++;current=parent[current];}
+            {cost+=navigation.Cost(shape,Cell(current));steps++;current=parent[current];}
             if(current!=start)throw new InvalidOperationException("Invalid B* metric parent chain");
             result=new CrownPathMetrics{Cost=cost,Steps=steps,Endpoint=Cell(endpoint)};return true;
         }

@@ -6,6 +6,7 @@ namespace HighLevelWar
 {
     public static partial class CrownFrontOperations
     {
+        private static readonly List<string> RoutePreferenceKeys=new();
         private sealed class TargetOption
         {
             public string Source,Target;
@@ -179,8 +180,8 @@ namespace HighLevelWar
             =>s.Armies[player].Ai.AiCampaign.ObservedFronts.Exists(f=>f.Source==id);
         private static double SourceScore(TaskContextCrownAi c,string source,string target,double distance,double travel,double nearest)
         {
-            Fact(c,"SourceG",distance);Fact(c,"SourceNearestG",nearest);Fact(c,"SourceAssemblyTravel",travel);
-            return CrownAiScoring.Evaluate(c,Policy(c.State,c.State.CurrentPlayer).SourceTask,"operation-source",source+"/"+target,"Front.Score");
+            c.SetBlackBoardDoubleValue("Front.Fact.SourceG",distance);c.SetBlackBoardDoubleValue("Front.Fact.SourceNearestG",nearest);c.SetBlackBoardDoubleValue("Front.Fact.SourceAssemblyTravel",travel);
+            return CrownAiScoring.Evaluate(c,Policy(c.State,c.State.CurrentPlayer).SourceTask,"Front.Score");
         }
         private static bool AssignedToAnotherFront(CrownBattleState s,int player,string id,CrownOperationProposal proposal=null,CrownFrontOperation except=null)
         {
@@ -195,7 +196,7 @@ namespace HighLevelWar
             var s=c.State;int player=s.CurrentPlayer;var policy=Policy(s,player);
             batch.ProductionBuildings??=new List<string>();batch.ProductionBuildings.Clear();batch.ProductionAssigned=true;
             var sites=SimplePool<List<(string id,int distance)>>.Alloc();sites.Clear();
-            var scores=SimplePool<List<double>>.Alloc();scores.Clear();var ids=SimplePool<List<string>>.Alloc();ids.Clear();
+            var scores=SimplePool<List<double>>.Alloc();scores.Clear();
             try
             {
                 int nearest=int.MaxValue,farthest=0;
@@ -209,23 +210,22 @@ namespace HighLevelWar
                 foreach(var site in sites)
                 {
                     bool assigned=AssignedToAnotherFront(s,player,site.id,proposal,batch);
-                    Fact(c,"SupportDistanceG",site.distance);
-                    Fact(c,"SupportProximity",farthest>nearest?1-(site.distance-nearest)/(double)(farthest-nearest):1);
-                    Fact(c,"SupportIsFront",IsFront(s,player,site.id)?1:0);Fact(c,"SupportAssigned",assigned?1:0);
-                    scores.Clear();ids.Clear();
+                    c.SetBlackBoardDoubleValue("Front.Fact.SupportDistanceG",site.distance);
+                    c.SetBlackBoardDoubleValue("Front.Fact.SupportProximity",farthest>nearest?1-(site.distance-nearest)/(double)(farthest-nearest):1);
+                    c.SetBlackBoardDoubleValue("Front.Fact.SupportIsFront",IsFront(s,player,site.id)?1:0);c.SetBlackBoardDoubleValue("Front.Fact.SupportAssigned",assigned?1:0);
+                    scores.Clear();
                     for(int choice=0;choice<2;choice++)
                     {
-                        Fact(c,"SupportProduce",choice);string id=batch.Source+"/"+batch.Target+"/"+site.id+(choice==0?"/skip":"/produce");
-                        ids.Add(id);scores.Add(CrownAiScoring.Evaluate(c,policy.ProductionSupportTask,"operation-support",id,"Front.Score"));
+                        c.SetBlackBoardDoubleValue("Front.Fact.SupportProduce",choice);
+                        scores.Add(CrownAiScoring.Evaluate(c,policy.ProductionSupportTask,"Front.Score"));
                     }
-                    int selected=CrownAiScoring.Choose(c,scores,ids,"operation-support",policy.ProductionSupportTemperature,ref random,
-                        minimum:policy.MinimumScore,retention:policy.CandidateRetention);
+                    int selected=CrownAiSystem.Softmax(scores,policy.ProductionSupportTemperature,policy.MinimumScore,ref random,retention:policy.CandidateRetention);
                     // The score exposes the requested assignment penalty; an existing binding is also
                     // revalidated here so configurations can never transfer another front's producer.
                     if(selected==1 && !assigned)batch.ProductionBuildings.Add(site.id);
                 }
             }
-            finally{sites.Clear();sites.CollectToPool();scores.Clear();scores.CollectToPool();ids.Clear();ids.CollectToPool();}
+            finally{sites.Clear();sites.CollectToPool();scores.Clear();scores.CollectToPool();}
         }
         private static bool CanSupplyFormation(CrownBattleState s,int player,CrownFrontOperation batch,CrownAiSquadData template,CrownOperationRoute route)
         {
@@ -263,8 +263,8 @@ namespace HighLevelWar
             {
                 if(Owner(s,target)< -1 || CrownTeamRules.SameTeam(s,Owner(s,target),player))continue;
                 var income=CrownEconomyRules.DisplayedBuildingIncome(s,player,Building(s,target));
-                Fact(c,"FoodProduction",income.Food);Fact(c,"GoldProduction",income.Gold);Fact(c,"UpgradePotential",s.FrontTopology.UpgradePotential[target]);
-                double value=CrownAiScoring.Evaluate(c,policy.ValueTask,"point-value",target,"Front.Value");
+                c.SetBlackBoardDoubleValue("Front.Fact.FoodProduction",income.Food);c.SetBlackBoardDoubleValue("Front.Fact.GoldProduction",income.Gold);c.SetBlackBoardDoubleValue("Front.Fact.UpgradePotential",s.FrontTopology.UpgradePotential[target]);
+                double value=CrownAiScoring.Evaluate(c,policy.ValueTask,"Front.Value");
                 foreach(string source in orderedSources)
                 {
                     int distance=GDistance(s,player,source,target);if(distance==int.MaxValue)continue;
@@ -277,7 +277,7 @@ namespace HighLevelWar
                         var routes=Routes(s,policy,source,target,template);if(routes.Count==0 || !CanFundNew(c,null,template,routes,1,source))continue;
                         long maximum=TemplatePopulation(s,player,template,true);if(maximum<minimum)continue;
                         TemplatePopulationFacts(c,template,available);TemplateAvailability(c,template,routes[0],source,target);
-                        double score=CrownAiScoring.Evaluate(c,policy.TemplateTask,"operation-template",source+"/"+target+"/"+template.Id,"Front.Score");
+                        double score=CrownAiScoring.Evaluate(c,policy.TemplateTask,"Front.Score");
                         if(score>=policy.MinimumScore)option.Templates.Add((template,routes,minimum,maximum,score));
                     }
                     if(option.Templates.Count==0)continue;
@@ -322,19 +322,19 @@ namespace HighLevelWar
                 }
             }
             foreach(var batch in proposal.Batches)if(batch.Target==target)foreach(var route in batch.Routes)committed+=route.PlannedPopulation;
-            Fact(c,"NeutralCommittedPower",deployedPower);Fact(c,"NeutralGuardPower",neutralTarget?GuardPower(c,Building(s,target),Policy(s,player).AssemblyRadius):0);
-            Fact(c,"HomeKnown",ownHome<int.MaxValue && enemyHome<int.MaxValue?1:0);
-            Fact(c,"HomeDistanceAdvantage",ownHome<int.MaxValue && enemyHome<int.MaxValue?(long)enemyHome-ownHome:0);
-            Fact(c,"OwnNeutralSecured",CrownBoardRules.Map(s).Buildings.Exists(b=>b.Owner==-1 && Owner(s,b.Id)==player)?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.NeutralCommittedPower",deployedPower);c.SetBlackBoardDoubleValue("Front.Fact.NeutralGuardPower",neutralTarget?GuardPower(c,Building(s,target),Policy(s,player).AssemblyRadius):0);
+            c.SetBlackBoardDoubleValue("Front.Fact.HomeKnown",ownHome<int.MaxValue && enemyHome<int.MaxValue?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.HomeDistanceAdvantage",ownHome<int.MaxValue && enemyHome<int.MaxValue?(long)enemyHome-ownHome:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.OwnNeutralSecured",CrownBoardRules.Map(s).Buildings.Exists(b=>b.Owner==-1 && Owner(s,b.Id)==player)?1:0);
             double distanceCells=distance/c.GetBlackBoardDoubleValue("Front.Fact.InfantryPlainG");
-            Fact(c,"NeutralDistanceReward",neutralTarget?Math.Max(0,
+            c.SetBlackBoardDoubleValue("Front.Fact.NeutralDistanceReward",neutralTarget?Math.Max(0,
                 c.GetBlackBoardDoubleValue("Front.Config.NeutralDistanceBonus")-
                 c.GetBlackBoardDoubleValue("Front.Config.NeutralDistanceDecay")*distanceCells):0);
-            Fact(c,"Value",value);Fact(c,"Distance",distance);Fact(c,"AssemblyTravel",0);
-            Fact(c,"IsNeutral",neutralTarget?1:0);Fact(c,"SideRaid",0);
-            Fact(c,"RaidOnlyLocked",OnlyRaidAttacks(campaign)?1:0);Fact(c,"EnemyFrontOpportunity",KnownEnemyPlayer(s,player,target)?1:0);
-            Fact(c,"CommittedPopulation",committed);Fact(c,"RemainingPopulation",proposal.AvailablePopulation);
-            return CrownAiScoring.Evaluate(c,Policy(s,player).TargetTask,"operation-target",target,"Front.Score");
+            c.SetBlackBoardDoubleValue("Front.Fact.Value",value);c.SetBlackBoardDoubleValue("Front.Fact.Distance",distance);c.SetBlackBoardDoubleValue("Front.Fact.AssemblyTravel",0);
+            c.SetBlackBoardDoubleValue("Front.Fact.IsNeutral",neutralTarget?1:0);c.SetBlackBoardDoubleValue("Front.Fact.SideRaid",0);
+            c.SetBlackBoardDoubleValue("Front.Fact.RaidOnlyLocked",OnlyRaidAttacks(campaign)?1:0);c.SetBlackBoardDoubleValue("Front.Fact.EnemyFrontOpportunity",KnownEnemyPlayer(s,player,target)?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.CommittedPopulation",committed);c.SetBlackBoardDoubleValue("Front.Fact.RemainingPopulation",proposal.AvailablePopulation);
+            return CrownAiScoring.Evaluate(c,Policy(s,player).TargetTask,"Front.Score");
         }
         internal static CrownOperationProposal Propose(TaskContextCrownAi c)
         {
@@ -346,7 +346,7 @@ namespace HighLevelWar
             uint random=campaign.PlanningRandom==0?unchecked(s.InitialSeed^(uint)(player+1)*2246822519u):campaign.PlanningRandom;
             var proposal=new CrownOperationProposal{Revision=s.Revision,Player=player,FrontRevision=campaign.FrontRevision,
                 PreviousRandom=campaign.PlanningRandom,NextRandom=random,AvailablePopulation=available};
-            var scores=SimplePool<List<double>>.Alloc();scores.Clear();var ids=SimplePool<List<string>>.Alloc();ids.Clear();
+            var scores=SimplePool<List<double>>.Alloc();scores.Clear();
             var attempted=new HashSet<(string source,string target)>();long remaining=available;
             int nextBatch=campaign.NextOperationId,nextSquad=army.Ai.AiNextMobilizationId;
             try
@@ -357,41 +357,43 @@ namespace HighLevelWar
                         !AssignedToAnotherFront(s,player,o.Source,proposal) && o.Templates.Exists(t=>t.minimum<=remaining && CanFundNew(c,proposal,t.template,t.routes,1,o.Source)));
                     if(feasible.Count==0)break;
                     var targets=new List<string>();foreach(var option in feasible)if(!targets.Contains(option.Target))targets.Add(option.Target);targets.Sort(StringComparer.Ordinal);
-                    scores.Clear();ids.Clear();
-                    foreach(string target in targets){ids.Add(target);scores.Add(TargetScore(c,target,feasible,proposal));}
-                    int selected=CrownAiScoring.Choose(c,scores,ids,"operation-target",policy.TargetTemperature,ref random,minimum:policy.MinimumScore,retention:policy.CandidateRetention);
+                    scores.Clear();
+                    foreach(string target in targets){scores.Add(TargetScore(c,target,feasible,proposal));}
+                    int selected=CrownAiSystem.Softmax(scores,policy.TargetTemperature,policy.MinimumScore,ref random,retention:policy.CandidateRetention);
                     if(selected<0)break;string chosenTarget=targets[selected];
-                    var sources=feasible.FindAll(o=>o.Target==chosenTarget);sources.Sort((a,b)=>string.CompareOrdinal(a.Source,b.Source));scores.Clear();ids.Clear();
+                    var sources=feasible.FindAll(o=>o.Target==chosenTarget);sources.Sort((a,b)=>string.CompareOrdinal(a.Source,b.Source));scores.Clear();
                     double nearestG=double.MaxValue;foreach(var option in sources)nearestG=Math.Min(nearestG,option.Distance);
                     foreach(var option in sources)
                     {
-                        ids.Add(option.Source+"/"+option.Target);scores.Add(SourceScore(c,option.Source,option.Target,option.Distance,option.AssemblyTravel,nearestG));
+                        scores.Add(SourceScore(c,option.Source,option.Target,option.Distance,option.AssemblyTravel,nearestG));
                     }
-                    selected=CrownAiScoring.Choose(c,scores,ids,"operation-source",policy.SourceTemperature,ref random,minimum:double.MinValue,retention:policy.CandidateRetention);
+                    selected=CrownAiSystem.Softmax(scores,policy.SourceTemperature,double.MinValue,ref random,retention:policy.CandidateRetention);
                     if(selected<0)break;var chosen=sources[selected];attempted.Add((chosen.Source,chosen.Target));
                     var batch=new CrownFrontOperation{Id=nextBatch,Source=chosen.Source,Target=chosen.Target,CreatedTurn=army.Info.OwnTurn,FrontRevision=campaign.FrontRevision};
                     AssignProductionSupport(c,batch,proposal,ref random);
                     foreach(var item in chosen.Templates)OrderRoutes(s,policy,chosen.Source,chosen.Target,item.routes,proposal);
                     var eligible=chosen.Templates.FindAll(t=>t.minimum<=remaining && CanFundNew(c,proposal,t.template,t.routes,1,chosen.Source) && CanSupplyFormation(s,player,batch,t.template,t.routes[0]));
                     if(eligible.Count==0)continue;
-                    scores.Clear();ids.Clear();
+                    scores.Clear();
                     foreach(var item in eligible)
                     {
                         TemplatePopulationFacts(c,item.template,remaining);TemplateAvailability(c,item.template,item.routes[0],chosen.Source,chosen.Target,proposal);
-                        string id=chosen.Source+"/"+chosen.Target+"/"+item.template.Id;ids.Add(id);scores.Add(CrownAiScoring.Evaluate(c,policy.TemplateTask,"operation-template",id,"Front.Score"));
+                        scores.Add(CrownAiScoring.Evaluate(c,policy.TemplateTask,"Front.Score"));
                     }
-                    selected=CrownAiScoring.Choose(c,scores,ids,"operation-template",policy.TemplateTemperature,ref random,minimum:policy.MinimumScore,retention:policy.CandidateRetention);
+                    selected=CrownAiSystem.Softmax(scores,policy.TemplateTemperature,policy.MinimumScore,ref random,retention:policy.CandidateRetention);
                     if(selected<0)continue;var composition=eligible[selected];
-                    int routeMax=(int)Math.Min(composition.routes.Count,remaining/composition.minimum);scores.Clear();ids.Clear();
-                    Fact(c,"IsNeutral",Owner(s,chosen.Target)==-1?1:0);Fact(c,"OwnTurn",army.Info.OwnTurn);
+                    int routeMax=(int)Math.Min(composition.routes.Count,remaining/composition.minimum);scores.Clear();
+                    while(RoutePreferenceKeys.Count<routeMax)
+                        RoutePreferenceKeys.Add("Front.Config.RouteCountPreference."+(RoutePreferenceKeys.Count+1));
+                    c.SetBlackBoardDoubleValue("Front.Fact.IsNeutral",Owner(s,chosen.Target)==-1?1:0);c.SetBlackBoardDoubleValue("Front.Fact.OwnTurn",army.Info.OwnTurn);
                     for(int r=1;r<=routeMax;r++)
                     {
                         if(!CanFundNew(c,proposal,composition.template,composition.routes,r,chosen.Source))break;
-                        Fact(c,"ExtraRouteCount",r-1);Fact(c,"RouteCount",r);Fact(c,"MinimumPopulation",composition.minimum*r);Fact(c,"RemainingPopulation",remaining);
-                        Fact(c,"CountPreference",c.GetBlackBoardDoubleValue("Front.Config.RouteCountPreference."+r));string id=batch.Id+"/"+chosen.Target+"/"+r;
-                        ids.Add(id);scores.Add(CrownAiScoring.Evaluate(c,policy.RouteCountTask,"operation-route-count",id,"Front.Score"));
+                        c.SetBlackBoardDoubleValue("Front.Fact.ExtraRouteCount",r-1);c.SetBlackBoardDoubleValue("Front.Fact.RouteCount",r);c.SetBlackBoardDoubleValue("Front.Fact.MinimumPopulation",composition.minimum*r);c.SetBlackBoardDoubleValue("Front.Fact.RemainingPopulation",remaining);
+                        c.SetBlackBoardDoubleValue("Front.Fact.CountPreference",c.GetBlackBoardDoubleValue(RoutePreferenceKeys[r-1]));
+                        scores.Add(CrownAiScoring.Evaluate(c,policy.RouteCountTask,"Front.Score"));
                     }
-                    selected=CrownAiScoring.Choose(c,scores,ids,"operation-route-count",policy.RouteCountTemperature,ref random,minimum:policy.MinimumScore,retention:policy.CandidateRetention);
+                    selected=CrownAiSystem.Softmax(scores,policy.RouteCountTemperature,policy.MinimumScore,ref random,retention:policy.CandidateRetention);
                     if(selected<0)continue;
                     for(int r=0;r<=selected;r++)
                     {
@@ -417,7 +419,7 @@ namespace HighLevelWar
                 foreach(var batch in proposal.Batches)distinctTargets.Add(batch.Target);
                 proposal.TargetCount=distinctTargets.Count;proposal.NextRandom=random;return proposal;
             }
-            finally{scores.Clear();scores.CollectToPool();ids.Clear();ids.CollectToPool();}
+            finally{scores.Clear();scores.CollectToPool();}
         }
         private static CrownOperationProposal EmptyProposal(TaskContextCrownAi c,long available)
         {

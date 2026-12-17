@@ -97,9 +97,10 @@ namespace HighLevelWar
                     Target=c.Target.Id,Cell=landing,HasDisplacement=true,DisplacementOrigin=c.Target.Cell});
             }
             if(c.Target.Channel!=null)CrownChannelRules.Cancel(c.State,c.Target,"relocated");
+            var previous=c.Target.Cell;
             c.Target.Cell=landing;
             CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,c.Target);
-            CrownFormationRules.Refresh(c.State);
+            c.State.NotifyEntry(c.Target,previous);
 
             if(!flight && (max<=0 || c.Target.Hp>=CrownBoardRules.UnitData(c.Target).Hp ||
                 CrownHealingRules.ApplySingle(c.State,c.Unit,c.Target,CrownCombatRules.RollDamage(c.State,min,max),

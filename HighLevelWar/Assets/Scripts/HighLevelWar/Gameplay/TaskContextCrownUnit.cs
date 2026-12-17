@@ -44,17 +44,19 @@ namespace HighLevelWar
                     ECrownUnitActionPolicy.Plan=>CrownSkillRules.AiAction(c.Planner.State,c.Unit),
                     _=>(CrownAction?)null
                 };
-                if(skill.HasValue)
+                if(skill.HasValue && !IsStationaryWait(skill.Value))
                 {c.Candidates.Clear();c.Candidates.Add(new CrownUnitActionCandidate{Action=skill.Value,Priority=c.Unit.Strategy.Priority,Score=1,UsefulAttack=skill.Value.Kind==CrownActionKind.Skill && !string.IsNullOrEmpty(DataApi.GetData<CrownSkillCsvData>(skill.Value.SkillId).AttackId)});c.SelectedIndex=0;return EOnceState.Succeeded;}
                 c.Candidates.Clear();c.SelectedIndex=-1;
                 if(Policy==ECrownUnitActionPolicy.Skill)return EOnceState.Failed;
-                c.Candidates.Add(CrownAiSystem.PlanUnitTactics(c.Planner,c.Unit));c.SelectedIndex=0;
+                var planned=CrownAiSystem.PlanUnitTactics(c.Planner,c.Unit);
+                if(!planned.HasValue)return EOnceState.Failed;
+                c.Candidates.Add(planned.Value);c.SelectedIndex=0;
                 return EOnceState.Succeeded;
             }
             for(int i=0;i<c.Candidates.Count;i++)
             {
                 var candidate=c.Candidates[i];
-                if(candidate.Action.Unit!=c.Unit.Id)continue;
+                if(candidate.Action.Unit!=c.Unit.Id || IsStationaryWait(candidate.Action))continue;
                 if(Policy==ECrownUnitActionPolicy.Engage && (!candidate.UsefulAttack || c.Unit.Strategy.Kind==ECrownStrategicTask.Retreat || CrownAiSquads.AvoidsCombat(c.Planner.State,c.Unit)))continue;
                 if(Policy==ECrownUnitActionPolicy.MoveOnly && candidate.Action.Kind!=CrownActionKind.Wait)continue;
                 if(Policy==ECrownUnitActionPolicy.HoldPosition && !candidate.Action.Destination.Equals(c.Unit.Cell))continue;
@@ -68,6 +70,9 @@ namespace HighLevelWar
             }
             return c.SelectedIndex>=0?EOnceState.Succeeded:EOnceState.Failed;
         }
+        // Wait with a path is the existing move-only command. An empty path spends an action in place.
+        private static bool IsStationaryWait(CrownAction action)
+            =>action.Kind==CrownActionKind.Wait && action.Path is not { Count: >0 };
         protected override void OnTaskCollect()=>Policy=default;
     }
 }

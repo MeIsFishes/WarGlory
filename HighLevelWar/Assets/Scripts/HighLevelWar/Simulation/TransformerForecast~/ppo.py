@@ -17,11 +17,18 @@ from torch.nn import functional as F
 
 from encoding import CELL_LAYOUT, compatible_encoder, encoder_sha256
 from infer import Policy, finish_pairs
-from ppo_rollouts import WORKER_PROTOCOL, RolloutPolicy, collect_games, resident_players
+from ppo_rollouts import WORKER_PROTOCOL, LearnerGraphs, RolloutPolicy, collect_games, resident_players, worker_lanes
+from policy import ppo_batch
 from ppo_samples import add_returns, encode_episode
 from prepare import atomic_json, digest
 from replay import REWARD_VERSION, discard_match_replays
 from train import prefetched_batches, save
+
+
+def sample_workers():
+    # Decode independently as soon as replays are published. The parent merges
+    # futures in episode order, never in completion order.
+    return ProcessPoolExecutor(2, mp_context=multiprocessing.get_context("spawn"))
 
 
 def assemble(policy, folder, episodes, gae_lambda, build, opponent_sha, *, prepared=None):
@@ -44,12 +51,20 @@ def assemble(policy, folder, episodes, gae_lambda, build, opponent_sha, *, prepa
     return samples, matches
 
 
+def check_precision(device):
+    if device.type == "cuda" and not torch.cuda.is_bf16_supported(including_emulation=False):
+        raise ValueError("PPO requires native BF16 support on CUDA")
+
+
 def update(policy, samples, previous_optimizer, device, settings, seed, report=None):
+    check_precision(device)
     model = policy.model.to(device)
     model.eval()  # Same attention/dropout behavior as the frozen sampler, with gradients enabled below.
     optimizer = torch.optim.AdamW(model.parameters(), lr=settings["lr"], weight_decay=0.)
+    # AdamW moves moments to the parameter device, but keeps non-capturable
+    # step scalars on the host. Loading them on CUDA synchronizes every step.
     if previous_optimizer is not None:
-        optimizer.load_state_dict(torch.load(previous_optimizer, map_location=device, weights_only=True))
+        optimizer.load_state_dict(torch.load(previous_optimizer, map_location="cpu", weights_only=True))
     size = settings["batchSize"]
     batches = (len(samples) + size - 1) // size
     def progress(unit, done, epoch=0):
@@ -75,10 +90,15 @@ def update(policy, samples, previous_optimizer, device, settings, seed, report=N
         epoch_kl, epoch_n = 0., 0
         starts = range(0, len(order), size)
         groups = ([samples[i] for i in order[j:j+size]] for j in starts)
-        with closing(prefetched_batches(groups, device, upload_stream=upload)) as stream:
+        # Some oneDNN CPU kernels accept BF16 forward but fail on backward.
+        # Restrict the native PyTorch CPU path to this update, including backward.
+        with (torch.backends.mkldnn.flags(enabled=False) if device.type == "cpu" else nullcontext(),
+              closing(prefetched_batches(groups, device, upload_stream=upload, make_batch=ppo_batch)) as stream):
             for start, batch in zip(starts, stream, strict=True):
                 index = indices[start:start+size]
-                logp, value = model.policy_logprob(batch, action_noise)
+                with torch.autocast(device.type, dtype=torch.bfloat16):
+                    logp, value = model.policy_logprob(batch, action_noise)
+                value = value.float()
                 diff = logp - old_logp[index]
                 ratio = diff.exp()
                 clipped = ratio.clamp(1-settings["clip"], 1+settings["clip"])
@@ -92,6 +112,12 @@ def update(policy, samples, previous_optimizer, device, settings, seed, report=N
                     clip_fraction = ((ratio - 1).abs() > settings["clip"]).float().mean().item()
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
+                if not len(batch["local_rows"]):
+                    # A dense all-EndTurn batch gave the unused local heads zero
+                    # gradients. AdamW must still advance their steps and moments.
+                    for param in model.parameters():
+                        if param.requires_grad and param.grad is None:
+                            param.grad = torch.zeros_like(param)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5, error_if_nonfinite=True)
                 optimizer.step()
                 updates += 1
@@ -110,6 +136,7 @@ def update(policy, samples, previous_optimizer, device, settings, seed, report=N
         raise FloatingPointError("No finite policy-head update")
     stats = dict(zip(("policyLoss", "valueLoss", "approxKL", "clipFraction"), (totals/n).tolist(), strict=True))
     stats.update(samples=len(samples), optimizedDecisions=n, gradientSteps=updates, parameterChangeL2=change,
+                 skipEndTurn=True, packedTokens=False, bf16=True,
                  updateDevice=str(device), cudnnTF32=torch.backends.cudnn.allow_tf32 if device.type == "cuda" else None,
                  policyHeadsChangeL2=actor_change)
     return optimizer, stats
@@ -152,7 +179,7 @@ def current_experiment(config):
 
 
 def train_round(root, player, config, generation, device, seed, pairs, skipped_seeds=0, report=None, *,
-                rollout_device=None, reserve_players=None, sample_pool=None, initial_opponent=None):
+                rollout_device=None, reserve_players=None, sample_pool=None, initial_opponent=None, learner_graphs=None):
     started = time.perf_counter()
     parent = generation - 1
     opponent_id = parent if parent % 2 == 0 else 0
@@ -169,8 +196,7 @@ def train_round(root, player, config, generation, device, seed, pairs, skipped_s
         last_completed = completed
 
     with (tempfile.TemporaryDirectory(prefix=f".round-{generation:03}-", dir=root) as temporary,
-          (nullcontext(sample_pool) if sample_pool is not None else
-           ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn"))) as encoder):
+          (nullcontext(sample_pool) if sample_pool is not None else sample_workers()) as encoder):
         staging = Path(temporary)
         folder = staging / "games"
         learner = RolloutPolicy(checkpoint, sample_seed, device=rollout_device, action_noise=settings["actionNoise"])
@@ -186,7 +212,8 @@ def train_round(root, player, config, generation, device, seed, pairs, skipped_s
             episodes, rollout_stats = collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_sha,
                                                     opponent_sha, sample_seed, rollout_device, settings["actionNoise"],
                                                     progress if report else None, reserve_players, on_episode=submit_episode,
-                                                    learner=learner, opponent=initial_opponent if opponent_id == 0 else None)
+                                                    learner=learner, opponent=initial_opponent if opponent_id == 0 else None,
+                                                    learner_graphs=learner_graphs, lanes=worker_lanes(config["build"], rollout_device))
             # The collection dispatcher has stopped. A truncated game can now use the same frozen critic independently.
             learner.rollout = None
             if report:
@@ -226,10 +253,22 @@ def train_round(root, player, config, generation, device, seed, pairs, skipped_s
             stats["skippedOpeningSeeds"] = skipped_seeds
         atomic_json(staging / "metrics.json", stats)
         published = snapshot(root, generation).parent
-        staging.rename(published)
+        publish_round(staging, published)
         discard_match_replays(published / "games")
     print("PPO round", orjson.dumps(stats).decode(), flush=True)
     return stats
+
+
+def publish_round(staging, published):
+    """Briefly retry Windows sharing failures without replacing a published generation."""
+    for attempt in range(11):
+        try:
+            staging.rename(published)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32) or published.exists() or attempt == 10:
+                raise
+            time.sleep(min(.01 * 2**attempt, .25))
 
 
 @contextmanager
@@ -299,6 +338,9 @@ def run(args, root, report, should_stop):
     previous = old.get("ppo", {})
     if args.resume:
         previous.setdefault("actionNoise", 0.)
+        # Ignore retired execution options when comparing a legacy run. Keep its config file intact.
+        for key in ("skipEndTurn", "packedTokens", "bf16"):
+            previous.pop(key, None)
     settings = dict(epochs=setting(args.epochs, previous, "epochs", 2),
                     batchSize=setting(args.batch_size, previous, "batchSize", 128),
                     lr=setting(args.lr, previous, "lr", 0.000015),
@@ -324,6 +366,7 @@ def run(args, root, report, should_stop):
         raise ValueError("Invalid PPO parameters")
     if "cuda" in (args.device, args.rollout_device) and not torch.cuda.is_available():
         raise ValueError("CUDA is unavailable in this Python environment")
+    check_precision(torch.device(args.device))
     config = dict(format=2, inputLayout=CELL_LAYOUT, encoderSha256=encoder_sha256(), trainingRewardVersion=REWARD_VERSION,
                   pairs=args.pairs, firstSeed=args.seed,
                   randomSeed=args.random_seed, build=orjson.loads(player.with_name("simulation-build.json").read_bytes()),
@@ -345,7 +388,7 @@ def run(args, root, report, should_stop):
     if digest(snapshot(root,0).read_bytes()) != config["initialSha256"]:
         raise ValueError("Seed checkpoint digest mismatch")
     torch.set_float32_matmul_precision("highest")
-    # The optimizer uses the same FP32 settings as the sampling processes.
+    # Keep FP32 operations consistent with the sampler outside BF16 autocast.
     torch.backends.cudnn.allow_tf32 = False
     device = torch.device(args.device)
     history = []
@@ -388,8 +431,10 @@ def run(args, root, report, should_stop):
     resident = config["build"].get("policyWorkerProtocol") == WORKER_PROTOCOL
     initial_opponent = None
     rollout_device = torch.device(args.rollout_device or device)
-    with ((resident_players(player, root / "player-logs") if resident else nullcontext()) as reserve,
-          ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as sample_pool):
+    learner_graphs = LearnerGraphs() if rollout_device.type == "cuda" else None
+    lanes = worker_lanes(config["build"], rollout_device)
+    with ((resident_players(player, root / "player-logs", lanes=lanes) if resident else nullcontext()) as reserve,
+          sample_workers() as sample_pool):
         while completed_pairs < requested_pairs:
             if should_stop and should_stop():
                 break
@@ -402,7 +447,7 @@ def run(args, root, report, should_stop):
             first_seed = max(next_seed, args.opening_floor)
             stats = train_round(root, player, config, len(history)+1, device, first_seed, pairs, first_seed-next_seed, report,
                                 rollout_device=args.rollout_device, reserve_players=reserve, sample_pool=sample_pool,
-                                initial_opponent=initial_opponent)
+                                initial_opponent=initial_opponent, learner_graphs=learner_graphs)
             if history:
                 retire_checkpoint(root, history[-1])
             history.append(stats)

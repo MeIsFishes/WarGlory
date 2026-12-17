@@ -74,7 +74,7 @@ namespace HighLevelWar
                     if(CrownCombatRules.NextRandom(state,10000)<Math.Round(chance*10000,MidpointRounding.AwayFromZero))
                     {
                         CrownBuffRules.Remove(context.Unit,CrownBuffKind.AttackBlocked);
-                        UnityEngine.Debug.Log("[CrownFlow] instant-reload actor="+context.Unit.Id);
+                        if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] instant-reload actor="+context.Unit.Id);
                     }
                     return true;
                 case ECrownTechnologyEffect.HealingSplash:
@@ -104,6 +104,7 @@ namespace HighLevelWar
                                 !context.TryAffectTargetOnce(context.SourceId,kill.TargetId))continue;
                             int gain=Math.Min(food,int.MaxValue-owner.Economy.Food);
                             owner.Economy.Food+=gain;
+                            if(gain!=0)CrownResourceRules.Changed(state);
                             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="击杀军粮",Actor=kill.ActorId,Target=kill.ActorId,
                                 Player=context.Player,Cell=kill.ActorCell,FoodDelta=gain});
                         }
@@ -118,8 +119,9 @@ namespace HighLevelWar
                         bool duplicate=false;for(int j=0;j<i;j++)if(context.Deaths[j].TargetId==death.TargetId){duplicate=true;break;}
                         if(duplicate)continue;
                         var army=state.Armies[death.ActorOwner];int actual=(int)Math.Min(reward,(long)int.MaxValue-army.Economy.Gold);army.Economy.Gold+=actual;
+                        if(actual!=0)CrownResourceRules.Changed(state);
                         CrownBattleLog.Add(state,new CrownBattleEvent{Kind="炼金术",Actor=context.Unit.Id,Target=context.Unit.Id,Player=death.ActorOwner,Cell=context.Unit.Cell,GoldDelta=actual});
-                        UnityEngine.Debug.Log("[CrownFlow] alchemy actor="+death.ActorId+" target="+death.TargetId+" player="+death.ActorOwner+" gold="+actual);
+                        if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] alchemy actor="+death.ActorId+" target="+death.TargetId+" player="+death.ActorOwner+" gold="+actual);
                     }
                     return true;
                 case ECrownTechnologyEffect.ApplySpawnMovement:

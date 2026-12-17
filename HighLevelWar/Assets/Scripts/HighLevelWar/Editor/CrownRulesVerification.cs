@@ -635,7 +635,6 @@ namespace HighLevelWar.Editor
             public int Round,Player,Food,Gold,IncomeFood,IncomeGold,HeadquartersTier,EnemyCount,MaxObservedCluster;
             public string Building,Selected;
             public List<string> Eligible=new();
-            public List<CrownAiScoreRecord> Evaluations=new();
         }
         /// <summary>Configuration-driven rule simulation, not a replacement for GameStage/UI validation.</summary>
         public static string RunAiMatch(CrownBattleStageStartupData startup,string output,int maxDecisions=10000,
@@ -693,16 +692,13 @@ namespace HighLevelWar.Editor
                     int revision=s.Revision;
                     if(traceRound>0 && s.Round==traceRound && action.Kind!=CrownActionKind.EndTurn)
                     {
-                        var scores=new List<CrownAiPlanner.TacticalEvaluation>();
-                        CrownAiPlanner.ExplainTactics(s,scores);
-                        System.IO.File.WriteAllText(output+"-trace-"+s.Revision+".json",JsonUtility.ToJson(new AiTacticalSample{State=s,Chosen=JsonUtility.ToJson(action),Scores=scores}));
+                        System.IO.File.WriteAllText(output+"-trace-"+s.Revision+".json",JsonUtility.ToJson(new AiTacticalSample{State=s,Chosen=JsonUtility.ToJson(action)}));
                     }
                     if(recordPurchases && action.Kind==CrownActionKind.Recruit)
                     {
                         var army=s.Armies[s.CurrentPlayer];var building=CrownBoardRules.Building(s,action.Building);
                         var home=map.Buildings.Find(b=>b.Headquarters && CrownBoardRules.Building(s,b.Id).Owner==s.CurrentPlayer);
                         var sample=new AiPurchaseSample{Round=s.Round,Player=s.CurrentPlayer,Food=army.Economy.Food,Gold=army.Economy.Gold,IncomeFood=army.Economy.IncomeFood,IncomeGold=army.Economy.IncomeGold,HeadquartersTier=home==null?0:CrownBoardRules.Building(s,home.Id).Tier,Building=action.Building,Selected=action.RecruitId,EnemyCount=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer).Count};
-                        sample.Evaluations.AddRange(army.Ai.AiPlan.Trace.FindAll(x=>x.Stage=="recruit"));
                         foreach(var data in DataApi.GetEnumerator<CrownUnitCsvData>())
                             if(data.SupportsFaction(army.Info.Faction) && CrownEconomyRules.RecruitProblems(s,building,data).Count==0)sample.Eligible.Add(data.Id);
                         var seen=s.Units.FindAll(u=>u.Owner!=s.CurrentPlayer);
@@ -747,7 +743,6 @@ namespace HighLevelWar.Editor
         {
             public CrownBattleState State;
             public string Chosen;
-            public List<CrownAiPlanner.TacticalEvaluation> Scores;
         }
 
         /// <summary>Runs positive smoke checks against the current authored entry and public rule APIs.</summary>
@@ -1580,6 +1575,70 @@ namespace HighLevelWar.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllLines(output,rows);return string.Join("\n",rows);
         }
 
+        public static string RunCompactStorage()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            void Check(bool ok,string reason){if(!ok)throw new InvalidOperationException("Compact roster: "+reason);}
+            var battle=ObjectPool<CrownBattleComponent>.Alloc();
+            var restored=ObjectPool<CrownBattleComponent>.Alloc();
+            try
+            {
+                var state=battle.State=new CrownBattleState();
+                var hp=new Dictionary<int,CrownAttribute>();
+                var order=new List<int>();
+                for(int id=1;id<=70;id++)
+                {
+                    var unit=ObjectPool<CrownUnitState>.Alloc();
+                    unit.UnitId="Empire_Spearman";unit.Owner=id%2;unit.Id=id;
+                    unit.AttributeSources.Add(new CrownAttributeSource{Id="storage-test",
+                        Changes={new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=id,Multiplier=1}}});
+                    CrownAttributeRules.Bind(state,unit);
+                    hp.Add(id,unit.Attributes.Attribute(ECrownAttribute.Hp));
+                    unit.Cell=new CrownCell(id,3);unit.Hp=id;unit.Sp=id+1;unit.MovementSpent=5000000000L+id;
+                    unit.Acted=id%2==0;unit.FacingLeft=!unit.Acted;
+                    state.AddUnit(unit);order.Add(id);
+                    for(int j=0;j<id%11;j++)unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.Burning,Stacks=id+j});
+                }
+                void Verify(CrownBattleState s)
+                {
+                    Check(s.Units.Count==order.Count,"count");
+                    for(int i=0;i<order.Count;i++)
+                    {
+                        var u=s.Units[i];int id=order[i];
+                        Check(u.Id==id && s.UnitById(id)==u && u.Owner==id%2 && u.Hp==id && u.Sp==id+1,"identity and vitals "+id);
+                        Check(u.Cell.Equals(new CrownCell(id,3)) && u.MovementSpent==5000000000L+id &&
+                            u.Acted==(id%2==0) && u.FacingLeft!=u.Acted,"position and actions "+id);
+                        Check(u.Buffs.Count==id%11 && u.Buffs.Select((b,j)=>b.Stacks==id+j).All(match=>match),"buffs "+id);
+                        if(s==state)Check(u.Attributes.Attribute(ECrownAttribute.Hp)==hp[id] &&
+                            u.Attributes.Hp==hp[id].BaseValue+id,"modifier binding "+id);
+                    }
+                }
+                Verify(state);
+                foreach(int slot in new[]{31,0,69})
+                {
+                    var removed=state.Units[slot];
+                    state.RemoveUnitAt(slot);order.RemoveAt(slot);
+                    Verify(state);
+                    state.AddUnit(removed);order.Add(removed.Id);
+                    Verify(state);
+                }
+                var snapshot=JsonUtility.ToJson(state);
+                restored.State=JsonUtility.FromJson<CrownBattleState>(snapshot);
+                Verify(restored.State);
+                restored.State.Units[0].Hp=0;restored.State.Units[0].Buffs.Clear();
+                Verify(state);
+                JsonUtility.FromJsonOverwrite(snapshot,restored.State);
+                Verify(restored.State);
+                var legacy=JsonUtility.FromJson<CrownUnitState>("{\"Id\":42,\"Owner\":1,\"Hp\":23,\"Shield\":5,\"Sp\":7,\"Moved\":true,\"Buffs\":[{\"Stacks\":6}]}");
+                Check(legacy.Id==42 && legacy.Owner==1 && legacy.Hp==23 && legacy.Shield==5 &&
+                    legacy.Sp==7 && legacy.Moved && legacy.Buffs.Single().Stacks==6,"legacy unit fields");
+                legacy.CollectToPool();
+                return "PASS 70 units, ordered removal/re-entry, attributes, buffs, JSON load/overwrite and isolation";
+            }
+            finally{restored.CollectToPool();battle.CollectToPool();}
+        }
+
         public static string RunAttackData()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -1713,7 +1772,8 @@ namespace HighLevelWar.Editor
                 try{Check(payload.Armor==5 && payload.RollInfo.Advantage==0,"unupgraded melee ignores half armor without an advantage against heavy armor");}
                 finally{payload.CollectToPool();}
                 var enemies=new List<CrownAiUnitInfo>();CrownAiObservation.ReadEnemies(state,enemies);
-                Check(enemies.Single(e=>e.Id==target.Id).Attacks[0].IgnoreArmorPercent==50,"AI observes innate piercing");
+                var observed=enemies.Single(e=>e.Id==target.Id).Attacks;
+                Check(observed.Count>0 && observed.Array[observed.Offset].IgnoreArmorPercent==50,"AI observes innate piercing");
                 state.Phase=CrownPhase.Ready;actor.HeroUpgradePoints=1;
                 var purchase=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=state.Revision,
                     Unit=actor.Id,HeroUpgradeId="WILL-ARMOR_BREAK"});
@@ -1945,6 +2005,9 @@ namespace HighLevelWar.Editor
                 Check(CrownBoardRules.FootprintCost(s,foot,new CrownCell(3,7))<0,"blocked non-anchor terrain blocks an entire ground footprint");
                 Check(CrownBoardRules.FootprintCost(s,data,new CrownCell(3,7))==1,"flying footprint crosses water at its normal entry cost");
                 var navigation=CrownNavigationCache.For(s);var goals=new List<CrownCell>{new(3,7)};
+                var walking=navigation.FootDistances(goals);
+                Check(ReferenceEquals(walking,navigation.FootDistances(goals)) && walking[7*12+3]==0,"single walking target reuses its distance field");
+                Check(navigation.FootDistances(goals,true,1,2)[7*12+3]!=0,"walking firing range has a separate field");
                 var distances=navigation.Distances(data,goals,false);
                 Check(distances[7*12+2]==0,"G fields seed intersecting wide anchors");
                 Check(navigation.MapInfo.MovementLayers.Count==3,"large-unit queries never allocate footprint layers");
@@ -1955,6 +2018,7 @@ namespace HighLevelWar.Editor
                 var infantry=CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(7,7),false);
                 s.ActiveMap.Terrain.Add(new CrownTerrainPlacement{Cell=infantry.Cell,Terrain=CrownTerrain.Forest});s.Revision++;
                 Check(CrownBoardRules.TerrainArmor(s,infantry)>0,"single ground unit keeps terrain armor");
+                Check(!ReferenceEquals(walking,CrownNavigationCache.For(s).FootDistances(goals)),"terrain edits invalidate walking target fields");
                 s.ActiveMap.Buildings.Clear();s.Buildings.Clear();s.Revision++;
                 var tiny=new CrownBuildingDefinition{Id="tiny",Anchor=new CrownCell(11,8),Owner=0};s.ActiveMap.Buildings.Add(tiny);
                 var order=new CrownBuildingState{Id=tiny.Id,Owner=0,UnitId="Empire_WyvernKnight",Order=CrownOrderKind.Recruit,Remaining=0,ProductionRemaining=1};s.Buildings.Add(order);s.Revision++;

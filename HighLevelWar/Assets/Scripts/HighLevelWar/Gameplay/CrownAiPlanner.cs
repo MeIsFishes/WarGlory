@@ -3,17 +3,6 @@ using System.Collections.Generic;
 using BbxCommon;
 namespace HighLevelWar
 {
-    [Serializable]
-    public sealed class CrownAiRecruitEvaluation
-    {
-        public string Building,UnitId;
-        public long ExistingSupply,RequiredSupply;
-        public int RemainingFood,RemainingGold;
-        public bool SupplyAllowed,ReserveAllowed,Scored,HealerOverride;
-        public bool SafetyChecked,CompletionSupported;
-        public int CompletionTurns,ThreatArrivalTurns;
-        public float Combat,Defense,BaseScore,CaptureBonus,Total;
-    }
     /// <summary>Chooses ordinary commands using battlefield units and settlement ownership. Never samples combat RNG.</summary>
     public static class CrownAiPlanner
     {
@@ -41,7 +30,7 @@ namespace HighLevelWar
             {
                 context.Initialize(s);
                 context.Scheduling=scheduling;
-                CrownAiObservation.ReadEnemies(s,context.Enemies,enemyLabelReader);
+                CrownAiObservation.ReadEnemies(s,context.Enemies,context.EnemyAttacks,enemyLabelReader);
                 ReadFriendly(s,context);
                 var role=CrownSetupRules.Role(s.Armies[s.CurrentPlayer].Info.RoleId);
                 if(role==null || string.IsNullOrWhiteSpace(role.GrandStrategyTask))throw new InvalidOperationException("AI role has no grand strategy tree");
@@ -58,12 +47,12 @@ namespace HighLevelWar
             try
             {
                 context.Initialize(state);
-                CrownAiObservation.ReadEnemies(state,context.Enemies);
+                CrownAiObservation.ReadEnemies(state,context.Enemies,context.EnemyAttacks,null);
                 ReadFriendly(state,context);
                 if(state.PointScenario?.IsExpansion==true && ShouldStartFullMoon(state.Armies[state.CurrentPlayer]))
                     return new CrownAction{Kind=CrownActionKind.FactionAbility,SkillId="full-moon",
                         Player=state.CurrentPlayer,Revision=state.Revision,Unit=-1,Target=-1};
-                EnsureCandidates(context);
+                CrownAiSystem.BuildUnitActions(context);
                 return context.Candidate;
             }
             finally {context.CollectToPool();}
@@ -76,10 +65,11 @@ namespace HighLevelWar
 
         private static void ReadFriendly(CrownBattleState s,TaskContextCrownAi context)
         {
-            foreach(var unit in s.Units)
+            for(int i=0;i<s.Units.Count;i++)
             {
-                if(unit.Owner==s.CurrentPlayer)context.Friendly.Add(unit);
-                if(unit.Hp>0 && CrownTeamRules.SameTeam(s,unit.Owner,s.CurrentPlayer))context.TeamSupport.Add(unit);
+                int owner=s.OwnerAt(i);
+                if(owner==s.CurrentPlayer)context.Friendly.Add(s.Units[i]);
+                if(s.HpAt(i)>0 && CrownTeamRules.SameTeam(s,owner,s.CurrentPlayer))context.TeamSupport.Add(s.Units[i]);
             }
         }
         internal static bool TryBranch(TaskContextCrownAi context,CrownAiBranch branch)
@@ -90,12 +80,12 @@ namespace HighLevelWar
                 case CrownAiBranch.Deploy: action=Deploy(context);break;
                 case CrownAiBranch.Command:break;
                 case CrownAiBranch.Tactical:
-                    EnsureCandidates(context);
+                    CrownAiSystem.BuildUnitActions(context);
                     if(context.Candidate.Kind!=CrownActionKind.Wait && context.Candidate.Kind!=CrownActionKind.EndTurn)action=context.Candidate;
                     break;
-                case CrownAiBranch.Construction: action=Construction(context);break;
+                case CrownAiBranch.Construction: action=CrownAiRecruitment.Choose(context);break;
                 case CrownAiBranch.Movement:
-                    EnsureCandidates(context);
+                    CrownAiSystem.BuildUnitActions(context);
                     if(context.Candidate.Kind==CrownActionKind.Wait)action=context.Candidate;
                     break;
                 case CrownAiBranch.EndTurn: action=New(s,CrownActionKind.EndTurn);break;
@@ -125,32 +115,6 @@ namespace HighLevelWar
             }
             return null;
         }
-        private static void EnsureCandidates(TaskContextCrownAi context,Action<CrownAction,float> trace=null)
-            =>CrownAiSystem.BuildUnitActions(context,trace);
-
-#if UNITY_EDITOR
-        [Serializable] public sealed class TacticalEvaluation
-        {
-            public string Action;
-            public float Score;
-        }
-        // Trace the final target/position choice per unit before actor priority selection.
-        public static void ExplainTactics(CrownBattleState state,List<TacticalEvaluation> records)
-        {
-            records.Clear();var context=TaskApi.CreateContext<TaskContextCrownAi>();
-            try
-            {
-                context.Initialize(state);CrownAiObservation.ReadEnemies(state,context.Enemies);
-                ReadFriendly(state,context);
-                Deploy(context);
-                EnsureCandidates(context,(action,score)=>records.Add(new TacticalEvaluation{Action=UnityEngine.JsonUtility.ToJson(action),Score=score}));
-            }
-            finally{context.CollectToPool();}
-        }
-
-#endif
-        private static CrownAction? Construction(TaskContextCrownAi context,List<CrownAiRecruitEvaluation> records=null)
-        { context.ProductionTrace=records;return CrownAiRecruitment.Choose(context); }
         internal static (bool supported,int arrival) CompletionSupported(TaskContextCrownAi context,CrownBuildingDefinition building,int turns)
         {
             var key=(building.Id,turns);

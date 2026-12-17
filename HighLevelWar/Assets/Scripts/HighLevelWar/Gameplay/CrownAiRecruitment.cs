@@ -13,7 +13,7 @@ namespace HighLevelWar
     /// <summary>One observed production decision. Trees propose; normal economy commands pay and commit.</summary>
     public static class CrownAiRecruitment
     {
-        internal static double ScoreCandidate(TaskContextCrownAi c,CrownAiRosterEntry entry,ICrownUnitStats unit,long availableGold,string stage,string candidate)
+        internal static double ScoreCandidate(TaskContextCrownAi c,CrownAiRosterEntry entry,ICrownUnitStats unit,long availableGold)
         {
             var state = c.State;
             var role = CrownSetupRules.Role(state.Armies[state.CurrentPlayer].Info.RoleId);
@@ -34,7 +34,7 @@ namespace HighLevelWar
             c.SetBlackBoardDoubleValue("Recruit.Fact.EnemyInfantryShare",enemyPower>0?infantryPower/enemyPower:0);
             c.SetBlackBoardDoubleValue("Recruit.Fact.EnemyInfantryBonus",entry.EnemyInfantryBonus);
             c.SetBlackBoardDoubleValue("Recruit.Fact.EnemyInfantryThreshold",entry.EnemyInfantryThreshold);
-            return CrownAiScoring.Evaluate(c,entry.RecruitScoreTask,stage,candidate);
+            return CrownAiScoring.Evaluate(c,entry.RecruitScoreTask);
         }
         // Capturing is available to every unit; frontline duty is a combat role.
         internal static bool IsFrontline(ICrownUnitStats d)
@@ -227,16 +227,6 @@ namespace HighLevelWar
             var d=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,id);
             if(d==null || CrownEconomyRules.RecruitProblems(s,b,d).Count>0)return false;
             if(!CandidateAllowed(c,id))return false;
-            CrownAiRecruitEvaluation trace=null;
-            if(c.ProductionTrace!=null)
-            {
-                trace=new CrownAiRecruitEvaluation{Building=b.Id,UnitId=id,
-                    ExistingSupply=CrownEconomyRules.SupplyUsed(s,s.CurrentPlayer),
-                    RequiredSupply=CrownEconomyRules.SupplyUsed(s,s.CurrentPlayer)+(long)d.Supply*d.ProductionCount,
-                    RemainingFood=a.Economy.Food-d.Food,RemainingGold=a.Economy.Gold-d.Gold,
-                    SupplyAllowed=CrownEconomyRules.SupplyAllowed(s,s.CurrentPlayer,d),ReserveAllowed=Budget(c,d.Food,d.Gold)};
-                c.ProductionTrace.Add(trace);
-            }
             var policy=a.Ai.AiCampaign!=null && a.Ai.AiCampaign.BudgetTurn==a.Info.OwnTurn?a.Ai.AiCampaign:null;
             if(!CrownAiGrandStrategy.WithinQuota(a,d.Food,d.Gold) || !Budget(c,d.Food,d.Gold))return false;
             CrownAiGrandStrategy.DevelopmentCash(c,out long developmentFood,out long developmentGold);
@@ -245,7 +235,6 @@ namespace HighLevelWar
             if(CrownAiSquads.Shortage(c,id,false)<=0)return false;
             int turns=CrownEconomyRules.RecruitTurns(d);
             var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);var safety=CrownAiPlanner.CompletionSupported(c,def,turns);
-            if(trace!=null){trace.SafetyChecked=true;trace.CompletionSupported=safety.supported;trace.CompletionTurns=turns;trace.ThreatArrivalTurns=safety.arrival;}
             if(!safety.supported || c.EmergencyProduction && safety.arrival<turns)return false;
             c.ProductionResult=new CrownAction{Kind=CrownActionKind.Recruit,Player=s.CurrentPlayer,Revision=s.Revision,Building=b.Id,RecruitId=id};c.HasProductionResult=true;return true;
         }

@@ -186,7 +186,7 @@ CROWN_TEXT_0209,Spawn footprint is occupied by a unit
 CROWN_TEXT_0211,Enemy blockade
 CROWN_TEXT_0212,Turn started: income 
 CROWN_TEXT_0214,Missing village technology: 
-CROWN_TEXT_0216,While orthogonally adjacent to another polearm unit owned by the same player
+CROWN_TEXT_0216,Until the start of your next turn
 CROWN_TEXT_0217,Invalid formation shield state
 CROWN_TEXT_0218,Formation shield source remains without formation conditions
 CROWN_TEXT_0219,Inconsistent formation shield source
@@ -700,7 +700,7 @@ CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,Cavalry recruitment cost adjustments are <b
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,Civic Duty
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,Militia supply cost <b>{Changes.Supply.Flat:0}</b>.
 CROWN_TECH_REPUBLIC_PIKE_FORMATION_NAME,Pike Formation
-CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,"Polearm units gain <b>{Amount}</b> maximum shield when another of your polearm units stands directly above, below or beside them."
+CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,"At the start of your turn, your polearm units orthogonally adjacent to another of your polearm units gain <b>{Amount}</b> maximum shield until the start of your next turn."
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,Armor-Shredding Hammers
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,Warhammer Infantry gain {Skill.technology-republic-armor-shred.RollRules.Advantage} level of advantage against enemies with at least {Skill.technology-republic-armor-shred.RollRules.TargetMinBaseArmor} base armor.
 CROWN_SKILL_ARMOR_SHRED_DESC,Hammer attacks gain {RollRules.Advantage} level of advantage against enemies with at least {RollRules.TargetMinBaseArmor} base armor.
@@ -782,93 +782,13 @@ CROWN_UNIT_REP_PEG_DESCRIPTION,"The Republic's lancewomen drill among the clouds
 CROWN_UNIT_IMP_WYV_DESCRIPTION,"Imperial riders undergo rigorous training to master fierce wyverns.\nThey fly over obstacles and enemy lines to attack the rear with broadswords. Heavy armor helps them endure prolonged close combat."
 CROWN_RECRUIT_INSTANT,Produce immediately
 CROWN_RESEARCH_BUSY,Another technology is being researched
-CROWN_AI_FACTOR_TEMPLATE_PREFERENCE,Formation preference
 CROWN_RESOURCE_NET,Next turn {0}
 CROWN_ATTRIBUTE_PRODUCTION_COUNT,Production count
 CROWN_RECRUIT_DURATION,Requires {0} turn(s) to produce
 CROWN_BUILDING_ARMOR,\nVillage armor +
 CROWN_ATTACK_TAG_BONUS,\n  Damage per hit vs {0} +{1}
 CROWN_TAG_CAVALRY,Cavalry
-CROWN_AI_FACTOR_UPGRADE_BIAS,Role upgrade preference
-CROWN_AI_FACTOR_POINT_VALUE,Strategic point income value: {0}
-CROWN_AI_FACTOR_POINT_DISTANCE,Path distance from nearest friendly producer: {0}
-CROWN_AI_FACTOR_BALANCED,Balanced local forces
-CROWN_AI_FACTOR_DISADVANTAGE,Local force disadvantage
-CROWN_AI_FACTOR_ADVANTAGE,Local force advantage
-CROWN_AI_FACTOR_GUARD_FRONT,Garrison distance from front: {0}
-CROWN_AI_FACTOR_FULL_GARRISON,Garrison capacity reached including incoming troops
-CROWN_AI_FACTOR_RECRUIT_BASE,Recruitment baseline
-CROWN_AI_FACTOR_RECRUIT_POWER,Unit combat power: {0}
-CROWN_AI_FACTOR_RECRUIT_COST,Production cost relative to income: {0}
-CROWN_AI_FACTOR_NEED_MELEE,Local and incoming melee share below 50%
-CROWN_AI_FACTOR_NEED_RANGED,Local and incoming ranged share below 30%
-CROWN_AI_FACTOR_NEED_FLYING,Local and incoming flying share below 20%
-CROWN_AI_FACTOR_MILITIA_GUARD,Republic militia preferred for friendly garrisons
-CROWN_AI_FACTOR_MARCH_BASE,March baseline
-CROWN_AI_FACTOR_MARCH_GOAL,Distance to assigned objective: {0}
-CROWN_AI_FACTOR_MARCH_RETREAT,Prioritize marching during retreat
-CROWN_AI_FACTOR_MARCH_CAPTURE,Continue capture duty
-CROWN_AI_FACTOR_TARGET_BASE,Target baseline: {0}
-CROWN_AI_FACTOR_DAMAGE,Expected damage: {0}
-CROWN_AI_FACTOR_HEALING,Effective healing: {0}
-CROWN_AI_FACTOR_KILL,Kill probability: {0}
-CROWN_AI_FACTOR_COUNTER,Expected counter damage: {0}
-CROWN_AI_FACTOR_TARGET_POWER,Effective target power: {0}
-CROWN_AI_FACTOR_DEVIATION,Deviation from duty: {0}
-CROWN_AI_FACTOR_FATAL_COUNTER,Expected lethal counterattack
-CROWN_AI_FACTOR_POSITION_PROGRESS,Progress toward duty objective: {0}
-CROWN_AI_FACTOR_POSITION_ARMOR,Position armor: {0}
-CROWN_AI_FACTOR_POSITION_ALLIES,Nearby allies: {0}
-CROWN_AI_FACTOR_POSITION_RANGE,Attack distance: {0}
-CROWN_AI_FACTOR_POSITION_COUNTER,Counter damage at this position: {0}
-CROWN_AI_FACTOR_POSITION_ADJACENT,Enemies adjacent to ranged unit: {0}
-CROWN_AI_FACTOR_OUT_OF_RANGE,Selected target is unreachable from this cell
-CROWN_AI_FACTOR_PREFERRED_CAVALRY,Prefer cavalry target
-CROWN_AI_SCORE_TOTAL,Final candidate score
 CROWN_RETURN_MENU,Returning to the main menu ends this battle. Continue?
-CROWN_AI_FACTOR_CAPACITY_CELLS,Garrison cell count: {0}
-CROWN_AI_FACTOR_CAPACITY_FRONT,Frontline garrison cells: {0}
-CROWN_AI_FACTOR_CAPACITY_VALUE,Garrison capacity from point value: {0}
-CROWN_AI_FACTOR_NEED_HALBERD,Fewer than two halberdiers at the objective (including incoming and production)
-CROWN_AI_FACTOR_BROKEN_SHIELD,Attack target shield depleted
-CROWN_AI_FACTOR_NEUTRAL_POINT,Contest a neutral stronghold
-CROWN_AI_FACTOR_ENEMY_VILLAGE,Contest an enemy stronghold other than headquarters
-CROWN_AI_FACTOR_NEED_PRIEST,No priest at the objective (including incoming and production)
-CROWN_AI_FACTOR_PRIEST_NEEDS_MELEE,Fewer than two melee units at the objective: priest excluded
-CROWN_AI_FACTOR_NEUTRAL_REINFORCEMENT,Assigned power {0} is below twice neutral guard power {1}
-CROWN_AI_FACTOR_KILL_HALF,This attack has at least a fifty percent chance to finish the target
-CROWN_AI_FACTOR_KILL_LIKELY,This attack has at least an eighty percent chance to finish the target
-CROWN_AI_FACTOR_COUNTER_TAG,This attack counters a target tag
-CROWN_AI_FACTOR_HUNT_RANGED,Mobile unit preference for ranged targets
-CROWN_AI_FACTOR_RELOAD_FINISH_EXCLUDED,Reloading: melee finish chance below eighty percent; target excluded
-CROWN_AI_FACTOR_CLOSE_ENGAGEMENT,Engaging near objective: prefer a closer position (distance {0})
-CROWN_AI_FACTOR_ADJACENT_SUPPORT,Melee position has friendly support in its eight-cell neighborhood ({0} units)
-CROWN_AI_FACTOR_CAPTURE_VILLAGE_CELL,Capture task: prefer a position inside the target village
-CROWN_AI_FACTOR_DEV_TECHBASE,Useful technology base benefit
-CROWN_AI_FACTOR_DEV_TECHCOVERAGE,Existing beneficiaries of technology
-CROWN_AI_FACTOR_DEV_TECHFIT,Technology cost matches net income ratio
-CROWN_AI_FACTOR_DEV_TECHCOST,Technology saving efficiency
-CROWN_AI_FACTOR_DEV_NOBENEFICIARY,No current technology beneficiaries; research excluded
-CROWN_AI_FACTOR_DEV_EMERGENCY,Emergency: development suspended
-CROWN_AI_FACTOR_DEV_STOCKFIT,Spendable gold covers this unit's gold cost
-CROWN_AI_FACTOR_DEV_STOCKSPEND,Unit spends currently abundant resources
-CROWN_AI_FACTOR_DEV_STOCKAFFORDABLE,Spendable resources can afford this unit
-CROWN_AI_FACTOR_DEV_SKIPDEVELOPMENT,Skip this development decision
-CROWN_AI_FACTOR_NEAREST_CONTESTED,Prefer the contested objective nearest to an owned building
-CROWN_AI_FACTOR_UPGRADE_TURNS,Own turn advances headquarters upgrade (turn {0})
-CROWN_AI_FACTOR_TECH_BENEFICIARIES,Current beneficiaries: {0}; score by count
-CROWN_AI_FACTOR_TECH_BENEFIT_CAP,Current beneficiaries: {0}; count bonus capped
-CROWN_AI_FACTOR_RECRUIT_ENEMY_INFANTRY,Enemy infantry power share {0} at objective exceeds threshold
-CROWN_AI_FACTOR_RECRUIT_COUNTER_SHARE,Countered enemy power share {0} at objective exceeds threshold
-CROWN_AI_FACTOR_TECH_INCOME_MULTIPLIER,Net income covers costs in {0} turns: multiply research score by {1}
-CROWN_AI_FACTOR_TECH_INCOME_UNAVAILABLE,A required resource has no net income: research score unchanged
-CROWN_AI_FACTOR_TECH_MERCHANT_BASE,Merchant guild initial preference
-CROWN_AI_FACTOR_TECH_MERCHANT_TURNS,Merchant guild bonus for {0} elapsed own turns
-CROWN_AI_FACTOR_RECRUIT_MELEE_COUNT_SUPPORT,Friendly melee count share {0}: reward ranged recruitment above threshold
-CROWN_AI_FACTOR_RECRUIT_HAMMER_MISSING,Hammer troops at objective: {0}; fill missing unit
-CROWN_AI_FACTOR_RECRUIT_BALLISTA_MISSING,Ballistas at objective: {0}; fill missing unit
-CROWN_AI_FACTOR_RECRUIT_PIKE_TIER_PENALTY,Headquarters tier {0}: role-specific spear militia penalty
-CROWN_AI_FACTOR_RECRUIT_PIKE_ROLE_BASE,Role-specific spear militia base preference
 CROWN_SETUP_MAP_INFO,{0} · {1} × {2} · {3} players
 CROWN_MAP_FOREST_DESCRIPTION,Woodland and rocky hills surround the central villages. Rival forces contest the roads through the forest.
 CROWN_EDITOR_Title,Map Editor
@@ -1666,28 +1586,10 @@ CROWN_AREA_DAMAGE,Chaos damage
 CROWN_AREA_HEAL,Chaos healing
 CROWN_TAG_BUILDING,Building
 CROWN_WILL_CARAVAN_PASSIVE_DESC,Travel by covered wagon using cavalry movement costs.
-CROWN_AI_FACTOR_RESEARCH_PRIORITY,Role research priority {0}
-CROWN_AI_FACTOR_RESEARCH_BENEFIT,Current beneficiaries: {0}
-CROWN_AI_FACTOR_RESEARCH_COVERAGE,Research cost coverage: {0}
-CROWN_AI_FACTOR_RESEARCH_NO_BENEFICIARY,No current beneficiaries
-CROWN_AI_FACTOR_RESEARCH_EMERGENCY,Pause research investment during an emergency
-CROWN_AI_FACTOR_UPGRADE_COMPLETED,Completed technologies: {0}; accumulate upgrade preference
-CROWN_AI_FACTOR_UPGRADE_CURRENT,Completed technologies in this tier: {0}
-CROWN_AI_FACTOR_UPGRADE_AFFORDABLE,Current resources cover the headquarters upgrade
-CROWN_AI_FACTOR_UPGRADE_IMMATURE,Insufficient technology in this tier: {0} completed; target {1}
-CROWN_AI_FACTOR_UPGRADE_EMERGENCY,Pause headquarters investment during an emergency
-CROWN_AI_FACTOR_PRIEST_HEAL_OPPORTUNITY,Effective healing opportunity: prefer healing
-CROWN_AI_FACTOR_PRIEST_FINISH,Finishing probability {0} strictly exceeds the healing tradeoff threshold
 CROWN_AIROLE_EMPIRE_BARON_DISPLAYNAME,Baron
 CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,Peasant levies and knights
 CROWN_AIROLE_EMPIRE_BARON_SUMMARY,An imperial lord who holds the line with peasant levies and archer support. He trains scout cavalry early and stops once knights are unlocked. Spare gold favors knights; strong net gold income and passing turns favor headquarters advancement.
 CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,"From behind his towering walls, the baron orders his knights to charge. Sometimes farmhands are pressed into service and sent to the front."
-CROWN_AI_FACTOR_BARON_RECRUIT_BASE,Roster recruitment preference
-CROWN_AI_FACTOR_BARON_RECRUIT_GOLD,Spendable gold supports knights
-CROWN_AI_FACTOR_BARON_GOLD_COMFORT,Healthy net gold income ({0}) favors advancement
-CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT,Abundant net gold income ({0}) further favors advancement
-CROWN_AI_FACTOR_BARON_GOLD_POOR,Insufficient net gold income ({0}) lowers advancement preference
-CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS,Healthy net gold income ({0}) defers research to unlock knights
 CROWN_BONUS_Locked,Requires headquarters tier {0}
 CROWN_ANSE_BONUS_recruitment,Recruitment Yard
 CROWN_ANSE_BONUS_blade,Sword Forge
@@ -1733,8 +1635,6 @@ CROWN_ANSE_VARIANT_NORTH,Village - North gate
 CROWN_ANSE_VARIANT_WEST,Village - West gate
 CROWN_ANSE_VARIANT_EAST,Village - East gate
 CROWN_EDITOR_Terrain4,Mountain
-CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE,Insufficient forces assigned to nearby neutral settlements
-CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE,Attack requires leaving the neutral settlement being captured
 
 CROWN_TRIBUTE_INSUFFICIENT,"Insufficient tribute"
 CROWN_TRIBUTE_STOCK,"Tribute {0}"

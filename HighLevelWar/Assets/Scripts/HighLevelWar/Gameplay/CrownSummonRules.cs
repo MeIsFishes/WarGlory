@@ -220,8 +220,8 @@ namespace HighLevelWar
             if(!state.Units.Contains(unit))return;
             // Departure is not a combat death: no kill rewards or experience.
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="撤离",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner});
-            UnityEngine.Debug.Log("[CrownFlow] summon-leave unit="+unit.Id+" reason="+reason);
-            CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();CrownResourceRules.Changed(state);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] summon-leave unit="+unit.Id+" reason="+reason);
+            CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.RemoveUnitAt(state.Units.IndexOf(unit));unit.CollectToPool();CrownResourceRules.Changed(state);
         }
         // Instant automatic summons first fire on the next own turn, including the final turn.
         private static bool FiresThroughExpiry(CrownSummonCsvData definition)
@@ -266,7 +266,7 @@ namespace HighLevelWar
                         CrownChannelRules.Capture(state,caster);
                         CrownBattleLog.Add(state,new CrownBattleEvent{Kind="召唤完成",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,
                             Spawn=CrownSummonEventSnapshot.Capture(unit)});
-                        UnityEngine.Debug.Log("[CrownFlow] summon-complete unit="+unit.Id+" ownTurn="+turn+" expires="+runtime.ExpiresOwnTurn+" hp="+unit.Hp);
+                        if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] summon-complete unit="+unit.Id+" ownTurn="+turn+" expires="+runtime.ExpiresOwnTurn+" hp="+unit.Hp);
                     }
                     if(runtime.LastActedOwnTurn==turn)continue;
                     runtime.LastActedOwnTurn=turn;unit.Acted=true;
@@ -277,7 +277,7 @@ namespace HighLevelWar
                         context.State=state;context.Unit=unit;context.AttackId=runtime.AttackId;
                         if(TaskApi.RunImmediate(definition.BehaviorTask,context)!=ETaskRunState.Succeeded)
                             throw new InvalidOperationException("Summon behavior did not finish: "+definition.BehaviorTask);
-                        UnityEngine.Debug.Log("[CrownFlow] summon-action unit="+unit.Id+" ownTurn="+turn+" target="+(context.Target?.Id??-1)+" task="+definition.BehaviorTask);
+                        if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] summon-action unit="+unit.Id+" ownTurn="+turn+" target="+(context.Target?.Id??-1)+" task="+definition.BehaviorTask);
                     }
                     finally{context.CollectToPool();}
                     CrownCombatRules.CollectDead(state);

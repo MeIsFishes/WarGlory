@@ -90,7 +90,7 @@ namespace HighLevelWar
             =>u.Cell.Distance(q.Rally)<=CrownAiSquads.Template(q).RallyRadius;
         internal static bool CanReachRally(CrownBattleState s,CrownSquadState q,CrownUnitState u)
         {
-            var map=CrownBoardRules.Map(s);var cells=CrownBoardRules.Reachable(s,u,out _,map.Width*map.Height*10);
+            var map=CrownBoardRules.Map(s);using var cells=CrownBoardRules.ReachableCells(s,u,map.Width*map.Height*10);
             foreach(var cell in cells.Keys)if(cell.Distance(q.Rally)<=CrownAiSquads.Template(q).RallyRadius)return true;
             return false;
         }
@@ -116,7 +116,7 @@ namespace HighLevelWar
                 }
                 foreach(int id in q.Members)
                 {
-                    var u=s.Units.Find(x=>x.Id==id);bool arrived=Arrived(s,q,u);allArrived&=arrived;
+                    var u=s.UnitById(id);bool arrived=Arrived(s,q,u);allArrived&=arrived;
                     if(!arrived && CanReachRally(s,q,u))allStopped=false;
                 }
                 if(q.Members.Count>0 && (full && allArrived || hasMissing && !affordable && !hasPending && allStopped))Launch(q,a.Info.OwnTurn);

@@ -272,7 +272,7 @@ namespace HighLevelWar
             try
             {
                 var map=CrownBoardRules.Map(s);var data=CrownBoardRules.UnitData(u);
-                var reachable=CrownBoardRules.Reachable(s,u,out _,map.Width*map.Height*10);
+                using var reachable=CrownBoardRules.ReachableCells(s,u,map.Width*map.Height*10);
                 var infantryG=CrownAiPlanner.InfantryGField(s,u.Cell);
                 foreach(var candidate in candidates)
                 {
@@ -392,7 +392,7 @@ namespace HighLevelWar
         private static bool SafeMove(TaskContextCrownAi c,CrownUnitState u,bool retreat,out CrownCell destination,CrownBuildingDefinition leave=null,CrownCell? blockedPoint=null)
         {
             destination=u.Cell;float original=Danger(c,u,u.Cell);if(retreat && original<=0)return false;
-            var cells=CrownBoardRules.Reachable(c.State,u,out _);int best=int.MaxValue;bool found=false;
+            using var cells=CrownBoardRules.ReachableCells(c.State,u);int best=int.MaxValue;bool found=false;
             var infantryG=CrownAiPlanner.InfantryGField(c.State,u.Cell);
             foreach(var pair in cells)
             {
@@ -463,7 +463,7 @@ namespace HighLevelWar
                 var d=CrownBoardRules.UnitData(u);
                 if(u.Hp<=0 || u.Acted || d.Movement!=CrownMovement.Foot || u.Strategy==null || u.Strategy.Kind==ECrownStrategicTask.None || Arrived(s,u,u.Cell))continue;
                 var field=DistanceField(s,u);int ordinary=int.MaxValue,boosted=int.MaxValue;
-                var cells=CrownBoardRules.Reachable(s,u,out _,CrownBoardRules.MovementTotal(u,1));
+                using var cells=CrownBoardRules.ReachableCells(s,u,CrownBoardRules.MovementTotal(u,1));
                 foreach(var pair in cells)
                 {
                     if(CrownBoardRules.Occupant(s,u,pair.Key)!=null || Danger(c,u,pair.Key)>=u.Hp)continue;

@@ -14,13 +14,31 @@ import torch
 
 from encoding import CELL_LAYOUT, FEATURES, TOKEN_FIELDS, encoder_sha256
 from policy import MASKED_SCORE, PointPolicy, action_log_probs, collate, decode_command
-from ppo import lock_output, main, snapshot, train_round, update
+from ppo import lock_output, main, publish_round, snapshot, train_round, update
 from ppo_rollouts import WORKER_PROTOCOL
 from prepare import atomic_json, digest
 from replay import REWARD_VERSION
 
 
 class ResumeControlTest(unittest.TestCase):
+    def test_round_publication_retries_only_transient_windows_errors(self):
+        busy = PermissionError("directory busy")
+        busy.winerror = 5
+        staging, published = Mock(), Mock()
+        published.exists.return_value = False
+        staging.rename.side_effect = [busy, None]
+        with patch("ppo.time.sleep") as sleep:
+            publish_round(staging, published)
+            sleep.assert_called_once()
+            self.assertEqual(staging.rename.call_count, 2)
+        for exists, error, attempts in [(True, busy, 1), (False, PermissionError(), 1), (False, busy, 11)]:
+            staging.reset_mock()
+            published.exists.return_value = exists
+            staging.rename.side_effect = error
+            with patch("ppo.time.sleep"), self.assertRaises(PermissionError):
+                publish_round(staging, published)
+            self.assertEqual(staging.rename.call_count, attempts)
+
     def test_failed_encoding_drains_in_flight_file_readers_before_discarding_generation(self):
         reading, finish_reading, read_complete = Event(), Event(), Event()
         def encode(folder, episode, *args):
@@ -32,7 +50,9 @@ class ResumeControlTest(unittest.TestCase):
             (folder / "reader-finished").touch()
             read_complete.set()
 
-        def play(player, folder, *args, on_episode, learner, opponent):
+        def play(player, folder, *args, on_episode, learner, opponent, learner_graphs, lanes):
+            self.assertEqual(lanes, 1)
+            self.assertIsNone(learner_graphs)
             self.assertIsNone(opponent)
             folder.mkdir()
             episodes = [(0, 1, [1, 1]), (1, 1, [1, 1])]
@@ -72,7 +92,8 @@ class ResumeControlTest(unittest.TestCase):
                 return digest(initial.read_bytes())
 
             def train(root, player, config, generation, device, seed, pairs, skipped, report, *, rollout_device,
-                      reserve_players, sample_pool, initial_opponent):
+                      reserve_players, sample_pool, initial_opponent, learner_graphs):
+                self.assertIsNone(learner_graphs)
                 self.assertIsNone(initial_opponent)
                 self.assertIs(reserve_players, lifetime.__enter__.return_value)
                 if saved:
@@ -92,7 +113,7 @@ class ResumeControlTest(unittest.TestCase):
                 result = main([str(source), str(player), str(run), "--iterations", "3", "--pairs", "1", "--device", "cpu"],
                               report, should_stop=lambda: len(saved) == 2)
             self.assertEqual((result, saved), ("stopped", [1, 2]))
-            open_pool.assert_called_once_with(player, run / "player-logs")
+            open_pool.assert_called_once_with(player, run / "player-logs", lanes=1)
             lifetime.__exit__.assert_called_once_with(None, None, None)
 
     def test_rotates_checkpoints_and_recovers_after_interrupted_cleanup(self):
@@ -142,7 +163,9 @@ class ResumeControlTest(unittest.TestCase):
                 self.assertEqual(update.call_args.args[1], [0, 1])
                 first = snapshot(run, 1)
                 optimizer_file = first.with_name("optimizer.pt")
-                with patch("torch.cuda.is_available", return_value=True), patch("ppo.retire_checkpoint", side_effect=OSError("interrupted cleanup")):
+                with (patch("torch.cuda.is_available", return_value=True),
+                      patch("torch.cuda.is_bf16_supported", return_value=True),
+                      patch("ppo.retire_checkpoint", side_effect=OSError("interrupted cleanup"))):
                     with self.assertRaisesRegex(OSError, "interrupted cleanup"):
                         main(args + ["--resume", "--device", "cuda"])
                 self.assertEqual(str(learner.call_args.kwargs["device"]), "cuda")
@@ -152,7 +175,7 @@ class ResumeControlTest(unittest.TestCase):
                 self.assertTrue(first.is_file())
                 self.assertTrue(snapshot(run, 2).is_file())
                 self.assertEqual(update.call_args.args[2], optimizer_file)
-                with patch("torch.cuda.is_available", return_value=True):
+                with patch("torch.cuda.is_available", return_value=True), patch("torch.cuda.is_bf16_supported", return_value=True):
                     # Execution devices can change at a generation boundary in an existing experiment.
                     self.assertEqual(main(args + ["--resume", "--device", "cuda", "--rollout-device", "cpu"]), "finished")
                 self.assertEqual(str(learner.call_args.kwargs["device"]), "cpu")
@@ -205,7 +228,24 @@ class ResumeControlTest(unittest.TestCase):
             self.assertEqual(end, "stopped")
             report.assert_called_once_with("ready", generation=1, savedGeneration=1, savedGames=16,
                                            startGames=16, targetGames=20)
-            self.assertEqual(json.loads((root / "summary.json").read_bytes())["config"]["ppo"]["actionNoise"], 0.)
+            saved = json.loads((root / "summary.json").read_bytes())["config"]["ppo"]
+            self.assertEqual(saved["actionNoise"], 0.)
+            retired = dict(skipEndTurn=0, packedTokens=1, bf16=0)
+            self.assertFalse(saved.keys() & retired.keys())
+            legacy = json.loads((root / "config.json").read_bytes())
+            legacy["ppo"].update(retired)
+            atomic_json(root / "config.json", legacy)
+            args = [str(initial), str(player), str(root), "--resume", "--device", "cpu"]
+            self.assertEqual(main(args, should_stop=lambda: True), "stopped")
+            self.assertEqual(json.loads((root / "config.json").read_bytes()), legacy)
+            self.assertEqual(json.loads((root / "summary.json").read_bytes())["config"]["ppo"], saved)
+            with self.assertRaisesRegex(ValueError, "Resume source"):
+                main(args + ["--epochs", "10"])
+            for name in ("skip-end-turn", "packed-tokens", "bf16"):
+                for prefix in ("--", "--no-"):
+                    with self.subTest(option=prefix+name), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                        main(args + [prefix+name])
+                    self.assertEqual(error.exception.code, 2)
 
 
 class PointCommandProbabilityTest(unittest.TestCase):

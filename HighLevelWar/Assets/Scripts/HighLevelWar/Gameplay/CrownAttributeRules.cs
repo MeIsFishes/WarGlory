@@ -57,6 +57,8 @@ namespace HighLevelWar
                     stats.SpawnSkillIds=new string[subject.Skills.Count];
                     for(int i=0;i<subject.Skills.Count;i++)stats.SpawnSkillIds[i]=subject.Skills[i].Id;
                 }
+                if(army!=null && stats.SpawnSkillIds!=data.SkillIds)
+                    stats.Technology=new CrownTechnologyIndex.UnitEffects(CrownTechnologyIndex.For(army),stats);
             }
             finally { subject.CollectToPool(); }
         }
@@ -80,12 +82,13 @@ namespace HighLevelWar
                 CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
                 CrownBuffRules.ReconcileFatigue(unit);
             }
-            unit.Attributes.ReceivedAttackRounds=0;
-            foreach(var buff in unit.Buffs)if(buff.Kind==CrownBuffKind.Fatigue)unit.Attributes.ReceivedAttackRounds=buff.ReceivedAttackRounds;
-            unit.Attributes.MeleeCounterRounds=CrownBuffRules.MeleeCounterRounds(unit);
-            unit.Attributes.UsedFirstAttackModes=unit.UsedFirstAttackModes;
-            unit.Attributes.NextAttackMagical=unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.NextAttackMagical);
-            return unit.Attributes;
+            unit.CombatStatus.Refresh(unit.Buffs);
+            var stats=unit.Attributes;
+            stats.ReceivedAttackRounds=unit.CombatStatus.Received;
+            stats.MeleeCounterRounds=unit.CombatStatus.Counter;
+            stats.UsedFirstAttackModes=unit.UsedFirstAttackModes;
+            stats.NextAttackMagical=unit.CombatStatus.Magical;
+            return stats;
         }
 
         public static void Bind(CrownBattleState state, CrownUnitState unit)
@@ -125,21 +128,40 @@ namespace HighLevelWar
             {
                 Rebuild(projection,data,army,unit.AttributeSources,subject:unit);
                 ValidateSettlementRanges(projection);
-                unit.ResourceState=state;unit.AttributeArmy = army;
-                unit.Attributes ??= new CrownUnitStats();
-                unit.Attributes.CopyFrom(projection);
-                unit.AttributesReady = true;
-                CrownBuffRules.ReconcileFatigue(unit);
-                CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
-                ClampCurrent(unit); // Binding changes eligibility, never heals or grants actions.
+                BindProjection(state,unit,army,projection);
             }
             finally { projection.Clear(); SimplePool<CrownUnitStats>.Collect(projection); }
+        }
+
+        internal static void BindPreview(CrownBattleState source,CrownUnitState original,CrownBattleState preview,CrownUnitState copy)
+        {
+            // A dirty or detached projection cannot be trusted. Rebuild the copy, never the live unit.
+            var army=copy.Owner>=0?preview.Armies[copy.Owner]:null;
+            if(!original.AttributesReady || original.Attributes==null || original.ResourceState!=source || original.AttributeArmy!=army)
+            {
+                Bind(preview,copy);
+                return;
+            }
+            BindProjection(preview,copy,army,original.Attributes);
+        }
+
+        private static void BindProjection(CrownBattleState state,CrownUnitState unit,CrownArmyState army,CrownUnitStats projection)
+        {
+            unit.ResourceState=state;unit.AttributeArmy=army;
+            unit.Attributes??=new CrownUnitStats();
+            unit.Attributes.CopyFrom(projection);
+            unit.CombatStatus=default;
+            unit.AttributesReady=true;
+            CrownBuffRules.ReconcileFatigue(unit);
+            CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
+            ClampCurrent(unit); // Binding changes eligibility, never heals or grants actions.
         }
 
         private static void Rebuild(CrownUnitStats stats, ICrownUnitStats data,
             CrownArmyState army,List<CrownAttributeSource> temporary,List<CrownAttributeSource> permanentOverride=null,
             CrownUnitState subject=null)
         {
+            var previous=subject?.Attributes?.Technology;
             stats.Reset(data);
             stats.SetModel(CrownUnitModelRules.Select(data.Id,army,subject));
             if(temporary!=null)
@@ -153,7 +175,12 @@ namespace HighLevelWar
             stats.ResolveTagFlags();
             if (permanent != null) foreach (var source in permanent) stats.Add(source);
             if (temporary != null) foreach (var source in temporary) stats.Add(source);
-            stats.IncomingDamageListeners=CrownIncomingDamageListeners.Create(army,stats);
+            if(army!=null)
+            {
+                var index=CrownTechnologyIndex.For(army);
+                stats.Technology=previous!=null && previous.Matches(index,stats)
+                    ?previous:new CrownTechnologyIndex.UnitEffects(index,stats);
+            }
         }
 
         public static void SetPermanent(CrownBattleState state, int player, CrownAttributeSource source)
@@ -207,8 +234,7 @@ namespace HighLevelWar
             }
             finally { candidate.CollectToPool(); }
             if (index < 0) unit.AttributeSources.Add(source); else unit.AttributeSources[index] = source;
-            Refresh(unit, fillAddedLimit);
-            CrownResourceRules.Changed(unit.ResourceState);
+            RefreshTemporary(unit,fillAddedLimit);
         }
 
         public static void RemoveTemporary(CrownUnitState unit, string sourceId)
@@ -226,9 +252,16 @@ namespace HighLevelWar
                 finally { candidate.CollectToPool(); }
             }
             if (unit.AttributeSources.RemoveAll(s => s.Id == sourceId) > 0)
-            {Refresh(unit, false);CrownResourceRules.Changed(unit.ResourceState);}
+                RefreshTemporary(unit,false);
         }
 
+        private static void RefreshTemporary(CrownUnitState unit,bool fillAddedLimit)
+        {
+            int supply=unit.Attributes.Supply;
+            Refresh(unit,fillAddedLimit);
+            if(unit.Attributes.Supply!=supply)CrownResourceRules.Changed(unit.ResourceState);
+            else CrownResourceRules.RepairsChanged(unit.ResourceState);
+        }
         private static void Refresh(CrownUnitState unit, bool fillAddedLimit)
         {
             int hp = unit.Attributes.Hp, shield = unit.Attributes.Shield;
@@ -324,9 +357,9 @@ namespace HighLevelWar
             ECrownAttribute.Supply=>s.Supply,
             ECrownAttribute.CounterDamageReduction=>s.CounterDamageReduction,
             ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
-            ECrownAttribute.ForestPassage=>s is CrownUnitStats walker?walker.Attribute(key).Value(0):0,
+            ECrownAttribute.ForestPassage=>s is CrownUnitStats walker?walker.ValueOf(key):0,
             ECrownAttribute.AntiRanged or ECrownAttribute.AntiCavalryOrGiant or ECrownAttribute.PoisonDamage=>s is CrownUnitStats modifier?modifier.CombatAttribute(key):0,
-            ECrownAttribute.ArmorPenetration=>s is CrownUnitStats attacker?Math.Min(100,attacker.Attribute(key).Value(0,attackTags:attacker.DefaultAttackTags(key))):0,
+            ECrownAttribute.ArmorPenetration=>s is CrownUnitStats attacker?Math.Min(100,attacker.AttackValue(key)):0,
             ECrownAttribute.AntiInfantry=>s is CrownUnitStats infantry?infantry.CombatAttribute(key,ECrownAttackTag.Melee|ECrownAttackTag.Physical):0,
             ECrownAttribute.AntiCavalryOrFlying=>s.AntiCavalryOrFlying,
             ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 

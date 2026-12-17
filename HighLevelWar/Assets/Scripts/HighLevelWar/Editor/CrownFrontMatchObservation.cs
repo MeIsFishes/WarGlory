@@ -9,7 +9,7 @@ namespace HighLevelWar.Editor
     /// <summary>Read-only observer of ordinary planner calls and rule execution. No data flows back to the AI.</summary>
     internal sealed class CrownFrontMatchObservation : IDisposable
     {
-        private readonly StreamWriter actions,scores,batches,neutral;
+        private readonly StreamWriter actions,batches,neutral;
         private readonly string neutralSummary;
         private readonly Dictionary<int,string> captureTargets=new();
         private readonly Dictionary<int,int> neutralTurns=new();
@@ -22,7 +22,6 @@ namespace HighLevelWar.Editor
         public CrownFrontMatchObservation(string output,CrownBattleStageStartupData input,CrownBattleState state)
         {
             actions=new StreamWriter(output+"-actions.jsonl",false,System.Text.Encoding.UTF8);
-            scores=new StreamWriter(new System.IO.Compression.GZipStream(File.Create(output+"-scores.jsonl.gz"),System.IO.Compression.CompressionLevel.Fastest),System.Text.Encoding.UTF8);
             batches=new StreamWriter(output+"-batches.jsonl",false,System.Text.Encoding.UTF8);
             neutral=new StreamWriter(output+"-neutral.jsonl",false,System.Text.Encoding.UTF8);
             neutralSummary=output+"-neutral-summary.json";
@@ -43,7 +42,6 @@ namespace HighLevelWar.Editor
                 Capacity=CrownEconomyRules.SupplyCapacity(state,action.Player),
                 TargetCell=state.Units.Find(u=>u.Id==action.Target && u.Hp>0)?.Cell??default,
                 Reserve=CrownFrontOperations.DefenseReserve(state,action.Player)};
-            foreach(var record in army.Ai.AiPlan.Trace)if(record.Revision==state.Revision)scores.WriteLine(JsonUtility.ToJson(record));
             foreach(var batch in army.Ai.AiCampaign.Operations)
             {
                 string json=JsonUtility.ToJson(batch);int key=action.Player*1000000+batch.Id;
@@ -102,7 +100,7 @@ namespace HighLevelWar.Editor
                 if(front && point.Desired<175 || !front && point.Desired!=0)neutralStats.InvalidRequirements++;
             }
         }
-        public void Dispose(){actions.Dispose();scores.Dispose();batches.Dispose();neutral.Dispose();File.WriteAllText(neutralSummary,JsonUtility.ToJson(neutralStats,true));}
+        public void Dispose(){actions.Dispose();batches.Dispose();neutral.Dispose();File.WriteAllText(neutralSummary,JsonUtility.ToJson(neutralStats,true));}
         [Serializable] private sealed class NeutralStats {public int FrontSamples,RearSamples,Assignments,CommitmentChecks,UnexpectedReassignments,InvalidRequirements;}
         [Serializable] private sealed class CaptureChange {public int Round,Player,Unit,PreviousKnownOwner;public bool Alive;public string Previous,Current,Task,Target;}
         [Serializable] private sealed class NeutralObjective {public int Round,Player,Turn,Assigned,Resident,KnownEnemySites;public string Target;public bool Front;public double Desired;}

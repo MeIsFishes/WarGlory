@@ -1,10 +1,18 @@
 """Prepare the next game's board while the current CUDA graph is running."""
+from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
 import sys
 
+import torch
+
 sys.path.append(str(Path(__file__).resolve().parents[1] / "TransformerCommon~"))
 from rollout_dispatch import CUDA_BATCH_SIZE, CUDA_ROLLOUT_WORKERS, RolloutBatcher as _Dispatcher
+
+
+@dataclass(frozen=True)
+class MixedMode:
+    noise: float
 
 
 class BoardRequest(tuple):
@@ -15,6 +23,10 @@ class BoardRequest(tuple):
     def prepare(self):
         game, obs, legal, _ = self
         self.board = game.selection(obs, legal, units_only=True)
+
+
+def _compiled(request):
+    return isinstance(request, tuple) and getattr(request[0], "compiled", None) is not None
 
 
 class RolloutBatcher(_Dispatcher):
@@ -31,6 +43,72 @@ class RolloutBatcher(_Dispatcher):
                 return largest
         self.yielded = False
         return first
+
+    mixed_mode = None
+    outstanding = None
+    pipelined = 0
+
+    def board_submitted(self):
+        if self.outstanding is not None:
+            self.pipelined += 1
+            self.finish()
+
+    def finish(self):
+        # The board and local stages have separate pinned buffers. Retire the
+        # previous local reply before any local stage can load another batch.
+        if self.outstanding is None:
+            return
+        read, replies = self.outstanding
+        self.outstanding = None
+        try:
+            results = read()
+            if len(results) != len(replies):
+                raise ValueError("Incomplete decision batch")
+        except BaseException as error:
+            for reply in replies:
+                reply.set_exception(error)
+        else:
+            for reply, result in zip(replies, results, strict=True):
+                reply.set_result(result)
+
+    @torch.inference_mode()
+    def run(self):
+        while True:
+            # Never wait for a new request when a game is waiting for us.
+            if self.outstanding is not None and not self.pending:
+                self.finish()
+            with self.changed:
+                self.changed.wait_for(lambda: self.closed or self.pending)
+                if not self.pending:
+                    return
+                key = self.next_key()
+                queue = self.pending.pop(key)
+                # Workers may negotiate different input formats (e.g. mapping unavailable).
+                # Keep FIFO order while ensuring each stage has a single input ABI.
+                batch = [queue.popleft()]
+                compiled = _compiled(batch[0][0])
+                while queue and len(batch) < self.capacity and _compiled(queue[0][0]) == compiled:
+                    batch.append(queue.popleft())
+                if queue:
+                    self.pending[key] = queue
+            rollout, mode, _ = key
+            requests, replies = zip(*batch)
+            self.sizes[len(batch)] += 1
+            try:
+                if hasattr(type(rollout), "start_batch"):
+                    if isinstance(mode, tuple):
+                        self.finish()  # Skill destinations use the local stage directly.
+                    read = rollout.start_batch(mode, requests, self.board_submitted)
+                else:
+                    self.finish()
+                    results = rollout.decide_batch(mode, requests)
+                    read = lambda results=results: results
+            except BaseException as error:
+                self.finish()
+                for reply in replies:
+                    reply.set_exception(error)
+            else:
+                self.outstanding = read, replies
 
     def prepare_ready(self):
         # Only the inference thread consumes requests. Producers can append while

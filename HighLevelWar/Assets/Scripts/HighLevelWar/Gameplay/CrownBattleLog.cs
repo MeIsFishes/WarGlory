@@ -18,9 +18,14 @@ namespace HighLevelWar
             public CrownBattleEvent Event;
             public string Actor,Target;
         }
+        // The worker suppresses informational messages. Check before formatting or boxing values.
+        internal static bool FlowEnabled=>UnityEngine.Debug.unityLogger.IsLogTypeAllowed(UnityEngine.LogType.Log);
+
         public static void Begin(CrownBattleState s,CrownAction action)
         {
-            Abort(s);s.PendingLog=ObjectPool<Pending>.Alloc();
+            Abort(s);
+            if(s.PointScenario!=null)return;
+            s.PendingLog=ObjectPool<Pending>.Alloc();
             string name=action.Kind==CrownActionKind.FactionAbility &&
                 !string.IsNullOrEmpty(action.SkillId) && DataApi.GetData<CrownFactionSkillCsvData>(action.SkillId) is {} skill
                 ?CrownLocalization.Token(skill.NameKey):ActionName(action.Kind);
@@ -47,6 +52,12 @@ namespace HighLevelWar
 
         internal static CrownBattleEvent Record(CrownBattleState s,CrownBattleEvent e,bool present)
         {
+            // Simulation reads the ordered rule events directly, without localized observers or presentation.
+            if(s.PointScenario!=null)
+            {
+                if(present)s.Events.Add(e);
+                return e;
+            }
             var pending=s.PendingLog;
             var actor=s.Units.Find(u=>u.Id==e.Actor);var target=s.Units.Find(u=>u.Id==e.Target);
             var entry=new Entry{Event=e,Actor=Name(actor),Target=Name(target)};
@@ -62,10 +73,11 @@ namespace HighLevelWar
         internal static void Present(CrownBattleState state,CrownBattleEvent entry)
         {
             state.Events.Add(entry);
-            CrownPresentation.RecordFrame(state,entry);
+            if(state.PointScenario==null)CrownPresentation.RecordFrame(state,entry);
         }
         internal static void PresentConstructionCompletions(CrownBattleState state)
         {
+            if(state.PendingLog==null)return;
             foreach(var entry in state.PendingLog.Entries)
                 if(entry.Event.Kind==CrownSettlementPresentation.CompletedKind)Present(state,entry.Event);
         }

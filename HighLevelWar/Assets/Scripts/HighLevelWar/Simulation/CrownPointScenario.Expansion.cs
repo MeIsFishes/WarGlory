@@ -420,11 +420,11 @@ namespace HighLevelWar
                 var action=CrownAiPlanner.NextPointAction(s);
                 bool follow=action.Kind==CrownActionKind.Attack && hunters.Contains(action.Unit);
                 bool rear=follow && CrownAttackRollRules.FromBehind(
-                    CrownBoardRules.Footprint(s.Units.Find(u=>u.Id==action.Unit),action.Destination),
-                    s.Units.Find(u=>u.Id==action.Target));
+                    CrownBoardRules.Footprint(s.UnitById(action.Unit),action.Destination),
+                    s.UnitById(action.Target));
                 // Collect attacks only, excluding counters and the gunner's ordinary melee strike.
                 var actor=action.Kind is CrownActionKind.EndTurn or CrownActionKind.FactionAbility
-                    ?null:s.Units.Find(u=>u.Id==action.Unit);
+                    ?null:s.UnitById(action.Unit);
                 string unitId=actor?.UnitId;
                 var origin=actor?.Cell??default;
                 var sergeant=action.Kind==CrownActionKind.Attack || action.SkillId=="werewolf-shotgun"?actor:null;

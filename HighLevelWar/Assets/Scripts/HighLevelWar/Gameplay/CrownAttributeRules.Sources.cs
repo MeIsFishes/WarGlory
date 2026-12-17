@@ -32,14 +32,27 @@ namespace HighLevelWar
             }
             ValidateSources(replacement);
 
+            // An explicit inclusion list is a hard filter even for tag grants. Consider both
+            // removed and new sources so narrowing a filter cannot leave stale projections.
+            var ids = SimplePool<HashSet<string>>.Alloc();
+            bool allTypes = false;
+            void Include(CrownAttributeSource source)
+            {
+                if (source.IncludedUnitIds == null || source.IncludedUnitIds.Length == 0) allTypes = true;
+                else ids.UnionWith(source.IncludedUnitIds);
+            }
+
             // Prepare every affected projection before changing the authority or current HP/shield.
             var affected = SimplePool<List<CrownUnitState>>.Alloc();
             var projections = SimplePool<List<CrownUnitStats>>.Alloc();
             try
             {
+                foreach (var old in army.Progression.AttributeSources)
+                    if (old.Id.StartsWith(sourcePrefix, StringComparison.Ordinal)) Include(old);
+                for (int i = 0; i < sources.Count; i++) Include(sources[i]);
                 foreach (var unit in state.Units)
                 {
-                    if (unit.Owner != player) continue;
+                    if (unit.Owner != player || !allTypes && !ids.Contains(unit.UnitId)) continue;
                     var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
                         ?? throw new ArgumentException("Missing unit: " + unit.UnitId);
                     if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
@@ -53,7 +66,16 @@ namespace HighLevelWar
                 var candidate = SimplePool<CrownUnitStats>.Alloc();
                 try
                 {
-                    foreach (var data in DataApi.GetEnumerator<CrownUnitCsvData>())
+                    if (allTypes)
+                    {
+                        foreach (var data in DataApi.GetEnumerator<CrownUnitCsvData>()) ValidateType(data);
+                    }
+                    else foreach (var id in ids)
+                    {
+                        var data = DataApi.GetData<CrownUnitCsvData>(id);
+                        if (data != null) ValidateType(data);
+                    }
+                    void ValidateType(CrownUnitCsvData data)
                     {
                         Rebuild(candidate, data, army, null, replacement);
                         ValidateSettlementRanges(candidate);
@@ -62,7 +84,9 @@ namespace HighLevelWar
                 finally { candidate.Clear(); SimplePool<CrownUnitStats>.Collect(candidate); }
 
                 army.Progression.AttributeSources = replacement;
-                army.Progression.AttributeCache?.Clear();
+                var cache = army.Progression.AttributeCache;
+                if (allTypes) cache?.Clear();
+                else if (cache != null) foreach (var id in ids) cache.Remove(id);
                 for (int i = 0; i < affected.Count; i++)
                 {
                     var unit = affected[i];
@@ -80,6 +104,7 @@ namespace HighLevelWar
                     projection.Clear();
                     SimplePool<CrownUnitStats>.Collect(projection);
                 }
+                ids.Clear(); ids.CollectToPool();
                 affected.CollectToPool(); projections.CollectToPool();
             }
             CrownResourceRules.Changed(state);
@@ -137,9 +162,10 @@ namespace HighLevelWar
         private static void ValidateSettlementRanges(CrownUnitStats stats)
         {
             bool hasSettlement = false;
-            foreach (ECrownAttribute key in Enum.GetValues(typeof(ECrownAttribute)))
+            for(int i=0;i<(int)ECrownAttribute.Count && !hasSettlement;i++)
             {
-                if (key == ECrownAttribute.Count) continue;
+                var key=(ECrownAttribute)i;
+                if(!stats.HasModifiers(key))continue;
                 foreach (var modifier in stats.Attribute(key).Modifiers)
                     if (modifier.Layer == ECrownAttributeLayer.Settlement) { hasSettlement = true; break; }
             }
@@ -149,14 +175,14 @@ namespace HighLevelWar
                 var attack = DataApi.GetData<CrownAttackCsvData>(id)
                     ?? throw new ArgumentException("Missing attack: " + id);
                 var min = attack.IsHealing ? ECrownAttribute.HealMin : ECrownAttribute.DamageMin;
-                if(!attack.IsHealing && stats.Attribute(ECrownAttribute.Strikes).Value(1,1,attack.Strikes,attack.Tags)>CrownSettlementAttributeInfo.MaximumAttackCount)
+                if(!attack.IsHealing && stats.ValueOf(ECrownAttribute.Strikes,1,attack.Strikes,attack.Tags)>CrownSettlementAttributeInfo.MaximumAttackCount)
                     throw new ArgumentException(LocApi.GetLocText("CROWN_CONSTRUCTION_StrikeLimit",stats.Id,id,CrownSettlementAttributeInfo.MaximumAttackCount));
                 var max = attack.IsHealing ? ECrownAttribute.HealMax : ECrownAttribute.DamageMax;
                 var damage=attack.DamageBasis;
-                if (stats.Attribute(min).Value(0, 1, damage.DamageMin,damage.Tags|attack.ContextTags) > stats.Attribute(max).Value(0, 1, damage.DamageMax,damage.Tags|attack.ContextTags))
+                if (stats.ValueOf(min,0,damage.DamageMin,damage.Tags|attack.ContextTags) > stats.ValueOf(max,0,damage.DamageMax,damage.Tags|attack.ContextTags))
                     throw new ArgumentException("Settlement effect reverses damage/healing interval: " + stats.Id + "/" + id);
-                int minRange = attack.IsHealing ? attack.MinRange : stats.Attribute(ECrownAttribute.MinRange).Value(1, 1, attack.MinRange,attack.Tags);
-                int maxRange = stats.Attribute(attack.IsHealing ? ECrownAttribute.HealRange : ECrownAttribute.MaxRange).Value(1, 1, attack.MaxRange,attack.Tags);
+                int minRange = attack.IsHealing ? attack.MinRange : stats.ValueOf(ECrownAttribute.MinRange,1,attack.MinRange,attack.Tags);
+                int maxRange = stats.ValueOf(attack.IsHealing ? ECrownAttribute.HealRange : ECrownAttribute.MaxRange,1,attack.MaxRange,attack.Tags);
                 if (minRange > maxRange)
                     throw new ArgumentException("Settlement effect reverses range interval: " + stats.Id + "/" + id);
             }

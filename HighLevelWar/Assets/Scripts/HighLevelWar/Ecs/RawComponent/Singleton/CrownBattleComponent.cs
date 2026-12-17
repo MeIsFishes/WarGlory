@@ -41,31 +41,166 @@ namespace HighLevelWar
         }
     }
 
-    [Serializable] public sealed class CrownUnitState : PooledObject
+    // Ordered exactly like Units. Never swap the tail forward: order breaks ties in AI and combat.
+    internal sealed class CrownUnitTable : PooledObject
+    {
+        internal struct Vitals { internal int Id,Owner,Hp,Shield,Sp,TemporaryShield,PhysicalBarrier,MagicalBarrier; }
+        internal struct Position { internal CrownCell Cell;internal bool FacingLeft; }
+        internal struct Activity
+        {
+            internal long MovementSpent;
+            internal CrownCombatStatus Combat;
+            internal int UsedFirstAttackModes,TemporaryArmor,TemporaryMove;
+            internal bool Acted,Moved,Healed;
+        }
+        internal Vitals[] Health=Array.Empty<Vitals>();
+        internal Position[] Positions=Array.Empty<Position>();
+        internal Activity[] Actions=Array.Empty<Activity>();
+        internal int[] Values=Array.Empty<int>();
+        internal CrownAttribute[] Modifiers=Array.Empty<CrownAttribute>();
+        internal readonly CrownRowBank<CrownUnitBuff> Effects=new();
+        internal readonly CrownAttackRows Attacks=new();
+        internal void EnsureCapacity(List<CrownUnitState> units,int count,int required)
+        {
+            if(required<=Health.Length)return;
+            int length=Math.Max(required,Math.Max(32,count*2));
+            Array.Resize(ref Health,length);Array.Resize(ref Positions,length);Array.Resize(ref Actions,length);
+            Effects.Ensure(length,0);
+            Array.Resize(ref Values,checked(length*(int)ECrownAttribute.Count));
+            Array.Resize(ref Modifiers,Values.Length);
+            for(int i=0;i<count;i++)units[i].Attributes.BindRow(this,i);
+        }
+        internal void RemoveAt(List<CrownUnitState> units,int index)
+        {
+            units[index].Detach();
+            int tail=units.Count-index-1;
+            if(tail>0)
+            {
+                Array.Copy(Health,index+1,Health,index,tail);
+                Array.Copy(Positions,index+1,Positions,index,tail);
+                Array.Copy(Actions,index+1,Actions,index,tail);
+                for(int i=index+1;i<units.Count;i++)
+                {
+                    var unit=units[i];unit.Slot=unit.Buffs.Slot=i-1;
+                    unit.Attributes.BindRow(this,i-1);
+                }
+            }
+            Effects.RemoveRow(index,tail);
+        }
+        protected override void OnCollect()=>Array.Clear(Effects.Items,0,Effects.Items.Length);
+    }
+
+    // Keep JsonUtility's original keys and field order. Detached units use these fields
+    // directly. Live units only copy into them for serialization or when leaving the roster.
+    [Serializable] public abstract class CrownUnitSnapshot : PooledObject
     {
         public int HeroLevel,HeroExperience,HeroUpgradePoints;
         // One-based recruiter keeps zero compatible with units from older battle snapshots.
         public int HeroRecruiter,HeroDeathOwnTurn;
         public List<string> HeroUpgrades=new();
-        public int Id,Owner,Hp,Shield,CaptureProgress,TemporaryArmor,TemporaryMove;
-        public int Sp;
-        public int UsedFirstAttackModes;
+        [UnityEngine.SerializeField] protected int Id,Owner,Hp,Shield,TemporaryArmor,TemporaryMove;
+        [UnityEngine.SerializeField] protected int Sp,UsedFirstAttackModes,TemporaryShield,PhysicalBarrier,MagicalBarrier;
+        [UnityEngine.SerializeField] protected bool FacingLeft;
+        [UnityEngine.SerializeField] protected long MovementSpent;
+        [UnityEngine.SerializeField] protected CrownUnitBuff[] Buffs;
+        [UnityEngine.SerializeField] protected CrownCell Cell;
+        [UnityEngine.SerializeField] protected bool Acted,Healed,Moved;
+    }
+
+    [Serializable] public sealed class CrownUnitState : CrownUnitSnapshot, UnityEngine.ISerializationCallbackReceiver
+    {
+        [NonSerialized] internal CrownUnitTable Table;
+        [NonSerialized] internal int Slot;
+        [NonSerialized] private CrownCombatStatus detachedCombat;
+        [NonSerialized] public new readonly CrownRowList<CrownUnitBuff> Buffs;
+        public CrownUnitState(){Buffs=new CrownRowList<CrownUnitBuff>(this);}
+        internal ref CrownCombatStatus CombatStatus=>ref (Table==null?ref detachedCombat:ref Table.Actions[Slot].Combat);
+
+        internal void Attach(CrownUnitTable table,int index)
+        {
+            Table=table;Slot=index;
+            WriteRow();
+            Buffs.Attach(table.Effects,index);
+            if(Attributes==null)Attributes=new CrownUnitStats(table,index);
+            else Attributes.BindRow(table,index);
+        }
+        internal void Detach()
+        {
+            ReadRow();
+            Buffs.Detach();
+            Attributes.BindRow(null,0);
+            Table=null;Slot=0;
+        }
+        private void ReadRow()
+        {
+            ref var health=ref Table.Health[Slot];
+            base.Id=health.Id;base.Owner=health.Owner;base.Hp=health.Hp;
+            base.Shield=health.Shield;base.Sp=health.Sp;base.TemporaryShield=health.TemporaryShield;
+            base.PhysicalBarrier=health.PhysicalBarrier;base.MagicalBarrier=health.MagicalBarrier;
+            ref var positions=ref Table.Positions[Slot];
+            base.Cell=positions.Cell;base.FacingLeft=positions.FacingLeft;
+            ref var actions=ref Table.Actions[Slot];
+            base.MovementSpent=actions.MovementSpent;base.UsedFirstAttackModes=actions.UsedFirstAttackModes;base.TemporaryArmor=actions.TemporaryArmor;
+            base.TemporaryMove=actions.TemporaryMove;base.Acted=actions.Acted;base.Healed=actions.Healed;
+            base.Moved=actions.Moved;
+            detachedCombat=actions.Combat;
+        }
+        private void WriteRow()
+        {
+            ref var health=ref Table.Health[Slot];
+            health.Id=base.Id;health.Owner=base.Owner;health.Hp=base.Hp;
+            health.Shield=base.Shield;health.Sp=base.Sp;health.TemporaryShield=base.TemporaryShield;
+            health.PhysicalBarrier=base.PhysicalBarrier;health.MagicalBarrier=base.MagicalBarrier;
+            ref var positions=ref Table.Positions[Slot];
+            positions.Cell=base.Cell;positions.FacingLeft=base.FacingLeft;
+            ref var actions=ref Table.Actions[Slot];
+            actions.MovementSpent=base.MovementSpent;actions.UsedFirstAttackModes=base.UsedFirstAttackModes;actions.TemporaryArmor=base.TemporaryArmor;
+            actions.TemporaryMove=base.TemporaryMove;actions.Acted=base.Acted;actions.Healed=base.Healed;
+            actions.Moved=base.Moved;
+            actions.Combat=detachedCombat;
+        }
+        void UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize()
+        {
+            if(Table!=null)ReadRow();
+            Buffs.CopyTo(ref base.Buffs);
+        }
+        void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize()
+        {
+            detachedCombat=default;
+            if(Table!=null)WriteRow();
+            Buffs.Restore(base.Buffs);
+            base.Buffs=null;
+            AttributesReady=false;
+        }
+
+        public new int Id {get=>Table==null?base.Id:Table.Health[Slot].Id;set{if(Table==null)base.Id=value;else Table.Health[Slot].Id=value;}}
+        public new int Owner {get=>Table==null?base.Owner:Table.Health[Slot].Owner;set{if(Table==null)base.Owner=value;else Table.Health[Slot].Owner=value;}}
+        public new int Hp {get=>Table==null?base.Hp:Table.Health[Slot].Hp;set{if(Table==null)base.Hp=value;else Table.Health[Slot].Hp=value;}}
+        public new int Shield {get=>Table==null?base.Shield:Table.Health[Slot].Shield;set{if(Table==null)base.Shield=value;else Table.Health[Slot].Shield=value;}}
+        public new int Sp {get=>Table==null?base.Sp:Table.Health[Slot].Sp;set{if(Table==null)base.Sp=value;else Table.Health[Slot].Sp=value;}}
+        public new int TemporaryShield {get=>Table==null?base.TemporaryShield:Table.Health[Slot].TemporaryShield;set{if(Table==null)base.TemporaryShield=value;else Table.Health[Slot].TemporaryShield=value;}}
+        public new int PhysicalBarrier {get=>Table==null?base.PhysicalBarrier:Table.Health[Slot].PhysicalBarrier;set{if(Table==null)base.PhysicalBarrier=value;else Table.Health[Slot].PhysicalBarrier=value;}}
+        public new int MagicalBarrier {get=>Table==null?base.MagicalBarrier:Table.Health[Slot].MagicalBarrier;set{if(Table==null)base.MagicalBarrier=value;else Table.Health[Slot].MagicalBarrier=value;}}
+        public new CrownCell Cell {get=>Table==null?base.Cell:Table.Positions[Slot].Cell;set{if(Table==null)base.Cell=value;else Table.Positions[Slot].Cell=value;}}
+        public new bool FacingLeft {get=>Table==null?base.FacingLeft:Table.Positions[Slot].FacingLeft;set{if(Table==null)base.FacingLeft=value;else Table.Positions[Slot].FacingLeft=value;}}
+        public new long MovementSpent {get=>Table==null?base.MovementSpent:Table.Actions[Slot].MovementSpent;set{if(Table==null)base.MovementSpent=value;else Table.Actions[Slot].MovementSpent=value;}}
+        public new int UsedFirstAttackModes {get=>Table==null?base.UsedFirstAttackModes:Table.Actions[Slot].UsedFirstAttackModes;set{if(Table==null)base.UsedFirstAttackModes=value;else Table.Actions[Slot].UsedFirstAttackModes=value;}}
+        public new int TemporaryArmor {get=>Table==null?base.TemporaryArmor:Table.Actions[Slot].TemporaryArmor;set{if(Table==null)base.TemporaryArmor=value;else Table.Actions[Slot].TemporaryArmor=value;}}
+        public new int TemporaryMove {get=>Table==null?base.TemporaryMove:Table.Actions[Slot].TemporaryMove;set{if(Table==null)base.TemporaryMove=value;else Table.Actions[Slot].TemporaryMove=value;}}
+        public new bool Acted {get=>Table==null?base.Acted:Table.Actions[Slot].Acted;set{if(Table==null)base.Acted=value;else Table.Actions[Slot].Acted=value;}}
+        public new bool Healed {get=>Table==null?base.Healed:Table.Actions[Slot].Healed;set{if(Table==null)base.Healed=value;else Table.Actions[Slot].Healed=value;}}
+        public new bool Moved {get=>Table==null?base.Moved:Table.Actions[Slot].Moved;set{if(Table==null)base.Moved=value;else Table.Actions[Slot].Moved=value;}}
+        public int CaptureProgress,TemporaryShieldExpiresOnOwnTurn;
         public int SpRecoveryBlockedOwnTurn;
-        public int TemporaryShield,TemporaryShieldExpiresOnOwnTurn;
-        // Typed portions of TemporaryShield; its remainder absorbs all damage.
-        public int PhysicalBarrier,MagicalBarrier;
-        public bool FacingLeft;
         public int GrantedShieldRemaining,GrantedShieldCapacity;
         [UnityEngine.SerializeReference] public CrownChannelState Channel;
         [UnityEngine.SerializeReference] public CrownSummonState Summon;
         public List<CrownUnitSkillState> Skills=new();
         [NonSerialized] internal readonly List<TaskContextCrownPassive> PassiveSkills=new();
         [NonSerialized] internal long MovementPresentationOperation;
-        public long MovementSpent;
         public long VillageArrival;
         public string ArrivalBuilding;
         public int FormationShieldRemaining,FormationShieldGrantedTurn;
-        public List<CrownUnitBuff> Buffs=new();
         public List<CrownAttributeSource> AttributeSources = new();
         [NonSerialized] internal CrownBattleState ResourceState;
         [NonSerialized] public CrownArmyState AttributeArmy;
@@ -82,16 +217,17 @@ namespace HighLevelWar
             set => CrownBuffRules.SetReload(this,value);
         }
         public string UnitId,CaptureBuilding;
-        public CrownCell Cell;
         // Healed is retained as historical feedback, not a treatment eligibility gate.
-        public bool Acted,Healed,Moved;
         protected override void OnCollect()
         {
             CrownSkillRules.ClearPassives(this);
+            // A recycled unit does not need a detached copy of its battlefield effects.
+            Buffs.Clear();base.Buffs=null;
+            if(Table!=null)Detach();
             ResourceState=null;MovementPresentationOperation=0;
             HeroLevel=HeroExperience=HeroUpgradePoints=0;HeroUpgrades.Clear();
             HeroRecruiter=HeroDeathOwnTurn=0;
-            Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=UsedFirstAttackModes=0;
+            CombatStatus=default;Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=UsedFirstAttackModes=0;
             Channel=null;Summon=null;
             GrantedShieldRemaining=GrantedShieldCapacity=0;
             TemporaryShield=TemporaryShieldExpiresOnOwnTurn=PhysicalBarrier=MagicalBarrier=0;
@@ -148,7 +284,7 @@ namespace HighLevelWar
         public string AiObjective;
         public ECrownStrategicTask AiObjectiveKind;
     }
-    [Serializable] public sealed class CrownBattleState
+    [Serializable] public sealed class CrownBattleState : UnityEngine.ISerializationCallbackReceiver
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         [NonSerialized] internal bool RuleDiagnosticsEnabled;
@@ -169,6 +305,26 @@ namespace HighLevelWar
         [NonSerialized] internal CrownPointScenario PointScenario;
         [NonSerialized] public CrownNavigationCache Navigation;
         [NonSerialized] internal CrownBattleOccupancy Occupancy;
+        [NonSerialized] private MessageHandler<CrownCell> cellEntries;
+        // Subscribe to a board cell. The payload is the mover, valid only during this synchronous call.
+        [Newtonsoft.Json.JsonIgnore] public MessageHandler<CrownCell> CellEntered=>cellEntries??=new();
+        internal void NotifyEntry(CrownUnitState unit,CrownCell previous)
+        {
+            if(cellEntries==null || previous.Equals(unit.Cell))return;
+            var body=CrownBoardRules.Footprint(unit);
+            var old=new CrownUnitFootprint(previous,body.Width,body.Height);
+            for(int i=0;i<body.Width*body.Height;i++)
+            {
+                var cell=body.CellAt(i);
+                if(!old.Contains(cell))cellEntries.Dispatch(cell,unit);
+                if(unit.Hp<=0 || !body.Anchor.Equals(unit.Cell))break;
+            }
+        }
+        internal void ClearCellListeners()
+        {
+            cellEntries?.ClearAndRelease();
+            cellEntries=null;
+        }
         [NonSerialized] internal bool UntrackedUnitPositions;
         [NonSerialized] public CrownFrontTopology FrontTopology;
         [NonSerialized] public CrownAttackDataCache AttackPreviewCache;
@@ -189,7 +345,91 @@ namespace HighLevelWar
         public string VictoryReason,LastMessage;
         public string HeroFeedbackMessage;
         public CrownArmyState[] Armies={new(),new()};
+        // Live roster changes go through AddUnit / RemoveUnitAt. Isolated previews
+        // keep their own detached copies and never share the source battle's table.
         public List<CrownUnitState> Units=new();
+        [NonSerialized] internal CrownUnitTable Rows;
+        void UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize() { }
+        void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize()
+        {
+            // Unity can deserialize off the main thread. Fresh snapshots have no runtime
+            // attributes, so construct rows directly without accessing global pools.
+            InvalidateUnitIndex();
+            Rows=null;
+            if(Units==null || Units.Count==0)return;
+            Rows=new CrownUnitTable();
+            AttachExistingUnits();
+        }
+        private void AttachExistingUnits()
+        {
+            Rows.EnsureCapacity(Units,0,Units.Count);
+            for(int i=0;i<Units.Count;i++)Units[i].Attach(Rows,i);
+        }
+        public void AddUnit(CrownUnitState unit)
+        {
+            if(unit.Table!=null)throw new InvalidOperationException("Unit already belongs to a battle.");
+            if(Rows==null)
+            {
+                Rows=ObjectPool<CrownUnitTable>.Alloc();
+                if(Units.Count!=0)AttachExistingUnits();
+            }
+            Rows.EnsureCapacity(Units,Units.Count,Units.Count+1);
+            unit.Attach(Rows,Units.Count);
+            Units.Add(unit);
+        }
+        public void RemoveUnitAt(int index)
+        {
+            Rows?.RemoveAt(Units,index);
+            Units.RemoveAt(index);
+        }
+        internal int OwnerAt(int index)
+        {
+            if(Rows!=null)return Rows.Health[index].Owner;
+            return Units[index].Owner;
+        }
+        internal int HpAt(int index)
+        {
+            if(Rows!=null)return Rows.Health[index].Hp;
+            return Units[index].Hp;
+        }
+
+        // Positive, sequential IDs use a direct slot. Never hold a pooled unit in the index.
+        [NonSerialized] private int[] unitSlots;
+        [NonSerialized] private int indexedUnits;
+        internal void InvalidateUnitIndex()=>indexedUnits=-1;
+        public CrownUnitState UnitById(int id)
+        {
+            if(unitSlots==null || indexedUnits!=Units.Count)ReindexUnits();
+            if((uint)id<(uint)unitSlots.Length)
+            {
+                int index=unitSlots[id]-1;
+                if(index>=0 && Units[index].Id==id)return Units[index];
+            }
+            // Sparse scenario IDs and same-size list replacements outside the notification path.
+            for(int i=0;i<Units.Count;i++)
+            {
+                if(Units[i].Id!=id)continue;
+                if((uint)id<(uint)unitSlots.Length)unitSlots[id]=i+1;
+                return Units[i];
+            }
+            return null;
+        }
+        private void ReindexUnits()
+        {
+            int length=16;
+            // Bound memory for imported, non-sequential IDs.
+            int limit=Math.Max(4096,Units.Count*8);
+            foreach(var unit in Units)
+                if(unit.Id>=length && unit.Id<limit)length=unit.Id+1;
+            if(unitSlots==null || unitSlots.Length<length)unitSlots=new int[length*2];
+            else Array.Clear(unitSlots,0,unitSlots.Length);
+            for(int i=Units.Count-1;i>=0;i--)
+            {
+                int id=Units[i].Id;
+                if((uint)id<(uint)unitSlots.Length)unitSlots[id]=i+1;
+            }
+            indexedUnits=Units.Count;
+        }
         // A fallen hero and a field unit are mutually exclusive owners of the same pooled instance.
         [UnityEngine.SerializeField] private List<CrownUnitState> fallenHeroes=new();
         public List<CrownUnitState> FallenHeroes=>fallenHeroes??=new();
@@ -422,6 +662,7 @@ namespace HighLevelWar
             CrownChannelAnimations.Clear(this);
             // Invalidation callbacks can finish a banner and publish its final UI change.
             // Keep the state and terrain valid until those listeners have detached.
+            State?.ClearCellListeners();
             State?.UnitChanges.MakeInvalid();
             State?.SettlementChanges.MakeInvalid();State?.TerritoryInitialized.MakeInvalid();
             State?.Territory?.Changed.MakeInvalid();
@@ -436,6 +677,7 @@ namespace HighLevelWar
             Terrain?.Dispose();Terrain=null;
             foreach(var move in Movements){CrownMovementPresentation.End(State?.Units.Find(u=>u.Id==move.Action.Unit),move.PresentationOperation);move.CollectToPool();}Movements.Clear();
             if(State!=null){CrownDelayedAreaRules.Clear(State);State.AttackPreviewCache?.CollectToPool();State.AttackPreviewCache=null;State.Navigation=null;State.FrontTopology=null;CrownBattleLog.Abort(State);foreach(var u in State.Units)u.CollectToPool();}
+            if(State?.Rows!=null){State.Rows.CollectToPool();State.Rows=null;}
             if(State!=null){foreach(var hero in State.FallenHeroes)hero.CollectToPool();State.FallenHeroes.Clear();}
             CrownPresentation.ClearAllSnapshots(this);
             Animations.ResourcesEnabled=false;

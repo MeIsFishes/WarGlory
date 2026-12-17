@@ -138,6 +138,7 @@ namespace HighLevelWar
             int index = unit.Buffs.FindIndex(buff => buff.Kind == status.Kind);
             if (index < 0) unit.Buffs.Add(status);
             else unit.Buffs[index] = status;
+            unit.CombatStatus=default;
             CrownUnitChanges.Detail(unit);
         }
     }

@@ -58,7 +58,8 @@ class PointReturnsTest(unittest.TestCase):
         receipts = [dict(seed=42, side=0, revision=i, action=policy_command(decisions[i][0], command),
                          oldLogP=0., oldValue=0.) for i in (1, 3)]
         with (tempfile.TemporaryDirectory() as temp, patch("ppo_samples.decision_steps", return_value=iter(decisions)),
-              patch("ppo_samples.policy_episode", return_value=policy.episode.return_value)):
+              patch("ppo_samples.policy_episode", return_value=policy.episode.return_value),
+              patch("ppo_samples.prepare_terrain")):
             folder = Path(temp)
             (folder / "side-0").mkdir()
             with gzip.open(folder / "side-0/episode-42.jsonl.gz", "wb") as replay:

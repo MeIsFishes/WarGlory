@@ -259,7 +259,6 @@ namespace HighLevelWar
                 }
             }
             finally {updates.CollectToPool();}
-            CrownFormationRules.Refresh(state);
             return EOnceState.Succeeded;
         }
     }

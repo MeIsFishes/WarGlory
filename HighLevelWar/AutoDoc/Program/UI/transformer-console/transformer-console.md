@@ -24,6 +24,8 @@ Windows 上双击 [StartConsole.cmd](../../../../Assets/Scripts/HighLevelWar/Sim
 
 在运行进度区填写版本号并点“归档模型”，即可复制实验最新完成一代的权重。训练进行时取当前任务的实验，空闲时可在续训模式选择其他已有实验。归档位于 `Models/Transformer/version-<版本号>/`，其中 `version.json` 记录版本号、原实验、代号和权重摘要，`policy.pt` 可用于推理或新训练。每个版本号只能使用一次。
 
+新训练与续训共用固定的 PPO 更新方式。模型前向使用 BF16 混合精度，批内输入补齐至最长序列。结束回合保留选兵和价值训练，跳过局部动作网络。使用 CUDA 训练时，显卡需要原生支持 BF16。[参数传递](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/Desktop/Training.cs)
+
 “PPO 参数”中的“动作噪声（%）”设置每个选择步骤从合法候选均匀抽样的比重。填零可关闭噪声。续训显示实验保存的值，旧实验缺少此字段时显示零。[PPO 自对弈](../../Gameplay/point-selfplay/point-selfplay.md)
 
 “模仿训练”按名称选择已核验的教师对局或当前布局的样本缓存。攻击预览版列出包含行动前预览的教师对局，旧版原始回放需用新版模拟器重新采集。可设置模型维度、注意力头数、编码器层数、训练遍数、每批决策数、学习率及设备。每批决策数默认 512，可手动调整。训练器跨分片凑批并在后台预取下一批。维度须能被头数整除。控制台为教师对局准备样本并训练分步模型，模型生成后出现在名称列表。选中教师对局后可单独归档，在 `Models/Transformer/Teachers/<数据集名称>/` 保存原始回放、索引和构建记录。归档数据可直接选作训练来源。[模仿训练流程](../../Gameplay/point-imitation/point-imitation.md)

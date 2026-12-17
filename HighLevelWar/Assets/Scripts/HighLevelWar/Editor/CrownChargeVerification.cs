@@ -45,6 +45,14 @@ namespace HighLevelWar.Editor
             try
             {
                 c.ApplyBlackBoardInjection(skill.EffectBlackboard);
+                // Direct graph execution bypasses the normal skill entry point's damage source binding.
+                var impact=skill.EffectBlackboard.GetString("ImpactAttackId");
+                if(impact==CrownAttackCsvData.OwnMeleeDamageSource)
+                {
+                    var resolve=typeof(CrownAttackProfile).GetMethod("ResolveAttackId",
+                        System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+                    c.SetBlackBoardObjectValue("ImpactAttackId",resolve.Invoke(null,new object[]{CrownBoardRules.UnitData(caster),impact}));
+                }
                 uint random=state.RandomState;int events=state.Events.Count;
                 Run(Graph());Check(Fact("Distance")==1 && Fact("TravelDistance")==0 && Fact("HitId")==friend.Id,"distance includes first occupied collision cell");
                 var tags=Graph();Set(tags,"StopUnitTags","Polearm");Run(tags);

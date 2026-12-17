@@ -41,7 +41,7 @@ const wageMultiplier=Number(nobility.match(/Multiplier,Double,([^;]+)/)[1]);
 const moon=csv('CrownFactionSkill').find(skill=>skill.Id==='full-moon');
 const moonInterval=Math.max(+moon.Duration,+moon.Cooldown);
 assert(Number.isSafeInteger(moonInterval) && moonInterval>0);
-const tech=Object.fromEntries([...factions.keys()].map(id=>[id,techs.filter(t=>t.Faction===id).map(t=>t.Id).sort()]));
+const tech=Object.fromEntries([...factions.keys()].map(id=>[id,techs.filter(t=>t.Factions.split(';').includes(id)).map(t=>t.Id).sort()]));
 assert.equal(classes[1].size,13);
 assert.equal(classes[0].size,roster.Units.length);
 assert.deepEqual(new Set(units.keys()),new Set(classes[0].keys()));

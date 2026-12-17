@@ -54,8 +54,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_3",
-          "TaskOnceCrownAiScoreLog_4"
+          "TaskOnceBlackboardNumber_3"
         ]
       },
       "Conditions": {
@@ -93,41 +92,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_4",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_base"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_BIAS"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_5",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_6",
-          "TaskOnceCrownAiScoreLog_7"
+          "TaskOnceBlackboardNumber_6"
         ]
       },
       "Conditions": {
@@ -165,41 +135,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_7",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_completed"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_COMPLETED"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.CompletedTechnologies"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_8",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_9",
-          "TaskOnceCrownAiScoreLog_10"
+          "TaskOnceBlackboardNumber_9"
         ]
       },
       "Conditions": {
@@ -227,34 +168,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Personality.UpgradeCurrentScale"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_10",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_current"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_CURRENT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.CompletedCurrentTierTechnologies"
         }
       },
       "ConnectPoints": {},
@@ -294,8 +207,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_13",
-          "TaskOnceCrownAiScoreLog_14"
+          "TaskOnceBlackboardNumber_13"
         ]
       },
       "Conditions": {
@@ -335,34 +247,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_14",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_affordable"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_AFFORDABLE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_15",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -392,8 +276,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_17",
-          "TaskOnceCrownAiScoreLog_18"
+          "TaskOnceBlackboardNumber_17"
         ]
       },
       "Conditions": {
@@ -433,34 +316,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_18",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_immature"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_IMMATURE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.CompletedCurrentTierTechnologies;Ai.Fact.RequiredCurrentTierTechnologies"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_19",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -490,8 +345,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_21",
-          "TaskOnceCrownAiScoreLog_22"
+          "TaskOnceBlackboardNumber_21"
         ]
       },
       "Conditions": {
@@ -531,34 +385,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_22",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_gold_comfort"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_BARON_GOLD_COMFORT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.IncomeGold"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_23",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -588,8 +414,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_25",
-          "TaskOnceCrownAiScoreLog_26"
+          "TaskOnceBlackboardNumber_25"
         ]
       },
       "Conditions": {
@@ -629,34 +454,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_26",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_gold_abundant"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.IncomeGold"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_27",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -686,8 +483,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_29",
-          "TaskOnceCrownAiScoreLog_30"
+          "TaskOnceBlackboardNumber_29"
         ]
       },
       "Conditions": {
@@ -727,34 +523,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_30",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_gold_poor"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_BARON_GOLD_POOR"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.IncomeGold"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_31",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -784,8 +552,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_33",
-          "TaskOnceCrownAiScoreLog_34"
+          "TaskOnceBlackboardNumber_33"
         ]
       },
       "Conditions": {
@@ -825,41 +592,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_34",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_emergency"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_EMERGENCY"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "upgrade_turns",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "upgrade_turnsValue",
-          "upgrade_turnsLog"
+          "upgrade_turnsValue"
         ]
       },
       "Conditions": {
@@ -897,41 +635,12 @@
       }
     },
     {
-      "Name": "upgrade_turnsLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "upgrade_turns"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_UPGRADE_TURNS"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.OwnTurn"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "upgrade_neutral_shortage",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "upgrade_neutral_shortageValue",
-          "upgrade_neutral_shortageLog"
+          "upgrade_neutral_shortageValue"
         ]
       },
       "Conditions": {
@@ -959,34 +668,6 @@
         "Value": {
           "Value": "Ai.Fact.NeutralCaptureShortage",
           "Source": "Blackboard"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "upgrade_neutral_shortageLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "LocKey": {
-          "Value": "CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE",
-          "Source": "Value"
-        },
-        "ArgumentKeys": {
-          "Value": "Ai.Fact.NeutralCaptureShortage",
-          "Source": "Value"
-        },
-        "ScoreKey": {
-          "Value": "Ai.Score",
-          "Source": "Value"
-        },
-        "FactorId": {
-          "Value": "upgrade_neutral_shortage",
-          "Source": "Value"
         }
       },
       "ConnectPoints": {},

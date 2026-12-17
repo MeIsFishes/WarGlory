@@ -135,6 +135,28 @@ namespace HighLevelWar
         }
     }
 
+    // Nested attacks can outlive the source unit. Lease by payload, never by the actor's slot.
+    internal sealed class CrownAttackRows
+    {
+        internal struct Values
+        {
+            internal int Minimum,Maximum,Strikes,Bonus,Armor,Reduction,LastRoll,IgnoreArmorPercent;
+            internal bool Healing,Initialized,Counter,DependsOnTargetHealth,MuteDefaultHitSound;
+        }
+        internal Values[] Items=new Values[4];
+        internal readonly CrownRowBank<CrownAttackFactor> Factors=new();
+        internal readonly CrownRowBank<CrownAttackExplanation> Explanations=new();
+        private readonly Stack<int> free=new();
+        private int next;
+        internal int Rent()
+        {
+            if(free.Count!=0)return free.Pop();
+            if(next==Items.Length)Array.Resize(ref Items,next*2);
+            return next++;
+        }
+        internal void Release(int index){Items[index]=default;free.Push(index);}
+    }
+
     /// <summary>Task-built payload. Building is pure; Process is the only authoritative hit mutation.</summary>
     public sealed class CrownAttackData : PooledObject
     {
@@ -148,18 +170,44 @@ namespace HighLevelWar
         public int TargetMaxHp {get;private set;}
         public int TargetCurrentHp {get;private set;}=-1;
         internal bool HasTarget=>TargetStats!=null || TargetMaxHp>0;
-        public int Minimum,Maximum,Strikes,Bonus,Armor,Reduction,LastRoll;
-        public bool Healing,Initialized;
-        internal bool MuteDefaultHitSound;
+        private CrownAttackRows rows;
+        private int slot;
+        private CrownAttackRows.Values standalone;
+        private ref CrownAttackRows.Values Numbers=>ref (rows==null?ref standalone:ref rows.Items[slot]);
+        private void BindAttack(CrownAttackRows next)
+        {
+            if(rows==next)return;
+            Factors.Clear();Explanations.Clear();
+            if(rows!=null)
+            {
+                Factors.Detach();Explanations.Detach();
+                rows.Release(slot);
+            }
+            rows=next;
+            if(rows==null)return;
+            slot=rows.Rent();
+            Factors.Attach(rows.Factors,slot);
+            Explanations.Attach(rows.Explanations,slot);
+        }
         public CrownDirectionalAttack Directional;
-        public bool Counter;
-        public bool DependsOnTargetHealth;
-        public int IgnoreArmorPercent;
+        public int Minimum { get=>Numbers.Minimum; set=>Numbers.Minimum=value; }
+        public int Maximum { get=>Numbers.Maximum; set=>Numbers.Maximum=value; }
+        public int Strikes { get=>Numbers.Strikes; set=>Numbers.Strikes=value; }
+        public int Bonus { get=>Numbers.Bonus; set=>Numbers.Bonus=value; }
+        public int Armor { get=>Numbers.Armor; set=>Numbers.Armor=value; }
+        public int Reduction { get=>Numbers.Reduction; set=>Numbers.Reduction=value; }
+        public int LastRoll { get=>Numbers.LastRoll; set=>Numbers.LastRoll=value; }
+        public int IgnoreArmorPercent { get=>Numbers.IgnoreArmorPercent; set=>Numbers.IgnoreArmorPercent=value; }
+        public bool Healing { get=>Numbers.Healing; set=>Numbers.Healing=value; }
+        public bool Initialized { get=>Numbers.Initialized; set=>Numbers.Initialized=value; }
+        public bool Counter { get=>Numbers.Counter; set=>Numbers.Counter=value; }
+        public bool DependsOnTargetHealth { get=>Numbers.DependsOnTargetHealth; set=>Numbers.DependsOnTargetHealth=value; }
+        internal bool MuteDefaultHitSound { get=>Numbers.MuteDefaultHitSound; set=>Numbers.MuteDefaultHitSound=value; }
         public bool IgnoreArmor=>IgnoreArmorPercent==100;
         public int ArmorAgainst(int armor)=>EffectiveArmor(armor,IgnoreArmorPercent);
         public static int EffectiveArmor(int armor,int ignorePercent)=>(int)(((long)Math.Max(0,armor)*(100-ignorePercent)+99)/100);
-        public readonly List<CrownAttackFactor> Factors=new();
-        public readonly List<CrownAttackExplanation> Explanations=new();
+        public readonly CrownRowList<CrownAttackFactor> Factors=new();
+        public readonly CrownRowList<CrownAttackExplanation> Explanations=new();
         internal bool Cached;
         internal int Revision,ActorId,TargetId;
         internal CrownCell ActorCell,TargetCell;
@@ -195,6 +243,7 @@ namespace HighLevelWar
         private void Build(CrownAttackProfile profile,ICrownUnitStats target,int armor,uint targetTerrainMask,
             int targetHp,int targetMaxHp,ECrownUnitTag targetTags,bool targetFromBehind,bool counter)
         {
+            BindAttack((profile.Unit as CrownUnitStats)?.Table?.Attacks);
             Counter=counter;
             Directional=default;
             DependsOnTargetHealth=false;
@@ -272,20 +321,24 @@ namespace HighLevelWar
         }
         public static uint TerrainMask(CrownBattleState state,CrownUnitState target)
             =>TerrainMask(state,target,target.Cell);
-        private static uint TerrainMask(CrownBattleState state,CrownUnitState target,CrownCell anchor)
+        internal static uint TerrainMask(CrownBattleState state,CrownUnitState target,CrownCell anchor)
         {
             var map=CrownBoardRules.Map(state);var footprint=CrownBoardRules.Footprint(target,anchor);uint mask=0;
             for(int i=0;i<footprint.Width*footprint.Height;i++)
                 if(map.InBounds(footprint.CellAt(i)))mask|=1u<<(int)map.BaseTerrain(footprint.CellAt(i));
             return mask;
         }
+        internal void AppendRollFactors(List<CrownAttackFactor> items)
+        {
+            foreach(var factor in Factors)if(factor.Kind is ECrownAttackFactorKind.Advantage or ECrownAttackFactorKind.Disadvantage)
+            {var copy=factor;copy.LocKey=copy.SourceId=copy.SourceLocKey=null;items.Add(copy);}
+        }
         public CrownAttackFactor[] RollSnapshot()
         {
             var items=SimplePool<List<CrownAttackFactor>>.Alloc();items.Clear();
             try
             {
-                foreach(var factor in Factors)if(factor.Kind is ECrownAttackFactorKind.Advantage or ECrownAttackFactorKind.Disadvantage)
-                {var copy=factor;copy.LocKey=copy.SourceId=copy.SourceLocKey=null;items.Add(copy);}
+                AppendRollFactors(items);
                 return items.ToArray();
             }
             finally{items.Clear();items.CollectToPool();}
@@ -352,7 +405,7 @@ namespace HighLevelWar
                         TargetOwner=target.Owner,Tags=TargetTags,ActorCell=attacker.Cell,TargetCell=target.Cell,
                         TargetMaxHp=CrownBoardRules.UnitData(target).Hp,DirectAttack=true};
                     context.Deaths.Add(death);state.PendingAttackDeaths.Add(death);
-                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});CrownFormationRules.Refresh(state);
+                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});
                 }
                 if(damage.StunTurns>0 && loss.DamageRoll>0 && target.Hp>0)CrownBuffRules.Stun(state,target,damage.StunTurns,attacker);
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,attacker,target:target,attackId:damage.AttackId,damage:damage);
@@ -375,6 +428,7 @@ namespace HighLevelWar
             Profile=default;TargetStats=null;TargetBaseArmor=0;TargetTags=0;TargetTerrainMask=0;TargetMaxHp=0;TargetCurrentHp=-1;TargetFromBehindFact=false;InputArmor=0;Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;
             IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
             Counter=false;Directional=default;
+            BindAttack(null);
             DependsOnTargetHealth=false;
         }
     }

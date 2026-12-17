@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from encoding import FEATURES, FORECAST_FIELDS, KINDS, RADIUS, model_decision
+from encoding import FEATURES, FORECAST_FIELDS, KINDS, OBJECTIVE_FEATURE, RADIUS, TERRAIN_COLUMNS, TOKEN_TYPES, model_decision
 
 DECODERS = {"joint": 1, "staged": 2}
 MASKED_SCORE = -1e9
@@ -32,12 +32,36 @@ def padded(samples, key, device, dtype):
     return torch.as_tensor(data, device=device, dtype=dtype)
 
 
+def _memory(samples, name, feature, device):
+    if name + "_terrain" not in samples[0]:
+        return {name: padded(samples, name, device, torch.long), feature: padded(samples, feature, device, torch.float32)}
+
+    # PPO workers split the immutable prefixes. Merge before casting to float32
+    # so repeated terrain never needs dense float32 padding.
+    batch = {name: padded(samples, name, "cpu", torch.long)}
+    tables = [s[name + "_terrain"] for s in samples]
+    keys = np.concatenate([t[0] for t in tables])
+    _, first, inverse = np.unique(keys, return_index=True, return_inverse=True)
+    cells = np.concatenate([t[1] for t in tables])
+    # Additional terrain fields must never silently alias an existing cell.
+    if not np.array_equal(cells.view(np.uint16), cells[first[inverse]].view(np.uint16)):
+        full = [{feature: np.concatenate((table[1], s[feature]))}
+                for table, s in zip(tables, samples, strict=True)]
+        batch[feature] = padded(full, feature, "cpu", torch.float32)
+    else:
+        values = np.concatenate([cells[first]] + [s[feature] for s in samples])
+        batch[feature] = torch.as_tensor(values[None], dtype=torch.float32)
+        _terrain_rows(batch, name, feature, (first, inverse))
+    if torch.device(device).type != "cpu":
+        return {key: value.to(device) for key, value in batch.items()}
+    return batch
+
+
 def selection_batch(samples, device):
     actors = padded(samples, "actors", device, torch.long)
     counts = torch.as_tensor([len(s["actors"]) for s in samples], device=device)
     return dict(
-        board=padded(samples, "board", device, torch.long),
-        board_features=padded(samples, "board_features", device, torch.float32),
+        **_memory(samples, "board", "board_features", device),
         actor_rows=actors[:, :, 0],
         selectable=actors[:, :, 1].bool(),
         present=torch.arange(actors.size(1), device=device)[None, :] < counts[:, None],
@@ -48,8 +72,7 @@ def local_batch(samples, device):
     choices = padded(samples, "choices", device, torch.long)
     counts = torch.as_tensor([len(s["choices"]) for s in samples], device=device)
     return dict(
-        tokens=padded(samples, "tokens", device, torch.long),
-        features=padded(samples, "features", device, torch.float32),
+        **_memory(samples, "tokens", "features", device),
         query=torch.as_tensor([s["query"] for s in samples], dtype=torch.long, device=device),
         choices=choices,
         effects=padded(samples, "effects", device, torch.long),
@@ -61,12 +84,79 @@ def local_batch(samples, device):
 
 
 def collate(samples, device):
-    batch = {
-        **selection_batch(samples, device),
-        **local_batch(samples, device),
-        "label": torch.as_tensor([s["label"] for s in samples], dtype=torch.long, device=device),
-        "value": torch.as_tensor([s["value"] for s in samples], dtype=torch.float32, device=device),
-    }
+    batch = selection_batch(samples, device)
+    batch["value"] = torch.as_tensor([s["value"] for s in samples], dtype=torch.float32, device=device)
+    return _add_actions(batch, samples, device)
+
+
+def _terrain_rows(batch, name, feature, prepared=None):
+    """Deduplicate only parentless terrain on the prefetch thread.
+
+    Unit and ability rows stay separate. Rebase their per-observation parent
+    pointers into the batch table. Attention uses the original padded layout.
+    """
+    tokens = batch[name]
+    rows = tokens.flatten(0, 1).numpy()
+    terrain = (rows[:, 0] == TOKEN_TYPES.index("<cell>")) & (rows[:, 1] == -1)
+    # Compare exact input rows, including the objective and relative position.
+    cells = np.flatnonzero(terrain)
+    if not len(cells):
+        return
+    if prepared is not None:
+        first, inverse = prepared
+    else:
+        values = batch[feature].flatten(0, 1).numpy()
+        # Sort small integers rather than hundreds of bytes per cell. Verify
+        # equality before sharing so additional terrain features cannot alias.
+        x, y = rows[cells, 2:].T
+        coords = (x - x.min()) * (y.max() - y.min() + 1) + y - y.min()
+        kinds = values[cells[:, None], list(TERRAIN_COLUMNS.values())].argmax(axis=1)
+        key = (coords * len(TERRAIN_COLUMNS) + kinds) * 2 + values[cells, OBJECTIVE_FEATURE].astype(np.int64)
+        _, first, inverse = np.unique(key, return_index=True, return_inverse=True)
+        if not np.array_equal(values[cells], values[cells[first[inverse]]]):
+            return
+    dynamic = np.flatnonzero(~terrain & (rows[:, 0] != 0))
+    lookup = np.zeros(len(rows), dtype=np.int64)
+    lookup[cells] = inverse
+    lookup[dynamic] = np.arange(len(dynamic)) + len(first)
+    unique = np.concatenate((cells[first], dynamic))
+    compact = rows[unique]
+    parents = compact[:, 1]
+    has_parent = parents >= 0
+    width = tokens.size(1)
+    parent_rows = parents[has_parent]
+    if np.any(parent_rows >= width):
+        raise ValueError("Token parent outside its observation")
+    parents[has_parent] = lookup[(unique[has_parent] // width) * width + parent_rows]
+    batch[name + "_padding"] = tokens[:, :, 0].eq(0)
+    batch[name] = torch.from_numpy(compact[None])
+    if prepared is None:
+        batch[feature] = torch.from_numpy(values[unique][None])
+    batch[name + "_lookup"] = torch.from_numpy(lookup)
+
+
+def ppo_batch(samples, device):
+    # The prefetcher always collates on CPU before a single pinned transfer.
+    if torch.device(device).type != "cpu":
+        return {k: v.to(device) if torch.is_tensor(v) else v for k, v in ppo_batch(samples, "cpu").items()}
+    # Every observation trains the actor and critic. Only unit actions need local inputs.
+    batch = selection_batch(samples, device)
+    slots = [int(s["choices"][s["label"], 0]) for s in samples]
+    keep = [i for i, slot in enumerate(slots) if slot != 0]
+    batch["actor_label"] = torch.as_tensor(slots, dtype=torch.long, device=device)
+    batch["local_rows"] = torch.as_tensor(keep, dtype=torch.long, device=device)
+    if keep:
+        _add_actions(batch, [samples[i] for i in keep], device)
+    if "board_terrain" not in samples[0]:
+        _terrain_rows(batch, "board", "board_features")
+    if keep and "tokens_terrain" not in samples[keep[0]]:
+        _terrain_rows(batch, "tokens", "features")
+    return batch
+
+
+def _add_actions(batch, samples, device):
+    batch.update(local_batch(samples, device))
+    batch["label"] = torch.as_tensor([s["label"] for s in samples], dtype=torch.long, device=device)
     continued = [i for i, s in enumerate(samples) if s.get("next_label", -1) >= 0]
     if continued:
         rows = torch.as_tensor(continued, device=device)
@@ -137,18 +227,24 @@ class PointPolicy(nn.Module):
         memory = base + self.parent(base[rows, parents.clamp_min(0)].masked_fill(parents.lt(0).unsqueeze(-1), 0))
         return memory, ids.eq(0)
 
-    def attend(self, query, memory, padding, layers, projected=None):
-        allowed = (~padding)[:, None, None, :] if projected is not None else None
+    def attend(self, query, memory, padding, layers, projected=None, lookup=None):
+        allowed = (~padding)[:, None, None, :] if projected is not None or lookup is not None else None
         for index, layer in enumerate(layers):
             normalized = layer.norm1(query)
-            if projected is None:
+            if projected is None and lookup is None:
                 keys = layer.norm1(memory)
                 attention = layer.self_attn(normalized, keys, keys, key_padding_mask=padding, need_weights=False)[0]
             else:
                 width = query.size(-1)
                 attn = layer.self_attn
                 q = F.linear(normalized, attn.in_proj_weight[:width], attn.in_proj_bias[:width])
-                k, v = projected[2 * index], projected[2 * index + 1]
+                if lookup is not None:
+                    # Recompute with this layer's own weights. Gather remains in
+                    # autograd, so repeated cells accumulate all gradient contributions.
+                    kv = F.linear(layer.norm1(memory), attn.in_proj_weight[width:], attn.in_proj_bias[width:])
+                    k, v = kv[0].index_select(0, lookup).view(*padding.shape, 2 * width).chunk(2, dim=-1)
+                else:
+                    k, v = projected[2 * index], projected[2 * index + 1]
                 q, k, v = (x.unflatten(-1, (attn.num_heads, attn.head_dim)).transpose(1, 2) for x in (q, k, v))
                 context = F.scaled_dot_product_attention(q, k, v, attn_mask=allowed)
                 attention = attn.out_proj(context.transpose(1, 2).flatten(2))
@@ -160,13 +256,18 @@ class PointPolicy(nn.Module):
         projected = None
         if encoded is None:
             memory, padding = self.memory(batch["board"], batch["board_features"])
+            if "board_lookup" in batch:
+                padding = batch["board_padding"]
         else:
             memory, padding, projected = encoded
         indices = batch["actor_rows"]
         rows = torch.arange(len(indices), device=indices.device)[:, None]
-        query = torch.where(indices.lt(0).unsqueeze(-1), self.end_query, memory[rows, indices.clamp_min(0)])
+        lookup = batch.get("board_lookup")
+        units = (memory[rows, indices.clamp_min(0)] if lookup is None else
+                 memory[0, lookup.view_as(padding)[rows, indices.clamp_min(0)]])
+        query = torch.where(indices.lt(0).unsqueeze(-1), self.end_query, units)
         # All candidate queries share one pass over the same terrain and unit records.
-        contexts = self.attend(query, memory, padding, (self.layers[0],), projected)
+        contexts = self.attend(query, memory, padding, (self.layers[0],), projected, lookup)
         actors = self.actor(contexts).squeeze(-1).float().masked_fill(~batch["selectable"], MASKED_SCORE)
         real = batch["present"].clone()
         real[:, 0] = ~real[:, 1:].any(1)
@@ -179,13 +280,23 @@ class PointPolicy(nn.Module):
             memory, padding = self.memory(batch["tokens"], batch["features"])
         else:
             memory, padding, projected = encoded
-        rows = torch.arange(len(memory), device=memory.device)[:, None]
-        query = memory[rows, batch["query"][:, None]]
-        local = self.attend(query, memory, padding, self.layers, projected)
+        lookup = batch.get("tokens_lookup")
+        if lookup is not None:
+            padding = batch["tokens_padding"]
+        rows = torch.arange(len(padding), device=memory.device)[:, None]
+
+        def gather(indices):
+            if lookup is None:
+                return memory[rows, indices]
+            return memory[0, lookup.view_as(padding)[rows, indices]]
+
+        query = gather(batch["query"][:, None])
+        local = self.attend(query, memory, padding, self.layers, projected, lookup)
         _, _, kinds, modes, targets, places = batch["choices"].unbind(-1)
 
         def feature(head, indices):
-            return head(memory[rows, indices.clamp_min(0)]).masked_fill(indices.lt(0).unsqueeze(-1), 0)
+            source = gather(indices.clamp_min(0))
+            return head(source).masked_fill(indices.lt(0).unsqueeze(-1), 0)
 
         combined = (
             self.actor_choice(local)
@@ -225,22 +336,30 @@ class PointPolicy(nn.Module):
         return actions, self.destination(pooled).squeeze(-1).float().masked_fill(counts == 0, MASKED_SCORE)
 
     def policy_logprob(self, batch, action_noise=0.0):
-        actors, options, values, opportunities = self(batch)
-        rows = torch.arange(len(values), device=values.device)
+        actors, values = self.select_units(batch)
+        keep = batch.get("local_rows")
+        if keep is not None:
+            # EndTurn has exactly one conditional outcome with probability one.
+            actor_logp = action_log_probs(actors, action_noise).gather(1, batch["actor_label"][:, None])[:, 0]
+            if not len(keep):
+                return actor_logp, values
+        options, opportunities = self.score_releases(batch)
         label = batch["label"]
+        rows = torch.arange(len(label), device=values.device)
         chosen = batch["choices"][rows, label]
         actions, places = self.unit_scores(batch, options, opportunities, chosen[:, 0])
         at_landing = actions_at_cell(actions, batch["choices"][:, :, 1], chosen[:, 1])
-        logp = (
-            action_log_probs(actors, action_noise)[rows, chosen[:, 0]]
-            + action_log_probs(places, action_noise)[rows, chosen[:, 1]]
-            + action_log_probs(at_landing, action_noise)[rows, label]
-        )
+        place_logp = action_log_probs(places, action_noise)[rows, chosen[:, 1]]
+        release_logp = action_log_probs(at_landing, action_noise)[rows, label]
+        if keep is None:
+            logp = action_log_probs(actors, action_noise)[rows, chosen[:, 0]] + place_logp + release_logp
+        else:
+            logp = actor_logp.index_copy(0, keep, actor_logp[keep] + place_logp + release_logp)
         if "next_rows" in batch:
             rows = batch["next_rows"]
             scores = options[rows].masked_fill(~batch["next_valid"], MASKED_SCORE)
             extra = action_log_probs(scores, action_noise).gather(1, batch["next_labels"][:, None])
-            logp = logp.index_add(0, rows, extra[:, 0])
+            logp = logp.index_add(0, rows if keep is None else keep[rows], extra[:, 0])
         return logp, values
 
     def objective(self, batch):

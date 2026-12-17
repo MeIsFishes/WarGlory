@@ -32,7 +32,7 @@
 
 **数据。** `collect.py` 可用指定版本的 Player 并行生成行为树对局，逐局调用模拟器的 Node 核验器复算命令、路径、占点和回报，生成带文件摘要的索引。`prepare.py` 读取已核验批次，将整局种子分配到训练集和开发集，按开局评分、各步阵亡和最终胜负复算每个决策的剩余回报，再写入分片缓存。压缩分片保存选兵棋盘、候选单位掩码、被选单位的窗口和合法释放选项。缓存 schema 14 保存传送的第一格标签、该格对应的目的格候选和第二格标签，使用 `board-selection-local10-shared-forecasts-v3` 布局。教师回放支持 schema 10 至 12。准备样本时将旧版技能记录转换为作用格，并保留行动前的普通攻击预览和实际受击计数。更早的开局可用新版模拟器按种子重新采集。缓存与模型记录输入布局、编码器指纹和训练奖励版本。`--extra-training` 将新批次的全部对局加入训练；`--split-from` 逐一核对原批次的种子切分。两批共用采集构建且种子互斥。含模型控制标记的对局会被示范导入器拒绝。[采集](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/collect.py) · [样本准备](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/prepare.py)
 
-**选兵与局部观察。** 选兵时，每个地形格和每个场上存活单位各占一个 token，位置取相对地图中心的偏移。所有可选单位共用一次全场注意力计算。选出行动单位后，以该单位锚点为中心，在两个坐标轴上各取相对偏移 −10 到 +10 的 21×21 矩形，越界部分裁掉，多格占地不扩大窗口。选择结束回合时跳过局部窗口。窗口包含地形、目标区域、与窗口相交的存活单位及其攻击与技能。地形格、单位、释放位置和目标位置使用相对于观察单位锚点的偏移。可命中的目标超出地形窗口时，追加其单位 token，使该目标的实例、位置及生命状态仍可被候选动作引用。双方共用当局的地形、单位记录及占地索引。在线 CUDA 选兵复用本局地形在当前模型下的嵌入和注意力键值。局部窗口按当前单位视角编码，按锚点复用相对地形坐标。行动提交后根据模拟器发送的变动单位快照更新属性、攻击和技能，换边时刷新仍在冷却的单位。离线回放从行动前完整观察和同一步的候选预览构造相同输入。[局部编码](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/encoding.py)
+**选兵与局部观察。** 选兵时，每个地形格和每个场上存活单位各占一个 token，位置取相对地图中心的偏移。所有可选单位共用一次全场注意力计算。选出行动单位后，以该单位锚点为中心，在两个坐标轴上各取相对偏移 −10 到 +10 的 21×21 矩形，越界部分裁掉，多格占地不扩大窗口。选择结束回合时跳过局部窗口。窗口包含地形、目标区域、与窗口相交的存活单位及其攻击与技能。地形格、单位、释放位置和目标位置使用相对于观察单位锚点的偏移。可命中的目标超出地形窗口时，追加其单位 token，使该目标的实例、位置及生命状态仍可被候选动作引用。双方共用当局的地形、单位记录及占地索引。在线 CUDA 选兵复用本局地形在当前模型下的嵌入和注意力键值，每批重新投影全部存活单位行。局部窗口按当前单位视角编码，按锚点复用相对地形坐标。在线推理按模拟器发送的变化行更新属性、攻击和技能冷却。自对弈协商 40 维共享输入时，模拟器增量维护模型需要的 FP16 特征行，推理端整块读取。推理端按当前词表提供类型编号。Windows x64 的 CUDA 自对弈默认由同一进程内的 [C# 模块](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/RolloutBatch.cs) 生成局部窗口、相对位置和阵营视角，合并各局输入。关闭该模块时由 Python 执行相同编码。旧版紧凑共享格式由推理端按列展开。新增单位、易主和能力布局变化时重建对应单位，旧模拟器沿用变动单位快照。离线回放从行动前完整观察和同一步的候选预览构造相同输入。[局部编码](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/encoding.py)
 
 **输入标识。** 所有兵种共享 `<unit>`，所有攻击模式共享 `<attack>`，技能保留 `skill/<ID>`。兵种和攻击 ID 用于配置查找、候选关联和命令还原，不参与按 ID 查表的嵌入。40 维属性中，按零起始编号，单位行第 27、28 列分别表示飞行和骑兵，攻击行第 29 列表示当前伤害类型是否为魔法。三列均为独立的 0 或 1，其余标签不作为输入。单位行的第 3 列保留为零，兵价、预算和击杀评分都不作为单位属性。全场和局部共用单位行，攻击行只进入局部观察。
 
@@ -66,7 +66,7 @@ $teacher = 'Builds/CrownSimulatorForecast/CrownSimulator.exe'
 & $py Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/collect.py $teacher "$data/teacher-20276000" --reference "$base/audit/simulation-build.json" --seed 20276000 --games 100 --workers 4
 ```
 
-**回放与配对实战。** 用 `predict` 在轨迹的指定版本仅凭行动前信息预测，并与记录作比较。用 `play` 启动独立无窗口 Player，通过仅绑定本机的 TCP 连接交换初始观察、合法候选及策略命令。同一开局交换阵营控制权各打一次，对局文件头标记模型一侧和权重 SHA-256，`matches.json` 记录双方控制对照、结束原因、权重及构建版本。可用原有 `verify.mjs` 独立核验每条轨迹。[推理与配对对局](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/infer.py)
+**回放与配对实战。** 用 `predict` 在轨迹的指定版本仅凭行动前信息预测，并与记录作比较。用 `play` 启动独立无窗口 Player，通过仅绑定本机的 TCP 连接交换初始观察、合法候选及策略命令。实时推理支持按行动单位读取模拟器生成的紧凑候选块，把能力偏移和目标引用转换为局部窗口中的行号。跨出窗口的受影响单位仍附加在可见单位之后。训练和回放继续从原始合法动作构建相同输入。同一开局交换阵营控制权各打一次，对局文件头标记模型一侧和权重 SHA-256，`matches.json` 记录双方控制对照、结束原因、权重及构建版本。可用原有 `verify.mjs` 独立核验每条轨迹。[推理与配对对局](../../../../Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/infer.py)
 
 ```powershell
 & $py Assets/Scripts/HighLevelWar/Simulation/TransformerForecast~/infer.py "$runDir/best.pt" predict "$base/episodes/episode-20262506.jsonl.gz" --revision 0

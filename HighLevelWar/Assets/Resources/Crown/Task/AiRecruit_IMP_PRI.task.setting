@@ -55,8 +55,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_3",
-          "TaskOnceCrownAiScoreLog_4"
+          "TaskOnceBlackboardNumber_3"
         ]
       },
       "Conditions": {
@@ -96,41 +95,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_4",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit_base"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_RECRUIT_BASE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_5",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_6",
-          "TaskOnceCrownAiScoreLog_7"
+          "TaskOnceBlackboardNumber_6"
         ]
       },
       "Conditions": {
@@ -170,41 +140,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_7",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit_power"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_RECRUIT_POWER"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.UnitPower"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_8",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_9",
-          "TaskOnceCrownAiScoreLog_10"
+          "TaskOnceBlackboardNumber_9"
         ]
       },
       "Conditions": {
@@ -234,34 +175,6 @@
         "Scale": {
           "Source": "Value",
           "Value": -3
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_10",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit_cost"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_RECRUIT_COST"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.CostBurden"
         }
       },
       "ConnectPoints": {},
@@ -325,8 +238,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_14",
-          "TaskOnceCrownAiScoreLog_15"
+          "TaskOnceBlackboardNumber_14"
         ]
       },
       "Conditions": {
@@ -358,34 +270,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_15",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "need_melee"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_NEED_MELEE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -449,8 +333,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_19",
-          "TaskOnceCrownAiScoreLog_20"
+          "TaskOnceBlackboardNumber_19"
         ]
       },
       "Conditions": {
@@ -482,34 +365,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_20",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "need_ranged"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_NEED_RANGED"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -573,8 +428,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_24",
-          "TaskOnceCrownAiScoreLog_25"
+          "TaskOnceBlackboardNumber_24"
         ]
       },
       "Conditions": {
@@ -606,34 +460,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_25",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "need_flying"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_NEED_FLYING"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -697,8 +523,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_29",
-          "TaskOnceCrownAiScoreLog_30"
+          "TaskOnceBlackboardNumber_29"
         ]
       },
       "Conditions": {
@@ -730,34 +555,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_30",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "militia_guard"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_MILITIA_GUARD"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -989,8 +786,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_41",
-          "TaskOnceCrownAiScoreLog_42"
+          "TaskOnceBlackboardNumber_41"
         ]
       },
       "Conditions": {
@@ -1031,34 +827,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_42",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "need_priest"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_NEED_PRIEST"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskConditionCompare_43",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -1088,8 +856,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_45",
-          "TaskOnceCrownAiScoreLog_46"
+          "TaskOnceBlackboardNumber_45"
         ]
       },
       "Conditions": {
@@ -1129,34 +896,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_46",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "priest_needs_melee"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_PRIEST_NEEDS_MELEE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "StockFitCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -1186,8 +925,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "StockFitAdd",
-          "StockFitLog"
+          "StockFitAdd"
         ]
       },
       "Conditions": {
@@ -1227,34 +965,6 @@
       }
     },
     {
-      "Name": "StockFitLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "stockfit"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_STOCKFIT"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "StockSpendCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -1284,8 +994,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "StockSpendAdd",
-          "StockSpendLog"
+          "StockSpendAdd"
         ]
       },
       "Conditions": {
@@ -1315,34 +1024,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 20
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "StockSpendLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "stockspend"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_STOCKSPEND"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},
@@ -1406,8 +1087,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "StockAffordableAdd",
-          "StockAffordableLog"
+          "StockAffordableAdd"
         ]
       },
       "Conditions": {
@@ -1438,34 +1118,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "StockAffordableLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "stockaffordable"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_DEV_STOCKAFFORDABLE"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": ""
         }
       },
       "ConnectPoints": {},

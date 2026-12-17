@@ -170,11 +170,11 @@ namespace HighLevelWar
             }
             if(action.Kind==CrownActionKind.Skill && active)
             {
-                var actor=c.State.Units.Find(u=>u.Id==action.Unit);var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
+                var actor=c.State.UnitById(action.Unit);var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
                 if(actor==null || skill==null || UnitBusy(c,action.Target))return false;
                 if(!string.IsNullOrEmpty(skill.PreviewTargetTask))
                 {
-                    var preview=CrownSkillRules.PreviewTargets(c.State,actor,skill,c.State.Units.Find(u=>u.Id==action.Target),action.Destination);
+                    var preview=CrownSkillRules.PreviewTargets(c.State,actor,skill,c.State.UnitById(action.Target),action.Destination);
                     try
                     {
                         if(preview.Problem!=null)return false;

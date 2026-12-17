@@ -2,53 +2,137 @@
 from collections import Counter
 from contextlib import ExitStack, contextmanager, nullcontext
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from copy import copy
+from copy import copy, deepcopy
 import math
+import mmap
 import multiprocessing
+import os
+import struct
+import uuid
 from threading import Lock
 
 import orjson
 import torch
 
+from encoding import FEATURES
 from infer import Policy, player_connection, receive, run_player, send, serve_games
 from policy import decode_command
 from prepare import digest
 from replay import LIVE_SCHEMA, receipt_file
-from rollout_batch import CUDA_BATCH_SIZE, CUDA_ROLLOUT_WORKERS, RolloutBatcher
+from rollout_batch import CUDA_BATCH_SIZE, CUDA_ROLLOUT_WORKERS, MixedMode, RolloutBatcher
 
 ROLLOUT_WORKERS = 8
 WORKER_PROTOCOL = 3
+MULTI_GAME_PLAYERS = 10
+
+
+def worker_lanes(build, device):
+    if device.type != "cuda" or build.get("policyWorkerProtocol") != WORKER_PROTOCOL:
+        return 1
+    return min(4, build.get("policyWorkerLanes", 1))
+
+
+class SharedFrame:
+    """One named Windows section per resident simulator, owned by its collector."""
+
+    def __init__(self, section, stats):
+        self.compiled = False
+        self.section = section
+        self.stats = stats
+
+    def read(self, seed, revision, obs, legal):
+        if struct.unpack_from("<ii", self.section) != (seed, revision):
+            raise ValueError("Stale simulator frame")
+        cursor = 8
+        for message, key in ((obs, "tokenRows"), (legal, "actionRows")):
+            size = message.get(key)
+            if isinstance(size, str):
+                continue  # An oversized or non-shared block travels inline.
+            if type(size) is not int or size < 0 or size > len(self.section) - cursor:
+                raise ValueError("Invalid simulator frame size")
+            # Own a contiguous snapshot before handing it to the dispatch thread.
+            message[key] = self.section[cursor:cursor + size]
+            cursor += size
+        if obs.get("featureWidth") == FEATURES:
+            self.stats["modelRowFrames"] += 1
+        self.stats["sharedFrames"] += 1
+        self.stats["sharedBytes"] += cursor - 8
 
 
 @contextmanager
-def resident_players(player, logs):
-    """Start each slot on first use and keep its Player until the whole training run exits."""
+def shared_inputs(stats):
+    mode = os.environ.get("CROWN_SHARED_INPUTS", "40")
+    if os.name != "nt" or mode not in ("1", "tokens", "40"):
+        yield {}, None
+        return
+    name = uuid.uuid4().hex
+    try:
+        section = mmap.mmap(-1, 1024 * 1024, tagname="CrownRows-" + name)
+    except OSError:
+        yield {}, None
+        return
+    with section:
+        transport = dict(sharedRows=name, sharedActions=mode != "tokens")
+        if mode == "40":
+            transport["featureWidth"] = FEATURES
+        frame = SharedFrame(section, stats)
+        if mode == "40" and os.environ.get("CROWN_CSHARP_BATCH", "1") != "0":
+            from managed_batch import backend
+            frame.compiled = backend() is not None
+        yield transport, frame
+
+
+@contextmanager
+def resident_players(player, logs, *, lanes=1):
+    """One socket per game. Multi-game Players also survive short generations."""
     connections = []
     with ExitStack() as lifetime:
         def start(slot, owner):
             log = logs / f"player-{slot + 1}.log"
-            connection = owner.enter_context(player_connection(player, log, ["--policy-both", "1", "--policy-worker", "1"]))
-            with connection.makefile("rb") as stream:
-                hello = receive(stream)
-            if not isinstance(hello, dict) or (hello.get("type"), hello.get("protocol"), hello.get("schema")) != (
-                    "hello", WORKER_PROTOCOL, LIVE_SCHEMA):
-                raise ValueError(f"Unexpected resident simulator handshake, see {log}")
-            return connection
+            args = ["--policy-both", "1", "--policy-worker", "1"]
+            if lanes == 1:
+                group = [owner.enter_context(player_connection(player, log, args))]
+            else:
+                group = owner.enter_context(player_connection(player, log, args, lanes=lanes))
+            for connection in group:
+                with connection.makefile("rb") as stream:
+                    hello = receive(stream)
+                if not isinstance(hello, dict) or (hello.get("type"), hello.get("protocol"), hello.get("schema")) != (
+                        "hello", WORKER_PROTOCOL, LIVE_SCHEMA):
+                    raise ValueError(f"Unexpected resident simulator handshake, see {log}")
+            return group
 
         def reserve(count):
-            slots = range(len(connections), count)
+            slots = range(len(connections) // lanes, (count + lanes - 1) // lanes)
             if slots:
                 logs.mkdir(parents=True, exist_ok=True)
-                # Register every owner before launching, including workers still starting if a sibling fails.
                 owners = [lifetime.enter_context(ExitStack()) for _ in slots]
                 with ThreadPoolExecutor(max_workers=len(slots)) as startup:
-                    connections.extend(startup.map(start, slots, owners))
+                    for group in startup.map(start, slots, owners):
+                        connections.extend(group)
+            # Spread even a short final generation across the available processes.
+            if lanes > 1:
+                return [c for lane in range(lanes) for c in connections[lane::lanes]][:count]
             return connections[:count]
 
         yield reserve
         # Notify all idle processes before waiting for their exit via the owning contexts.
         for connection in connections:
             send(connection, dict(type="stop"))
+
+
+class LearnerGraphs:
+    """One dedicated inference model per training run, separate from AdamW and the seed opponent."""
+    def __init__(self):
+        self.rollout = None
+
+    def bind(self, learner):
+        from cuda_rollout import CudaRollout
+        if self.rollout is None:
+            self.rollout = CudaRollout(deepcopy(learner.model), learner.device)
+        else:
+            self.rollout.refresh_weights(learner.model)
+        learner.rollout = self.rollout
 
 
 class RolloutPolicy(Policy):
@@ -97,6 +181,7 @@ class GameQueue:
     def __init__(self, context, seed, pairs, max_workers=ROLLOUT_WORKERS):
         self.seed, self.total = seed, 2 * pairs
         self.workers = min(max_workers, self.total)
+        self.frame_stats = [Counter() for _ in range(self.workers)]
         self.cursor = context.Value("q", 0)
         self.completed = context.RawArray("i", self.workers)
         self.active = context.RawArray("b", self.workers)
@@ -143,6 +228,9 @@ def connect_worker(queue):
 
 
 def rollout_profiles(learner, opponent):
+    if learner.rollout is not None and learner.rollout is opponent.rollout:
+        shared = learner.rollout
+        return [("shared", shared.captures, shared.disabled_reason, shared.stats)]
     return [(role, policy.rollout.captures, policy.rollout.disabled_reason, policy.rollout.stats)
             for role, policy in (("learner", learner), ("opponent", opponent)) if policy.rollout is not None]
 
@@ -150,7 +238,11 @@ def rollout_profiles(learner, opponent):
 def collect_slot(slot, player, folder, checkpoint, opponent_path, model_sha, opponent_sha, sample_seed, device, noise,
                  shared=None, connection=None):
     queue = work_queue if shared is None else shared[0]
+    lifetime = ExitStack()
     try:
+        transport, frame = {}, None
+        if connection is not None and shared is not None:
+            transport, frame = lifetime.enter_context(shared_inputs(queue.frame_stats[slot]))
         def opening(seed, side):
             with queue.cursor.get_lock():
                 queue.active[slot] = 1
@@ -180,11 +272,11 @@ def collect_slot(slot, player, folder, checkpoint, opponent_path, model_sha, opp
                 counts = run_player(learner, player, directory, side, seed, 1, opponent, policy_lock=guard,
                                     log_path=folder / f"player-{slot + 1}.log")[seed]
             else:
-                send(connection, dict(type="play", seed=seed, side=side, output=str(directory.resolve()),
-                                      modelSha256=model_sha, opponentSha256=opponent_sha))
+                send(connection, dict(type="play", tokenRows=1, actionRows=1, seed=seed, side=side, output=str(directory.resolve()),
+                                      modelSha256=model_sha, opponentSha256=opponent_sha, **transport))
                 with connection.makefile("rb") as stream:
                     counts = serve_games(learner, opponent, connection, stream, side, assigned_seed=seed,
-                                         policy_lock=guard)[seed]
+                                         policy_lock=guard, shared_frame=frame)[seed]
             if len(learner.receipts) != counts[side]:
                 raise ValueError(f"Missing live PPO decisions for {seed}, side {side}")
             receipt_file(directory, seed).write_bytes(orjson.dumps(list(learner.receipts.values())))
@@ -195,13 +287,17 @@ def collect_slot(slot, player, folder, checkpoint, opponent_path, model_sha, opp
     except BaseException:
         queue.cancel()
         raise
+    finally:
+        lifetime.close()
 
 
 def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_sha, opponent_sha, sample_seed,
-                  device, noise, report=None, reserve_players=None, *, on_episode=None, learner=None, opponent=None):
+                  device, noise, report=None, reserve_players=None, *, on_episode=None, learner=None, opponent=None,
+                  learner_graphs=None, lanes=1):
     context = multiprocessing.get_context("spawn")
     use_cuda = torch.device(device).type == "cuda"
-    queue = GameQueue(context, seed, pairs, CUDA_ROLLOUT_WORKERS if use_cuda else ROLLOUT_WORKERS)
+    cuda_workers = MULTI_GAME_PLAYERS * lanes if lanes > 1 and reserve_players is not None else CUDA_ROLLOUT_WORKERS
+    queue = GameQueue(context, seed, pairs, cuda_workers if use_cuda else ROLLOUT_WORKERS)
     for side in (0, 1):
         (folder / f"side-{side}").mkdir(parents=True)
     episodes, profiles = [], []
@@ -215,6 +311,10 @@ def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_
     shared = None
     batcher = None
     resident_opponent = use_cuda and opponent is not None
+    if (use_cuda and reserve_players is not None and os.name == "nt" and
+            os.environ.get("CROWN_SHARED_INPUTS", "40") == "40" and os.environ.get("CROWN_CSHARP_BATCH", "1") != "0"):
+        from managed_batch import backend
+        backend()  # Initialize the runtime once before starting the collector threads.
     if use_cuda:
         torch.set_float32_matmul_precision("highest")
         torch.backends.cudnn.allow_tf32 = False
@@ -224,10 +324,22 @@ def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_
             opponent = Policy(opponent_path, device)
         elif opponent.sha != opponent_sha or opponent.device != torch.device(device):
             raise ValueError("Resident opponent does not match this generation")
-        learner.prepare_rollout()
-        opponent.prepare_rollout()
         if queue.workers > 2 and CUDA_BATCH_SIZE > 1:
             batcher = RolloutBatcher(min(CUDA_BATCH_SIZE, queue.workers))
+        if learner_graphs is not None:
+            learner_graphs.bind(learner)
+        else:
+            learner.prepare_rollout()
+        if (batcher and learner.sha == model_sha == opponent_sha == opponent.sha
+                and learner.device == opponent.device):
+            # Share this collection only. Never replace the seed opponent's own
+            # rollout with a reference to the changing learner.
+            opponent = copy(opponent)
+            opponent.rollout = learner.rollout
+            batcher.mixed_mode = MixedMode(noise)
+        else:
+            opponent.prepare_rollout()
+        if batcher is not None:
             learner.rollout.batcher = opponent.rollout.batcher = batcher
         guard = Lock() if batcher is None else None
         shared = queue, learner, opponent, guard
@@ -269,13 +381,17 @@ def collect_games(player, folder, seed, pairs, checkpoint, opponent_path, model_
         if reason:
             fallbacks[role] = reason
     metrics = dict(rolloutWorkers=queue.workers)
+    metrics.update(sum(queue.frame_stats, Counter()))
     if batcher:
+        metrics["pipelinedBatches"] = batcher.pipelined
         metrics["cudaRolloutBatches"] = {str(size): count for size, count in sorted(batcher.sizes.items())}
     if captures:
         metrics.update(cudaRolloutGraphs=dict(captures), cudaRolloutTokens=dict(tokens))
     if fallbacks:
         metrics["cudaRolloutFallback"] = fallbacks
-    if resident_opponent:
+    if learner_graphs is not None:
+        learner.rollout.release_games()
+    if resident_opponent and opponent.rollout is not learner.rollout:
         opponent.rollout.release_games()
     return sorted(episodes), metrics
 

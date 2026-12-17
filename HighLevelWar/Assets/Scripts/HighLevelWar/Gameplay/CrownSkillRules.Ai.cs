@@ -33,7 +33,7 @@ namespace HighLevelWar
                 if(enemies.Count==0)return null;
                 int shots=evaluateVolley?ScatterTargets(CrownBoardRules.UnitData(unit),skill,skill.TargetBlackboard)??0:0;
                 var map=CrownBoardRules.Map(state);
-                var reachable=CrownBoardRules.ReachableCosts(state,unit,movementBudget:unit.Moved?0:(int?)null);
+                using var reachable=CrownBoardRules.ReachableCells(state,unit,movementBudget:unit.Moved?0:(int?)null);
                 if(mortar && reachable.Count>1)
                 {
                     pressure=SimplePool<Dictionary<CrownCell,double>>.Alloc();
@@ -125,7 +125,7 @@ namespace HighLevelWar
         // The mortar occupies one cell. Reuse each enemy's next-turn attack area across
         // all firing positions, independently of the cached value of each aim point.
         private static void EstimateMortarExposure(CrownBattleState state,CrownUnitState unit,
-            Dictionary<CrownCell,int> reachable,Dictionary<CrownCell,double> pressure)
+            CrownReachableSearch reachable,Dictionary<CrownCell,double> pressure)
         {
             var threatened=SimplePool<HashSet<CrownCell>>.Alloc();
             try
@@ -198,7 +198,7 @@ namespace HighLevelWar
             CrownAction? best=null;double bestScore=0;
             bool field=planner!=null && unit.UnitId=="Goblin_GoblinShaman";
             bool comparedAttack=false;
-            Dictionary<CrownCell,int> reachable=null;
+            using var reachable=ObjectPool<CrownReachableSearch>.Alloc();
             foreach(var entry in weights)
             {
                 var skill=DataApi.GetData<CrownSkillCsvData>(entry.Key);
@@ -208,7 +208,7 @@ namespace HighLevelWar
                     var weapon=new CrownAttackProfile(CrownBoardRules.UnitData(unit),skill.AttackId);
                     if(field && !comparedAttack)
                     {
-                        bestScore=Math.Max(6,GoblinDirectAttackValue(state,unit,ref reachable));
+                        bestScore=Math.Max(6,GoblinDirectAttackValue(state,unit,reachable));
                         comparedAttack=true;
                     }
                     foreach(var target in state.Units)
@@ -242,7 +242,7 @@ namespace HighLevelWar
                     }
                     if(field && !unit.Moved && (skill.Id is "goblin-chain-lightning" or "goblin-healing-wave"))
                     {
-                        var move=ChainApproach(planner,unit,skill,range,weapon,entry.Value,ref bestScore,ref reachable);
+                        var move=ChainApproach(planner,unit,skill,range,weapon,entry.Value,ref bestScore,reachable);
                         if(move.HasValue)best=move;
                     }
                 }

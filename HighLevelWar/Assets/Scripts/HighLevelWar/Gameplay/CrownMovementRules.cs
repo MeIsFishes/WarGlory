@@ -11,7 +11,7 @@ namespace HighLevelWar
             if(action.SequentialIntent && (c.Movements.Count>0 || s.Phase!=CrownPhase.Ready))return false;
             if((s.Phase!=CrownPhase.Ready && !(s.Phase==CrownPhase.Presenting && s.PresentationPlayer==s.CurrentPlayer && s.PhaseAfterPresentation==CrownPhase.Ready && s.Winner==-2)) ||
                 action.Kind is not (CrownActionKind.Wait or CrownActionKind.Attack or CrownActionKind.Heal or CrownActionKind.Scatter or CrownActionKind.AttackSettlementDefense))return false;
-            var unit=s.Units.Find(u=>u.Id==action.Unit);
+            var unit=s.UnitById(action.Unit);
             if(unit==null || unit.Acted || unit.Owner!=s.CurrentPlayer || action.Player!=s.CurrentPlayer || c.MovementFor(unit.Id)!=null)return false;
             if(!action.QueuedIntent && action.Revision!=s.Revision)return false;
             if(action.QueuedIntent && action.QueuedOwnTurn!=s.Armies[action.Player].Info.OwnTurn)return false;
@@ -78,7 +78,7 @@ namespace HighLevelWar
             for(int n=c.Movements.Count-1;n>=0;n--)
             {
                 var move=c.Movements[n];
-                var unit=c.State.Units.Find(u=>u.Id==move.Action.Unit);
+                var unit=c.State.UnitById(move.Action.Unit);
                 if(unit==null || unit.Hp<=0)
                 {CrownMovementPresentation.End(unit,move.PresentationOperation);c.Movements.RemoveAt(n);c.State.PendingMovements=c.Movements.Count;CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.MovementEnded,unit,unitId:move.Action.Unit);move.CollectToPool();continue;}
                 string visual=CrownUnitModelRules.MovementPoses(unit).UnitId;
@@ -110,7 +110,7 @@ namespace HighLevelWar
                 }
                 if(i<0)break;
                 var move=c.Movements[i];
-                var s=c.State;var unit=s.Units.Find(u=>u.Id==move.Action.Unit);var follow=move.Action;
+                var s=c.State;var unit=s.UnitById(move.Action.Unit);var follow=move.Action;
                 CrownMovementPresentation.End(unit,move.PresentationOperation);
                 var visual=c.VisualUnits.Find(u=>u.Id==move.Action.Unit);
                 if(unit!=null && visual!=null){visual.Cell=unit.Cell;visual.FacingLeft=move.FacingLeft;}

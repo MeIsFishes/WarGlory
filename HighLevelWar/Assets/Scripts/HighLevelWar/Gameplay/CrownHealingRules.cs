@@ -96,7 +96,7 @@ namespace HighLevelWar
             int firstFollowup=state.Events.Count;
             int callbacks=CrownBuffRules.Dispatch(state,CrownCombatEventKind.HealCompleted,healer,target:target,healingRoll:roll,primaryHealing:actual,attackId:attack.Definition.Id);
             CrownBattleLog.CompleteHealingImpactBatch(state,first,pendingFirst,firstFollowup,healer.Id,target.Id,attack.Definition.Id);
-            UnityEngine.Debug.Log("[CrownFlow] heal player="+healer.Owner+" turn="+state.Armies[healer.Owner].Info.OwnTurn+" actor="+healer.Id+" target="+target.Id+
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] heal player="+healer.Owner+" turn="+state.Armies[healer.Owner].Info.OwnTurn+" actor="+healer.Id+" target="+target.Id+
                 " distance="+CrownBoardRules.Distance(healer,healer.Cell,target)+" raw="+roll+" actual="+actual+" hp="+target.Hp+" callbacks="+callbacks+" rng="+randomBefore+"->"+state.RandomState);
             return null;
         }
@@ -132,7 +132,7 @@ namespace HighLevelWar
                 HasDamageRoll=!regeneration,DamageRoll=amount,
                 DamageMinimum=regeneration?amount:ReceivedHealing(target,dewHealing?.Minimum??payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),
                 DamageMaximum=regeneration?amount:ReceivedHealing(target,dewHealing?.Maximum??payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
-            CrownResourceRules.Changed(state);
+            CrownResourceRules.RepairsChanged(state);
             return amount;
         }
     }

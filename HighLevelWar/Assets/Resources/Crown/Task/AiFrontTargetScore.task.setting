@@ -53,8 +53,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_3",
-          "TaskOnceCrownAiScoreLog_4"
+          "TaskOnceBlackboardNumber_3"
         ]
       },
       "Conditions": {
@@ -92,37 +91,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_4",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "value"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_5",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_6",
-          "TaskOnceCrownAiScoreLog_7"
+          "TaskOnceBlackboardNumber_6"
         ]
       },
       "Conditions": {
@@ -162,37 +136,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_7",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "distance"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_8",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_9",
-          "TaskOnceCrownAiScoreLog_10"
+          "TaskOnceBlackboardNumber_9"
         ]
       },
       "Conditions": {
@@ -230,37 +179,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_10",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "neutral"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_11",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_12",
-          "TaskOnceCrownAiScoreLog_13"
+          "TaskOnceBlackboardNumber_12"
         ]
       },
       "Conditions": {
@@ -298,37 +222,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_13",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "raid"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_14",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_15",
-          "TaskOnceCrownAiScoreLog_16"
+          "TaskOnceBlackboardNumber_15"
         ]
       },
       "Conditions": {
@@ -366,37 +265,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_16",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "committed"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_17",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_18",
-          "TaskOnceCrownAiScoreLog_19"
+          "TaskOnceBlackboardNumber_18"
         ]
       },
       "Conditions": {
@@ -434,37 +308,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_19",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "assembly_travel"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_20",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_21",
-          "TaskOnceCrownAiScoreLog_22"
+          "TaskOnceBlackboardNumber_21"
         ]
       },
       "Conditions": {
@@ -494,30 +343,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_22",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "neutral_distance"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},
@@ -629,8 +454,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_28",
-          "TaskOnceCrownAiScoreLog_29"
+          "TaskOnceBlackboardNumber_28"
         ]
       },
       "Conditions": {
@@ -662,30 +486,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Front.Config.HomeDistanceWeight"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_29",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "neutral_home_reach"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},
@@ -748,37 +548,12 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_32",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "front_restore_target"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskNodeSequence_33",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskOnceBlackboardNumber_31",
-          "TaskOnceCrownAiScoreLog_32"
+          "TaskOnceBlackboardNumber_31"
         ]
       },
       "Conditions": {
@@ -939,8 +714,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "neutral_saturation_penalty",
-          "neutral_saturation_log"
+          "neutral_saturation_penalty"
         ]
       },
       "Conditions": {
@@ -1019,30 +793,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "neutral_saturation_log",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "neutral_force_sufficient"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},

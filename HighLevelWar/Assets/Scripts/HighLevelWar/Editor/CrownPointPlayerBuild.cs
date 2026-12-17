@@ -66,7 +66,7 @@ namespace HighLevelWar.Editor
                 throw new InvalidOperationException("Simulation sources or data changed during packaging; rebuild against a stable snapshot");
             var manifest=new{
                 target=expansion?"CrownExpansion":"CrownSimulator",unity=Application.unityVersion,buildGuid=result.summary.guid.ToString(),
-                sourcesSha256=sources,dataSha256=data,policyWorkerProtocol=3};
+                sourcesSha256=sources,dataSha256=data,policyWorkerProtocol=3,policyWorkerLanes=expansion?1:4};
             string destination=Path.Combine(output,"simulation-build.json");
             string temporary=destination+"."+Guid.NewGuid().ToString("N")+".tmp";
             try

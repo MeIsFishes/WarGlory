@@ -42,7 +42,7 @@ namespace HighLevelWar
         }
         private int Value(ECrownAttribute attribute,int value,int minimum=0)
         {
-            if (Unit is CrownUnitStats stats) return stats.Attribute(attribute).Value(minimum,1,value,EffectiveTags);
+            if (Unit is CrownUnitStats stats) return stats.ValueOf(attribute,minimum,value,EffectiveTags);
             if (buildingOwner == null) return Math.Max(minimum,value);
             CrownAttribute projected = null;
             try

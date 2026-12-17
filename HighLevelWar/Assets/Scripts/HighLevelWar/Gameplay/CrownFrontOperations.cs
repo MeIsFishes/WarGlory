@@ -10,7 +10,6 @@ namespace HighLevelWar
         internal static CrownAiFrontPolicyData Policy(CrownBattleState s,int player)
             =>s.PointScenario?.FrontParameters ?? DataApi.GetData<CrownAiFrontPolicyData>(CrownSetupRules.Role(s.Armies[player].Info.RoleId).FrontPolicyId)
               ??throw new InvalidOperationException("Missing front policy");
-        internal static void Fact(TaskContextCrownAi c,string key,double value)=>c.SetBlackBoardDoubleValue("Front.Fact."+key,value);
         internal static CrownBuildingDefinition Building(CrownBattleState s,string id)=>CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==id);
         internal static int Owner(CrownBattleState s,string id)=>CrownBoardRules.Building(s,id)?.Owner??-2;
         internal static CrownSquadState Squad(CrownBattleState s,int player,int id)=>s.Armies[player].Ai.Squads.Find(q=>q.MobilizationId==id);
@@ -250,12 +249,12 @@ namespace HighLevelWar
                 }
                 allRoutes&=present;
             }
-            Fact(c,"IsNeutral",Owner(s,batch.Target)==-1?1:0);
-            Fact(c,"GuardPower",GuardPower(c,Building(s,batch.Target),policy.AssemblyRadius));Fact(c,"ActualCombatPower",power);Fact(c,"HasCombatUnit",hasCombat?1:0);
-            Fact(c,"AssemblyPopulationRatio",planned>0?(double)assembled/planned:0);Fact(c,"RequiredRolesReady",roles?1:0);
-            Fact(c,"AllRoutesHaveMembers",allRoutes?1:0);Fact(c,"RouteValid",1);
+            c.SetBlackBoardDoubleValue("Front.Fact.IsNeutral",Owner(s,batch.Target)==-1?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.GuardPower",GuardPower(c,Building(s,batch.Target),policy.AssemblyRadius));c.SetBlackBoardDoubleValue("Front.Fact.ActualCombatPower",power);c.SetBlackBoardDoubleValue("Front.Fact.HasCombatUnit",hasCombat?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.AssemblyPopulationRatio",planned>0?(double)assembled/planned:0);c.SetBlackBoardDoubleValue("Front.Fact.RequiredRolesReady",roles?1:0);
+            c.SetBlackBoardDoubleValue("Front.Fact.AllRoutesHaveMembers",allRoutes?1:0);c.SetBlackBoardDoubleValue("Front.Fact.RouteValid",1);
             c.SetBlackBoardDoubleValue("Front.Config.DepartureRatio",policy.DepartureRatio);c.SetBlackBoardDoubleValue("Front.Config.NeutralAttackPowerRatio",policy.NeutralPowerRatio);
-            CrownAiScoring.Evaluate(c,policy.DepartureTask,"departure",batch.Id.ToString(),"Front.DepartAllowed");
+            CrownAiScoring.Evaluate(c,policy.DepartureTask,"Front.DepartAllowed");
             return c.GetBlackBoardDoubleValue("Front.DepartAllowed")>0;
         }
         private static void Launch(TaskContextCrownAi c,CrownFrontOperation batch,CrownAiFrontPolicyData policy)

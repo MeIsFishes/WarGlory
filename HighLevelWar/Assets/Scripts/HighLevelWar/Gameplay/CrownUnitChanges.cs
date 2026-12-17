@@ -27,13 +27,13 @@ namespace HighLevelWar
             CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if(unit.Channel!=null)CrownChannelRules.Cancel(state,unit,"control-changed");
             if(unit.HeroLevel>0 && unit.HeroRecruiter==0)unit.HeroRecruiter=unit.Owner+1;
+            CrownFormationRules.Clear(unit);
             int previousOwner=unit.Owner;
             unit.Owner=owner;unit.SpRecoveryBlockedOwnTurn=owner>=0?state.Armies[owner].Info.OwnTurn:0;
             CrownBuffRules.RebaseFrozen(state,unit,previousOwner);
             unit.Strategy.Clear();CrownAttributeRules.Bind(state,unit);
             CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyJoined,unit);
             CrownChannelRules.Validate(state);
-            CrownFormationRules.Refresh(state);
             Notify(state,CrownUnitChangeKind.Ownership,unit);CrownResourceRules.Changed(state);
         }
         // Detailed observers subscribe during a live policy episode. Preview copies have no observer.
@@ -49,9 +49,13 @@ namespace HighLevelWar
             // Invalidate before any synchronous rule/observer can query the new footprint.
             if((kind&(CrownUnitChangeKind.Position|CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Died))!=0)
                 state.Occupancy.Invalidate();
+            if((kind&(CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Removed))!=0)
+                state.InvalidateUnitIndex();
             if((kind&CrownUnitChangeKind.Removed)!=0 && unit?.ResourceState==state)
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.ArmyLeft,unit);
             if((kind&CrownUnitChangeKind.Position)!=0 && unit!=null && state.Units.Contains(unit))CrownChannelRules.Validate(state);
+            if((kind&CrownUnitChangeKind.Died)!=0)CrownResourceRules.Changed(state);
+            else if((kind&CrownUnitChangeKind.Position)!=0)CrownResourceRules.RepairsChanged(state);
             var change=new CrownUnitChange(kind,unit,unitId,skillId);
             if(state.UnitChanges.Value.Equals(change))state.UnitChanges.SetDirty();
             else state.UnitChanges.SetValue(change);

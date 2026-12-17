@@ -42,7 +42,7 @@ namespace HighLevelWar
     }
 
     [TaskComment("在本次同步事件图内订阅战斗事件；图回收时退订，不跨帧持有订阅")]
-    public sealed class TaskOnceCrownListenCombatEvent : TaskOnceBase, IMessageListener<CrownCombatEventKind>
+    public sealed class TaskOnceCrownListenCombatEvent : TaskOnceBase, IMessageListener<CrownCombatEventKind>, IImmediateEventListener
     {
         public CrownCombatEventKind Event;
         public string EffectTask,EffectBlackboard;
@@ -61,7 +61,26 @@ namespace HighLevelWar
             if(bound==null)throw new InvalidOperationException("Missing scoped combat event context");
             bound.Events.AddListener(Event,this);return EOnceState.Succeeded;
         }
+        Action<TaskContextBase> IImmediateEventListener.CompileListener(out int key)
+        {
+            key=(int)Event;
+            string task=EffectTask;
+            if(string.IsNullOrEmpty(task) || !TaskBlackboardInjection.TryParse(EffectBlackboard,out var injection,out _))return null;
+            // Only constant inputs live as long as the registration. Contexts are leased per dispatch.
+            return context=>
+            {
+                var current=(TaskContextCrownBuff)context;
+                Respond(current,current.Event,task,injection);
+            };
+        }
+
         public void OnRespond(CrownCombatEventKind key,MessageData data)
+        {
+            if(!TaskBlackboardInjection.TryParse(EffectBlackboard,out var injection,out var error))throw new ArgumentException(error);
+            Respond(bound,key,EffectTask,injection);
+        }
+
+        private static void Respond(TaskContextCrownBuff bound,CrownCombatEventKind key,string task,TaskBlackboardInjection injection)
         {
             var effect=TaskApi.CreateContext<TaskContextCrownBuff>();
             try
@@ -70,13 +89,12 @@ namespace HighLevelWar
                 effect.HealingRoll=bound.HealingRoll;effect.PrimaryHealing=bound.PrimaryHealing;
                 effect.AttackId=bound.AttackId;effect.AttackTags=bound.AttackTags;effect.SkillId=bound.SkillId;
                 effect.SourceId=bound.SourceId;effect.SourceName=bound.SourceName;
-                if(!TaskBlackboardInjection.TryParse(EffectBlackboard,out var injection,out var error))throw new ArgumentException(error);
                 effect.ApplyBlackBoardInjection(injection);
-                if(TaskApi.RunImmediate(EffectTask,effect)!=ETaskRunState.Succeeded)
-                    throw new InvalidOperationException("Buff effect graph failed: "+EffectTask);
+                if(TaskApi.RunImmediate(task,effect)!=ETaskRunState.Succeeded)
+                    throw new InvalidOperationException("Buff effect graph failed: "+task);
                 if(key!=CrownCombatEventKind.DeathsSettled)CrownTechnologyRules.DispatchEffects(effect);
                 bound.CompletedCallbacks++;
-                UnityEngine.Debug.Log("[CrownFlow] callback event="+key+" task="+EffectTask+" actor="+(bound.Unit==null?-1:bound.Unit.Id));
+                if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] callback event="+key+" task="+task+" actor="+(bound.Unit==null?-1:bound.Unit.Id));
             }
             finally {effect.CollectToPool();}
         }
@@ -88,8 +106,15 @@ namespace HighLevelWar
     }
 
     [TaskComment("同步派发本次已完成攻击或己方回合开始事件")]
-    public sealed class TaskOnceCrownDispatchCombatEvent : TaskOnceBase
+    public sealed class TaskOnceCrownDispatchCombatEvent : TaskOnceBase, IImmediateEventDispatch
     {
+        Type IImmediateEventDispatch.ListenerType=>typeof(TaskOnceCrownListenCombatEvent);
+        Func<TaskContextBase,int?> IImmediateEventDispatch.EventSelector=>SelectEvent;
+        private static int? SelectEvent(TaskContextBase context)
+        {
+            if(context is not TaskContextCrownBuff c || c.Events.HasListeners(c.Event))return null;
+            return (int)c.Event;
+        }
         public enum EField { }
         protected override void RegisterFields() { }
         protected override EOnceState OnExecute()

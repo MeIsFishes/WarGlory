@@ -135,7 +135,7 @@ namespace HighLevelWar.Editor
                         CrownBuffRules.Dispatch(state,CrownCombatEventKind.OwnTurnStarted,player:1);controller.UnitStatus(subject,false);await controller.PrepareIdleAnimationAsync();controller.Breathe(0,false,subject);
                         Check(Clip().GroupId==modelRow.IdleGroup,"configured model restores its normal idle: "+modelRow.Id);
                     }
-                    finally{controller.UnitStatus(null,false);technologies.Clear();technologies.AddRange(previousTechnologies);state.Units.Remove(subject);subject.CollectToPool();}
+                    finally{controller.UnitStatus(null,false);technologies.Clear();technologies.AddRange(previousTechnologies);state.RemoveUnitAt(state.Units.IndexOf(subject));subject.CollectToPool();}
                 }
                 CrownUnitModelRules.ValidateCatalog();Check(true,"all model mappings and configured fatigue double frames validate");
                 string report=string.Join("\n",records);File.WriteAllText("AutoDoc/Temp/2026-11-08-Fatigue-AnimationRouting-verification.txt",report);return report;

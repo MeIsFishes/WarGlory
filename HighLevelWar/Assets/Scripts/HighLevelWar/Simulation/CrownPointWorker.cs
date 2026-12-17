@@ -8,10 +8,12 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using System.Runtime.InteropServices;
 using BbxCommon;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
+using Task = System.Threading.Tasks.Task;
 
 namespace HighLevelWar
 {
@@ -25,6 +27,8 @@ namespace HighLevelWar
             public int ZoneSize=7,ProtectedRounds=3,PolicyPort,PolicySide;
             public bool PolicyBoth,MirrorOpening,Worker;
             public string Output;
+            public int Lanes=1;
+            public Options Fork()=>(Options)MemberwiseClone();
 #if CROWN_EXPANSION
             public CrownFaction[] Matchup;
 #endif
@@ -70,6 +74,10 @@ namespace HighLevelWar
                             if(n>1)throw new ArgumentOutOfRangeException(nameof(PolicyBoth));
                             PolicyBoth=n==1;
                             break;
+                        case "--policy-lanes":
+                            if(n<1 || n>8)throw new ArgumentOutOfRangeException(nameof(Lanes));
+                            Lanes=n;
+                            break;
                         case "--policy-worker":
                             if(n!=1)throw new ArgumentOutOfRangeException(nameof(Worker));
                             Worker=true;
@@ -85,6 +93,7 @@ namespace HighLevelWar
                     }
                 }
                 if(PolicyBoth && PolicyPort==0)throw new ArgumentException("--policy-both requires --policy-port");
+                if(Lanes>1 && !Worker)throw new ArgumentException("--policy-lanes requires a worker");
                 if(Worker && !PolicyBoth)throw new ArgumentException("--policy-worker requires both policies");
                 if(Episodes<1 || MaxRounds<1 || MaxActions<1 || MaxSeconds<1 || (long)Seed+Episodes-1>int.MaxValue)
                     throw new ArgumentOutOfRangeException(nameof(args),"Invalid episode range or cutoff");
@@ -92,8 +101,9 @@ namespace HighLevelWar
                 Output??=Path.Combine(root,"Episodes",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff",CultureInfo.InvariantCulture));
             }
         }
-        // Only the standalone simulation worker uses this synchronous, loopback-only transport.
-        private sealed class PolicyClient : IDisposable,IMessageListener<int>
+        // A lane owns its socket, feature deltas and battle. Only the worker thread
+        // resumes it, and only between sending a decision and reading the reply.
+        private sealed class PolicyClient : IDisposable,IMessageListener<int>,System.Runtime.CompilerServices.INotifyCompletion
         {
             // Wire row families. Named skill cooldowns can be invalidated individually.
             private const int Root=1,Attacks=2,Layout=4,Footprint=8;
@@ -101,19 +111,42 @@ namespace HighLevelWar
             {
                 public int id,mask;
                 public List<string> skills;
+                [JsonIgnore] internal int index=-1,cell=-1,turn,offset=-1,bytes,header;
+                [JsonIgnore] internal bool pending;
+                [JsonIgnore] internal JRaw json;
+                [JsonIgnore] internal string[] attacks;
+                [JsonIgnore] internal readonly float[] root=new float[25];
             }
             private readonly Dictionary<int,Edit> entries=new();
-            private readonly HashSet<int> dirty=new();
-            private readonly Dictionary<int,JObject> snapshot=new();
+            private readonly List<int> dirty=new();
             private int sentRevision;
             private CrownBattleState observed;
-            internal readonly Dictionary<int,Dictionary<CrownCell,CrownCell>> Paths=new();
+            internal readonly CrownPointPaths Paths=new();
             private readonly TcpClient client;
             private readonly NetworkStream stream;
             internal string ModelSha256 {get;private set;}
             internal string OpponentSha256 {get;private set;}
-            internal PolicyClient(int port,bool both,bool worker)
+            internal Socket Socket=>client.Client;
+            private Action resume;
+            private readonly bool multiplex;
+            public PolicyClient GetAwaiter()=>this;
+            public bool IsCompleted=>!multiplex;
+            public void OnCompleted(Action continuation)=>resume=continuation;
+            public void GetResult() {}
+            internal void Resume()
             {
+                var continuation=resume;
+                resume=null;
+                continuation();
+            }
+            internal PolicyClient(int port,bool both,bool worker,bool multiplex=false)
+            {
+                this.both=both;
+                this.multiplex=multiplex;
+                tokenWriter=new BinaryWriter(tokens);
+                storeActions=frame.Store;
+                featureWriter=new BinaryWriter(features);
+                spareWriter=new BinaryWriter(spare);
                 client=new TcpClient { NoDelay=true, SendTimeout=60000, ReceiveTimeout=60000 };
                 try
                 {
@@ -125,9 +158,15 @@ namespace HighLevelWar
                 }
                 catch { client.Dispose();throw; }
             }
-            public void Dispose()=>client.Dispose();
+            public void Dispose()
+            {
+                frame.Dispose();featureWriter.Dispose();spareWriter.Dispose();
+                tokenWriter.Dispose();client.Dispose();
+            }
             private void SetModels(JObject message,bool both)
             {
+                packed=(int?)message["tokenRows"]==1;
+                packedActions=(int?)message["actionRows"]==1;
                 ModelSha256=Digest(message,"modelSha256");
                 OpponentSha256=both?Digest(message,"opponentSha256"):null;
             }
@@ -164,6 +203,10 @@ namespace HighLevelWar
             private JObject Exchange(object message,string response,string alternate=null)
             {
                 Send(message);
+                return Reply(response,alternate);
+            }
+            private JObject Reply(string response,string alternate=null)
+            {
                 var reply=Receive();
                 string type=(string)reply["type"];
                 if(type!=response && (alternate==null || type!=alternate))throw new InvalidDataException("Unexpected policy reply: "+type);
@@ -185,6 +228,9 @@ namespace HighLevelWar
                     throw new InvalidDataException("Invalid simulation seed or side");
                 options.Output=Path.GetFullPath((string)job["output"]);
                 SetModels(job,true);
+                shared=packed && frame.Open((string)job["sharedRows"]);
+                modelRows=shared && (int?)job["featureWidth"]==FeatureWidth;
+                shareActions=shared && packedActions && (bool?)job["sharedActions"]==true;
                 return true;
             }
             internal void Published(int seed,int side)=>Send(new{type="published",seed,side});
@@ -193,24 +239,337 @@ namespace HighLevelWar
                 if((int?)reply["seed"]!=seed || (int?)reply["revision"]!=revision)
                     throw new InvalidDataException("Stale policy command");
             }
-            // The replay already serializes each live unit once. Retain its current
-            // immutable row for direct lookup by a notified ID until the next snapshot.
-            internal void StartSnapshot()=>snapshot.Clear();
-            internal void Index(int id,JObject row)=>snapshot[id]=row;
-            internal void Begin(int seed,int side,object initial,JObject observation,CrownBattleState state)
+            // A full replay line is still self contained. Store the serialized rows in
+            // roster order, separate from the edits accumulated since the last decision.
+            private readonly List<JRaw> rows=new();
+            private bool rosterChanged;
+            private readonly bool both;
+            private Edit Entry(int id)
+            {
+                if(!entries.TryGetValue(id,out var edit))entries.Add(id,edit=new Edit{id=id});
+                return edit;
+            }
+            internal int Count=>rows.Count;
+            internal JRaw[] Snapshot(CrownBattleState state)
+            {
+                // A teacher may change strategy goals outside the combat event stream.
+                bool full=observed==null || !both;
+                if(full || rosterChanged)
+                {
+                    rows.Clear();
+                    foreach(var edit in entries.Values)edit.index=-1;
+                    foreach(var unit in state.Units)
+                    {
+                        if(unit.Hp<=0)continue;
+                        var edit=Entry(unit.Id);
+                        if(full || !edit.pending && edit.json==null)
+                            edit.json=new JRaw(JsonConvert.SerializeObject(UnitObservation(state,unit)));
+                        if(observed==null && packed)ResetLayout(edit,state,unit);
+                        edit.index=rows.Count;
+                        rows.Add(edit.json);
+                    }
+                    foreach(var edit in entries.Values)if(edit.index<0)edit.json=null;
+                    if(shared)repack=true;
+                    rosterChanged=false;
+                }
+                if(!full)
+                {
+                    // Resolving attributes can issue more detail notifications.
+                    for(int i=0;i<dirty.Count;i++)
+                    {
+                        var edit=entries[dirty[i]];
+                        if(edit.index<0)continue;
+                        var unit=state.UnitById(edit.id);
+                        string json=JsonConvert.SerializeObject(UnitObservation(state,unit));
+                        if((string)rows[edit.index]?.Value==json)continue;
+                        edit.json=new JRaw(json);
+                        rows[edit.index]=edit.json;
+                    }
+                }
+                // Rows are replaced, never edited. Retain only immutable references
+                // for the background writer instead of rebuilding a full JSON string.
+                return rows.ToArray();
+            }
+            // BinaryWriter uses little endian. The JSON envelope carries one byte array per
+            // decision. Root blocks have 25 floats, attacks 6, cooldowns 1. See LiveEpisode.
+            private readonly MemoryStream tokens=new(1024);
+            private readonly BinaryWriter tokenWriter;
+            private readonly float[] root=new float[25];
+            private bool packed,packedActions;
+            private readonly CrownPointActions.ActionRows actions=new();
+            private static int Turn(CrownBattleState state,CrownUnitState unit)
+                =>unit.Owner<0?0:state.Armies[unit.Owner].Info.OwnTurn;
+
+            private sealed class SharedFrame : IDisposable
+            {
+                // The trainer owns one named section per worker. Only the simulator
+                // writes. The command reply releases the entire frame for reuse.
+                private const int Capacity=1024*1024;
+                private IntPtr view;
+                private int cursor;
+                [System.Runtime.InteropServices.DllImport("kernel32.dll",ExactSpelling=true,CharSet=CharSet.Unicode)]
+                private static extern IntPtr OpenFileMappingW(uint access,bool inherit,string name);
+                [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+                private static extern IntPtr MapViewOfFile(IntPtr file,uint access,uint high,uint low,UIntPtr length);
+                [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+                private static extern bool UnmapViewOfFile(IntPtr address);
+                [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+                private static extern bool CloseHandle(IntPtr file);
+
+                internal bool Open(string name)
+                {
+                    if(Application.platform!=RuntimePlatform.WindowsPlayer || !Guid.TryParseExact(name,"N",out _))return false;
+                    const uint Write=2;
+                    var handle=OpenFileMappingW(Write,false,"CrownRows-"+name);
+                    if(handle==IntPtr.Zero)return false;
+                    try{view=MapViewOfFile(handle,Write,0,0,(UIntPtr)Capacity);}
+                    finally{CloseHandle(handle);}
+                    return view!=IntPtr.Zero;
+                }
+                public void Dispose()
+                {
+                    if(view!=IntPtr.Zero)UnmapViewOfFile(view);
+                    view=IntPtr.Zero;
+                }
+                internal void Begin(int seed,int revision)
+                {
+                    Marshal.WriteInt32(view,seed);
+                    Marshal.WriteInt32(view,4,revision);
+                    cursor=8;
+                }
+                internal object Store(MemoryStream block)
+                {
+                    int size=checked((int)block.Length);
+                    if(size>Capacity-cursor)return block.ToArray();
+                    Marshal.Copy(block.GetBuffer(),0,IntPtr.Add(view,cursor),size);
+                    cursor+=size;
+                    return size;
+                }
+            }
+            private readonly SharedFrame frame=new();
+            private readonly Func<MemoryStream,object> storeActions;
+            private bool shared,shareActions,repack,modelRows;
+            // id, cell, 25 root floats, 6 floats per attack and one per skill.
+            // Only roster/layout edits move blocks. Surviving blocks are copied as-is.
+            private MemoryStream features=new(),spare=new();
+            private BinaryWriter featureWriter,spareWriter;
+            private readonly List<Edit> active=new();
+            // Model format: [id,cell] int32 pairs, then contiguous little-endian
+            // half rows grouped by unit (root, weapons, skills). See encoding.py.
+            private const int FeatureWidth=40,RowBytes=FeatureWidth*sizeof(ushort);
+            private static ushort Half(float value)=>Mathf.FloatToHalf(value);
+            private static ushort Flag(bool value)=>value?(ushort)0x3c00:(ushort)0;
+
+            private static void WriteSkillDefinition(Span<ushort> row,string id)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(id);
+                row[3]=Flag(skill.IsPassive);row[4]=Half(skill.Cooldown/5f);row[5]=Half(skill.SpCost/10f);
+                if(skill.IsPassive)return;
+                var cells=skill.CastCellBlackboard;
+                row[32]=Half((cells.GetLong("TargetType",-1)+1)/4f);
+                row[33]=Half(cells.GetLong("MinRange")/8f);
+                row[34]=Half(cells.GetLong("Range")/8f);
+                row[35]=Half(cells.GetLong("AreaRadius")/10f);
+                row[36]=Half(skill.TargetBlackboard.GetLong("Count")/8f);
+                row[37]=Half(CrownSkillRelocationRules.Range(skill)/8f);
+                row[38]=Flag(cells.GetLong("OwnerOnly")!=0);
+                row[39]=Flag(cells.GetLong("WoundedOnly")!=0);
+            }
+
+            private void Repack()
+            {
+                active.Clear();
+                foreach(var edit in entries.Values)if(edit.index>=0)active.Add(edit);
+                active.Sort((x,y)=>x.id.CompareTo(y.id));
+                spare.SetLength(0);
+                if(modelRows)
+                {
+                    foreach(var edit in active)
+                    {
+                        edit.header=(int)spare.Position;
+                        spareWriter.Write(edit.id);
+                        spareWriter.Write(edit.cell);
+                    }
+                }
+                foreach(var edit in active)
+                {
+                    int offset=(int)spare.Position;
+                    if(edit.offset<0)
+                    {
+                        var unit=observed.UnitById(edit.id);
+                        edit.bytes=modelRows?RowBytes*(1+edit.attacks.Length+unit.Skills.Count):
+                            4*(27+6*edit.attacks.Length+unit.Skills.Count);
+                        edit.offset=offset;
+                        spare.SetLength(offset+edit.bytes);
+                        WriteTokens(edit,unit,true);
+                        spare.Position=offset+edit.bytes;
+                    }
+                    else
+                    {
+                        spare.Write(features.GetBuffer(),edit.offset,edit.bytes);
+                        edit.offset=offset;
+                    }
+                }
+                (features,spare)=(spare,features);
+                (featureWriter,spareWriter)=(spareWriter,featureWriter);
+                repack=false;
+            }
+
+            private void WriteTokens(Edit edit,CrownUnitState u,bool initialize=false)
+            {
+                // Slots can move when the roster shrinks. Resolve them again at each commit.
+                int slot=u.Slot;
+                ref readonly var h=ref u.Table.Health[slot];
+                ref readonly var a=ref u.Table.Actions[slot];
+                ref readonly var p=ref u.Table.Positions[slot];
+                var stats=CrownBoardRules.UnitData(u);
+                var writer=shared?(initialize?spareWriter:featureWriter):tokenWriter;
+                Span<ushort> rows40=default;
+                if(modelRows)
+                {
+                    var stream=(MemoryStream)writer.BaseStream;
+                    rows40=MemoryMarshal.Cast<byte,ushort>(stream.GetBuffer().AsSpan(edit.offset,edit.bytes));
+                    if(initialize)
+                    {
+                        // Reused storage must not leak any reserved or unused columns.
+                        rows40.Clear();
+                        ushort side=Half(u.Owner<0?0:u.Owner==0?1:-1);
+                        for(int j=0;j<rows40.Length;j+=FeatureWidth)rows40[j]=side;
+                    }
+                }
+                int turn=Turn(observed,u),cell=CrownPointActions.Cell(p.Cell);
+                if(initialize || (edit.mask&(Root|Footprint))!=0 || turn!=edit.turn)
+                {
+                    // encoding.py::write_root, columns [4,29). Keep rules-derived values
+                    // on the same accessors as the replay, including attribute modifiers.
+                    root[0]=(float)h.Hp/Math.Max(1,stats.Hp);
+                    root[1]=h.Hp/64f;root[2]=stats.Hp/64f;
+                    root[3]=h.Shield/32f;root[4]=stats.Shield/32f;
+                    root[5]=CrownCombatRules.Armor(observed,u)/16f;
+                    root[6]=(float)h.Sp/Math.Max(1,stats.SpMax);
+                    root[7]=stats.Move/8f;root[8]=CrownBoardRules.MovementRemaining(u)/8f;
+                    root[9]=a.Acted?1:0;root[10]=a.Moved?1:0;root[11]=a.Healed?1:0;
+                    root[12]=Math.Max(0,u.NextAttackTurn-turn)/5f;
+                    root[13]=a.MovementSpent/8f;root[14]=a.TemporaryArmor/16f;
+                    root[15]=a.TemporaryMove/8f;root[16]=h.TemporaryShield/32f;
+                    root[17]=p.FacingLeft?1:0;root[18]=a.UsedFirstAttackModes/8f;
+                    root[19]=u.Buffs.Count/8f;root[20]=u.FormationShieldRemaining/32f;
+                    root[21]=u.GrantedShieldRemaining/32f;
+                    root[22]=observed.PointScenario.AttacksReceived(h.Id)/8f;
+                    root[23]=(stats.Tags&ECrownUnitTag.Flying)!=0?1:0;
+                    root[24]=(stats.Tags&ECrownUnitTag.Cavalry)!=0?1:0;
+                    if(modelRows)
+                    {
+                        if(edit.cell!=cell)
+                        {
+                            edit.cell=cell;
+                            writer.BaseStream.Position=edit.header+4;
+                            writer.Write(cell);
+                        }
+                        for(int j=0;j<root.Length;j++)rows40[4+j]=Half(root[j]);
+                    }
+                    else if(shared || cell!=edit.cell || !root.AsSpan().SequenceEqual(edit.root))
+                    {
+                        if(shared)writer.BaseStream.Position=edit.offset;
+                        writer.Write(h.Id);
+                        if(!shared)writer.Write(0);
+                        writer.Write(cell);
+                        foreach(float value in root)writer.Write(value);
+                        if(!shared){root.CopyTo(edit.root,0);edit.cell=cell;}
+                    }
+                }
+                if(initialize || (edit.mask&Attacks)!=0)
+                {
+                    if(shared && !modelRows)writer.BaseStream.Position=edit.offset+27*4;
+                    for(int i=0;i<edit.attacks.Length;i++)
+                    {
+                        var attack=new CrownAttackProfile(stats,edit.attacks[i]);
+                        if(modelRows)
+                        {
+                            var row=rows40.Slice((i+1)*FeatureWidth,FeatureWidth);
+                            row[3]=Half(attack.Minimum/32f);row[4]=Half(attack.Maximum/32f);
+                            row[5]=Half(attack.Strikes/4f);row[6]=Half(attack.MinRange/8f);
+                            row[7]=Half(attack.MaxRange/8f);
+                            row[29]=Flag(attack.DamageType==CrownDamageType.Magical);
+                            if(initialize)
+                            {
+                                var definition=attack.Definition;
+                                row[8]=Half(definition.ReloadTurns/5f);
+                                row[9]=Flag(definition.Scatter);row[10]=Flag(definition.Indirect);
+                                row[11]=Flag(definition.SkillOnly);
+                            }
+                            continue;
+                        }
+                        if(!shared){writer.Write(h.Id);writer.Write(i+1);}
+                        writer.Write(attack.Minimum/32f);writer.Write(attack.Maximum/32f);
+                        writer.Write(attack.Strikes/4f);writer.Write(attack.MinRange/8f);
+                        writer.Write(attack.MaxRange/8f);
+                        writer.Write(attack.DamageType==CrownDamageType.Magical?1f:0f);
+                    }
+                }
+                if(initialize || turn!=edit.turn || edit.skills?.Count>0)
+                {
+                    for(int i=0;i<u.Skills.Count;i++)
+                    {
+                        var skill=u.Skills[i];
+                        if(!initialize && edit.skills?.Contains(skill.Id)!=true &&
+                            (turn==edit.turn || skill.ReadyOwnTurn<=edit.turn))continue;
+                        float remaining=Math.Max(0,skill.ReadyOwnTurn-turn)/5f;
+                        if(modelRows)
+                        {
+                            var row=rows40.Slice((1+edit.attacks.Length+i)*FeatureWidth,FeatureWidth);
+                            if(initialize)WriteSkillDefinition(row,skill.Id);
+                            row[6]=Half(remaining);
+                            continue;
+                        }
+                        if(shared)writer.BaseStream.Position=edit.offset+4*(27+6*edit.attacks.Length+i);
+                        else{writer.Write(h.Id);writer.Write(-(1+edit.attacks.Length+i));}
+                        writer.Write(remaining);
+                    }
+                }
+                edit.turn=turn;
+            }
+            private void ResetLayout(Edit edit,CrownBattleState state,CrownUnitState unit)
+            {
+                edit.turn=Turn(state,unit);
+                edit.cell=-1;
+                if(shared){edit.offset=-1;repack=true;}
+                edit.attacks=(string[])CrownBoardRules.UnitData(unit).AttackIds.Clone();
+            }
+            private object Pack()
+            {
+                tokens.SetLength(0);
+                for(int i=0;i<dirty.Count;i++)
+                {
+                    int id=dirty[i];
+                    var edit=entries[id];
+                    if(edit.json==null)continue;
+                    var unit=observed.UnitById(id);
+                    if(edit.attacks==null || ((edit.mask&Attacks)!=0 &&
+                        !edit.attacks.SequenceEqual(CrownBoardRules.UnitData(unit).AttackIds)))
+                        edit.mask|=Layout;
+                    if((edit.mask&Layout)!=0)ResetLayout(edit,observed,unit);
+                    else WriteTokens(edit,unit);
+                }
+                if(!shared)return tokens.ToArray();
+                if(repack)Repack();
+                return frame.Store(features);
+            }
+            internal void Begin(int seed,int side,object initial,CrownBattleState state)
             {
                 observed=state;
                 state.ObserveUnitDetails=true;
                 state.UnitChanges.MessageDispatcher.AddListener((int)EListenableVariableEvent.Dirty,this);
-                sentRevision=(int)observation["revision"];
-                var reply=Exchange(new{type="begin",seed,side,initial},"ok");
+                sentRevision=state.Revision;
+                var reply=Exchange(new{type="begin",seed,side,initial,featureWidth=modelRows?FeatureWidth:0},"ok");
                 if((int?)reply["seed"]!=seed)throw new InvalidDataException("Policy episode mismatch");
             }
             private void Mark(int id,int mask,string skill=null)
             {
                 if(id<=0)return;
-                if(!entries.TryGetValue(id,out var entry))entries.Add(id,entry=new Edit{id=id});
-                dirty.Add(id);entry.mask|=mask;
+                var entry=Entry(id);
+                if(!entry.pending){dirty.Add(id);entry.pending=true;}
+                entry.mask|=mask;
                 if(skill==null)return;
                 entry.skills??=new List<string>();
                 if(!entry.skills.Contains(skill))entry.skills.Add(skill);
@@ -218,12 +577,15 @@ namespace HighLevelWar
             void IMessageListener<int>.OnRespond(int key,MessageData message)
             {
                 var change=observed.UnitChanges.Value;
+                if((change.Kind&(CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Died))!=0)
+                    rosterChanged=true;
                 if((change.Kind&(CrownUnitChangeKind.Spawned|CrownUnitChangeKind.Ownership|CrownUnitChangeKind.SkillSet))!=0)
                     Mark(change.UnitId,Layout);
-                else if((change.Kind&CrownUnitChangeKind.AttackProfile)!=0)Mark(change.UnitId,Root|Attacks);
-                else if((change.Kind&CrownUnitChangeKind.SkillCooldown)!=0)Mark(change.UnitId,0,change.SkillId);
-                else if((change.Kind&CrownUnitChangeKind.Position)!=0)Mark(change.UnitId,Root|Footprint);
-                else if((change.Kind&(CrownUnitChangeKind.Stats|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Died))!=0)
+                if((change.Kind&CrownUnitChangeKind.AttackProfile)!=0)Mark(change.UnitId,Root|Attacks);
+                if((change.Kind&CrownUnitChangeKind.SkillCooldown)!=0)
+                    Mark(change.UnitId,change.SkillId==null?Layout:0,change.SkillId);
+                if((change.Kind&CrownUnitChangeKind.Position)!=0)Mark(change.UnitId,Root|Footprint);
+                if((change.Kind&(CrownUnitChangeKind.Stats|CrownUnitChangeKind.Removed|CrownUnitChangeKind.Died))!=0)
                     Mark(change.UnitId,Root);
             }
             internal void EndEpisode()
@@ -233,8 +595,10 @@ namespace HighLevelWar
                     observed.UnitChanges.MessageDispatcher.RemoveListener((int)EListenableVariableEvent.Dirty,this);
                     observed.ObserveUnitDetails=false;
                 }
-                observed=null;snapshot.Clear();entries.Clear();dirty.Clear();sentRevision=-1;
-                foreach(var parents in Paths.Values){parents.Clear();parents.CollectToPool();}
+                frame.Dispose();
+                shared=shareActions=repack=modelRows=false;
+                features.SetLength(0);spare.SetLength(0);active.Clear();
+                observed=null;rows.Clear();rosterChanged=false;entries.Clear();dirty.Clear();sentRevision=-1;
                 Paths.Clear();
             }
             private static CrownCell DecodeCell(JToken token)
@@ -252,18 +616,28 @@ namespace HighLevelWar
                 Mark(action.Unit,Root);
                 foreach(var e in observed.Events){Mark(e.Actor,Root);Mark(e.Target,Root);}
             }
-            internal CrownAction Choose(int seed,CrownBattleState state,CrownPointActions legal,JObject committed,out int? source)
+            internal void Request(int seed,CrownBattleState state,CrownPointActions legal)
+            {
+                if(shared)frame.Begin(seed,state.Revision);
+                object tokenRows=packed?Pack():null;
+                var present=dirty.Select(id=>entries[id]).Where(e=>e.json!=null);
+                var removedUnits=dirty.Where(id=>entries[id].json==null);
+                object delta=packed
+                    ? new{baseRevision=sentRevision,revision=state.Revision,player=state.CurrentPlayer,ownTurns=state.Armies.Select(a=>a.Info.OwnTurn),
+                        changedUnits=present.Where(e=>(e.mask&Layout)!=0).Select(e=>e.json),removedUnits,tokenRows,sharedRows=shared,featureWidth=modelRows?FeatureWidth:0}
+                    : new{baseRevision=sentRevision,revision=state.Revision,player=state.CurrentPlayer,ownTurns=state.Armies.Select(a=>a.Info.OwnTurn),
+                        changedUnits=present.Select(e=>e.json),tokenChanges=present,removedUnits};
+                Send(new{type="decide",seed,revision=state.Revision,observation=delta,
+                    legal=packedActions?actions.Pack(legal,tokenWriter,shareActions?storeActions:null):
+                        new{legal.endTurn,legal.actors,legal.moves,skills=legal.PolicySkills()}});
+                sentRevision=state.Revision;
+                foreach(int id in dirty){entries[id].pending=false;entries[id].mask=0;entries[id].skills?.Clear();}
+                dirty.Clear();
+            }
+            internal CrownAction Decision(int seed,CrownBattleState state,CrownPointActions legal,out int? source)
             {
                 source=null;
-                var present=dirty.Where(snapshot.ContainsKey);
-                var delta=new{baseRevision=sentRevision,revision=state.Revision,player=state.CurrentPlayer,ownTurns=committed["ownTurns"],
-                    changedUnits=present.Select(id=>snapshot[id]),tokenChanges=present.Select(id=>entries[id]),
-                    removedUnits=dirty.Where(id=>!snapshot.ContainsKey(id))};
-                var reply=Exchange(new{type="decide",seed,revision=state.Revision,observation=delta,
-                    legal=new{legal.endTurn,legal.actors,legal.moves,skills=legal.PolicySkills()}},"command","skillSource");
-                sentRevision=state.Revision;
-                foreach(int id in dirty){entries[id].mask=0;entries[id].skills?.Clear();}
-                dirty.Clear();
+                var reply=Reply("command","skillSource");
                 CheckDecision(reply,seed,state.Revision);
                 if((string)reply["type"]=="skillSource")
                 {
@@ -284,7 +658,7 @@ namespace HighLevelWar
                 var destination=kind==CrownActionKind.EndTurn?default:DecodeCell(fields["landing"]);
                 if(kind==CrownActionKind.Skill)
                 {
-                    if(!state.Units.Exists(u=>u.Id==unit && u.Cell.Equals(destination)))
+                    if(state.UnitById(unit)?.Cell.Equals(destination)!=true)
                         throw new InvalidDataException("Skill landing differs from the caster's square");
                     destination=DecodeCell(release["cell"]);
                     if(release["source"] is JToken first && first.Type!=JTokenType.Null)
@@ -296,6 +670,60 @@ namespace HighLevelWar
                     SkillId=kind==CrownActionKind.Skill?(string)release["mode"]:null};
             }
         }
+        private static void RunLanes(Options options,JObject build)
+        {
+            var clients=new PolicyClient[options.Lanes];
+            var jobs=new Options[clients.Length];
+            var episodes=new Task[clients.Length];
+            var ready=new List<Socket>(clients.Length);
+            try
+            {
+                for(int i=0;i<clients.Length;i++)
+                {
+                    clients[i]=new PolicyClient(options.PolicyPort,true,true,true);
+                    jobs[i]=options.Fork();
+                }
+                while(true)
+                {
+                    ready.Clear();
+                    foreach(var c in clients)if(c!=null)ready.Add(c.Socket);
+                    if(ready.Count==0)return;
+                    Socket.Select(ready,null,null,60000000);
+                    if(ready.Count==0 && episodes.Any(e=>e!=null))throw new TimeoutException("No policy reply");
+                    for(int i=0;i<clients.Length;i++)
+                    {
+                        var policy=clients[i];
+                        if(policy==null || !ready.Contains(policy.Socket))continue;
+                        var job=jobs[i];
+                        if(episodes[i]!=null)policy.Resume();
+                        else if(policy.NextEpisode(job))episodes[i]=RunEpisode(job.Seed,job,build,policy);
+                        else {policy.Dispose();clients[i]=null;continue;}
+                        if(!episodes[i].IsCompleted)continue;
+                        episodes[i].GetAwaiter().GetResult();
+                        episodes[i]=null;
+                        policy.Published(job.Seed,job.PolicySide);
+                    }
+                }
+            }
+            finally
+            {
+                // A sibling may have failed while another battle was suspended.
+                // Close its socket before resuming to unwind the replay and pool.
+                for(int i=0;i<clients.Length;i++)
+                {
+                    var policy=clients[i];
+                    if(policy==null)continue;
+                    if(episodes[i]!=null && !episodes[i].IsCompleted)
+                    {
+                        policy.Socket.Close();
+                        policy.Resume();
+                        _=episodes[i].Exception;
+                    }
+                    policy.Dispose();
+                }
+            }
+        }
+
         internal static int Run()
         {
             try
@@ -308,16 +736,28 @@ namespace HighLevelWar
                     throw new InvalidDataException("simulation-build.json belongs to a different Player build");
 #if CROWN_EXPANSION
                 Directory.CreateDirectory(options.Output);
+                int totalCollections=0,warmCollections=0;
                 for(int i=0;i<options.Episodes;i++)
+                {
+                    int start=GC.CollectionCount(0);
                     CrownPointScenario.PlayExpansion(options.Seed+i,options.Output,options.MaxRounds,options.MaxActions,options.Matchup);
+                    int delta=GC.CollectionCount(0)-start;
+                    totalCollections+=delta;
+                    if(i>0)warmCollections+=delta;
+                }
+                // Optional batch metrics stay outside the deterministic per-match protocol.
+                if(Environment.GetEnvironmentVariable("CROWN_SIM_METRICS")=="1")
+                    File.WriteAllText(Path.Combine(options.Output,$"gc-{options.Seed}.csv"),
+                        $"episodes,collections,afterFirst\n{options.Episodes},{totalCollections},{warmCollections}\n");
                 return 0;
 #else
+                if(options.Lanes>1){RunLanes(options,build);return 0;}
                 using var policy=options.PolicyPort>0?new PolicyClient(options.PolicyPort,options.PolicyBoth,options.Worker):null;
                 if(options.Worker)
                 {
                     while(policy.NextEpisode(options))
                     {
-                        RunEpisode(options.Seed,options,build,policy);
+                        RunEpisode(options.Seed,options,build,policy).GetAwaiter().GetResult();
                         policy.Published(options.Seed,options.PolicySide);
                     }
                 }
@@ -325,14 +765,14 @@ namespace HighLevelWar
                 {
                     Directory.CreateDirectory(options.Output);
                     for(int episode=0;episode<options.Episodes;episode++)
-                        RunEpisode(options.Seed+episode,options,build,policy);
+                        RunEpisode(options.Seed+episode,options,build,policy).GetAwaiter().GetResult();
                 }
                 return 0;
 #endif
             }
             catch(Exception error){UnityEngine.Debug.LogException(error);return 1;}
         }
-        private static void RunEpisode(int seed,Options options,JObject build,PolicyClient policy)
+        private static async Task RunEpisode(int seed,Options options,JObject build,PolicyClient policy)
         {
             string stem=Path.Combine(options.Output,"episode-"+seed.ToString(CultureInfo.InvariantCulture));
             string final=stem+".jsonl.gz",partial=stem+".partial",failed=stem+".failed.jsonl.gz";
@@ -355,6 +795,28 @@ namespace HighLevelWar
                     string json=JsonConvert.SerializeObject(entry,Formatting.None);
                     writer.Write(json);writer.Write('\n');
                     rawBytes+=Utf8.GetByteCount(json)+1;
+                }
+                // One outstanding block per episode. Only that block may touch
+                // the writer until it has joined, including failure and shutdown.
+                var steps=options.Worker?new List<object>(8):null;
+                Task pending=null;
+                void FlushSteps()
+                {
+                    pending?.GetAwaiter().GetResult();
+                    pending=null;
+                    if(steps==null)return;
+                    foreach(var row in steps)Write(row);
+                    steps.Clear();
+                }
+                void Record(object row)
+                {
+                    if(steps==null){Write(row);return;}
+                    steps.Add(row);
+                    if(steps.Count<8)return;
+                    pending?.GetAwaiter().GetResult();
+                    var block=steps.ToArray();
+                    steps.Clear();
+                    pending=Task.Run(()=>{foreach(var item in block)Write(item);});
                 }
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 try
@@ -391,20 +853,25 @@ namespace HighLevelWar
                         unitScores=scenario.UnitScores,armyScores=scenario.InitialScores,
                         observation=committed};
                     Write(initial);
-                    policy?.Begin(seed,options.PolicySide,initial,committed,s);
+                    policy?.Begin(seed,options.PolicySide,initial,s);
                     while(s.Winner<0)
                     {
                         if(turns/2>=options.MaxRounds){reason="round_limit";break;}
                         if(actions>=options.MaxActions){reason="action_limit";break;}
                         if(timer.Elapsed.TotalSeconds>=options.MaxSeconds){reason="time_limit";break;}
-                        if(!s.Units.Any(u=>u.Hp>0)){reason="empty_battlefield";break;}
+                        if(policy!=null?policy.Count==0:!s.Units.Any(u=>u.Hp>0)){reason="empty_battlefield";break;}
                         int before=s.Revision,actor=s.CurrentPlayer;
                         Array.Clear(scenario.StepRewards,0,scenario.StepRewards.Length);
                         rounds=s.Round;
                         bool modelTurn=policy!=null && (options.PolicyBoth || actor==options.PolicySide);
                         var legal=new CrownPointActions(s,modelTurn?policy.Paths:null);
                         int? source=null;
-                        var action=modelTurn?policy.Choose(seed,s,legal,committed,out source):CrownAiPlanner.NextPointAction(s);
+                        if(modelTurn)
+                        {
+                            policy.Request(seed,s,legal);
+                            await policy;
+                        }
+                        var action=modelTurn?policy.Decision(seed,s,legal,out source):CrownAiPlanner.NextPointAction(s);
                         string error=legal.Execute(ref action,ref source);
                         if(error!=null || s.Revision!=before+1)
                             throw new InvalidOperationException("Rejected command at revision "+before+": "+error);
@@ -419,13 +886,16 @@ namespace HighLevelWar
                         // Effects have committed synchronously. The isolated state has no animation tracks.
                         if(s.Phase==CrownPhase.Presenting)s.Phase=s.Winner>=0?CrownPhase.Finished:s.PhaseAfterPresentation;
                         committed=Observation(s,policy);
-                        Write(new{type="step",before,player=actor,legal,rewards=scenario.StepRewards,action=Command(action,source),events=s.Events.Select(e=>new{
+                        Record(new{type="step",before,player=actor,
+                            legal=new{legal.endTurn,legal.actors,legal.moves,legal.skills,legal.routes},
+                            rewards=(double[])scenario.StepRewards.Clone(),action=Command(action,source),events=s.Events.Select(e=>new{
                             kind=e.Kind,e.Actor,e.Target,cell=CrownPointActions.Cell(e.Cell),e.SubjectId,e.AttackId,
                             e.ShieldLoss,e.HpLoss,e.HpAfter,e.ShieldAfter,e.TemporaryShieldLoss,e.TemporaryShieldAfter,
-                            e.SpChange,e.SpAfter,e.StrikeIndex,e.StrikeCount,e.HasDamageRoll,e.DamageRoll,e.DamageMinimum,e.DamageMaximum}),
+                            e.SpChange,e.SpAfter,e.StrikeIndex,e.StrikeCount,e.HasDamageRoll,e.DamageRoll,e.DamageMinimum,e.DamageMaximum}).ToArray(),
                             turnEndEventCount=action.Kind==CrownActionKind.EndTurn?(int?)scenario.TurnEndEventCount:null,
                             after=committed});
                     }
+                    FlushSteps();
                     if(s.Winner>=0){winner=s.Winner;reason=s.VictoryReason;}
                     status=winner.HasValue?"completed":"truncated";
                     var survivingValues=new int[2];
@@ -445,6 +915,7 @@ namespace HighLevelWar
                 }
                 catch(Exception error)
                 {
+                    FlushSteps();
                     reason=error.ToString();
                     Write(new{type="end",status="failed",reason,winner=(int?)null,actions,playerTurns=turns,rewards=(double[])null});
                     status="failed";
@@ -461,7 +932,7 @@ namespace HighLevelWar
         private static object Command(CrownAction a,int? source)
         {
             var command=new{kind=a.Kind.ToString(),unit=a.Unit,target=a.Target,cell=CrownPointActions.Cell(a.Destination),
-                attack=a.AttackId,skill=a.SkillId,path=a.Path?.Select(CrownPointActions.Cell)};
+                attack=a.AttackId,skill=a.SkillId,path=a.Path?.Select(CrownPointActions.Cell).ToArray()};
             if(!source.HasValue)return command;
             var row=JObject.FromObject(command);row["source"]=source.Value;return row;
         }
@@ -491,23 +962,17 @@ namespace HighLevelWar
                     return result;
                 })};
         }
-        private static JObject Observation(CrownBattleState state,PolicyClient policy)
+        private static object Observation(CrownBattleState state,PolicyClient policy)
         {
-            var observation=JObject.FromObject(new{
+            // Freeze mutable lists on the simulation thread before handing off the row.
+            return new{
                 revision=state.Revision,player=state.CurrentPlayer,round=state.Round,random=state.RandomState,
-                ownTurns=state.Armies.Select(a=>a.Info.OwnTurn),occupants=state.PointScenario.Occupants(state),eligible=state.PointScenario.EligibleHolder,
+                ownTurns=state.Armies.Select(a=>a.Info.OwnTurn).ToArray(),occupants=state.PointScenario.Occupants(state),eligible=state.PointScenario.EligibleHolder,
                 holdOwner=state.PointScenario.HoldOwner,heldOpponentTurns=state.PointScenario.HeldOpponentTurns,
-                areas=state.DelayedAreas,resources=state.Armies.Select(a=>new{a.Economy.Food,a.Economy.Gold,a.Economy.Tribute})});
-            var units=new JArray();
-            policy?.StartSnapshot();
-            foreach(var unit in state.Units)
-            {
-                if(unit.Hp<=0)continue;
-                var row=JObject.FromObject(UnitObservation(state,unit));
-                units.Add(row);policy?.Index(unit.Id,row);
-            }
-            observation["units"]=units;
-            return observation;
+                areas=state.DelayedAreas.Count==0?(object)Array.Empty<object>():JArray.FromObject(state.DelayedAreas),
+                resources=state.Armies.Select(a=>new{a.Economy.Food,a.Economy.Gold,a.Economy.Tribute}).ToArray(),
+                units=policy!=null?(object)policy.Snapshot(state):
+                    new JArray(state.Units.Where(u=>u.Hp>0).Select(u=>JObject.FromObject(UnitObservation(state,u))))};
         }
         private static object UnitObservation(CrownBattleState state,CrownUnitState u)
         {

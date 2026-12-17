@@ -1,6 +1,8 @@
 """Reload a point policy for a recorded decision or a paired match in the Windows simulator."""
 import argparse
-from contextlib import contextmanager, nullcontext
+import base64
+from contextlib import ExitStack, contextmanager, nullcontext
+from functools import lru_cache
 import gzip
 import hashlib
 import io
@@ -11,6 +13,7 @@ import subprocess
 import sys
 import time
 
+import numpy as np
 import orjson
 import torch
 
@@ -19,7 +22,7 @@ from evaluation_batch import run_batched_pairs
 
 from encoding import (ATTACKS_RECEIVED_FEATURE, CACHE_SCHEMA, CELL_LAYOUT, FEATURES, KINDS,
                       FLYING_FEATURE, CAVALRY_FEATURE, MAGICAL_FEATURE, RADIUS,
-                      Episode, compatible_encoder, encoder_sha256, vocabulary)
+                      TOKEN_FIELDS, Episode, compatible_encoder, encoder_sha256, vocabulary)
 from policy import PointPolicy, predict
 from prepare import atomic_json
 from replay import LIVE_SCHEMA, REWARD_VERSION, TRAINING_REPLAY_SCHEMAS, decision_steps, policy_command, policy_episode, verify_matches
@@ -59,6 +62,266 @@ def checkpoint_vocabulary(catalog, global_input, old_cells, old_forecast):
                                     ("damage/", "attacks", "damageType")):
             names.extend(sorted({prefix + a[key] for u in catalog for a in u[family] if a.get(key)}))
     return {name: index for index, name in enumerate(names)}
+
+
+# Little endian, matching CrownPointActions.ActionRows. Keep views into the
+# received buffer until the selected actor's rows have been written to the batch.
+_CHOICE = np.dtype([("fields", "<i2", 8), ("geometry", "i1", 8)])
+_EFFECT = np.dtype([("fields", "<i4", 3), ("values", "<f8", 8)])
+
+
+def row_bytes(data):
+    return data if isinstance(data, bytes) else base64.b64decode(data, validate=True)
+
+
+class ActionRows:
+    def __init__(self, legal, unit, slot):
+        info = legal["blocks"][legal["actors"].index(unit)]
+        raw = row_bytes(legal["actionRows"])
+        start, n = info["offset"], info["count"]
+        if n <= 0 or info["effects"] < 0 or start < 0:
+            raise ValueError("Invalid action block")
+        rows = np.frombuffer(raw, _CHOICE, n, start)
+        effects = np.frombuffer(raw, _EFFECT, info["effects"], start + n * _CHOICE.itemsize)
+        self.block = memoryview(raw)[start:start + rows.nbytes + effects.nbytes]
+        self.choices, self.geometry = rows["fields"], rows["geometry"]
+        self.effects, self.values = effects["fields"], effects["values"]
+        self.refs, self.groups = info["refs"], info["groups"]
+        self.unit, self.slot = unit, slot
+
+    def bind(self, units, modes):
+        self.query = units[self.unit]
+        self.targets = np.asarray([units[key] if key > 0 else ~key for key in self.refs], np.int32)
+        self.modes = modes
+
+    def write(self, inputs):
+        # The wire stores actor-relative mode offsets and compact object references.
+        # Resolve these only once, directly in the final (normally pinned) arrays.
+        n, m = len(self.choices), len(self.effects)
+        choices = inputs["choices"][:n]
+        choices[:, 1:3] = self.choices[:, 1:3]
+        choices[:, 0] = self.slot
+        mode = self.choices[:, 3]
+        np.add(mode, self.query, out=choices[:, 3])
+        choices[mode == 0, 3] = -1
+        choices[:, 4] = self.targets[self.choices[:, 4]]
+        choices[:, 5] = self.choices[:, 5]
+        np.divide(self.geometry, RADIUS, out=inputs["geometry"][:n])
+        if m:
+            effects = inputs["effects"][:m]
+            effects[:, 0] = self.effects[:, 0]
+            np.add(self.effects[:, 1], self.query, out=effects[:, 1])
+            effects[:, 2] = self.targets[self.effects[:, 2]]
+            inputs["effect_features"][:m] = self.values
+
+    def __getitem__(self, index):
+        landing, _, code, offset, obj, _, aim, source = map(int, self.choices[index])
+        kind = KINDS[code]
+        mode = next((key for (_, key), row in self.modes.items() if row == offset), None)
+        if kind == "Skill":
+            return kind, self.unit, aim, mode, aim if source else None, landing
+        target = aim if kind == "Scatter" else self.refs[obj]
+        return kind, self.unit, landing, mode, target, landing
+
+
+@lru_cache(maxsize=256)
+def feature_layout(counts):
+    """Offsets shared by rosters with the same ordered attack and skill counts."""
+    headers, fields = [], []
+    row = 0
+    for attacks, skills in counts:
+        headers.append(len(fields))
+        fields.extend((-1, -1))
+        fields.extend(range(row * FEATURES + 4, row * FEATURES + 29))
+        row += 1
+        for _ in range(attacks):
+            fields.extend(row * FEATURES + c for c in (3, 4, 5, 6, 7, MAGICAL_FEATURE))
+            row += 1
+        for _ in range(skills):
+            fields.append(row * FEATURES + 6)
+            row += 1
+    headers = np.asarray(headers, dtype=np.intp)
+    fields = np.asarray(fields, dtype=np.intp)
+    src = (fields >= 0).nonzero()[0]
+    return len(fields), headers, headers + 1, src, fields[src]
+
+
+class LiveEpisode(Episode):
+    """Apply the simulator's compact rows to the same board/local caches as replay."""
+
+    def local_units(self, actor, cells, legal):
+        if not isinstance(legal, ActionRows):
+            yield from super().local_units(actor, cells, legal)
+            return
+        # Include a remote forecast victim once, after the visible unit blocks.
+        remote = {key for key in legal.refs if key > 0}
+        for key, count in super().local_units(actor, cells, {"moves": ()}):
+            remote.discard(key)
+            yield key, count
+        for key in sorted(remote):
+            yield key, 1
+
+    def local_options(self, obs, legal, unit, slot, action=None, *, direct=False):
+        if "actionRows" not in legal or not unit:
+            return super().local_options(obs, legal, unit, slot, action)
+        rows = ActionRows(legal, unit, slot)
+        if direct and self.compiled is not None:
+            return self.compiled.local(rows)
+        actor = self.units[unit]
+        tokens, features, units, modes, tiles = self.view(actor, rows)
+        rows.bind(units, self.fragments[unit][2])
+        n, m = len(rows.choices), len(rows.effects)
+        sample = dict(tokens=tokens, features=features, query=rows.query,
+                      terrain_indices=self.windows[actor["cell"]][4])
+        if direct:
+            sample.update(action_rows=rows, choices=rows.choices, effects=rows.effects)
+        else:
+            sample.update(choices=np.empty((n, 6), np.int32), geometry=np.empty((n, 8), np.float16),
+                          effects=np.empty((m, 3), np.int32), effect_features=np.empty((m, 8), np.float16))
+            rows.write(sample)
+        # A second click reuses this view but has its own candidates.
+        self.skill_view = None
+        if rows.choices[:, 7].any():
+            first = dict(sample, choices=np.asarray([[slot]], np.int32),
+                         effect_features=np.empty((0, 8), np.float16))
+            self.skill_view = (obs["revision"], unit, first, tiles, modes)
+        return sample, rows
+
+    dense_layout = None
+    compiled = None
+
+    def selection(self, obs, legal, *, units_only=False):
+        if self.compiled is not None and units_only:
+            return self.compiled.selection(obs, legal, row_bytes(obs["tokenRows"]))
+        return super().selection(obs, legal, units_only=units_only)
+
+    def destination_options(self, revision, unit, mode, source, points):
+        if self.compiled is not None:
+            return self.compiled.destinations(revision, unit, mode, source, points)
+        return super().destination_options(revision, unit, mode, source, points)
+
+    def fragment(self, unit):
+        if not self.initial.get("modelRows"):
+            return super().fragment(unit)
+        # The simulator supplies every numeric column. Only the vocabulary,
+        # mode indices and geometry are local to the Python encoder.
+        count = 1 + len(unit["attacks"]) + len(unit["Skills"])
+        tokens = np.empty((count, TOKEN_FIELDS), np.int32)
+        tokens[0, 0] = self.vocab["<unit>"]
+        tokens[:, 1] = np.arange(count)
+        tokens[:, 2:4] = self.xy(unit["cell"])
+        modes = {}
+        for i, attack in enumerate(unit["attacks"], 1):
+            tokens[i, 0] = self.vocab["<attack>"]
+            modes["attack", attack["id"]] = i
+        for i, skill in enumerate(unit["Skills"], 1 + len(unit["attacks"])):
+            tokens[i, 0] = self.vocab["skill/" + skill["Id"]]
+            modes["skill", skill["Id"]] = i
+        return tokens, None, modes
+
+    def move_unit(self, key, cell):
+        unit = self.units[key]
+        for y in self.footprint(unit)[0]:
+            del self.occupants[y][key]
+        unit = self.units[key] = dict(unit, cell=cell)
+        lines, span = self.footprint(unit)
+        for y in lines:
+            self.occupants[y][key] = span
+        self.fragments[key][0][:, 2:4] = self.xy(cell)
+        self.board_dirty.add(key)
+
+    def prepare_dense(self):
+        # Topology changes rebind the views for local actions. The compact protocol
+        # needs static columns from the encoder, the FP16 protocol supplies them all.
+        keys = sorted(self.units)
+        units = [self.units[k] for k in keys]
+        layout = None
+        if not self.initial.get("modelRows"):
+            layout = feature_layout(tuple((len(u["attacks"]), len(u["Skills"])) for u in units))
+        data = np.empty((sum(len(self.fragments[k][0]) for k in keys), FEATURES), dtype="<f2")
+        roots = []
+        start = 0
+        for key in keys:
+            tokens, features, modes = self.fragments[key]
+            roots.append(start)
+            block = data[start:start + len(tokens)]
+            if layout is not None:
+                block[:] = features
+            self.fragments[key] = tokens, block, modes
+            start += len(tokens)
+        cells = np.asarray([u["cell"] for u in units], dtype="<i4")
+        self.dense_layout = layout, np.asarray(keys, dtype="<i4").tobytes(), cells, data, np.asarray(roots, dtype=np.intp)
+
+    def apply_dense(self, raw):
+        if self.dense_layout is None:
+            self.prepare_dense()
+        layout, ids, cells, data, roots = self.dense_layout
+        if layout is None:
+            # [id, cell] pairs followed by a single block in the pinned input dtype.
+            offset = len(cells) * 8
+            if len(raw) != offset + data.nbytes:
+                raise ValueError("Invalid simulator model row size")
+            header = np.frombuffer(raw, "<i4", 2 * len(cells))
+            keys, current = header[::2], header[1::2]
+            if keys.tobytes() != ids:
+                raise ValueError("Simulator model row order mismatch")
+            data[:] = np.frombuffer(raw, "<f2", offset=offset).reshape(data.shape)
+        else:
+            size, headers, positions, src, dst = layout
+            values = np.frombuffer(raw, dtype="<f4")
+            words = values.view("<i4")
+            if len(words) != size:
+                raise ValueError("Simulator unit layout size mismatch")
+            keys, current = words[headers], words[positions]
+            if keys.tobytes() != ids:
+                raise ValueError("Simulator unit layout mismatch")
+            data.reshape(-1)[dst] = values[src]
+        for i in (current != cells).nonzero()[0]:
+            self.move_unit(int(keys[i]), int(current[i]))
+        cells[:] = current
+        if not self.board_membership_dirty:
+            self.board_data[len(self.board_tiles):] = data[roots]
+
+    def observe(self, obs):
+        if "tokenRows" not in obs:
+            self.dense_layout = None
+            return super().observe(obs)
+        if self.revision == obs["revision"] and (not obs.get("sharedRows") or self.dense_layout is not None):
+            return
+        # Only topology changes carry whole units. Turn-based cooldowns are already
+        # normalized by the sender, so never re-encode stale initial unit attributes.
+        self.cooling.clear()
+        super().observe(obs)
+        raw = row_bytes(obs["tokenRows"])
+        if self.board_membership_dirty or obs["changedUnits"] or not obs.get("sharedRows"):
+            self.dense_layout = None
+        if obs.get("sharedRows"):
+            return self.apply_dense(raw)
+        values = np.frombuffer(raw, dtype="<f4")
+        words = values.view("<i4")
+        offset = 0
+        while offset < len(words):
+            key, row = int(words[offset]), int(words[offset + 1])
+            offset += 2
+            tokens, features, _ = self.fragments[key]
+            if row == 0:
+                cell = int(words[offset])
+                offset += 1
+                unit = self.units[key]
+                if cell != unit["cell"]:
+                    self.move_unit(key, cell)
+                features[0, 4:29] = values[offset:offset + 25]
+                offset += 25
+                self.board_dirty.add(key)
+            elif row > 0:
+                features[row, 3:8] = values[offset:offset + 5]
+                features[row, MAGICAL_FEATURE] = values[offset + 5]
+                offset += 6
+            else:
+                features[-row, 6] = values[offset]
+                offset += 1
+        if offset != len(words):
+            raise ValueError("Incomplete simulator token row")
 
 
 class Policy:
@@ -155,7 +418,7 @@ class Policy:
             self.rollout = CudaRollout(self.model, self.device)
 
     def episode(self, initial):
-        return policy_episode(initial, self.identity)
+        return policy_episode(initial, self.identity, LiveEpisode)
 
     def begin(self, initial, seed, side, game=None):
         if game is not None and self.identity["catalog"] != initial["catalog"]:
@@ -219,7 +482,7 @@ def send(connection, payload):
 
 def serve(policy, connection, side, opponent=None, *, on_begin=None, policy_lock=None):
     connection.settimeout(90)
-    handshake = dict(type="ready", modelSha256=policy.sha)
+    handshake = dict(type="ready", modelSha256=policy.sha, tokenRows=1, actionRows=1)
     if opponent is not None:
         handshake["opponentSha256"] = opponent.sha
     with connection.makefile("rb") as stream:
@@ -232,7 +495,7 @@ def serve(policy, connection, side, opponent=None, *, on_begin=None, policy_lock
         return serve_games(policy, opponent, connection, stream, side, on_begin=on_begin, policy_lock=policy_lock)
 
 
-def serve_games(policy, opponent, connection, stream, side, *, assigned_seed=None, on_begin=None, policy_lock=None):
+def serve_games(policy, opponent, connection, stream, side, *, assigned_seed=None, on_begin=None, policy_lock=None, shared_frame=None):
     players = {side: policy}
     if opponent is not None:
         players[1-side] = opponent
@@ -251,6 +514,11 @@ def serve_games(policy, opponent, connection, stream, side, *, assigned_seed=Non
     while (msg := receive(stream)) is not None:
         if msg["type"] == "begin":
             seed, initial = msg["seed"], msg["initial"]
+            width = msg.get("featureWidth", 0)
+            if width:
+                if width != FEATURES or shared_frame is None:
+                    raise ValueError("Unsupported simulator feature width")
+                initial = dict(initial, modelRows=True)
             if msg["side"] != side or seed in inputs or (assigned_seed is not None and seed != assigned_seed):
                 raise ValueError("Unexpected or repeated game")
             if on_begin:
@@ -259,6 +527,10 @@ def serve_games(policy, opponent, connection, stream, side, *, assigned_seed=Non
             with guard:
                 for p, controller in players.items():
                     game = controller.begin(initial, seed, p, game)
+            if (width and shared_frame.compiled and isinstance(game, LiveEpisode)
+                    and max(game.width, game.height) <= 512):
+                from managed_batch import BatchGame
+                game.compiled = BatchGame(game)
             if isinstance(game, Episode):
                 game.request_skill_points = request_skill_points
             revision = -1
@@ -271,6 +543,12 @@ def serve_games(policy, opponent, connection, stream, side, *, assigned_seed=Non
                     msg["revision"] != obs["revision"] or obs["revision"] <= revision):
                 raise ValueError("Unexpected policy side, seed or revision")
             revision = obs["revision"]
+            if obs.get("featureWidth", 0) != width or (width and not obs.get("sharedRows")):
+                raise ValueError("Simulator feature layout changed mid-game")
+            if obs.get("sharedRows"):
+                if shared_frame is None:
+                    raise ValueError("Unnegotiated simulator frame")
+                shared_frame.read(seed, revision, obs, msg["legal"])
             with guard:
                 action, _ = players[actor].decide(game, obs, msg["legal"])
             inputs[seed][actor] += 1
@@ -311,29 +589,33 @@ def run_player(policy, player, folder, side, seed, games, opponent=None, *, mirr
 
 
 @contextmanager
-def player_connection(player, log_path, options):
-    """Own one local Player and its policy socket, including cleanup on failed startup or inference."""
+def player_connection(player, log_path, options, *, lanes=1):
+    """Own one local Player and its policy sockets, including cleanup on failed startup or inference."""
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
         server.bind(("127.0.0.1", 0))
-        server.listen(1)
+        server.listen(lanes)
         server.settimeout(1)
         args = [str(player), "-batchmode", "-nographics", "-job-worker-count", "1", "-logFile", str(log_path),
                 "--zone-size", "7", "--protected-rounds", "3", "--policy-port", str(server.getsockname()[1]), *options]
+        if lanes > 1:
+            args.extend(["--policy-lanes", str(lanes)])
         proc = subprocess.Popen(args, cwd=player.parent, creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             deadline = time.monotonic() + 90
-            while time.monotonic() < deadline and proc.poll() is None:
-                try:
-                    connection, _ = server.accept()
-                    break
-                except socket.timeout:
-                    continue
-            else:
-                raise RuntimeError(f"Simulator did not connect, see {log_path}")
-            server.close()
-            with connection:
-                connection.settimeout(90)
-                yield connection
+            with ExitStack() as sockets:
+                connections = []
+                while len(connections) < lanes:
+                    if time.monotonic() >= deadline or proc.poll() is not None:
+                        raise RuntimeError(f"Simulator did not connect, see {log_path}")
+                    try:
+                        connection, _ = server.accept()
+                    except socket.timeout:
+                        continue
+                    sockets.enter_context(connection)
+                    connection.settimeout(90)
+                    connections.append(connection)
+                server.close()
+                yield connections if lanes > 1 else connections[0]
             if proc.wait(timeout=45) != 0:
                 raise RuntimeError(f"Simulator failed, see {log_path}")
         finally:

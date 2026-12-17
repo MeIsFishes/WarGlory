@@ -301,7 +301,7 @@ namespace HighLevelWar.Editor
                 Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})!=null,"2x2 far corner blocker rejects cast");
                 Check(largeState.Units.Count==units && caster.Sp==sp && !caster.Acted && Slots(caster)[0].ReadyOwnTurn==0 && random==largeState.RandomState,"blocked summon has no side effects");
                 Check(CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(17,0))!=null,"2x2 map edge rejected");
-                largeState.Units.Remove(occupied);occupied.CollectToPool();
+                largeState.RemoveUnitAt(largeState.Units.IndexOf(occupied));occupied.CollectToPool();
                 Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})==null,"2x2 succeeds when whole footprint free");
                 var ogre=largeState.Units.Last();
                 Check(CrownBoardRules.UnitData(ogre).CounterDamageReduction==50,"ogre retains half counterattack damage");

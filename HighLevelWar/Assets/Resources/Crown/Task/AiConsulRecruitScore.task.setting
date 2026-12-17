@@ -25,9 +25,7 @@
       "ConnectPoints": {
         "Tasks": [
           "TaskOnceBlackboardNumber_2",
-          "TaskOnceCrownAiScoreLog_3",
           "TaskOnceBlackboardNumber_4",
-          "TaskOnceCrownAiScoreLog_5",
           "OptionalInfantry"
         ]
       },
@@ -66,30 +64,6 @@
       }
     },
     {
-      "Name": "TaskOnceCrownAiScoreLog_3",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit-base"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "TaskOnceBlackboardNumber_4",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
@@ -108,30 +82,6 @@
         "Scale": {
           "Source": "Blackboard",
           "Value": "Recruit.Fact.GoldAffordable"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownAiScoreLog_5",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit-gold"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},
@@ -167,8 +117,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "InfantryBonus",
-          "InfantryLog"
+          "InfantryBonus"
         ]
       },
       "Conditions": {
@@ -272,30 +221,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "InfantryLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "recruit-enemy-infantry"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
         }
       },
       "ConnectPoints": {},

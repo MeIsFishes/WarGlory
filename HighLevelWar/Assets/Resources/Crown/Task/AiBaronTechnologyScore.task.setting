@@ -142,8 +142,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "SaveValue",
-          "SaveLog"
+          "SaveValue"
         ]
       },
       "Conditions": {
@@ -222,34 +221,6 @@
         "Scale": {
           "Source": "Value",
           "Value": 1
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "SaveLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Ai.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "baron-research-knights"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS"
-        },
-        "ArgumentKeys": {
-          "Source": "Value",
-          "Value": "Ai.Fact.IncomeGold"
         }
       },
       "ConnectPoints": {},

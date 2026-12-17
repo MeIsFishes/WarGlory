@@ -324,7 +324,7 @@ namespace HighLevelWar
             internal readonly CrownBattleState State=new(){UntrackedUnitPositions=true};
             internal void Read(CrownBattleState source)
             {
-                
+
                 State.MapId=source.MapId;State.ActiveMap=source.ActiveMap;State.Armies=source.Armies;State.Buildings=source.Buildings;
                 State.CurrentPlayer=source.CurrentPlayer;State.Round=source.Round;
                 foreach(var original in source.Units)
@@ -337,7 +337,7 @@ namespace HighLevelWar
                     copy.FormationShieldRemaining=original.FormationShieldRemaining;copy.FormationShieldGrantedTurn=original.FormationShieldGrantedTurn;
                     copy.Skills.AddRange(original.Skills);
                     copy.Buffs.AddRange(original.Buffs);copy.AttributeSources.AddRange(original.AttributeSources);
-                    CrownAttributeRules.Bind(State,copy);
+                    CrownAttributeRules.BindPreview(source,original,State,copy);
                 }
             }
             protected override void OnCollect()
@@ -350,16 +350,15 @@ namespace HighLevelWar
         /// Remove it only from an isolated snapshot, then use normal path and combat rules.</summary>
         internal static CrownCombatPreview PreviewAfterVacating(CrownBattleState s,CrownUnitState attacker,CrownCell origin,CrownUnitState target,int blockerId,string attackId=null)
         {
-            var blocker=s.Units.Find(x=>x.Id==blockerId);
+            var blocker=s.UnitById(blockerId);
             if(blocker==null || blocker==attacker || blocker.Owner!=attacker.Owner || blocker.Acted || blocker.Hp<=0 ||
                 !CrownBoardRules.Footprint(blocker).Overlaps(CrownBoardRules.Footprint(attacker,origin)))return null;
             var snapshot=ObjectPool<PreviewSnapshot>.Alloc();
             try
             {
                 snapshot.Read(s);var state=snapshot.State;
-                var removed=state.Units.Find(x=>x.Id==blockerId);state.Units.Remove(removed);removed.CollectToPool();
-                CrownFormationRules.Refresh(state);
-                var actor=state.Units.Find(x=>x.Id==attacker.Id);var defender=state.Units.Find(x=>x.Id==target.Id);
+                var removed=state.UnitById(blockerId);state.Units.Remove(removed);removed.CollectToPool();
+                var actor=state.UnitById(attacker.Id);var defender=state.UnitById(target.Id);
                 return Preview(state,actor,origin,defender,attackId:attackId);
             }
             finally{snapshot.CollectToPool();}
@@ -394,7 +393,7 @@ namespace HighLevelWar
             try
             {
                 snapshot.Read(s);var state=snapshot.State;
-                var actor=state.Units.Find(x=>x.Id==attacker.Id);var defender=state.Units.Find(x=>x.Id==target.Id);
+                var actor=state.UnitById(attacker.Id);var defender=state.UnitById(target.Id);
                 if(actor==null || defender==null){result.Error=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0171");return result;}
                 actor.Hp=attacker.Hp;actor.Shield=attacker.Shield;actor.TemporaryShield=attacker.TemporaryShield;actor.PhysicalBarrier=attacker.PhysicalBarrier;actor.MagicalBarrier=attacker.MagicalBarrier;
                 // Follow-up AI forecasts may supply a target proxy with projected damage.
@@ -403,7 +402,7 @@ namespace HighLevelWar
                 foreach(var cell in path)
                 {
                     CrownBoardRules.FaceHorizontally(actor,cell.X-actor.Cell.X);
-                    actor.Cell=cell;CrownFormationRules.Refresh(state);
+                    actor.Cell=cell;
                 }
                 CrownBoardRules.FaceToward(actor,defender);
                 ApplyPreviewArmorShred(state,actor,defender);
@@ -623,7 +622,6 @@ namespace HighLevelWar
                     hit.ChainIndex=chainIndex;hit.HasEffectOrigin=chainIndex>1;hit.EffectOrigin=chainStep.Origin;
                     if(chainIndex>1){hit.DamageMinimum=payload.DamageMinimum;hit.DamageMaximum=payload.DamageMaximum;}
                     events.Add(hit);
-                    if(target.Hp<=0)CrownFormationRules.Refresh(state);
                 }
                 if(count>0)CrownBuffRules.RecordAttackRound(target);
                 if(count>0 && counter && (attack.Definition.Tags&ECrownAttackTag.Melee)!=0 && !attacker.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds))
@@ -700,7 +698,7 @@ namespace HighLevelWar
                 }
             }
             if(!skill)CollectDead(s);
-            CrownResourceRules.Changed(s);
+            CrownResourceRules.RepairsChanged(s);
             return true;
         }
         internal static void CollectDead(CrownBattleState s)
@@ -716,11 +714,12 @@ namespace HighLevelWar
                 for(int i=s.Units.Count-1;i>=0;i--)
                 {
                     var unit=s.Units[i];if(unit.Hp>0)continue;
-                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.Units.RemoveAt(i);
+                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.RemoveUnitAt(i);
+                    CrownResourceRules.Changed(s);
                     CrownHeroRules.SettleRemovedUnit(s,unit);
                 }
             }
-            finally{s.PendingAttackDeaths.Clear();CrownResourceRules.Changed(s);}
+            finally{s.PendingAttackDeaths.Clear();}
         }
         private static bool RunGroup(CrownBattleState state,CrownUnitState attacker,CrownUnitState target,CrownCell center,bool scatter,bool counter,string attackId,out bool directional,bool skill=false,IReadOnlyList<CrownCell> selectedCells=null,IReadOnlyList<CrownSkillPoseStep> poseSteps=null,double damageScale=1,CrownHitType hitType=CrownHitType.Inherit,bool preserveTargetFacing=false,bool forcedContact=false,CrownAttackProfile? weapon=null)
         {
@@ -881,7 +880,7 @@ namespace HighLevelWar
             CrownBuffRules.CompleteAttackRound(context);
             attacker.UsedFirstAttackModes|=(attack.Definition.Tags&ECrownAttackTag.Melee)!=0?1:2;
             int after=CrownBuffRules.Dispatch(s,CrownCombatEventKind.AttackCompleted,attacker,target:target,deaths:context.Deaths,attackId:context.AttackId,attackTags:attack.EffectiveTags);
-            UnityEngine.Debug.Log("[CrownFlow] attack-group actor="+attacker.Id+" counter="+context.Counter+" scatter="+context.Scatter+" before="+before+" after="+after+" deaths="+context.Deaths.Count+" rng="+s.RandomState);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] attack-group actor="+attacker.Id+" counter="+context.Counter+" scatter="+context.Scatter+" before="+before+" after="+after+" deaths="+context.Deaths.Count+" rng="+s.RandomState);
             return true;
         }
         private static void ApplyStrike(TaskContextCrownAttack context,CrownUnitState target,CrownCell cell,string kind,
@@ -907,7 +906,7 @@ namespace HighLevelWar
                     data.Maximum=checked(data.Maximum+flatBonus);
                     data.Process(context,target,target.Cell,"区域伤害",1,1);
                     CrownBuffRules.CompleteAttackRound(context);
-                    CrownResourceRules.Changed(state);
+                    CrownResourceRules.RepairsChanged(state);
                     return data.LastRoll;
                 }
                 finally{data.Release();}

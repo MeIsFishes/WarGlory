@@ -11,9 +11,6 @@ namespace HighLevelWar
         internal CrownBattleState State;
         internal CrownBattleComponent Scheduling;
         internal CrownOperationProposal OperationProposal;
-        internal string ScoreStage,ScoreCandidate,ScoreTask;
-        internal double ScoreLast;
-        internal int ScoreEvaluation;
         public void Initialize(CrownBattleState state)
         {
             if(State!=null)throw new InvalidOperationException("AI context is already initialized");
@@ -27,6 +24,7 @@ namespace HighLevelWar
             SetBlackBoardDoubleValue("Front.Fact.InfantryPlainG",CrownBoardRules.Cost(CrownTerrain.Plain,CrownMovement.Foot));
         }
         internal readonly List<CrownAiUnitInfo> Enemies=new();
+        internal readonly CrownAiAttackBuffer EnemyAttacks=new();
         internal readonly List<CrownUnitState> Friendly=new();
         internal readonly List<CrownUnitState> TeamSupport=new();
         internal readonly List<CrownBuildingDefinition> WaitingDeployments=new();
@@ -47,7 +45,6 @@ namespace HighLevelWar
         internal string RecruitCandidateTask,RecruitCandidateId;
         internal double RecruitScore;
         internal CrownAction ProductionResult;
-        internal List<CrownAiRecruitEvaluation> ProductionTrace;
         internal CrownUnitState StrategyUnit;
         internal CrownBuildingDefinition StrategyHome,StrategyTarget,StrategyEmergency;
         internal CrownAiRoleData StrategyRole;
@@ -92,8 +89,7 @@ namespace HighLevelWar
         }
         protected override void OnContextCollect()
         {
-            OperationProposal=null;State=null;Scheduling=null;Enemies.Clear();Friendly.Clear();TeamSupport.Clear();WaitingDeployments.Clear();TargetCandidate=default;
-            ScoreStage=ScoreCandidate=ScoreTask=null;ScoreLast=0;ScoreEvaluation=0;
+            OperationProposal=null;State=null;Scheduling=null;Enemies.Clear();EnemyAttacks.Clear();Friendly.Clear();TeamSupport.Clear();WaitingDeployments.Clear();TargetCandidate=default;
             ConstructionApproaches.Clear();ConstructionSafety.Clear();
             Candidate=default;Result=default;CandidatesReady=false;HasResult=false;SelectedBranch=default;
             ProductionRole=null;ProductionBuilding=null;ProductionCounts.Clear();
@@ -102,7 +98,6 @@ namespace HighLevelWar
             ResourcePhase=default;SavingResources=false;
             Development=default;
             RecruitGroup=default;RecruitScore=0;RecruitCandidateTask=RecruitCandidateId=null;
-            ProductionTrace=null;
             StrategyUnit=null;StrategyHome=StrategyTarget=StrategyEmergency=null;StrategyRole=null;GuardUnitIds.Clear();DefensePositions.Clear();StrategyAssigned=false;
             StrategyIntent=default;PartnerIntent=default;StrategyDestinations.Clear();StrategyRoute.Clear();
             EmergencyUnitIds.Clear();AssemblyProtectedUnits.Clear();ThreatenedBuildings.Clear();ThreatsReady=false;ThreatBuilding=null;CrownAiThreatPlanning.ClearFacts(this);

@@ -478,12 +478,12 @@ namespace HighLevelWar
                 if(startup!=null && CrownHeroRules.Definition(id)!=null && (hp>stats.Hp || shield>maximumShield))
                     throw new ArgumentException("Initial hero HP or shield exceeds the configured final maximum.");
                 u.Hp=hp<0?stats.Hp:Math.Min(hp,stats.Hp);u.Shield=shield<0?maximumShield:Math.Min(shield,maximumShield);
-                u.GrantedShieldRemaining=Math.Max(0,u.Shield-stats.Shield);u.Acted=acted;s.Units.Add(u);
+                u.GrantedShieldRemaining=Math.Max(0,u.Shield-stats.Shield);u.Acted=acted;s.AddUnit(u);
             }
             catch { u.CollectToPool();throw; }
             CrownUnitChanges.Notify(s,CrownUnitChangeKind.Spawned,u);
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.ArmyJoined,u);
-            CrownBuffRules.Dispatch(s,CrownCombatEventKind.UnitSpawned,u);CrownFormationRules.Refresh(s);CrownResourceRules.Changed(s);return u;
+            CrownBuffRules.Dispatch(s,CrownCombatEventKind.UnitSpawned,u);CrownResourceRules.Changed(s);return u;
         }
         public static void BeginTurn(CrownBattleState s)
         {
@@ -515,12 +515,12 @@ namespace HighLevelWar
             CrownDelayedAreaRules.OwnTurnStarted(s);
             foreach(var unit in s.Units)if(unit.Owner==p)CrownTemporaryShieldRules.Expire(s,unit);
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnStarted,player:p);
-            CrownFormationRules.Refresh(s);
             foreach(var u in s.Units)
             {
                 if(u.Healed || u.Owner==p)CrownUnitChanges.Detail(u);
                 u.Healed=false;
                 if(u.Owner!=p || u.Hp<=0)continue;
+                CrownFormationRules.BeginTurn(s,u);
                 var stats=CrownBoardRules.UnitData(u);
                 u.TemporaryArmor=0;u.TemporaryMove=0;u.Shield=checked(stats.Shield+u.GrantedShieldRemaining);
                 int regeneration=(int)Math.Min(int.MaxValue,(long)stats.Regeneration+CrownBoardRules.AreaRegeneration(s,u));
@@ -775,7 +775,7 @@ namespace HighLevelWar
                         }
                     }
                 }
-                if(!settleRepairs)return result;
+                if(!settleRepairs || map.Buildings.Count==0)return result;
                 // Preserve the established repair priority, independent of upkeep payment order.
                 ordered.Sort((x,y)=>x.Cell.Y!=y.Cell.Y?x.Cell.Y.CompareTo(y.Cell.Y):x.Cell.X.CompareTo(y.Cell.X));
                 foreach(var u in ordered)
@@ -824,6 +824,7 @@ namespace HighLevelWar
             Forecast.IncomeFood==other.Forecast.IncomeFood && Forecast.IncomeGold==other.Forecast.IncomeGold &&
             Forecast.RepairFood==other.Forecast.RepairFood && Forecast.RepairGold==other.Forecast.RepairGold &&
             Forecast.Tribute==other.Forecast.Tribute && Forecast.IncomeTribute==other.Forecast.IncomeTribute &&
+            Forecast.DevelopmentFood==other.Forecast.DevelopmentFood && Forecast.DevelopmentGold==other.Forecast.DevelopmentGold &&
             Forecast.UpkeepGold==other.Forecast.UpkeepGold && Forecast.PaidUpkeepGold==other.Forecast.PaidUpkeepGold;
         public override bool Equals(object obj)=>obj is CrownResourceTotals other && Equals(other);
         public override int GetHashCode()=>HashCode.Combine(Food,Gold,Tribute,SupplyUsed,SupplyCapacity);
@@ -856,6 +857,12 @@ namespace HighLevelWar
             state.ResourcesDirty=true;
             if(state.ResourceBatchDepth==0)Flush(state);
         }
+        // HP, footprint and delayed areas affect projected repairs and village ownership
+        // only on maps with settlements. Death and ownership also change supply and upkeep.
+        internal static void RepairsChanged(CrownBattleState state)
+        {
+            if(state?.ResourcesInitialized==true && state.Buildings.Count!=0)Changed(state);
+        }
         private static void Flush(CrownBattleState state)
         {
             if(!state.ResourcesInitialized)return;
@@ -873,7 +880,11 @@ namespace HighLevelWar
                             checked((int)CrownEconomyRules.CalculateSupplyCapacity(state,p)),
                             CrownEconomyRules.CalculateNextTurn(state,p),army.Economy.Tribute));
                     }
-                    for(int p=0;p<values.Count;p++)state.Armies[p].Economy.Resources.SetValue(values[p]);
+                    for(int p=0;p<values.Count;p++)
+                    {
+                        var snapshot=state.Armies[p].Economy.Resources;
+                        if(!snapshot.Value.Equals(values[p]))snapshot.SetValue(values[p]);
+                    }
                     state.ResourcesDirty=false;
                 }
                 finally{values.Clear();values.CollectToPool();}

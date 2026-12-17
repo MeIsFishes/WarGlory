@@ -70,30 +70,6 @@
       }
     },
     {
-      "Name": "support-skipLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "support-skip"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "support-skipCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -123,8 +99,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "support-skipAdd0",
-          "support-skipLog"
+          "support-skipAdd0"
         ]
       },
       "Conditions": {
@@ -192,30 +167,6 @@
       }
     },
     {
-      "Name": "support-distanceLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "support-distance"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "support-distanceCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -246,8 +197,7 @@
       "ConnectPoints": {
         "Tasks": [
           "support-distanceAdd0",
-          "support-distanceAdd1",
-          "support-distanceLog"
+          "support-distanceAdd1"
         ]
       },
       "Conditions": {
@@ -287,30 +237,6 @@
       }
     },
     {
-      "Name": "support-frontLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "support-front"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "support-frontCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -340,8 +266,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "support-frontAdd0",
-          "support-frontLog"
+          "support-frontAdd0"
         ]
       },
       "Conditions": {
@@ -381,30 +306,6 @@
       }
     },
     {
-      "Name": "support-assignedLog",
-      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
-      "Fields": {
-        "ScoreKey": {
-          "Source": "Value",
-          "Value": "Front.Score"
-        },
-        "FactorId": {
-          "Source": "Value",
-          "Value": "support-assigned"
-        },
-        "LocKey": {
-          "Source": "Value",
-          "Value": "CROWN_AI_SCORE_TOTAL"
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
       "Name": "support-assignedCondition0",
       "Type": "BbxCommon.TaskConditionCompare",
       "Fields": {
@@ -434,8 +335,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "support-assignedAdd0",
-          "support-assignedLog"
+          "support-assignedAdd0"
         ]
       },
       "Conditions": {

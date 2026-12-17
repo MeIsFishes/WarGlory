@@ -47,9 +47,11 @@ namespace BbxCommon
             return EOnceState.Succeeded;
         }
 
+        internal void ResetOutputBinding() => m_OutputBinding = default;
+
         protected override void OnTaskCollect()
         {
-            m_OutputBinding = default;
+            ResetOutputBinding();
             Key = null;
             Operation = EBlackboardNumberOperation.Set;
             Value = 0;

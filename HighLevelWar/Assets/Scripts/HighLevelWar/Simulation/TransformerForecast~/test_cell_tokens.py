@@ -4,9 +4,11 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import patch
+import base64
 import gzip
 import math
 import socket
+import struct
 import tempfile
 import unittest
 
@@ -16,8 +18,8 @@ import torch
 
 from encoding import ATTACKS_RECEIVED_FEATURE, CELL_LAYOUT, Episode, UNIT_ACTED_FEATURE, encoder_sha256, model_decision, vocabulary
 from encoding import FLYING_FEATURE, CAVALRY_FEATURE, MAGICAL_FEATURE
-from infer import Policy
-from policy import PointPolicy, collate, decode_command, predict, selection_batch, local_batch
+from infer import LiveEpisode, Policy
+from policy import PointPolicy, collate, ppo_batch, decode_command, predict, selection_batch, local_batch
 from ppo import RolloutPolicy, main
 from prepare import atomic_json
 from replay import LIVE_SCHEMA, REWARD_VERSION, decision_steps, policy_command
@@ -352,6 +354,151 @@ class CellTokenTest(unittest.TestCase):
             dict(skill, cell=211, destinations=[230]), dict(skill, cell=212, destinations=[231, 230, 232])])
         return game, obs, legal
 
+    def ppo_examples(self):
+        game, obs, legal = self.teleport()
+        action = dict(kind="Skill", unit=1, cell=230, skill="beam", attack=None, target=3, source=212)
+        skill = game.encode(obs, legal, action)[0]
+        end = game.encode(obs, dict(legal, endTurn=True), END)[0]
+        actor = unit(7, 0, 2, attacks=self.catalog[0]["attacks"])
+        victim = unit(9, 1, 19)
+        forecast = dict(aim=9, target=9, hpMin=1, hpMax=5, shieldMin=0, shieldMax=1, roll=-1,
+                        expected=3, healing=False, chance=.5)
+        attack = dict(kind="Attack", id="bolt", targets=[9], forecasts=[forecast])
+        legal = dict(self.legal, moves=[dict(unit=7, cell=2, attacks=[attack])])
+        other = Episode(self.initial, game.vocab)
+        strike = other.encode(dict(self.obs, units=[actor, victim]), legal,
+                              dict(wait_at(7, 2), kind="Attack", attack="bolt", target=9))[0]
+        return [strike, end, skill]
+
+    def test_ppo_padded_inputs_preserve_values_probabilities_and_gradients(self):
+        samples = self.ppo_examples()
+        torch.manual_seed(351)
+        model = PointPolicy(len(vocabulary(self.catalog)), width=32, heads=4, layers=2).eval()
+        for device in ("cpu", "cuda") if torch.cuda.is_available() else ("cpu",):
+            model.to(device)
+            def evaluate(batch):
+                model.zero_grad(set_to_none=True)
+                scores, value = model.policy_logprob(batch, .05)
+                (scores.sum() + value.sum()).backward()
+                return [scores.detach(), value.detach()] + [w.grad.clone() for w in model.parameters()]
+            gold = evaluate(collate(samples, device))
+            batch = ppo_batch(samples, device)
+            self.assertEqual(batch["local_rows"].tolist(), [0, 2])
+            self.assertEqual(batch["next_rows"].tolist(), [1])
+            self.assertEqual(batch["board_padding"].shape, (3, max(len(s["board"]) for s in samples)))
+            self.assertLess(batch["board"].size(1), sum(len(s["board"]) for s in samples))
+            self.assertLess(batch["tokens"].size(1), sum(len(samples[i]["tokens"]) for i in (0, 2)))
+            self.assertEqual(batch["tokens_padding"].shape, (2, max(len(samples[i]["tokens"]) for i in (0, 2))))
+            for ref, actual in zip(gold, evaluate(batch), strict=True):
+                torch.testing.assert_close(actual, ref, rtol=1e-4, atol=2e-5)
+            end = ppo_batch([samples[1]], device)
+            self.assertNotIn("tokens", end)
+            self.assertNotIn("choices", end)
+
+    def test_trajectory_preparation_preserves_ppo_batches(self):
+        from ppo_samples import prepare_terrain
+        game, _, _ = self.teleport()
+        examples = self.ppo_examples()
+        prepared = [dict(sample) for sample in examples]
+        prepare_terrain(prepared, game)
+        self.assertIs(prepared[0]["board_terrain"], prepared[1]["board_terrain"])
+        for order in ([2, 0, 1, 2], [1]):
+            expected = ppo_batch([examples[i] for i in order], "cpu")
+            actual = ppo_batch([prepared[i] for i in order], "cpu")
+            torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+        # Future terrain fields with the same key must disable sharing.
+        other = [dict(examples[0])]
+        prepare_terrain(other, game)
+        other[0]["board_terrain"][1][0, 0] += 1
+        batch = ppo_batch([prepared[0], other[0]], "cpu")
+        self.assertNotIn("board_lookup", batch)
+        self.assertEqual(batch["board_features"][1, 0, 0] - batch["board_features"][0, 0, 0], 1.)
+
+    def test_ppo_terrain_lookup_keeps_objectives_parents_and_padding_separate(self):
+        from copy import deepcopy
+        from encoding import OBJECTIVE_FEATURE
+        strike, end, skill = self.ppo_examples()
+        other = deepcopy(strike)
+        other["board_features"][0, OBJECTIVE_FEATURE] = 1 - strike["board_features"][0, OBJECTIVE_FEATURE]
+        other["tokens"][0, 2] += 1
+        samples = [strike, other, skill, end]
+        batch = ppo_batch(samples, "cpu")
+        for key, features, entries in (("board", "board_features", samples),
+                                       ("tokens", "features", samples[:-1])):
+            mask = batch[key + "_padding"]
+            lookup = batch[key + "_lookup"].view_as(mask)
+            self.assertNotEqual(lookup[0, 0], lookup[1, 0])
+            self.assertEqual(lookup[0, 1], lookup[1, 1])
+            for i, sample in enumerate(entries):
+                n = len(sample[key])
+                self.assertFalse(mask[i, :n].any())
+                self.assertTrue(mask[i, n:].all())
+                ids = lookup[i, :n]
+                np.testing.assert_array_equal(batch[features][0, ids].numpy(), sample[features])
+                expected = sample[key].copy()
+                parents = expected[:, 1]
+                linked = parents >= 0
+                parents[linked] = ids[parents[linked]].numpy()
+                np.testing.assert_array_equal(batch[key][0, ids].numpy(), expected)
+        # An offset must never cross over into the next sample.
+        other["tokens"][-1, 1] = batch["tokens_padding"].size(1)
+        with self.assertRaisesRegex(ValueError, "parent"):
+            ppo_batch(samples, "cpu")
+
+    def test_end_turn_skips_network_and_preserves_adam_momentum(self):
+        from ppo import update
+        strike, end, _ = self.ppo_examples()
+        torch.manual_seed(14)
+        model = PointPolicy(len(vocabulary(self.catalog)), width=16, heads=2, layers=2).eval()
+        device = torch.device("cpu")
+        with torch.no_grad():
+            logp, _ = model.policy_logprob(collate([strike, end], device), .05)
+        steps = [dict(s, oldLogP=float(logp[i]), advantage=i, **{"return": .5}) for i, s in enumerate([strike, end])]
+        settings = dict(batchSize=1, lr=.0001, epochs=1, actionNoise=.05, valueWeight=.5, targetKL=.025, clip=.2)
+        dtypes = []
+        hook = model.actor[-1].register_forward_hook(lambda _m, _x, out: dtypes.append(out.dtype))
+        self.addCleanup(hook.remove)
+        with patch.object(model, "score_releases", wraps=model.score_releases) as local:
+            opt, stats = update(SimpleNamespace(model=model), steps, None, device,
+                                dict(settings, skipEndTurn=0, packedTokens=1, bf16=0), 0)
+            self.assertEqual(local.call_count, 1)
+            self.assertEqual(stats["gradientSteps"], 2)
+            self.assertTrue(stats["skipEndTurn"])
+            self.assertTrue(stats["bf16"])
+            self.assertEqual(dtypes, [torch.bfloat16, torch.bfloat16])
+            self.assertFalse(stats["packedTokens"])
+            self.assertEqual(opt.state[model.command[-1].weight]["step"].item(), 2)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_restored_adamw_steps_stay_on_host(self):
+        from ppo import update
+        if not torch.cuda.is_bf16_supported(including_emulation=False):
+            self.skipTest("requires native BF16")
+        device = torch.device("cuda")
+        model = PointPolicy(len(vocabulary(self.catalog)), width=16, heads=2, layers=2).to(device).eval()
+        policy = SimpleNamespace(model=model)
+        steps = [dict(s, oldLogP=-1., advantage=i, **{"return": .5}) for i, s in enumerate(self.ppo_examples())]
+        settings = dict(batchSize=3, lr=.0001, epochs=1, actionNoise=.05, valueWeight=.5, targetKL=.025, clip=.2)
+        original, _ = update(policy, steps, None, device, settings, 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "optimizer.pt"
+            old = original.state_dict()
+            for state in old["state"].values():
+                state["step"] = state["step"].cuda()
+            torch.save(old, path)
+            restored, _ = update(policy, steps, path, device, settings, 4)
+        for state in restored.state.values():
+            self.assertEqual(state["step"].device.type, "cpu")
+            self.assertEqual(state["step"].item(), 2)
+            self.assertTrue(state["exp_avg"].is_cuda and state["exp_avg_sq"].is_cuda)
+
+    def test_ppo_requires_native_cuda_bf16(self):
+        from ppo import check_precision
+        with patch("torch.cuda.is_bf16_supported", return_value=False) as supported:
+            with self.assertRaisesRegex(ValueError, "BF16"):
+                check_precision(torch.device("cuda"))
+            supported.assert_called_once_with(including_emulation=False)
+
     def test_skill_choices_use_the_selected_origins_destinations_and_read_old_replays(self):
         game, obs, legal = self.teleport()
         executed = dict(kind="Skill", unit=1, cell=230, skill="beam", attack=None, target=3, source=212)
@@ -401,7 +548,9 @@ class CellTokenTest(unittest.TestCase):
             generator = torch.Generator(device=device).manual_seed(17)
             with RolloutBatcher(16) if rollout else nullcontext() as batcher:
                 if rollout:
+                    from rollout_batch import MixedMode
                     rollout.batcher = batcher
+                    batcher.mixed_mode = MixedMode(0.2)
                 sampled = set()
                 for _ in range(64):
                     cmd, _, joint = decode_command(model, game, obs, legal, device, generator, action_noise=0.2, rollout=rollout)
@@ -600,6 +749,232 @@ class CellTokenTest(unittest.TestCase):
         _, features, units, _, _ = game.view(actor, local)
         self.assertEqual(features[units[3], 0], 1)
 
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required")
+    def test_optional_draws_preserve_independent_generators(self):
+        import cuda_sampling
+        device = torch.device("cuda", torch.cuda.current_device())
+        with patch.dict("os.environ", {"CROWN_BATCHED_SAMPLING": "1"}):
+            self.assertIsNone(cuda_sampling.batch_draws(device, 2, 2049))
+            draws = cuda_sampling.batch_draws(device, 2, 128)
+        if draws is None:
+            self.skipTest("NVRTC or a verified sampling kernel is unavailable")
+        streams = [torch.Generator(device=device).manual_seed(seed) for seed in (19, 2**63 + 99)]
+        expected = [torch.Generator(device=device).manual_seed(seed) for seed in (19, 2**63 + 99)]
+        first = torch.empty((2, 128), device=device)
+        for board, order in ((True, [1, 0]), (False, [0, 1]), (False, [1, 0])):
+            for lane, game in enumerate(order):
+                draws.reserve(lane, streams[game], board)
+            second = None if board else torch.empty_like(first)
+            draws.submit(first, second)
+            for lane, game in enumerate(order):
+                for draw in ((first,) if board else (first, second)):
+                    count = 9 if game else 83
+                    ref = torch.empty(count, device=device).exponential_(1, generator=expected[game])
+                    self.assertTrue(torch.equal(draw[lane, :count], ref))
+                self.assertEqual(streams[game].get_offset(), expected[game].get_offset())
+
+    def _remote_skill_case(self):
+        actor = unit(7, 0, 203, attacks=self.catalog[0]["attacks"], Skills=[dict(Id="beam", ReadyOwnTurn=0)])
+        victim = unit(42, 1, 219)
+        obs = dict(self.obs, units=[actor, victim])
+        initial = dict(self.initial, observation=obs)
+        game = LiveEpisode(initial, vocabulary(self.catalog))
+        ref = Episode(initial, vocabulary(self.catalog))
+        aim = 205
+        forecast = dict(target=42, aim=aim, hpMin=1, hpMax=3, shieldMin=0, shieldMax=1, roll=-1,
+                        expected=2, healing=False, chance=1/3)
+        attack = dict(kind="Scatter", id="bolt", targets=[aim], forecasts=[forecast])
+        skill = dict(unit=7, id="beam", cell=204, destinations=[206, 207])
+        legal = dict(self.legal, moves=[dict(unit=7, cell=203, attacks=[attack])], skills=[skill])
+        gold, commands = ref.local_options(obs, legal, 7, 1)
+        tile = ref.window(actor)[1]
+        # Wire rows refer to three objects: empty, the remote victim, and the first skill tile.
+        data = (struct.pack("<8h8b", 203, 0, 1, 0, 0, tile[203], 203, 0, 0, 0, 0, 0, 0, 0, 10, 0)
+                + struct.pack("<8h8b", 203, 0, 4, 1, 0, tile[203], aim, 0, 0, 0, 2, 0, 2, 0, 10, 0)
+                + struct.pack("<8h8b", 203, 0, 5, 2, 2, tile[203], 204, 1, 1, 0, 1, 0, 0, 0, 10, 10)
+                + struct.pack("<3i8d", 1, 1, 1, 1/32, 3/32, 0, 1/32, -1, 2/32, 0, 1/3))
+        block = dict(offset=0, count=3, effects=1, refs=[0, 42, ~tile[204]], groups=1)
+        wire = dict(actors=[7], blocks=[block], actionRows=base64.b64encode(data).decode())
+        return game, ref, obs, wire, gold, commands
+
+    def test_live_actions_match_replay_for_remote_scatter_and_two_click_skill(self):
+        game, ref, obs, wire, gold, commands = self._remote_skill_case()
+        for direct in (False, True):
+            sample, rows = game.local_options(obs, wire, 7, 1, direct=direct)
+            if direct:
+                buffers = {k: np.empty_like(gold[k]) for k in ("choices", "geometry", "effects", "effect_features")}
+                rows.write(buffers)
+                sample.update(buffers)
+            self.assertEqual([rows[i] for i in range(3)], commands)
+            for key in ("choices", "geometry", "effects", "effect_features", "tokens", "features"):
+                np.testing.assert_array_equal(sample[key], gold[key])
+            args = (obs["revision"], 7, "beam", 204, [206, 207])
+            actual, expected = game.destination_options(*args), ref.destination_options(*args)
+            for key in actual:
+                np.testing.assert_array_equal(actual[key], expected[key])
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA required for pinned input comparison")
+    @torch.inference_mode()
+    def test_csharp_graph_inputs_match_live_rows_and_skill_destination(self):
+        from cuda_rollout import CudaRollout
+        from managed_batch import BatchGame, backend
+        from rollout_batch import MixedMode
+
+        if backend() is None:
+            self.skipTest("C# batch runtime unavailable")
+        game, _, obs, wire, _, commands = self._remote_skill_case()
+        native = LiveEpisode(dict(game.initial, modelRows=True), game.vocab)
+        native.compiled = BatchGame(native)
+        keys = sorted(game.units)
+        header = b"".join(struct.pack("<ii", key, game.units[key]["cell"]) for key in keys)
+        data = header + b"".join(game.fragments[key][1].tobytes() for key in keys)
+        frame = dict(obs, featureWidth=40, tokenRows=base64.b64encode(data).decode())
+        wire = dict(wire, endTurn=False)
+        with self.assertRaises(ValueError):
+            native.selection(dict(frame, tokenRows=data[:-1]), wire, units_only=True)
+        model = PointPolicy(len(game.vocab), width=16, heads=2, layers=1).cuda().eval()
+        baseline, managed = (CudaRollout(model, "cuda") for _ in range(2))
+        for runner in (baseline, managed):
+            runner.batcher = SimpleNamespace(capacity=4)
+        mode = MixedMode(.05)
+
+        def check(expected, actual, board):
+            def run(runner, sample):
+                rng = torch.Generator(device="cuda").manual_seed(159)
+                items = [(sample, rng, -.125), (sample, None, 0.), (sample, rng, -.25)]
+                result = runner.score_batch(items, board, mode)
+                stage = runner.stages[board, 4]
+                self.assertIsNone(runner.disabled_reason)
+                np.testing.assert_array_equal(stage.device.cpu().numpy(), stage.host_bytes)
+                return result, rng.get_offset(), stage.host_bytes.copy()
+            a, b = run(baseline, expected), run(managed, actual)
+            self.assertEqual(a[:2], b[:2])
+            np.testing.assert_array_equal(a[2], b[2])
+
+        expected, ids = baseline.selection(game, obs, wire)
+        actual, actor_ids = managed.selection(native, frame, wire)
+        self.assertEqual(ids, actor_ids)
+        check(expected, actual, True)
+        expected, _ = game.local_options(obs, wire, 7, 1, direct=True)
+        actual, decoded = native.local_options(frame, wire, 7, 1, direct=True)
+        self.assertEqual([decoded[i] for i in range(3)], commands)
+        check(expected, actual, False)
+        args = (obs["revision"], 7, "beam", 204, [206, 207, 219])
+        check(game.destination_options(*args), native.destination_options(*args), False)
+        self.assertEqual(managed.stats["csharpBoardInputs"], 3)
+        self.assertEqual(managed.stats["csharpLocalInputs"], 6)
+        if backend().copy:
+            self.assertEqual(managed.stats["csharpUploadBytes"], managed.stats["inputBytes"])
+        with self.assertRaises(ValueError):
+            native.destination_options(1, *args[1:])
+
+    def test_packed_rows_match_full_observation_across_move_and_cooldown(self):
+        attack = dict(self.catalog[0]["attacks"][0], damageType="Physical")
+        actor = unit(1, 0, 210, "beast", attacks=[attack], Skills=[dict(Id="beam", ReadyOwnTurn=1)])
+        initial = dict(self.initial, observation=dict(self.obs, units=[actor]))
+        vocab = vocabulary(self.catalog)
+        live = LiveEpisode(initial, vocab)
+        live.selection(initial["observation"], self.legal, units_only=True)
+        before = live.fragments[1]
+        updated = dict(actor, cell=237, attacks=[dict(attack, Maximum=12, damageType="Magical")],
+                       hp=5, shield=2, attacksReceivedThisTurn=1, Skills=[dict(Id="beam", ReadyOwnTurn=4)])
+        oracle = Episode(dict(self.initial, observation=dict(self.obs, units=[updated])), vocab)
+        root = oracle.fragments[1][1][0, 4:29]
+        raw = (struct.pack("<iii25f", 1, 0, 237, *root) +
+               struct.pack("<ii6f", 1, 1, 4/32, 12/32, 2/4, 1/8, 3/8, 1) +
+               struct.pack("<iif", 1, -2, 3/5))
+        delta = dict(baseRevision=0, revision=1, player=0, ownTurns=[1, 1], changedUnits=[], removedUnits=[],
+                     tokenRows=base64.b64encode(raw).decode())
+        live.observe(delta)
+        self.assertIs(before, live.fragments[1])
+        self.assertEqual(actor["cell"], 210)
+        self.assertEqual(live.occupants, oracle.occupants)
+        self.assertEqual(live.board_dirty, {1})
+        for actual, expected in zip(live.fragments[1][:2], oracle.fragments[1][:2], strict=True):
+            np.testing.assert_array_equal(actual, expected)
+        live.selection(delta, self.legal, units_only=True)
+        cooldown = base64.b64encode(struct.pack("<iif", 1, -2, 2/5)).decode()
+        live.observe(dict(delta, baseRevision=1, revision=2, ownTurns=[2, 1], tokenRows=cooldown))
+        self.assertEqual(live.fragments[1][1][2, 6], np.float16(2/5))
+        self.assertFalse(live.board_dirty)
+        with self.assertRaises(ValueError):
+            live.observe(dict(delta, baseRevision=1, revision=3))
+
+    def test_shared_rows_match_replay_after_moves_cooldowns_and_roster_changes(self):
+        from contextlib import nullcontext
+        attack = dict(self.catalog[0]["attacks"][0], damageType="Physical")
+        actor = unit(7, 0, 210, "beast", attacks=[attack], Skills=[dict(Id="beam", ReadyOwnTurn=4)])
+        other = unit(3, 1, 54)
+        vocab = vocabulary(self.catalog)
+        initial = dict(self.initial, observation=dict(self.obs, units=[actor, other]))
+        live = LiveEpisode(initial, vocab)
+        with patch.object(Episode, "fragment", side_effect=AssertionError("numeric encoding ran")):
+            direct = LiveEpisode(dict(initial, modelRows=True), vocab)
+
+        def check(revision, units, changed=(), removed=()):
+            obs = dict(self.obs, units=units, revision=revision, ownTurns=[revision + 1, 1], player=revision % 2)
+            ref = Episode(self.initial, vocab)
+            expected, ids = ref.selection(obs, self.legal, units_only=True)
+            block = bytearray()
+            for u in sorted(units, key=lambda u: u["id"]):
+                f = ref.fragments[u["id"]][1]
+                block.extend(struct.pack("<ii25f", u["id"], u["cell"], *f[0, 4:29]))
+                for row in f[1:1 + len(u["attacks"])]:
+                    block.extend(struct.pack("<6f", *row[3:8], row[MAGICAL_FEATURE]))
+                for row in f[1 + len(u["attacks"]):]:
+                    block.extend(struct.pack("<f", row[6]))
+            delta = dict(baseRevision=max(0, revision - 1), revision=revision, ownTurns=obs["ownTurns"],
+                         player=obs["player"], changedUnits=changed, removedUnits=removed,
+                         sharedRows=True, tokenRows=bytes(block))
+            ordered = sorted(ref.units)
+            header = b"".join(struct.pack("<ii", k, ref.units[k]["cell"]) for k in ordered)
+            matrix = b"".join(ref.fragments[k][1].tobytes() for k in ordered)
+            full = dict(delta, tokenRows=header + matrix, featureWidth=40)
+            for game, frame in [(live, delta), (direct, full)]:
+                with patch.object(Episode, "fragment", side_effect=AssertionError("numeric encoding ran")) \
+                        if game is direct else nullcontext():
+                    actual, actual_ids = game.selection(frame, self.legal, units_only=True)
+                self.assertEqual(actual_ids, ids)
+                self.assertEqual(game.occupants, ref.occupants)
+                for key in ("board", "board_features", "actors"):
+                    np.testing.assert_array_equal(actual[key], expected[key])
+                for key in ref.units:
+                    for j in (0, 1):
+                        np.testing.assert_array_equal(game.fragments[key][j], ref.fragments[key][j])
+
+        check(0, [actor, other])
+        actor = dict(actor, cell=237, hp=3, attacks=[dict(attack, damageType="Magical", Maximum=12)])
+        check(1, [actor, other])
+        check(2, [actor], removed=[3])
+        summon = unit(8, 1, 56)
+        check(3, [actor, summon], changed=[summon])
+        actor = dict(actor, side=1, Skills=[])
+        check(4, [actor, summon], changed=[actor])
+        with self.assertRaisesRegex(ValueError, "size"):
+            direct.apply_dense(b"")
+        with self.assertRaisesRegex(ValueError, "order"):
+            direct.apply_dense(bytes(16 + 3 * 40 * 2))
+        with self.assertRaisesRegex(ValueError, "layout"):
+            live.observe(dict(revision=5, baseRevision=4, changedUnits=[], removedUnits=[], ownTurns=[6, 1],
+                              tokenRows=b"", sharedRows=True))
+
+    def test_packed_layout_changes_and_legacy_snapshots(self):
+        actor = unit(1, 0, 210)
+        game = LiveEpisode(dict(self.initial, observation=dict(self.obs, units=[actor])), vocabulary(self.catalog))
+        summon = unit(2, 1, 230, "beast", Skills=[dict(Id="beam", ReadyOwnTurn=4)])
+        delta = dict(baseRevision=0, revision=1, player=0, ownTurns=[1, 1], changedUnits=[summon],
+                     removedUnits=[3], tokenRows="")
+        game.observe(delta)
+        self.assertIn(("skill", "beam"), game.fragments[2][2])
+        converted = dict(summon, side=0, Skills=[])
+        game.observe(dict(delta, baseRevision=1, revision=2, changedUnits=[converted], removedUnits=[1]))
+        self.assertEqual(list(game.units), [2])
+        self.assertEqual(game.fragments[2][1].shape[0], 1)
+        self.assertEqual(game.fragments[2][1][0, 0], 1)
+        game.observe(dict(baseRevision=2, revision=3, player=0, ownTurns=[2, 1],
+                          changedUnits=[dict(converted, hp=4)], removedUnits=[]))
+        self.assertEqual(game.fragments[2][1][0, 5], 4/64)
+
     def test_unit_snapshots_cover_damage_attacks_and_cooldowns_without_field_events(self):
         vocab = vocabulary(self.catalog)
         actor = unit(1, 0, 210, attacks=self.catalog[0]["attacks"], Skills=[dict(Id="beam", ReadyOwnTurn=1)])
@@ -625,8 +1000,8 @@ class CellTokenTest(unittest.TestCase):
             model = PointPolicy(len(vocab), width=16, heads=2, layers=1).to(device)
             self.assertTrue(torch.isfinite(model.objective(batch)[0]).item())
 
-    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for incremental board updates")
-    def test_cached_board_matches_full_state_across_events_and_model_updates(self):
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for full board updates")
+    def test_board_matches_full_state_across_events_and_model_updates(self):
         from cuda_rollout import CudaRollout
         from encoding import TERRAIN_COLUMNS
         init = dict(self.initial, width=47, height=28, objectiveCells=list(range(1, 8)),
@@ -638,7 +1013,7 @@ class CellTokenTest(unittest.TestCase):
         states[40].update(NextAttackTurn=5, Skills=[dict(Id="beam", ReadyOwnTurn=4)])
         rev = 0
         @torch.inference_mode()
-        def check(changed=(), removed=(), side=0, turn=1, reuse=True):
+        def check(changed=(), removed=(), side=0, turn=1):
             nonlocal rev
             for i in removed:
                 states.pop(i)
@@ -649,9 +1024,9 @@ class CellTokenTest(unittest.TestCase):
                          changedUnits=changed, removedUnits=removed)
             sample, _ = runner.selection(game, delta if rev else obs, self.legal)
             full, _ = Episode(init, game.vocab).selection(obs, self.legal)
-            before = runner.stats["boardUnitRowsReused"]
+            before = runner.stats["boardUnitRowsProjected"]
             scores, value = runner.score(sample, board=True)
-            self.assertEqual(runner.stats["boardUnitRowsReused"] > before, reuse)
+            self.assertEqual(runner.stats["boardUnitRowsProjected"] - before, runner.stages[True, 1].capacities[0])
             ref = model.select_units(selection_batch([full], "cuda"))
             torch.testing.assert_close(scores, ref[0], atol=2e-5, rtol=1e-4)
             torch.testing.assert_close(value, ref[1], atol=2e-5, rtol=1e-4)
@@ -663,16 +1038,19 @@ class CellTokenTest(unittest.TestCase):
             torch.testing.assert_close(stage.keys_values[:, :, :mem.size(1)], runner.engine.kv(mem, True),
                                        atol=2e-5, rtol=1e-4)
             rev += 1
-        check(reuse=False)
+        check()
+        check()
         check([dict(states[39], cell=480, hp=1, side=0, shield=4, tags="Flying", Buffs=[dict(Kind="Slow")])])
         check(turn=2)
-        check(side=1, turn=2, reuse=False)
+        check(side=1, turn=2)
         check([dict(states[41], hp=5, attacksReceivedThisTurn=2)], side=1, turn=2)
-        check([unit(90, 1, 60)], removed=[20], side=1, turn=2, reuse=False)
-        check([dict(states[i], hp=2) for i in range(1, 14)], side=1, turn=2, reuse=False)
+        check([unit(90, 1, 60)], removed=[20], side=1, turn=2)
+        check([dict(states[i], hp=2) for i in range(1, 14)], side=1, turn=2)
         with torch.no_grad():
             model.features.weight.add_(0.03)
-        check(side=1, turn=2, reuse=False)
+        check(side=1, turn=2)
+        check(side=1, turn=2)
+        runner.release_games()
         check(side=1, turn=2)
         self.assertIsNone(runner.disabled_reason)
 
@@ -704,6 +1082,69 @@ class CellTokenTest(unittest.TestCase):
                 torch.testing.assert_close(bank[:, :, 1:].movedim(2, 0), runner.engine.kv(mem,False),
                                            atol=2e-5, rtol=1e-4)
         self.assertEqual(runner.stats["localTerrainRowsProjected"], runner.engine.terrain_rows)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for graph replay")
+    def test_learner_graphs_refresh_parameters_and_all_terrain_banks(self):
+        from cuda_rollout import CudaRollout
+        from ppo_rollouts import LearnerGraphs
+        from rollout_batch import MixedMode
+
+        vocab = vocabulary(self.catalog)
+        def model():
+            return PointPolicy(len(vocab), width=16, heads=2, layers=2).cuda().eval()
+
+        game = Episode(self.initial, vocab)
+        obs = dict(self.obs, revision=0, units=[unit(1, 0, 210), unit(2, 1, 213)])
+        legal = dict(endTurn=False, skills=[], moves=[dict(unit=1, cell=c, attacks=[]) for c in (210, 211, 212)])
+        learner = SimpleNamespace(model=model(), device=torch.device("cuda"))
+        graphs = LearnerGraphs()
+        graphs.bind(learner)
+        runner = learner.rollout
+        self.assertIsNot(runner.model, learner.model)
+
+        @torch.inference_mode()
+        def scores(r):
+            board, _ = r.selection(game, obs, legal)
+            local, _ = game.local_options(obs, legal, 1, 1)
+            result = (*r.score(board, board=True), *r.score(local, board=False))
+            return [x.clone() for x in result]
+
+        previous = scores(runner)
+        captured = {key: stage.graph for key, stage in runner.stages.items()}
+        self.assertEqual(runner.captures, 2)
+        with torch.inference_mode():
+            runner.engine.local_table(2048)  # The captured local stage still reads its older bank.
+        learner.model = model()
+        runner.batcher = SimpleNamespace(capacity=2)
+        with self.assertRaisesRegex(RuntimeError, "collection"):
+            graphs.bind(learner)
+        runner.release_games()
+        graphs.bind(learner)
+        self.assertIs(learner.rollout, runner)
+        actual = scores(runner)
+        fresh = CudaRollout(learner.model, learner.device)
+        expected = scores(fresh)
+        self.assertEqual(runner.captures, 0)
+        for key, graph in captured.items():
+            self.assertIsNotNone(graph)
+            self.assertIs(runner.stages[key].graph, graph)
+        self.assertFalse(torch.equal(previous[1], actual[1]))
+        torch.testing.assert_close(actual, expected, rtol=1e-4, atol=2e-5)
+
+        runner.batcher = SimpleNamespace(capacity=2, mixed_mode=MixedMode(.05))
+        rng = torch.Generator(device="cuda").manual_seed(453)
+        reference = torch.Generator(device="cuda").manual_seed(453)
+        with torch.inference_mode():
+            for shared in (True, False):
+                runner.batcher.mixed_mode = MixedMode(.05) if shared else None
+                mode = runner.decision_mode(rng, .05)
+                result = runner.decide_batch(mode, [(game, obs, legal, rng)])[0]
+                target = fresh.decide_batch(.05, [(game, obs, legal, reference)])[0]
+                self.assertEqual(result[0], target[0])
+                np.testing.assert_allclose(result[1:], target[1:], atol=2e-5)
+                torch.testing.assert_close(rng.get_state(), reference.get_state())
+                self.assertIsNone(runner.disabled_reason)
+                self.assertEqual(runner.captures, 2)
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for graph replay")
     @torch.inference_mode()
@@ -761,7 +1202,7 @@ class CellTokenTest(unittest.TestCase):
     @torch.inference_mode()
     def test_partial_cuda_batches_preserve_each_games_choices_and_random_stream(self):
         from cuda_rollout import CudaRollout
-        from rollout_batch import BoardRequest, RolloutBatcher
+        from rollout_batch import BoardRequest, MixedMode, RolloutBatcher
 
         vocab = vocabulary(self.catalog)
         model = PointPolicy(len(vocab), width=16, heads=2, layers=2).cuda().eval()
@@ -774,10 +1215,10 @@ class CellTokenTest(unittest.TestCase):
             moves = [dict(unit=1, cell=c, attacks=[]) for c in (cell, cell + 1)]
             legal = self.legal if index == 1 else dict(endTurn=False, moves=moves, skills=[])
             games.append((Episode(initial, vocab), obs, legal))
-        for mode in (0.05, "greedy"):
+        for mode in (0.05, "greedy", MixedMode(0.05)):
             def generators():
-                return [None if mode == "greedy" else torch.Generator(device="cuda").manual_seed(100+i)
-                        for i in range(len(games))]
+                return [None if mode == "greedy" or isinstance(mode, MixedMode) and i % 2
+                        else torch.Generator(device="cuda").manual_seed(100+i) for i in range(len(games))]
             batch_rng, single_rng = generators(), generators()
             # Revisit previously used stages with shuffled lanes and local end-turn skips.
             for indices in ((0, 1, 2, 3, 4), (2, 1), (3, 0, 1), (1,), (4, 0), (2, 3, 4, 0), (4, 3, 2, 1, 0)):
@@ -795,6 +1236,7 @@ class CellTokenTest(unittest.TestCase):
                     np.testing.assert_allclose([value, logp], [expected_value, expected_logp], atol=2e-5)
                     if batch_rng[i] is not None:
                         self.assertTrue(torch.equal(batch_rng[i].get_state(), single_rng[i].get_state()))
+        self.assertGreater(combined.stats["mixedBatches"], 0)
         self.assertIsNone(combined.disabled_reason)
         self.assertEqual({size for board, size in combined.stages if board}, {1, 2, 4, 5})
         self.assertEqual({size for board, size in combined.stages if not board}, {1, 2, 4})
@@ -856,14 +1298,13 @@ class CellTokenTest(unittest.TestCase):
         self.assertIsNone(runner.batcher)
         self.assertFalse(runner.stats)
         self.assertEqual(runner.stages[True, 1].terrain, [None])
-        self.assertEqual(runner.stages[True, 1].previous, [None])
         second = dict(self.initial, terrain=[dict(kind="Forest", cell=210)])
         changed = dict(obs, units=[unit(1, 0, 210, hp=2, shield=3)])
         actual = runner.decide(Episode(second, vocab), changed, legal, None, 0.)
         fresh = CudaRollout(model, "cuda").decide(Episode(second, vocab), changed, legal, None, 0.)
         self.assertEqual(runner.captures, 0)
         self.assertIsNone(runner.disabled_reason)
-        self.assertEqual(runner.stats["boardUnitRowsReused"], 0)
+        self.assertGreater(runner.stats["boardUnitRowsProjected"], 0)
         self.assertEqual(runner.stats["boardTerrainRowsProjected"], 400)
         self.assertEqual(actual[0], fresh[0])
         np.testing.assert_allclose(actual[1:], fresh[1:], atol=2e-5)

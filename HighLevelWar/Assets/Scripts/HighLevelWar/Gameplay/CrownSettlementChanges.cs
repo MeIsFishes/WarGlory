@@ -169,7 +169,7 @@ namespace HighLevelWar
             if(!IsTarget(state,attacker,definition))return false;
             if(!CrownBoardRules.Footprint(attacker,origin).Intersects(reserved) &&
                 AttackProblem(state,attacker,origin,definition,attackId,out _)==null)return true;
-            var cells=CrownBoardRules.Reachable(state,attacker,out _,reserved:reserved);
+            using var cells=CrownBoardRules.ReachableCells(state,attacker,reserved:reserved);
             int best=int.MaxValue;
             foreach(var pair in cells)
             {

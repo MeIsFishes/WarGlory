@@ -9,13 +9,12 @@ namespace HighLevelWar
     {
         private readonly CrownTaskResponseBinding[] bindings;
         private CrownIncomingDamageListeners(CrownTaskResponseBinding[] bindings){this.bindings=bindings;}
-        internal static CrownIncomingDamageListeners Create(CrownArmyState army,ICrownUnitStats target)
+        internal static CrownIncomingDamageListeners Create(List<CrownTechnologyCsvData> candidates,ICrownUnitStats target)
         {
             List<CrownTaskResponseBinding> listeners=null;
-            if(army?.Progression.CompletedTechnologies!=null)foreach(var id in army.Progression.CompletedTechnologies)
+            if(candidates!=null)foreach(var data in candidates)
             {
-                var data=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(data==null || !data.Responses.Has(ECrownTaskResponse.IncomingDamage) || !data.Applies(target))continue;
+                if(!data.Applies(target))continue;
                 listeners??=new List<CrownTaskResponseBinding>();
                 // Blackboard injections contain immutable value entries; copy the mutable binding arrays.
                 int index=Array.IndexOf(data.Responses.Targets,ECrownTaskResponse.IncomingDamage);

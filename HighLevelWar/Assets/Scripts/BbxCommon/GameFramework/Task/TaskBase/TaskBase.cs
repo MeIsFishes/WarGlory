@@ -249,6 +249,22 @@ namespace BbxCommon
         {
             m_OwnedTaskInstances = taskInstances;
         }
+
+        // Only for completed built-in immediate trees. Keep immutable topology and
+        // constant fields, never preserve a context, its slot indices or an output binding.
+        internal void BindImmediateTree(TaskContextBase context, TaskBlackboardBinding binding)
+        {
+            for (int i = 0; i < m_OwnedTaskInstances.Count; i++)
+            {
+                var node = m_OwnedTaskInstances[i];
+                node.TaskContext = context;
+                node.m_BlackboardBinding = binding;
+                if (context != null) continue;
+                node.m_State = ETaskRunState.None;
+                node.m_BlackboardFieldIndexes.Clear();
+                if (node is TaskOnceBlackboardNumber number) number.ResetOutputBinding();
+            }
+        }
         #endregion
 
         #region Read Field Info

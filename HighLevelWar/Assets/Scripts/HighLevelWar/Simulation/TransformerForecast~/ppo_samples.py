@@ -1,8 +1,10 @@
 """Encode a published PPO game on the CPU using its recorded decisions and rewards."""
 import gzip
 
+import numpy as np
 import orjson
 
+from encoding import TERRAIN_COLUMNS, WINDOW_SIDE
 from prepare import digest
 from replay import LIVE_SCHEMA, REWARD_VERSION, decision_steps, policy_command, policy_episode, receipt_file
 
@@ -18,6 +20,27 @@ def add_returns(steps, final_value, gae_lambda):
         step["return"] = step["oldValue"] + trace
         next_value = step["oldValue"]
     return steps
+
+
+def prepare_terrain(trajectory, game):
+    """Share each immutable feature prefix once per episode before crossing the process boundary."""
+    windows = {}
+
+    def split(sample, name, field, window, kinds):
+        n = len(kinds)
+        if window not in windows:
+            # Preserve the batch's x, y, terrain, objective ordering across maps.
+            x, y = sample[name][:n, 2:].astype(np.int64).T
+            keys = (x * (1 << 32) + y) * (2 * len(TERRAIN_COLUMNS)) + kinds
+            windows[window] = keys, sample[field][:n].copy()
+        sample[name + "_terrain"] = windows[window]
+        sample[field] = sample[field][n:].copy()
+
+    for sample in trajectory:
+        split(sample, "board", "board_features", None, game.terrain_kinds)
+        indices = sample.pop("terrain_indices", None)
+        if indices is not None:
+            split(sample, "tokens", "features", indices.tobytes(), (indices - 1) // WINDOW_SIDE**2)
 
 
 def encode_episode(folder, episode, identity, model_sha, opponent_sha, build, gae_lambda):
@@ -57,6 +80,7 @@ def encode_episode(folder, episode, identity, model_sha, opponent_sha, build, ga
         raise ValueError(f"Incomplete PPO trajectory for seed {seed}, side {side}")
     cutoff = None
     if trajectory:
+        prepare_terrain(trajectory, game)
         if terminal is None:
             cutoff = game, before
         else:
