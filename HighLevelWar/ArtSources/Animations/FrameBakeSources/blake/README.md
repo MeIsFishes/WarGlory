@@ -11,7 +11,7 @@
 
 [步行姿态参考](https://threejs.org/examples/webgl_animation_skinning_blending.html)来自 Three.js 展示的 Mixamo 骨骼动画。只取 Walk 的两次落脚与两次过步，依据腿长归一化后适配布莱克比例。主角身体、肩饰、腰带、披风和武器以同级 idleA 为对照，放狼与追咬另用技能时钟。
 
-[Rig](Rig/) 保存离线素材与制帧代码。WalkAtlas 是按五级待机姿态补齐弓后遮挡的布料底图，Walk.csv 为四个取样时刻的髋、膝、踝与趾关节参考。射击按拉弦手至握把的方向定弓面，两个弓梢各接一段弦。Down24 与 Down135 以同级待机为基础绘制下挥。Layers 保留当前分层，Archive 保存前推、上挑旧图及当时的拼接位置。游戏不加载这些离线文件。
+[Rig](Rig/) 保存离线素材与制帧代码。WalkAtlas 是按五级待机姿态补齐弓后遮挡的布料底图，Walk.csv 为四个取样时刻的髋、膝、踝与趾关节参考。射击按拉弦手至握把的方向定弓面，两个弓梢各接一段弦。下挥使用 Rig/Redraw 中各级的 bash 原画。Layers 保留当前分层，游戏不加载这些离线文件。
 
 ## 猎弓与本体配准
 

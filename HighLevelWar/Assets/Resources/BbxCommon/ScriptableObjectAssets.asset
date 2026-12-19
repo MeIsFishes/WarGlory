@@ -1971,7 +1971,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human1_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Idle.asset
@@ -1981,7 +1980,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human2_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Idle.asset
@@ -1991,7 +1989,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human3_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Idle.asset
@@ -2001,7 +1998,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human4_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Idle.asset
@@ -2011,7 +2007,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Human5_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Idle.asset
@@ -2021,7 +2016,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf1_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Idle.asset
@@ -2031,7 +2025,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf2_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Idle.asset
@@ -2041,7 +2034,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf3_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Idle.asset
@@ -2051,7 +2043,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf4_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Idle.asset
@@ -2061,7 +2052,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Wolf5_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo1_Idle.asset
@@ -2071,7 +2061,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo1_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo1_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo1_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo1_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Move.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Fatigue.asset
@@ -2079,7 +2068,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo2_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Move.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Fatigue.asset
@@ -2087,7 +2075,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo3_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Move.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Fatigue.asset
@@ -2095,7 +2082,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo4_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Move.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Fatigue.asset
@@ -2103,7 +2089,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Hit_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Primary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Melee_A.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blake_Solo5_Melee_B.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GreyWolf_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GreyWolf_Move.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GreyWolf_Fatigue.asset
