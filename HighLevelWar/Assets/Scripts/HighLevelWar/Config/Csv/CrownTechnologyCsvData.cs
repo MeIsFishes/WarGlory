@@ -5,7 +5,7 @@ namespace HighLevelWar
 {
     public sealed class CrownTechnologyCsvData : CsvDataBase<CrownTechnologyCsvData>
     {
-        public string Id,IconKey;
+        public string Id,IconKey,StatusSource;
         public string[] Prerequisites=Array.Empty<string>(),Excludes=Array.Empty<string>();
         public CrownFaction[] Factions;
         public string[] BuildingKeys;
@@ -33,6 +33,7 @@ namespace HighLevelWar
             BuildingKeys=GetStringArrayFromKey(nameof(BuildingKeys));
             Prerequisites=GetStringArrayFromKey(nameof(Prerequisites));Excludes=GetStringArrayFromKey(nameof(Excludes));
 
+            StatusSource=GetStringFromKey(nameof(StatusSource),"");
             IconKey=GetStringFromKey(nameof(IconKey));Tier=ParseIntFromKey(nameof(Tier));
             Food=ParseIntFromKey(nameof(Food));Gold=ParseIntFromKey(nameof(Gold));Turns=ParseIntFromKey(nameof(Turns));Placeholder=ParseIntFromKey(nameof(Placeholder))==1;
             Responses=CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),GetStringFromKey("TaskKeys"),GetStringFromKey("TaskBlackboard"));

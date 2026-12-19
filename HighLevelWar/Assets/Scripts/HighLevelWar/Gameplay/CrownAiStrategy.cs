@@ -179,7 +179,7 @@ namespace HighLevelWar
                     var capture=Definition(s,u.CaptureBuilding);
                     PrepareIntent(c,ECrownStrategicTask.Capture,stance,u.Cell,capture.Id,0,70);break;
                 case ECrownStrategyBranch.Yield:
-                    var building=CrownBoardRules.Map(s).Buildings.Find(b=>CrownBoardRules.Footprint(u).Intersects(b) && s.Buildings.Exists(x=>x.Id==b.Id && x.Owner==u.Owner && x.Order==CrownOrderKind.Recruit && x.Remaining==0));
+                    var building=CrownBoardRules.Map(s).Buildings.Find(b=>CrownBoardRules.Footprint(u).Intersects(b) && s.Buildings.Exists(x=>x.Id==b.Id && x.Owner==u.Owner && x.ReadyToDeploy));
                     CrownCell? blockedPoint=null;
                     if(building==null)
                     {
@@ -430,7 +430,7 @@ namespace HighLevelWar
                 t.Priority>=50 || t.PartnerId!=0 || t.ReplanAfterTurn>s.Armies[u.Owner].Info.OwnTurn)return false;
             if(t.Kind!=ECrownStrategicTask.None && t.Kind!=ECrownStrategicTask.Capture && t.Kind!=ECrownStrategicTask.Attack)return false;
             foreach(var b in s.Buildings)
-                if(b.Owner==u.Owner && b.Order==CrownOrderKind.Recruit && b.Remaining==0 && CrownBoardRules.Footprint(u).Intersects(Definition(s,b.Id)))return false;
+                if(b.Owner==u.Owner && b.ReadyToDeploy && CrownBoardRules.Footprint(u).Intersects(Definition(s,b.Id)))return false;
             return true;
         }
         private static bool KnownRoute(TaskContextCrownAi c,CrownUnitState unit,CrownCell from,CrownCell to)
@@ -454,25 +454,6 @@ namespace HighLevelWar
                 return true;
             }
             finally {proxy.CollectToPool();}
-        }
-        internal static bool ShouldCommand(TaskContextCrownAi c)
-        {
-            int benefiting=0;var s=c.State;var map=CrownBoardRules.Map(s);
-            foreach(var u in c.Friendly)
-            {
-                var d=CrownBoardRules.UnitData(u);
-                if(u.Hp<=0 || u.Acted || d.Movement!=CrownMovement.Foot || u.Strategy==null || u.Strategy.Kind==ECrownStrategicTask.None || Arrived(s,u,u.Cell))continue;
-                var field=DistanceField(s,u);int ordinary=int.MaxValue,boosted=int.MaxValue;
-                using var cells=CrownBoardRules.ReachableCells(s,u,CrownBoardRules.MovementTotal(u,1));
-                foreach(var pair in cells)
-                {
-                    if(CrownBoardRules.Occupant(s,u,pair.Key)!=null || Danger(c,u,pair.Key)>=u.Hp)continue;
-                    int distance=field[pair.Key.Y*map.Width+pair.Key.X];boosted=Math.Min(boosted,distance);
-                    if(pair.Value<=CrownBoardRules.MovementTotal(u))ordinary=Math.Min(ordinary,distance);
-                }
-                if(boosted<ordinary)benefiting++;
-            }
-            return benefiting>=(c.StrategyEmergency!=null?1:2);
         }
 
         public static void Validate(CrownBattleState s,CrownUnitState u)

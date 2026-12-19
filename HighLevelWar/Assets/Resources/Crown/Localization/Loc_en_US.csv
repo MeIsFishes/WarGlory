@@ -2810,3 +2810,71 @@ CROWN_WT_TOAST_NAME,Mighty Toast
 CROWN_IMP_HUNT_NAME,Hunt
 CROWN_IMP_HUNT_DESC,Spend {SpCost} SP to dive beside an enemy within {Cast.Range} tiles and deal {Attack.DamageMin}–{Attack.DamageMax} physical damage based on current attack. Killing the target restores movement and attack.
 CROWN_IMP_HUNT_TECH,Wyvern Knights gain Hunt. A diving kill lets the rider act again. +{Changes.SpMax.Flat} maximum SP and +{Changes.SpRecovery.Flat} SP per turn.
+CROWN_BLAKE_UP_STRONG,Strong Bow
+CROWN_BLAKE_UP_STRONG_DESC,"Bow damage +{Changes.DamageMin.Flat} to +{Changes.DamageMax.Flat}, including Whistling Arrow."
+CROWN_BLAKE_UP_PIERCE,Heavy Arrow
+CROWN_BLAKE_UP_PIERCE_DESC,"Ordinary shots in wolf form deal {Skill.blake-pierce.Multiplier:0%} of pre-mitigation damage to the unit behind the target, including allies."
+CROWN_BLAKE_UP_TRACK,Follow the Whistle
+CROWN_BLAKE_UP_TRACK_DESC,Increase the first bite bonus against marked prey to {Amount}.
+CROWN_BLAKE_UP_HUNT,Pack Hunt
+CROWN_BLAKE_UP_HUNT_DESC,Other allied units in wolf form deal +{Amount} melee damage to marked prey.
+CROWN_BLAKE_UP_GUARD,Guard Dog
+CROWN_BLAKE_UP_GUARD_DESC,Maximum shield +{Changes.Shield.Flat} while accompanied.
+CROWN_BLAKE_UP_POUNCE,Pounce
+CROWN_BLAKE_UP_POUNCE_DESC,"With a companion, strike with the bow at one tile or shoot at {Amount} tiles, then bite. A wolf released that turn cannot move or initiate attacks."
+CROWN_BLAKE_UP_FETCH,Retriever
+CROWN_BLAKE_UP_FETCH_DESC,"Bite kills restore {Amount} HP to Blake and his companion, once while sharing a body."
+CROWN_BLAKE_UP_RUN,Forest Runner
+CROWN_BLAKE_UP_RUN_DESC,Released wolf gains +{SummonChanges.Move.Flat} movement and ignores extra forest costs.
+CROWN_BLAKE_UP_FUR,Thick Fur
+CROWN_BLAKE_UP_FUR_DESC,Released wolf gains +{SummonChanges.Hp.Flat} HP and +{SummonChanges.Armor.Flat} armor.
+CROWN_BLAKE_UP_FANG,Maul
+CROWN_BLAKE_UP_FANG_DESC,Released wolf bite damage +{SummonChanges.DamageMin.Flat} to +{SummonChanges.DamageMax.Flat}.
+CROWN_BLAKE_NAME,Blake
+CROWN_BLAKE_DESC,"A hunter who calls his hound to marked prey with a whistling arrow. Under the full moon both transform, and the wolf can hunt alone."
+CROWN_BLAKE_TITLE,The Hunter
+CROWN_BLAKE_ATTACK_BOW,Hunting Bow
+CROWN_BLAKE_ATTACK_GREATBOW,Hunting Bow
+CROWN_BLAKE_ATTACK_HOUND,Hound Bite
+CROWN_BLAKE_ATTACK_FANG,Wolf Bite
+CROWN_BLAKE_ATTACK_BASH,Bow Strike
+CROWN_BLAKE_ATTACK_WHISTLE,Whistling Arrow
+CROWN_BLAKE_WHISTLE,Whistling Arrow
+CROWN_BLAKE_WHISTLE_DESC,"Spend {SpCost} SP to deal bow damage at range {Cast.MinRange} to {Cast.Range}. Until your next turn, your companion’s first bite on that target deals +{BiteBonus} damage. Uses the attack action."
+CROWN_BLAKE_RELEASE,Release Wolf
+CROWN_BLAKE_RELEASE_DESC,"Once per full moon, release a controllable wolf onto an adjacent empty tile until moonset. Keeps the attack action."
+CROWN_BLAKE_GREY,Grey Wolf
+CROWN_BLAKE_GREY_DESC,Under moonlight Blake’s hound becomes a grey wolf that can pursue prey alone.
+CROWN_BLAKE_PREY,First bite damage +{0}.
+CROWN_BLAKE_SPENT,First bite spent. The prey remains marked.
+CROWN_MUSA_NAME,Musa
+CROWN_MUSA_TITLE,The Prophet
+CROWN_MUSA_DESC,"Guides say Musa never carries a waterskin. Yet whenever they make camp, he is the first to pour water for others."
+CROWN_MUSA_UNIT,"A camel-mounted prophet who strikes with his staff, heals allies and lets a comrade act again."
+CROWN_MUSA_STAFF,Staff Strike
+CROWN_MUSA_GRIT,Sand
+CROWN_MUSA_HEAL,Healing Staff
+CROWN_MUSA_DEW,Blessed Dew
+CROWN_MUSA_FORESIGHT,Foresight
+CROWN_MUSA_DEW_DESC,Wounded allies on a tile within {Cast.Range} tiles and its four neighbors each drink nectar for {Skill.nomad-nectar.Minimum}–{Skill.nomad-nectar.Maximum} HP. Costs {GoldCost} gold and an attack action. Cooldown {Cooldown} turns.
+CROWN_MUSA_FORESIGHT_DESC,Restore full movement and one attack opportunity to a non-hero unit you control within {Cast.Range} tiles that has moved or spent its attack this turn. Costs {SpCost} SP and an attack action.
+CROWN_MUSA_REACH,Draw Water
+CROWN_MUSA_REACH_DESC,Blessed Dew gains {Amount} tiles of range.
+CROWN_MUSA_SPRING,Wellspring
+CROWN_MUSA_SPRING_DESC,Blessed Dew increases maximum HP by {Amount}% once per recipient per battle.
+CROWN_MUSA_SHARE,Share the Cup
+CROWN_MUSA_SHARE_DESC,"When Blessed Dew heals at least {Skill.musa-dew.ShareMinimum} units, recover {Amount} SP and {Skill.musa-dew.ShareHp} HP."
+CROWN_MUSA_DESTINY,Predestination
+CROWN_MUSA_DESTINY_DESC,"The healed unit at the center of Blessed Dew retains at least 1 HP until Musa’s next turn, then drinks nectar again."
+CROWN_MUSA_VISION,Far Sight
+CROWN_MUSA_VISION_DESC,Foresight gains {Amount} tiles of range.
+CROWN_MUSA_SHELTER,Avert Harm
+CROWN_MUSA_SHELTER_DESC,Foresight grants {Amount} temporary shield until the start of your next turn.
+CROWN_MUSA_JIHAD,Jihad
+CROWN_MUSA_JIHAD_DESC,"This turn, the next enemy hit by the recipient’s active attack immediately becomes fatigued. Mythic and fatigue-immune units are unaffected."
+CROWN_MUSA_BAN,Iconoclasm
+CROWN_MUSA_BAN_DESC,Foresight SP cost {Amount}.
+CROWN_MUSA_SAND,Flying Sand
+CROWN_MUSA_SAND_DESC,Sand gains {Changes.MaxRange.Flat} tile of range and bounces to the adjacent enemy with the lowest current HP.
+CROWN_MUSA_SEAL,Seal of the Prophets
+CROWN_MUSA_SEAL_DESC,Take no damage from magical attacks.

@@ -2810,3 +2810,71 @@ CROWN_WT_TOAST_NAME,巨力碰杯
 CROWN_IMP_HUNT_NAME,猎杀
 CROWN_IMP_HUNT_DESC,消耗{SpCost} SP，飞扑至{Cast.Range}格内敌军身旁的最近合法空位，按自身攻击力造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。击杀目标后可再次移动和攻击。
 CROWN_IMP_HUNT_TECH,飞龙骑士获得猎杀，飞扑攻击并在击杀后再次行动。SP 上限+{Changes.SpMax.Flat}，每回合恢复{Changes.SpRecovery.Flat} SP。
+CROWN_BLAKE_UP_STRONG,强弓
+CROWN_BLAKE_UP_STRONG_DESC,猎弓伤害+{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}，哨箭同样受益。
+CROWN_BLAKE_UP_PIERCE,巨弓重箭
+CROWN_BLAKE_UP_PIERCE_DESC,狼人普通射击对目标背后一格的单位造成主箭减伤前伤害的{Skill.blake-pierce.Multiplier:0%}，可能误伤友军。
+CROWN_BLAKE_UP_TRACK,追哨
+CROWN_BLAKE_UP_TRACK_DESC,哨箭标记的首次撕咬伤害加成提高至{Amount}。
+CROWN_BLAKE_UP_HUNT,围猎
+CROWN_BLAKE_UP_HUNT_DESC,标记期间，其他友方狼人形态单位对猎物的近战伤害+{Amount}。
+CROWN_BLAKE_UP_GUARD,护主
+CROWN_BLAKE_UP_GUARD_DESC,同伴随行时护盾上限+{Changes.Shield.Flat}。
+CROWN_BLAKE_UP_POUNCE,飞扑
+CROWN_BLAKE_UP_POUNCE_DESC,随行时，主动普攻先在1格用弓敲击或在{Amount}格射箭，再由同伴扑咬。当回合放出的灰狼无法移动或主动攻击。
+CROWN_BLAKE_UP_FETCH,寻回猎犬
+CROWN_BLAKE_UP_FETCH_DESC,同伴撕咬击杀敌军时，自身与布莱克各恢复{Amount}生命。随行时共同恢复一次。
+CROWN_BLAKE_UP_RUN,山野奔袭
+CROWN_BLAKE_UP_RUN_DESC,离身灰狼移动力+{SummonChanges.Move.Flat}，穿越树林无额外消耗。
+CROWN_BLAKE_UP_FUR,厚毛
+CROWN_BLAKE_UP_FUR_DESC,离身灰狼生命上限+{SummonChanges.Hp.Flat}，护甲+{SummonChanges.Armor.Flat}。
+CROWN_BLAKE_UP_FANG,猛扑
+CROWN_BLAKE_UP_FANG_DESC,离身灰狼撕咬伤害+{SummonChanges.DamageMin.Flat} ~ {SummonChanges.DamageMax.Flat}。
+CROWN_BLAKE_NAME,布莱克
+CROWN_BLAKE_DESC,猎人吹响哨箭，引猎犬扑向猎物。月圆时，他与猎犬一同化狼，还能放狼独自追击。
+CROWN_BLAKE_TITLE,猎人
+CROWN_BLAKE_ATTACK_BOW,猎弓
+CROWN_BLAKE_ATTACK_GREATBOW,猎弓
+CROWN_BLAKE_ATTACK_HOUND,猎犬扑咬
+CROWN_BLAKE_ATTACK_FANG,灰狼撕咬
+CROWN_BLAKE_ATTACK_BASH,弓身敲击
+CROWN_BLAKE_ATTACK_WHISTLE,哨箭
+CROWN_BLAKE_WHISTLE,哨箭
+CROWN_BLAKE_WHISTLE_DESC,消耗{SpCost}SP，对{Cast.MinRange}～{Cast.Range}格内敌军造成猎弓伤害并标记至下个己方回合开始。猎犬或灰狼首次撕咬伤害+{BiteBonus}。占用攻击行动。
+CROWN_BLAKE_RELEASE,放狼
+CROWN_BLAKE_RELEASE_DESC,每次满月可在相邻空地放出灰狼一次，独立行动至月落。无需攻击行动。
+CROWN_BLAKE_GREY,灰狼
+CROWN_BLAKE_GREY_DESC,布莱克的猎犬在月光下化为灰狼，独自追击猎物。
+CROWN_BLAKE_PREY,首次撕咬伤害+{0}。
+CROWN_BLAKE_SPENT,首次撕咬已结算，猎物标记仍然有效。
+CROWN_MUSA_NAME,穆萨
+CROWN_MUSA_TITLE,先知
+CROWN_MUSA_DESC,向导说，穆萨从来不带水囊。可每到扎营，他总是第一个把水倒给别人。
+CROWN_MUSA_UNIT,骑驼的先知以权杖击敌或救治友军，也能让同伴再度行动。
+CROWN_MUSA_STAFF,杖尾敲击
+CROWN_MUSA_GRIT,砂砾
+CROWN_MUSA_HEAL,权杖治疗
+CROWN_MUSA_DEW,甘露赐福
+CROWN_MUSA_FORESIGHT,预知未来
+CROWN_MUSA_DEW_DESC,选择{Cast.Range}格内一格，该格与上下左右的受伤友军各使用一次甘露，恢复{Skill.nomad-nectar.Minimum}～{Skill.nomad-nectar.Maximum}点生命。消耗{GoldCost}黄金和攻击行动，冷却{Cooldown}回合。
+CROWN_MUSA_FORESIGHT_DESC,使{Cast.Range}格内本回合已移动或使用攻击行动的己方非英雄单位恢复全部移动力和一次攻击机会。消耗{SpCost} SP和攻击行动。
+CROWN_MUSA_REACH,引泉
+CROWN_MUSA_REACH_DESC,甘露赐福施放距离+{Amount}格。
+CROWN_MUSA_SPRING,涌泉
+CROWN_MUSA_SPRING_DESC,甘露赐福使受益者的生命上限提高{Amount}%，每个单位每场战斗只生效一次。
+CROWN_MUSA_SHARE,分甘
+CROWN_MUSA_SHARE_DESC,甘露赐福一次治疗至少{Skill.musa-dew.ShareMinimum}名单位时，恢复自身{Amount} SP和{Skill.musa-dew.ShareHp}点生命。
+CROWN_MUSA_DESTINY,前定论
+CROWN_MUSA_DESTINY_DESC,甘露赐福中心格的受疗者在穆萨下回合开始前至少保留1点生命，保护结束时若仍受伤，再使用一次甘露。
+CROWN_MUSA_VISION,远见
+CROWN_MUSA_VISION_DESC,预知未来施放距离+{Amount}格。
+CROWN_MUSA_SHELTER,避祸
+CROWN_MUSA_SHELTER_DESC,预知未来给予目标{Amount}点临时护盾，持续至己方下回合开始。
+CROWN_MUSA_JIHAD,圣战
+CROWN_MUSA_JIHAD_DESC,预知未来的目标本回合下一次主动攻击命中的敌军立即疲劳，神话单位和免疫疲劳的单位除外。
+CROWN_MUSA_BAN,禁绝偶像
+CROWN_MUSA_BAN_DESC,预知未来的SP消耗{Amount}。
+CROWN_MUSA_SAND,飞沙
+CROWN_MUSA_SAND_DESC,砂砾射程+{Changes.MaxRange.Flat}格，命中后弹射至目标相邻生命最低的敌军。
+CROWN_MUSA_SEAL,封印的先知
+CROWN_MUSA_SEAL_DESC,免疫魔法攻击造成的伤害。

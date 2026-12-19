@@ -14,12 +14,12 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAiConsulStartCheat.md | AiConsulStartCheat | CrownAiRoleCsvData.csv 的 republic-consul.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
 | CrownMorganSkills.md | CrownSkillLifeDrain、CrownMorganChannelAnimation、CrownSkillForestCells、CrownSkillForestDamage、CrownSkillLineCells、CrownSkillLineTargets | CrownSkillCsvData 的摩根技能行通过正式选格、效果与持续动作流程调用。 |
 | CrownAiBaronStartCheat.md | AiBaronStartCheat | CrownAiRoleCsvData.csv 的 empire-baron.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
-| CrownAi.md | AiFiveLayerDecision | 角色Core.GrandStrategyTask，经正式Plan入口选择战略支点/通路、经济（角色旧升本图与跳过图判定后攒钱）和单位行为；目标评分复用AiStrategicTargetDirectionScore。 |
+| CrownAi.md | AiFiveLayerDecision | 配置引用，角色 Core.GrandStrategyTask 指定默认决策图，负责选择战略支点、通路、经济与单位行动。 |
 | FrameAnimationSound.md | FrameAnimationSound | 配置引用：FrameAnimationAsset.Sequence.Events.TaskKey；通用动画事件音效入口。 |
 | CrownPassiveAttributes.md | CrownPassiveAttributes | CrownSkillCsvData的科技优势、蝙蝠突袭、刺客背袭及二连击提示被动行，经科技授予或单位初始SkillIds注册来源；英雄成长、坚韧与具装甲胄通过LevelChangedTask在升级时重算同源属性。 |
 | CrownPassiveBattleExample.md | CrownPassiveBattleExample | CrownSkillCsvData 的 elliott-battle-example 行，单位初始技能授予后持有监听挂载；整体死亡事件同步触发。 |
 | CrownIncomingDamage.md | CrownIncomingDamage | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv，republic-anti-magic-training 行的 IncomingDamage 响应及 TaskKeys；伤害规则同步派发受击方监听。 |
-| CrownProjectilePresentation.md | CrownProjectileStyle | 攻击ProjectileId或动作继承值引用CrownProjectileCsvData；通用图按已结算掷值选择表行，沿原飞行系统消费完整样式。 |
+| CrownProjectilePresentation.md | CrownProjectileStyle | 攻击ProjectileId或动作继承值引用CrownProjectileCsvData；通用图按已结算掷值选择表行，叠加动画挂点与 Task 微调后求解发射位置。 |
 | CrownShaderPresentation.md | CrownShaderFromConfig / CrownShaderMageImpact / CrownShaderHolyImpact / CrownShaderFireReaction / CrownShaderHolyReaction / CrownShaderPriestHealing / CrownMageFireImpactSound | 投射物表、命中动画资产和攻击表按槽位启动 Shader 或命中音频配置。 |
 | CrownReload.md | CrownBuffEvents | CrownBuffRules.Dispatch通过TaskApi.RunImmediate启动；战斗、创建时、创建后、治疗、所属回合开始/结束及实际移动完成调用；CrownActionRules负责移动结算回调，并发移动提交共用该入口。 |
 | CrownCombat.md | CrownAttackGroup | CrownCombatRules.Resolve 通过 TaskApi.RunImmediate 执行主动及反击组。 |
@@ -83,12 +83,12 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAnimationHitPresentation.md | CrownAnimationHitPresentation / CrownAnimationEchoHitPresentation | 显式Hit组使用轻重受击；HitGroup为空时经Shared_NoHitReaction复制待机虚影后退，本体不动。 |
 | CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build、northern-prayer / ChannelTask；单位独立持有持续施法图，单帧保持、多帧轮换。 |
 | CrownPassiveMovementModel.md | CrownPassiveMovementModel | CSV配置：CrownSkillCsvData.csv / Id=will-caravan / PassiveTask；由WILL-CARAVAN升级授予的自身移动外观监听。 |
-| CrownAnimationPairedOverlayPresentation.md | CrownAnimationPairedOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blacksmith_FineWeapons.asset / PresentationTaskKey，分别指定主体与互动方的特效。 |
-| CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立白色光束样式。 |
-| CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 普通龙息及原定向叠层，七字段契约保持兼容。 |
+| CrownAnimationPairedOverlayPresentation.md | CrownAnimationPairedOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blacksmith_FineWeapons.asset / PresentationTaskKey，分别指定主体与互动方的特效及微调。 |
+| CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立叠层按动画挂点和通用偏移定位。 |
+| CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 普通龙息及定向叠层，支持挂点微调。 |
 | CrownAnimationImpactFootprint.md | CrownAnimationImpactFootprint | 约翰洗礼的目标光翼和招募入场光柱调用，按附着单位占地短边缩放并贴合脚底。 |
 | CrownGroundImpactPlacement.md | CrownGroundImpactPlacement | 食人魔插地箭矢的命中动画调用，按命中格与射击朝向放置特效。 |
-| CrownAnimationAreaOverlayPresentation.md | CrownAnimationAreaOverlayPresentation | 主动龙息，主体持帧、固定喷口至区域的独立喷流及末帧渐隐。 |
+| CrownAnimationAreaOverlayPresentation.md | CrownAnimationAreaOverlayPresentation | 主动龙息，主体持帧、带挂点微调的喷口至区域的独立喷流及末帧渐隐。 |
 | CrownAnimationWindmillPresentation.md | CrownAnimationWindmillPresentation | Windmill资产的PresentationTaskKey，配置挥击虚影。 |
 | CrownAnimationRecoveryPresentation.md | CrownAnimationRecoveryPresentation | CrownSkillRingTargets恢复声明，配置恢复姿态虚影。 |
 | CrownSkillWeaponLoadout.md | CrownSkillWeaponLoadout | 精良武器的 EffectTask，给军士换装并同步播放出生光柱。 |
@@ -127,3 +127,6 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownKillRecovery.md | CrownKillRecovery | CSV配置：CrownSkillCsvData.csv / werewolf-hunger / PassiveBlackboard.EffectTask，亲自击杀回复。 |
 | CrownSkillCharge.md | CrownAnimationCharge | 配置引用：CrownAnimation_Empire_WyvernKnight_Pounce.asset 的 PresentationTaskKey，猎杀升空与俯冲。 |
 | CrownSkillCharge.md | CrownAnimationCharge | 配置引用：CrownAnimation_Werewolf_Pigeon_Wolf_Pounce.asset 的 PresentationTaskKey，恐蝠升空与俯冲。 |
+| CrownSkillShareRecovery.md | CrownSkillShareRecovery | CSV配置：CrownSkillCsvData.csv / Id=musa-dew / EffectTask，甘露赐福。 |
+| CrownSkillRefreshAlly.md | CrownSkillRefreshAlly | CSV配置：CrownSkillCsvData.csv / Id=musa-foresight / EffectTask，预知未来。 |
+| CrownSkillRestore.md | CrownSkillRestore | 代码调用：Assets/Scripts/HighLevelWar/Gameplay/CrownSkillRules.SharedRecovery.cs 的 CrownSharedRecovery.Recover 通过 TaskApi.RunImmediate 执行恢复技能的 EffectTask。 |

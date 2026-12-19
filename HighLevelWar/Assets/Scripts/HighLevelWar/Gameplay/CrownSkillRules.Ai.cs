@@ -9,8 +9,8 @@ namespace HighLevelWar
         private static CrownAction? PlanBombardment(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,bool coordinated=false)
         {
             if(AvailableCells(state,unit,skill,out var range)!=null)return null;
-            bool mortar=skill.Id=="goblin-mortar";
-            bool evaluateVolley=coordinated || mortar;
+            bool guarded=skill.AiPolicy==ECrownSkillAiPolicy.GuardedVolley;
+            bool evaluateVolley=coordinated || guarded;
             var enemies=SimplePool<List<CrownUnitFootprint>>.Alloc();
             var densities=SimplePool<Dictionary<CrownCell,double>>.Alloc();
             var values=evaluateVolley?SimplePool<Dictionary<int,double>>.Alloc():null;
@@ -34,11 +34,11 @@ namespace HighLevelWar
                 int shots=evaluateVolley?ScatterTargets(CrownBoardRules.UnitData(unit),skill,skill.TargetBlackboard)??0:0;
                 var map=CrownBoardRules.Map(state);
                 using var reachable=CrownBoardRules.ReachableCells(state,unit,movementBudget:unit.Moved?0:(int?)null);
-                if(mortar && reachable.Count>1)
+                if(guarded && reachable.Count>1)
                 {
                     pressure=SimplePool<Dictionary<CrownCell,double>>.Alloc();
                     pressure.Clear();
-                    EstimateMortarExposure(state,unit,reachable,pressure);
+                    EstimateExposure(state,unit,reachable,pressure);
                 }
                 var best=(density:0d,safety:0,range:0,travel:0);
                 var origin=unit.Cell;var aim=unit.Cell;
@@ -52,7 +52,7 @@ namespace HighLevelWar
                     // A lone scatter shot rarely pays for exposing the crew. Prefer firing
                     // from behind nearby allies, while still taking a shot if surrounded.
                     double safetyFactor=1;
-                    if(mortar)
+                    if(guarded)
                     {
                         safetyFactor=safety<=1?.45:safety==2?.7:safety==3?.85:1;
                         // Several enemies may need the same approach tile. Bound the risk
@@ -122,9 +122,9 @@ namespace HighLevelWar
             }
         }
 
-        // The mortar occupies one cell. Reuse each enemy's next-turn attack area across
+        // Reuse each enemy's next-turn attack area across
         // all firing positions, independently of the cached value of each aim point.
-        private static void EstimateMortarExposure(CrownBattleState state,CrownUnitState unit,
+        private static void EstimateExposure(CrownBattleState state,CrownUnitState unit,
             CrownReachableSearch reachable,Dictionary<CrownCell,double> pressure)
         {
             var threatened=SimplePool<HashSet<CrownCell>>.Alloc();
@@ -137,7 +137,7 @@ namespace HighLevelWar
                     if(enemy.Hp<=0 || enemy.Owner<0 || !CrownTeamRules.IsEnemy(state,unit.Owner,enemy.Owner) ||
                         CrownBuffRules.IsFrozen(enemy) || CrownBuffRules.IsStunned(enemy))continue;
                     var stats=CrownBoardRules.UnitData(enemy);
-                    int distance=CrownBoardRules.Footprint(enemy).DistanceTo(unit.Cell);
+                    int distance=CrownBoardRules.Footprint(enemy).DistanceTo(CrownBoardRules.Footprint(unit));
                     if(!stats.Scatter && stats.AttackIds.Length==1 &&
                         distance>move+CrownTechnologyEffects.MovementNextOwnTurn(state,enemy)+stats.MaxRange)continue;
                     CrownThreatRules.FillUnit(state,unit.Owner,enemy,true,true,threatened);
@@ -145,7 +145,7 @@ namespace HighLevelWar
                     int damage=Math.Max(1,CrownCombatRules.BaseDamage(stats,crew));
                     foreach(var cell in reachable.Keys)
                     {
-                        if(!threatened.Contains(cell))continue;
+                        if(!new CrownUnitFootprint(cell,crew).Intersects(threatened))continue;
                         pressure.TryGetValue(cell,out double current);
                         pressure[cell]=current+damage;
                     }
@@ -173,7 +173,7 @@ namespace HighLevelWar
                             payload.Bonus,payload.Armor,0,payload.Reduction,payload.RollInfo.Mode);
                         value=Math.Min(victim.Hp+shield,payload.ExpectedDamage)+18*kill;
                         if(!CrownTeamRules.IsEnemy(state,unit.Owner,victim.Owner))value*=-1.25;
-                        else if(skill.Id=="catapult")
+                        else if(skill.AiPolicy==ECrownSkillAiPolicy.ThreatVolley)
                         {
                             // Break ties between clusters by the attack prevented on a lethal hit.
                             var stats=CrownBoardRules.UnitData(victim);
@@ -196,19 +196,19 @@ namespace HighLevelWar
             TaskContextCrownAi planner=null)
         {
             CrownAction? best=null;double bestScore=0;
-            bool field=planner!=null && unit.UnitId=="Goblin_GoblinShaman";
             bool comparedAttack=false;
             using var reachable=ObjectPool<CrownReachableSearch>.Alloc();
             foreach(var entry in weights)
             {
                 var skill=DataApi.GetData<CrownSkillCsvData>(entry.Key);
+                bool field=planner!=null && skill.AiPolicy==ECrownSkillAiPolicy.MobileChain;
                 if(AvailableCells(state,unit,skill,out var range)!=null)continue;
                 try
                 {
                     var weapon=new CrownAttackProfile(CrownBoardRules.UnitData(unit),skill.AttackId);
                     if(field && !comparedAttack)
                     {
-                        bestScore=Math.Max(6,GoblinDirectAttackValue(state,unit,reachable));
+                        bestScore=Math.Max(6,FieldDirectAttackValue(state,unit,reachable));
                         comparedAttack=true;
                     }
                     foreach(var target in state.Units)
@@ -225,7 +225,7 @@ namespace HighLevelWar
                                 var recipient=CrownBoardRules.UnitAt(state,step.Footprint.Anchor);
                                 if(preview.ChainSpec.Healing)
                                     value+=CrownHealingRules.Expected(unit,recipient,skill.AttackId);
-                                else if(field)value+=GoblinHitValue(state,unit,recipient,weapon);
+                                else if(field)value+=FieldHitValue(state,unit,recipient,weapon);
                                 else
                                 {
                                     var payload=CrownAttackData.CreateForTarget(state,unit,recipient,weapon);
@@ -240,7 +240,7 @@ namespace HighLevelWar
                         }
                         finally{preview.CollectToPool();}
                     }
-                    if(field && !unit.Moved && (skill.Id is "goblin-chain-lightning" or "goblin-healing-wave"))
+                    if(field && !unit.Moved)
                     {
                         var move=ChainApproach(planner,unit,skill,range,weapon,entry.Value,ref bestScore,reachable);
                         if(move.HasValue)best=move;

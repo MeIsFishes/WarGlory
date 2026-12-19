@@ -72,7 +72,7 @@ namespace HighLevelWar
             var state=component?.State;
             if(state==null)return "";
             int player=CrownObserver.PanelPlayer(state);
-            if(state.Armies[player].Info.Faction!=CrownFaction.Northern)return LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
+            if(!CrownMythicRitualRules.Enabled(state.Armies[player].Info.Faction))return LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
             if(CrownTechnologyRules.Headquarters(state,player)==null)return LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
             return LocApi.GetLocText("CROWN_RITUAL_RULES");
         }
@@ -80,7 +80,7 @@ namespace HighLevelWar
         {
             var state=component?.State;
             if(state==null || !CanNavigate() || !CrownObserver.CanOrderFromPanel(state) || state.Phase!=CrownPhase.Ready ||
-                state.Armies[state.CurrentPlayer].Info.Faction!=CrownFaction.Northern)return;
+                !CrownMythicRitualRules.Enabled(state.Armies[state.CurrentPlayer].Info.Faction))return;
             var home=CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);if(home==null)return;
             CloseToolDropdown();
             var production=UiApi.GetUiController<CrownProductionController>();production.OpenRitual(home.Id);

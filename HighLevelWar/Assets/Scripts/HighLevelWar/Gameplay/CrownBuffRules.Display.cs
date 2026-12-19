@@ -5,6 +5,35 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
+    // Built on the first status query and discarded with the battle. Never mutate a live buff for display.
+    internal sealed class CrownStatusCatalog
+    {
+        internal readonly Dictionary<string,string> Technologies=new();
+        internal readonly Dictionary<string,(string icon,ECrownStatusValue value,bool negative,string upgrades)> Linked=new();
+        internal readonly List<(string prefix,string key)> ByActor=new();
+
+        internal CrownStatusCatalog()
+        {
+            foreach(var tech in DataApi.GetEnumerator<CrownTechnologyCsvData>())
+                if(!string.IsNullOrEmpty(tech.StatusSource))Technologies.Add(tech.StatusSource,tech.Id);
+            foreach(var skill in DataApi.GetEnumerator<CrownSkillCsvData>())
+            {
+                var inputs=skill.EffectBlackboard;
+                string icon=inputs?.GetString("SourceDisplay");
+                if(string.IsNullOrEmpty(icon))continue;
+                string prefix=inputs.GetString("SourcePrefix");
+                string key=prefix.Length>0?prefix:inputs.GetString("SourceId",skill.CastCellBlackboard.GetString("ExcludedTargetSourceId"));
+                if(string.IsNullOrEmpty(key) || !Enum.TryParse<ECrownStatusValue>(inputs.GetString("SourceValue","None"),out var value))
+                    throw new ArgumentException("Invalid source display: "+skill.Id);
+                var spec=(icon,value,inputs.GetLong("SourceNegative")!=0,inputs.GetString("UpgradePrefix"));
+                if(Linked.TryGetValue(key,out var existing) && existing!=spec)
+                    throw new ArgumentException("Conflicting source display: "+key);
+                if(prefix.Length>0 && !Linked.ContainsKey(key))ByActor.Add((prefix+":",key));
+                Linked[key]=spec;
+            }
+        }
+    }
+
     public static partial class CrownBuffRules
     {
         // Only display copies are enriched. Custom buffs can share artwork without sharing a stack.
@@ -22,6 +51,7 @@ namespace HighLevelWar
             if(ReferenceEquals(result,unit.Buffs))throw new ArgumentException("A separate display buffer is required.");
             result.Clear();
             state??=unit.ResourceState;
+            var catalog=state==null?new CrownStatusCatalog():(state.StatusCatalog??=new CrownStatusCatalog());
             int turn=state==null?0:OwnTurn(state,unit.Owner);
             foreach(var raw in unit.Buffs)
             {
@@ -29,14 +59,16 @@ namespace HighLevelWar
                 switch(b.Kind)
                 {
                     case CrownBuffKind.AttackBlocked when b.ExpiresOnOwnTurn>turn: Add(b,"Reload",true,b.ExpiresOnOwnTurn);break;
-                    case CrownBuffKind.SpawnMovement: Technology(b,"empire-forced-march");break;
-                    case CrownBuffKind.ArmorShred: Technology(b,"republic-armor-shred");break;
+                    case CrownBuffKind.SpawnMovement:
+                    case CrownBuffKind.ArmorShred: Technology(b,catalog.Technologies[b.Kind.ToString()]);break;
                     case CrownBuffKind.DelayedDamage:
                         Add(b,"Example",false,LocApi.GetLocText(turn<b.StartsOnOwnTurn?"CROWN_HERO_BUFF_PENDING":"CROWN_HERO_BUFF_ACTIVE",
                             b.DisplayName,(b.DamagePercent*100).ToString("0.#")));break;
                     case CrownBuffKind.Arrears: Add(b,"Debt",true,DataApi.GetData<CrownUnitCsvData>(unit.UnitId).GoldUpkeep);break;
                     case CrownBuffKind.Frozen: Add(b,"Frozen",true);break;
                     case CrownBuffKind.Fatigue when b.ReceivedAttackRounds>=FatigueAttackRounds: Add(b,"Fatigue",true);break;
+                    case CrownBuffKind.DeathWard:
+                    case CrownBuffKind.FatiguingStrike: result.Add(b);break;
                     case CrownBuffKind.NextAttackMagical: Add(b,"HolyLance");break;
                     case CrownBuffKind.Stunned: Add(b,"Stun",true);break;
                     case CrownBuffKind.Burning: Add(b,"Fire",true,b.EffectAmount);break;
@@ -48,30 +80,35 @@ namespace HighLevelWar
                     case CrownBuffKind.PendingAttributeSource: Add(b,b.ScheduledSource!=null?"Assemble":"Pack");break;
                     case CrownBuffKind.TimedAttributes:
                         if(Custom(b)){result.Add(b);break;}
-                        if(b.SourceId=="weapon:werewolf-fine-weapons"){Add(b,"Forged");break;}
-                        if(b.SourceId=="technology:desert-everlasting-youth"){Technology(b,"desert-everlasting-youth");break;}
-                        var source=unit.AttributeSources.Find(s=>s.Id==raw.SourceId);
-                        switch(SkillId(b.SourceId))
+                        if(b.SourceId?.StartsWith("technology:",StringComparison.Ordinal)==true)
                         {
-                            case "northern-fanaticism": Add(b,"Faith");break;
-                            case "robinhood-aim":
-                                // The weapon and movement changes are two halves of a single cast.
-                                if(b.SourceId==SkillStatusPrefix+"robinhood-aim" ||
-                                   !unit.Buffs.Exists(x=>x.SourceId==SkillStatusPrefix+"robinhood-aim"))Add(b,"Aim");
-                                break;
-                            case "martin-tracer":
-                                int penalty=MovePenalty(source);
-                                Add(b,"Tracer",true,penalty>0?LocApi.GetLocText("CROWN_BUFF_MOVE",penalty):"");break;
-                            case "anna-nova": Add(b,"Chill",true,MovePenalty(source));break;
-                            case "northern-holy-water": Add(b,"Water");break;
-                            case "werewolf-stall": Add(b,"Root",true);break;
-                            case "werewolf-clear-stock": Add(b,"Stock",false,DamageBonus(source));break;
-                            case "werewolf-power-potion": Add(b,"Potion",false,DamageBonus(source));break;
-                            case "werewolf-feast": Add(b,"Feast",false,DamageBonus(source));break;
-                            default:
-                                if(!string.IsNullOrEmpty(b.IconKey))result.Add(b);
-                                break;
+                            string technology=b.SourceId.Substring("technology:".Length);
+                            if(DataApi.GetData<CrownTechnologyCsvData>(technology)!=null){Technology(b,technology);break;}
                         }
+                        var source=unit.AttributeSources.Find(s=>s.Id==raw.SourceId);
+                        string id=SkillId(b.SourceId);
+                        var skill=string.IsNullOrEmpty(id)?null:DataApi.GetData<CrownSkillCsvData>(id);
+                        if(string.IsNullOrEmpty(skill?.StatusDisplay))
+                        {
+                            if(!string.IsNullOrEmpty(b.IconKey))result.Add(b);
+                            break;
+                        }
+                        object value=null;
+                        switch(skill.StatusValue)
+                        {
+                            case ECrownStatusValue.Primary:
+                                // One cast may create both a primary buff and a movement modifier.
+                                string primary=SkillStatusPrefix+id;
+                                if(b.SourceId!=primary && unit.Buffs.Exists(x=>x.SourceId==primary))continue;
+                                break;
+                            case ECrownStatusValue.MoveText:
+                                int penalty=MovePenalty(source);
+                                value=penalty>0?LocApi.GetLocText("CROWN_BUFF_MOVE",penalty):"";
+                                break;
+                            case ECrownStatusValue.Move:value=MovePenalty(source);break;
+                            case ECrownStatusValue.Damage:value=DamageBonus(source);break;
+                        }
+                        Add(b,skill.StatusDisplay,skill.StatusNegative,value);
                         break;
                 }
             }
@@ -81,20 +118,22 @@ namespace HighLevelWar
             foreach(var source in unit.AttributeSources)
             {
                 var b=Linked(source.Id);
-                switch(source.Id)
+                var key=source.Id;
+                if(string.IsNullOrEmpty(key))continue;
+                if(catalog.Technologies.TryGetValue(key,out var technology)){Technology(b,technology);continue;}
+                foreach(var pair in catalog.ByActor)
+                    if(key.StartsWith(pair.prefix,StringComparison.Ordinal) && int.TryParse(key.Substring(pair.prefix.Length),out b.SourceActorId))
+                    {key=pair.key;break;}
+                if(!catalog.Linked.TryGetValue(key,out var spec))continue;
+                object value=spec.value switch
                 {
-                    case CrownFormationRules.SourceId: Technology(b,"republic-pike-formation");break;
-                    case "werewolf.vendor.stall": Add(b,"Stall",false,source.Changes.Find(x=>x.Attribute==ECrownAttribute.Armor).Flat);break;
-                    case "status:knighthood": Add(b,"Knight",false,Promotion(unit,source));break;
-                    case "werewolf.trebuchet.assembled": Add(b,"Siege");break;
-                    default:
-                        if(source.Id?.StartsWith("life-drain:",StringComparison.Ordinal)==true)
-                        {
-                            int.TryParse(source.Id.Substring("life-drain:".Length),out b.SourceActorId);
-                            Add(b,"Frail",true,MovePenalty(source));
-                        }
-                        break;
-                }
+                    ECrownStatusValue.Armor=>source.Changes.Find(x=>x.Attribute==ECrownAttribute.Armor).Flat,
+                    ECrownStatusValue.Promotion=>Promotion(unit,source,spec.upgrades),
+                    ECrownStatusValue.Move=>MovePenalty(source),
+                    ECrownStatusValue.Damage=>DamageBonus(source),
+                    _=>null
+                };
+                Add(b,spec.icon,spec.negative,value);
             }
             Shield("Guard",unit.TemporaryShield-unit.PhysicalBarrier-unit.MagicalBarrier);
             Shield("Plate",unit.PhysicalBarrier);
@@ -152,12 +191,13 @@ namespace HighLevelWar
             =>source==null?"?":((source.Changes.Find(x=>x.Attribute==ECrownAttribute.DamageMin).Multiplier-1)*100).ToString("0.#");
         private static string SkillId(string source)
         {
+            if(source?.StartsWith("weapon:",StringComparison.Ordinal)==true)return source.Substring("weapon:".Length);
             if(source?.StartsWith(SkillStatusPrefix,StringComparison.Ordinal)!=true)return null;
             int from=SkillStatusPrefix.Length,end=source.IndexOf(':',from);
             return end<0?source.Substring(from):source.Substring(from,end-from);
         }
 
-        private static string Promotion(CrownUnitState unit,CrownAttributeSource source)
+        private static string Promotion(CrownUnitState unit,CrownAttributeSource source,string prefix)
         {
             var text=new StringBuilder();
             foreach(var change in source.Changes)
@@ -166,8 +206,14 @@ namespace HighLevelWar
                 if(change.Flat!=0)text.Append(change.Flat.ToString(" +0; -0"));
                 if(change.Multiplier!=1)text.Append(change.Multiplier.ToString(" ×0.##"));
             }
-            if(source.RollRules?.Length>0)text.Append('\n').Append(LocApi.GetLocText("CROWN_GEORGE_LEGEND_DESC"));
-            if(unit.AttributeSources.Exists(s=>s.Id=="CROWN_GEORGE_SHIELD"))text.Append('\n').Append(LocApi.GetLocText("CROWN_GEORGE_SHIELD_DESC"));
+            foreach(var upgrade in DataApi.GetEnumerator<CrownHeroUpgradeCsvData>())
+            {
+                var inputs=upgrade.Responses?.Blackboard;
+                if(inputs==null)continue;
+                if(source.RollRules?.Length>0 && inputs.GetLong(prefix+"ShareRollRules")!=0 ||
+                   inputs.GetLong(prefix+"ShareDefense")!=0 && unit.AttributeSources.Exists(s=>s.Id==upgrade.NameKey))
+                    text.Append('\n').Append(LocApi.GetLocText(upgrade.DescriptionKey));
+            }
             return text.ToString();
         }
 

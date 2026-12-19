@@ -40,9 +40,11 @@ ID：`Goblin_GrizzikFusion_BoarSwordsman`；所属哥布林军阀召唤部队，
 
 ## 8. 动画剧本
 
+[`Goblin_GrizzikFusion_BoarSwordsman_Movement`](../../../../Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarSwordsman_Movement.asset) 由 `CrownAnimationMoving` 选用，四帧各 0.3 秒，跨格连续循环。刀骑兵一手扬弧刀，一手持皮缰，肩甲和蓝围巾随骑手移动，野猪伸蹄后屈腿收步。同一镜头下的待机与移动见[朝右](../../../media/art/movement-ground-1219/units-2-right.png)和[朝左](../../../media/art/movement-ground-1219/units-2-left.png)对照。
+
 移动时，蹄声随坐骑的落脚节奏交替响起。
 
-普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次哥布林叫声，资源键为`Crown_Death_Goblin`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

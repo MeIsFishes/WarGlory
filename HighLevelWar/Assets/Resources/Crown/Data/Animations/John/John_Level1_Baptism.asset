@@ -32,6 +32,7 @@ MonoBehaviour:
         height: 1
       Head: {x: 0.47, y: 0.76, z: 0.065}
       Foot: {x: 0.49387255, y: 0.01225489, z: 0.29166666, w: 0.6960784}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 1.2
     Events: []
     Dependencies: []
@@ -48,7 +49,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: 
-    LaunchOffset: {x: 0, y: 0}
+    LaunchOffset: {x: 10.96206, y: 42.32999}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []
@@ -57,7 +58,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 0
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,John_BaptismHammerLight;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.25;Overlay.Opacity,float,0.62;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,10.96206;Overlay.OriginOffsetY,float,42.32999
+  PresentationTaskParameters: Overlay.AnimationKey,string,John_BaptismHammerLight;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.25;Overlay.Opacity,float,0.62;Overlay.AimMode,int,0
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

@@ -46,7 +46,7 @@ namespace HighLevelWar
             var unit=DataApi.GetData<CrownUnitCsvData>(unitId);
 
             m_View.UnitName.text=hero==null?d.DisplayName:hero.Name+" <size=20><color=#704E2A>"+hero.Title+"</color></size>";
-            int turns=CrownEconomyRules.RecruitTurns(d);
+            int turns=CrownEconomyRules.InstantRecruitTurns;
             if(mythicMode)turns=CrownMythicRitualRules.Candidate(unitId).Turns;
             m_View.Metadata.text=hero!=null?LocApi.GetLocText("CROWN_HERO_INITIAL"):
                 turns==0?LocApi.GetLocText("CROWN_RECRUIT_INSTANT"):LocApi.GetLocText("CROWN_RECRUIT_DURATION",turns);

@@ -333,20 +333,48 @@ namespace HighLevelWar.Editor
                     "fixed 2.5 cells per second, including diagonals and across a friendly settlement");
                 factions.TickTransition(fiveCells);
                 check(Mathf.Abs(Sample(10)-half)<.01f && Sample(16)==1,"ten-cell arrival and same-faction isolation");
-                float edge=new Vector2(width-3,6).magnitude/cellsPerSecond;
+                var owners=state.Territory.FactionInfluence.PlayerCells;
+                float edge=Enumerable.Range(0,owners.Length).Where(i=>owners[i]==0)
+                    .Max(i=>new Vector2(i%width-2,i/width-5).magnitude)/cellsPerSecond;
                 factions.TickTransition(edge-2*fiveCells-halfCell);
-                check(factions.UnitOrdersLocked,"wave crosses the entire map beyond controlled tiles");
+                check(factions.UnitOrdersLocked,"last owned tile is still fading");
                 factions.TickTransition(2*halfCell+.01f);
-                check(!factions.UnitOrdersLocked && Mathf.Abs(Sample(10)-night)<.01f,"complete wave releases orders");
+                check(!factions.UnitOrdersLocked && Mathf.Abs(Sample(10)-night)<.01f,"unowned map corners do not delay orders");
                 skills.Clear();factions.Update(state,true);
                 factions.TickTransition(edge-2*fiveCells+halfCell);
                 check(factions.UnitOrdersLocked && Mathf.Abs(Sample(10)-half)<.01f && Mathf.Abs(Sample(5)-night)<.01f,
-                    "day returns from map edge after source removal");
+                    "day returns from the current reach after source removal");
                 factions.Update(state,true);factions.TickTransition(fiveCells);
                 check(Sample(10)==1 && Mathf.Abs(Sample(5)-half)<.01f && Sample(5)==Sample(3,4) &&
                     Mathf.Abs(Sample(0)-night)<.01f,"inward front reaches equal distances together, headquarters last");
                 factions.TickTransition(0,true);
                 check(Sample(0)==1 && !factions.UnitOrdersLocked,"skip completes terrain and releases orders");
+                if(width!=48)continue;
+
+                // A siege unit counts even though it does not change form.
+                var moving=new CrownUnitState{UnitId="Werewolf_Trebuchet",Owner=0,Hp=1,Cell=new CrownCell(28,5)};
+                var displayed=new List<CrownUnitState>{moving,
+                    new(){Owner=0,Hp=0,Cell=new CrownCell(47,5)},
+                    new(){Owner=1,Hp=1,Cell=new CrownCell(46,5)}};
+                skills.Add(new CrownFactionSkillState{Id="full-moon",TerrainState="FullMoon",EndsOwnTurn=4,LockUnitOrdersDuringTransition=true});
+                factions.Update(state,true,displayed);
+                factions.TickTransition(27/cellsPerSecond+.01f);
+                check(factions.UnitOrdersLocked,"outer cell of an owned siege unit is included");
+                factions.TickTransition(1/cellsPerSecond);
+                check(!factions.UnitOrdersLocked,"dead and foreign units do not extend the wave");
+                moving.Cell=new CrownCell(23,5);
+                skills.Clear();factions.Update(state,true,displayed);
+                factions.TickTransition((22-10)/cellsPerSecond+halfCell);
+                check(Mathf.Abs(Sample(10)-half)<.01f,"return radius uses the new position");
+                factions.TickTransition(0,true);
+
+                foreach(var site in state.Buildings)site.Owner=-1;
+                CrownTerritoryRules.Refresh(state);
+                skills.Add(new CrownFactionSkillState{Id="full-moon",TerrainState="FullMoon",EndsOwnTurn=4,LockUnitOrdersDuringTransition=true});
+                factions.Update(state,true);
+                check(!factions.UnitOrdersLocked,"no territory or units means no order lock on expansion");
+                skills.Clear();factions.Update(state,true);
+                check(!factions.UnitOrdersLocked,"no affected cells means no order lock");
             }
         }
         public static string RunBoardTransitions()

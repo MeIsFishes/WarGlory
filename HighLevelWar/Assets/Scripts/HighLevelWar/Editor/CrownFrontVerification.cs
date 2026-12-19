@@ -810,6 +810,32 @@ namespace HighLevelWar.Editor
             catch(Exception error){records.Add("FAIL "+error);throw;}
             finally{Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllLines(output,records);}
         }
+        // These fixtures enter after the banner. Let the planner spend its development
+        // actions before checking recruitment, as it does in a normal turn.
+        private static CrownAction NextRecruitment(CrownBattleComponent battle)
+        {
+            var state=battle.State;
+            battle.AnnouncedTurnPlayer=state.CurrentPlayer;
+            battle.AnnouncedOwnTurn=state.Armies[state.CurrentPlayer].Info.OwnTurn;
+            for(int i=0;i<=state.Buildings.Count+2;i++)
+            {
+                var action=CrownAiPlanner.Next(state);
+                if(action.Kind==CrownActionKind.Recruit)return action;
+                if(action.Kind is not (CrownActionKind.Research or CrownActionKind.Upgrade or CrownActionKind.Construction))
+                    throw new InvalidOperationException("Expected recruitment after development, got "+action.Kind);
+                SettleAction(battle,action);
+            }
+            throw new InvalidOperationException("Development did not finish");
+        }
+
+        private static void SettleAction(CrownBattleComponent battle,CrownAction action)
+        {
+            string error=CrownActionRules.Execute(battle.State,action);
+            if(error!=null)throw new InvalidOperationException(action.Kind+" failed: "+error);
+            if(battle.State.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
+            if(battle.State.Phase!=CrownPhase.Ready)throw new InvalidOperationException("Unexpected phase after "+action.Kind+": "+battle.State.Phase);
+        }
+
         public static string RunContinuousProductionAndDefense()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -862,64 +888,55 @@ namespace HighLevelWar.Editor
                 army.Ai.Squads.Add(squad);army.Ai.AiCampaign.Operations.Add(batch);army.Ai.AiCampaign.NextOperationId=id+1;army.Ai.AiNextMobilizationId=id+1;
                 return squad;
             }
-            void Settle(CrownBattleComponent battle,CrownAction action)
-            {
-                string error=CrownActionRules.Execute(battle.State,action);Check(error==null,"ordinary action accepted: "+action.Kind);
-                if(battle.State.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
-            }
-            long UnpaidPopulation(CrownBattleState s)
-            {
-                var army=s.Armies[0];var roster=CrownSetupRules.Role(army.Info.RoleId).UnitRoster;long total=0;
-                foreach(var batch in army.Ai.AiCampaign.Operations.Where(b=>b.Phase==ECrownOperationPhase.Assembling))
-                foreach(var route in batch.Routes)
-                foreach(var slot in army.Ai.Squads.Single(q=>q.MobilizationId==route.SquadId).FormationSlots)
-                    if(slot.MemberId==0 && slot.ProducerId==null)
-                        total+=roster.Units.Where(u=>u.Positions.Contains(slot.Position)).Min(u=>CrownAttributeRules.ForPlayer(s,0,u.UnitId).Supply);
-                return total;
-            }
             try
             {
-                var battle=Fixture();
-                try
+                foreach(bool threat in new[]{false,true})
                 {
-                    var s=battle.State;var army=s.Armies[0];AddFormation(s,1,2);AddFormation(s,2,2);
-                    army.Ai.AiCampaign.PlanningTurn=army.Info.OwnTurn;
-                    var action=CrownAiPlanner.Next(s);
-                    Check(army.Ai.AiCampaign.Operations.Take(2).All(o=>o.Phase==ECrownOperationPhase.Assembling && o.ProductionBuildings.Count==0),
-                        "filled formations release producers before physically reaching rally");
-                    Check(army.Ai.AiCampaign.Operations.Any(o=>o.Id>2 && o.Source=="source" && o.Target=="neutral"),
-                        "same source and route accept a successor in the same own turn despite multiple existing formations");
-                    Check(action.Kind==CrownActionKind.Recruit && army.Ai.AiPlan.PendingSquadId>2,"successor submits scored ordinary recruitment");
-                    Settle(battle,action);string producer=action.Building;
-                    var next=CrownAiPlanner.Next(s);
-                    Check(next.Kind!=CrownActionKind.Recruit || next.Building!=producer,"successor loop preserves each producer's once-per-turn allowance");
-                    Check(CrownEconomyRules.SupplyUsed(s,0)+UnpaidPopulation(s)<=
-                        CrownEconomyRules.SupplyCapacity(s,0)-CrownFrontOperations.DefenseReserve(s,0),"offensive commitments preserve defense population");
-                    var memberIds=army.Ai.Squads.SelectMany(q=>q.Members).ToArray();
-                    Check(memberIds.Distinct().Count()==memberIds.Length,"successor planning never assigns a member twice");
+                    var battle=Fixture();
+                    try
+                    {
+                        var s=battle.State;var army=s.Armies[0];
+                        if(threat)
+                        {
+                            s.ActiveMap.Buildings[1].SupplyCapacity=0;
+                            CrownResourceRules.Changed(s);
+                            AddFormation(s,1,0);AddFormation(s,2,4,true);
+                            CrownEconomyRules.AddUnit(s,"Empire_Knight",1,new CrownCell(3,2),false);
+                        }
+                        else{AddFormation(s,1,2);AddFormation(s,2,2);}
+                        army.Ai.AiCampaign.PlanningTurn=army.Info.OwnTurn;
+                        var existing=s.Units.Where(u=>u.Owner==0).Select(u=>u.Id).ToArray();
+                        var producers=new HashSet<string>();
+                        for(int i=0;i<2;i++)
+                        {
+                            var action=NextRecruitment(battle);
+                            var plan=army.Ai.AiPlan.Points;
+                            Check(plan.Initialized && army.Ai.Squads.Count==0 && army.Ai.AiCampaign.Operations.Count==0,
+                                "migration releases legacy producers and retires formation records");
+                            Check(existing.All(id=>s.Units.Any(u=>u.Id==id && u.Hp>0)),"migration preserves all living troops");
+                            Check(producers.Add(action.Building),"each producer uses its own recruitment allowance");
+                            var order=plan.Orders.Single(o=>o.Building==action.Building);
+                            Check(plan.Points.Any(pt=>pt.Id==order.PointId),"recruitment reserves a valid strategic point");
+                            Check(CrownSetupRules.Role(army.Info.RoleId).UnitRoster.Unit(action.RecruitId)!=null,"recruit belongs to the role roster");
+                            int nextUnit=s.NextUnitId;
+                            SettleAction(battle,action);
+                            var produced=s.Units.Single(u=>u.Id==nextUnit);
+                            Check(produced.UnitId==action.RecruitId && produced.Strategy.OperationId==0 &&
+                                plan.Members.Count(m=>m.Unit==produced.Id && m.PointId==order.PointId)==1,
+                                "new unit is assigned once to its producer's point");
+                            Check(CrownEconomyRules.SupplyUsed(s,0)<=CrownEconomyRules.SupplyCapacity(s,0),"recruitment respects population capacity");
+                            if(threat)
+                                Check(s.Units.Any(u=>existing.Contains(u.Id) && u.Strategy.Kind==ECrownStrategicTask.Guard &&
+                                    u.Strategy.TargetBuilding=="home" && u.Strategy.OperationId==0),
+                                    "an independent guard protects the threatened capital during recruitment");
+                        }
+                        Check(producers.SetEquals(new[]{"home","source"}),"both producers recruit in one turn");
+                        Check(CrownAiPlanner.Next(s).Kind!=CrownActionKind.Recruit,"no recruitment after both allowances are spent");
+                        var members=army.Ai.AiPlan.Points.Members;
+                        Check(members.Select(m=>m.Unit).Distinct().Count()==members.Count,"no duplicate assignments");
+                    }
+                    finally{battle.CollectToPool();}
                 }
-                finally{battle.CollectToPool();}
-                battle=Fixture();
-                try
-                {
-                    var s=battle.State;var army=s.Armies[0];s.ActiveMap.Buildings[1].SupplyCapacity=0;CrownResourceRules.Changed(s);
-                    AddFormation(s,1,0);AddFormation(s,2,4,true);army.Ai.AiCampaign.PlanningTurn=army.Info.OwnTurn;
-                    CrownEconomyRules.AddUnit(s,"Empire_Knight",1,new CrownCell(3,2),false);
-                    long limit=CrownEconomyRules.SupplyCapacity(s,0),reserve=CrownFrontOperations.DefenseReserve(s,0);
-                    Check(CrownEconomyRules.SupplyUsed(s,0)+UnpaidPopulation(s)<=limit-reserve,"fixture leaves defense reserve behind offensive commitments");
-                    var action=CrownAiPlanner.Next(s);
-                    Check(action.Kind==CrownActionKind.Recruit && army.Ai.AiPlan.PendingKind==ECrownStrategicTask.Defend && army.Ai.AiPlan.PendingSquadId==0,
-                        "threat recruits an independent defender while an offensive formation is assembling");
-                    Check(CrownSetupRules.Role(army.Info.RoleId).UnitRoster.Unit(action.RecruitId)!=null,"defender is in the role roster");
-                    int nextUnit=s.NextUnitId;Settle(battle,action);var defender=s.Units.Find(u=>u.Id==nextUnit);
-                    Check(defender!=null && defender.Strategy.Kind==ECrownStrategicTask.Defend && defender.Strategy.OperationId==0 &&
-                        army.Ai.Squads.All(q=>!q.Members.Contains(defender.Id)),"spawned defender has a defense duty and no formation");
-                    long committed=CrownEconomyRules.SupplyUsed(s,0)+UnpaidPopulation(s);
-                    Check(committed>limit-reserve && committed<=limit,"defense can consume reserved population without displacing planned formations or exceeding capacity");
-                    string producer=action.Building;var next=CrownAiPlanner.Next(s);
-                    Check(next.Kind!=CrownActionKind.Recruit || next.Building!=producer,"defense and offense share the same per-turn producer limit");
-                }
-                finally{battle.CollectToPool();}
                 return string.Join("\n",records);
             }
             catch(Exception error){records.Add("FAIL "+error);throw;}
@@ -1035,7 +1052,7 @@ namespace HighLevelWar.Editor
             {
                 var map=new CrownMapDefinition{Id="baron-solo-capture",Width=18,Height=9};
                 map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=1,Anchor=new CrownCell(1,4)});
-                map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",Owner=-1,Tier=1,Anchor=new CrownCell(7,4),Food=20,Gold=10});
+                map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",Owner=-1,Tier=1,Anchor=new CrownCell(4,4),Food=20,Gold=10});
                 map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=1,Anchor=new CrownCell(16,4)});
                 var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,InitialSeed=20261101,RandomState=20261101};
                 battle.State=state;
@@ -1047,8 +1064,9 @@ namespace HighLevelWar.Editor
                 }
                 foreach(var b in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=b.Tier});
                 CrownEconomyRules.AddUnit(state,"Empire_PeasantLevy",1,new CrownCell(16,4),false);
+                CrownEconomyRules.AddUnit(state,"Empire_PeasantLevy",0,new CrownCell(1,7),false);
                 CrownFrontTopology.Initialize(state);CrownResourceRules.Initialize(state);
-                var action=CrownAiPlanner.Next(state);
+                var action=NextRecruitment(battle);
                 var context=TaskApi.CreateContext<TaskContextCrownAi>();
                 try
                 {
@@ -1069,18 +1087,18 @@ namespace HighLevelWar.Editor
                         "template scores preserve configured relative probability");
                 }
                 finally{context.CollectToPool();}
-                Check(action.Kind==CrownActionKind.Recruit,"solo operation submits a normal recruitment command");
-                Check(state.Armies[0].Ai.Squads.Count>0 && state.Armies[0].Ai.Squads.All(q=>q.FormationSlots.Count==1 && !q.FormationSlots[0].Optional),
-                    "committed neutral squads contain exactly one confirmed slot");
-                Check(CrownActionRules.Execute(state,action)==null,"solo recruitment is accepted by ordinary action rules");
-                if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
-                var filledIds=state.Armies[0].Ai.Squads.Where(q=>q.FormationSlots.All(slot=>slot.MemberId>0)).Select(q=>q.MobilizationId).ToArray();
-                Check(filledIds.Length>0,"solo recruitment fills its original formation");
-                CrownAiPlanner.Next(state);
-                Check(state.Armies[0].Ai.Squads.Where(q=>filledIds.Contains(q.MobilizationId)).All(q=>q.FormationSlots.Count==1 && q.ExpansionClosed),
-                    "filled neutral squads close expansion without requesting companions while successor formations may still be empty");
-                Check(state.Armies[0].Ai.AiCampaign.Operations.Any(b=>b.Target=="neutral" && b.Phase==ECrownOperationPhase.Attacking),
-                    "single-member neutral operation leaves assembly without waiting for another role");
+                var plan=state.Armies[0].Ai.AiPlan.Points;
+                var order=plan.Orders.Single(o=>o.Building==action.Building);
+                Check(plan.Points.Single(pt=>pt.Id==order.PointId).Target=="neutral","recruitment targets the nearby neutral settlement");
+                int nextUnit=state.NextUnitId;
+                SettleAction(battle,action);
+                var recruit=state.Units.Single(u=>u.Id==nextUnit);
+                Check(recruit.UnitId==action.RecruitId && recruit.Strategy.Kind==ECrownStrategicTask.Capture &&
+                    recruit.Strategy.TargetBuilding=="neutral" && recruit.Strategy.OperationId==0,
+                    "solo recruit immediately receives a capture duty without waiting for a formation");
+                Check(plan.Members.Single(m=>m.Unit==nextUnit).Neutral=="neutral" && state.Armies[0].Ai.Squads.Count==0,
+                    "capture commitment belongs to the individual recruit");
+                Check(CrownAiPlanner.Next(state).Kind!=CrownActionKind.Recruit,"the same producer cannot refill a second slot");
             }
             finally
             {

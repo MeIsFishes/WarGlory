@@ -64,9 +64,11 @@
 
 ## 8. 动画剧本
 
+[`Republic_PistolCavalry_Run`](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset) 由 `CrownAnimationMoving` 选用，四帧各 0.3 秒，跨格连续循环。骑手举弯刀、平持手枪，蓝白鞍布随栗马前移，白袜后蹄与深色前蹄交替伸出、收拢。同一镜头下的待机与移动见[朝右](../../../media/art/movement-ground-1219/units-1-right.png)和[朝左](../../../media/art/movement-ground-1219/units-1-left.png)对照。
+
 疲劳时骑手俯身低头，弯刀垂在马侧、手枪向下放低，坐骑低头静立。两张独立完整姿态保持同一主体、武装、体型和配色，沿普通待机A核对；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-pistol-cavalry-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-pistol-cavalry-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者包含左右镜像及红蓝染色。 头肩与胸部小幅变化表达喘息；四蹄保留透视高度差。
 
-待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
+待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，马蹄交替前伸、弯折和向腹下收拢。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 移动时仍一手持马刀、一手持手枪，保持缰绳关系，不随切帧开火。射击采用单张发射姿态，主体留在原位，同姿态虚影放大并淡出。发射后立即触发目标反馈，枪声与短促火团同时起效，随后灰烟翻卷，向前上方扩散并淡出。火团与烟雾在实际枪口单独播放，左右朝向随枪口镜像。马刀按近战候选选择单姿态，位移、虚影和声音沿原表现配置。装填沿既有独立表现配置，移动切帧不重新结算装填状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
 
@@ -86,7 +88,7 @@
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset)保留原ID与动作组，模型布局保持原值，新增帧单独按身体地标配准。
 
 
-四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_PistolCavalry](../../../media/art/unit-four-frame-movement/republic-pistolcavalry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+移动原图和运行帧沿用同名资源键，按骑手头盔与马蹄接地位置配准。
 
 
 疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PCV-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/siege-cavalry-prompts.json)记录最终八帧。

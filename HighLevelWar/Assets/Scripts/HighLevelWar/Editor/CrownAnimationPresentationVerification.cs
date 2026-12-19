@@ -72,8 +72,10 @@ namespace HighLevelWar.Editor
             var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
             var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            var initialMode=CrownPreferences.Current.BattleDisplayMode;
             try
             {
+                CrownPreferences.Current.BattleDisplayMode=CrownBattleDisplayMode.Standard;
                 var root=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab"),scene);
                 var view=root.GetComponent<CrownUnitView>();var ui=root.AddComponent<CrownUnitController>();ui.SetView(view);
                 var unit=new CrownUnitState{Id=7,UnitId="Empire_Karl",GrantedShieldCapacity=40};
@@ -91,7 +93,7 @@ namespace HighLevelWar.Editor
                     Check(maxima[row]>=4,name+" test has valid capacity");
                     for(int i=0;i<3;i++)Set(i,maxima[i]);ui.Bind();Refresh();
                     float full=Fill(row);var color=fills[row].color;var translucent=trails[row].color;
-                    var trailColor=row==1?new Color(.45f,.8f,1):color;
+                    var trailColor=row==1?CrownShieldBar.Universal:color;
                     Check(Mathf.Approximately(trailColor.r,translucent.r) && Mathf.Approximately(trailColor.g,translucent.g) && Mathf.Approximately(trailColor.b,translucent.b) && translucent.a>0 && translucent.a<1,name+" trail uses its configured color with lower alpha");
                     Check(trails[row].Renderer.sortingOrder<fills[row].Renderer.sortingOrder && trails[row].GetComponentInChildren<UnityEngine.UI.Graphic>(true)==null && trails[row].GetComponentInChildren<Collider2D>(true)==null && trails[row].Renderer.sharedMaterial==fills[row].Renderer.sharedMaterial,name+" serialized trail order material and input");
                     Check(!trails[row].enabled && tracks[row].gameObject.activeSelf,name+" initial display is settled");
@@ -160,7 +162,7 @@ namespace HighLevelWar.Editor
                 File.WriteAllLines("AutoDoc/Temp/2026-11-15-StatusBarTransitions-Verification.txt",checks);
                 return checks.Count+" status bar checks passed";
             }
-            finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+            finally{CrownPreferences.Current.BattleDisplayMode=initialMode;UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
         }
         public static string RunNormalPlayback()
         {
@@ -286,7 +288,7 @@ namespace HighLevelWar.Editor
                     var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(5,5)};
                     if(weapon!=null)
                     {
-                        actor.Summon=new CrownSummonState{Completed=true,AttackId=attackId};
+                        actor.Summon=new CrownSummonState{DefinitionId="WillWatchtower",Completed=true,AttackId=attackId};
                         actor.Summon.InheritedUpgrades.Add("WILL-PORTS");
                         if(weapon!="Arrow")actor.Summon.InheritedUpgrades.Add(weapon=="Musket"?"WILL-MUSKET":"WILL-GREEK-FIRE");
                     }
@@ -358,7 +360,7 @@ namespace HighLevelWar.Editor
             ResourceApi.Initialize();using var data=new CrownVerificationDataScope();var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add(label);}
             var karl=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_PrimaryAttack");
-            Check(karl.DamageMin==10 && karl.DamageMax==18 && karl.Strikes==2 && Mathf.Abs(karl.StrikeInterval-.6f)<.0001f,"Karl configured10-18x2 and default interval");
+            Check(karl.DamageMin==8 && karl.DamageMax==15 && karl.Strikes==2 && Mathf.Abs(karl.StrikeInterval-.6f)<.0001f,"Karl configured 8-15x2 and default interval");
             var saved=UnityEngine.Random.state;
             try
             {
@@ -407,7 +409,7 @@ namespace HighLevelWar.Editor
                     var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
                     string model=weapon=="Arrow"?"Republic_Will_Watchtower_UpgradeCombination02":"Republic_Will_Watchtower_"+weapon+"02";
                     string attackId="Republic_Will_Watchtower_"+weapon+"Shot";
-                    var actor=new CrownUnitState{Id=1,UnitId="Republic_Will_Watchtower",Hp=15,Cell=new CrownCell(4,5),Summon=new CrownSummonState{Completed=true,AttackId=attackId}};
+                    var actor=new CrownUnitState{Id=1,UnitId="Republic_Will_Watchtower",Hp=15,Cell=new CrownCell(4,5),Summon=new CrownSummonState{DefinitionId="WillWatchtower",Completed=true,AttackId=attackId}};
                     actor.Summon.InheritedUpgrades.Add("WILL-PORTS");if(weapon!="Arrow")actor.Summon.InheritedUpgrades.Add(weapon=="Musket"?"WILL-MUSKET":"WILL-GREEK-FIRE");
                     var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(7,5)};
                     battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
@@ -416,11 +418,16 @@ namespace HighLevelWar.Editor
                         for(int i=1;i<=3;i++)battle.PresentationEvents.Add(new CrownBattleEvent{Kind="攻击",Actor=1,Target=2,Cell=target.Cell,HpLoss=1,HpAfter=100-i,AttackId=attackId,StrikeIndex=i,StrikeCount=3,VolleyInterval=.2f});
                         var first=battle.PresentationEvents[0];CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
                         Check(battle.ScatterEventIndices.Count==3,"tower uses same three-strike group "+weapon);
-                        float arrival=CrownPresentation.ScatterImpactAt(battle,0);
+                        float firstRelease=battle.ScatterProjectiles[0].ReleaseTime;
                         for(int i=0;i<3;i++)
                         {
                             Check(battle.ScatterProjectiles[i].HasProjectile,"tower projectile prepared "+weapon+i);
-                            Check(Mathf.Abs(CrownPresentation.ScatterImpactAt(battle,i)-arrival-i*.2f)<.0001f,"tower actual arrival interval retained "+weapon+i);
+                            var flight=battle.ScatterProjectiles[i];
+                            // A moving contact point can change the path length between shots.
+                            float release=firstRelease+i*first.VolleyInterval;
+                            Check(Mathf.Abs(flight.ReleaseTime-release)<.0001f,"tower release interval "+weapon+i);
+                            Check(flight.FlightSeconds>0 && Mathf.Abs(CrownPresentation.ScatterImpactAt(battle,i)-release-flight.FlightSeconds)<.0001f,
+                                "tower impact follows the actual flight "+weapon+i);
                             var sample=CrownPresentation.SampleActionPose(battle,first,actor,i*.2f+.001f);
                             Check(sample.Event.StrikeIndex==i+1 && sample.Frame==0,"single tower frame repeats per shot "+weapon+i);
                         }

@@ -53,7 +53,7 @@ namespace HighLevelWar
             // One receipt per passive and death batch, after the SP cap and source rules.
             var unit=context.Unit;
             if(unit.Sp>before)
-                CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="SP恢复",SubjectId=context.SkillId,
+                CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,SubjectId=context.SkillId,
                     Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,SpChange=unit.Sp-before,SpAfter=unit.Sp});
             return EOnceState.Succeeded;
         }
@@ -135,7 +135,7 @@ namespace HighLevelWar
                 {
                     int before=unit.Sp;
                     CrownSkillRules.Restore(unit,sp,context.SkillId);
-                    if(unit.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",SubjectId=context.SkillId,
+                    if(unit.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,SubjectId=context.SkillId,
                         Actor=listener.Id,Target=unit.Id,Cell=unit.Cell,SpChange=unit.Sp-before,SpAfter=unit.Sp});
                 }
                 int expires=checked(CrownBuffRules.OwnTurn(state,unit.Owner)+(unit.Owner==state.CurrentPlayer?0:1));

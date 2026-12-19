@@ -53,35 +53,30 @@ namespace HighLevelWar
             var context=(TaskContextCrownSkill)TaskContext;
             var target=context.Target;
             if(target==null || target.Hp<=0)return EOnceState.Failed;
-            foreach(string entry in CrownTaskInputs.Text(context,"Models").Split('|',StringSplitOptions.RemoveEmptyEntries))
+            string visual=context.Skill.LoadoutModel(target.UnitId,CrownTaskInputs.Text(context,"Models"));
+            if(visual==null)return EOnceState.Failed;
+            var model=CrownUnitModelRules.ForVisual(visual);
+            if(model.UnitId!=target.UnitId || model.AttackIdsOverride==null)throw new ArgumentException("Missing weapon loadout: "+visual);
+            var source=new CrownAttributeSource{Id="weapon:"+context.Skill.Id,Description=context.Skill.DisplayName,
+                AttackIdsOverride=model.AttackIdsOverride};
+            int duration=checked((int)context.GetBlackBoardLongValue("DurationOwnTurns"));
+            if(duration>0)
             {
-                var tokens=entry.Split('=');
-                if(tokens.Length!=2)throw new ArgumentException("Invalid weapon model mapping: "+entry);
-                if(tokens[0]!=target.UnitId)continue;
-                var model=CrownUnitModelRules.ForVisual(tokens[1]);
-                if(model.UnitId!=target.UnitId || model.AttackIdsOverride==null)throw new ArgumentException("Missing weapon loadout: "+entry);
-                var source=new CrownAttributeSource{Id="weapon:"+context.Skill.Id,Description=context.Skill.DisplayName,
-                    AttackIdsOverride=model.AttackIdsOverride};
-                int duration=checked((int)context.GetBlackBoardLongValue("DurationOwnTurns"));
-                if(duration>0)
-                {
-                    duration+=CrownTechnologyRules.Capability(context.State,context.Unit.Owner,CrownBoardRules.UnitData(context.Unit),"LoadoutDuration")?.EffectTurns??0;
-                    int expiry=checked(CrownBuffRules.OwnTurn(context.State,context.Unit.Owner)+duration);
-                    CrownBuffRules.SetTimedAttributes(target,source,context.Unit.Owner,expiry,true,sourceActorId:context.Unit.Id,
-                        iconKey:context.Skill.IconKey);
-                }
-                else CrownAttributeRules.SetTemporary(target,source);
-                var snapshot=CrownSummonEventSnapshot.Capture(target);
-                bool separate=!string.IsNullOrEmpty(AfterOverlay);
-                CrownSkillUtility.RequestAnimation(context,target,impactSnapshot:separate?null:snapshot);
-                if(separate)
-                    CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownPresentation.UnitOverlayEventKind,
-                        Actor=target.Id,Target=target.Id,Cell=target.Cell,Player=target.Owner,SubjectId=AfterOverlay,
-                        Spawn=snapshot});
-                context.Resolved=true;
-                return EOnceState.Succeeded;
+                duration+=CrownTechnologyRules.Capability(context.State,context.Unit.Owner,CrownBoardRules.UnitData(context.Unit),"LoadoutDuration")?.EffectTurns??0;
+                int expiry=checked(CrownBuffRules.OwnTurn(context.State,context.Unit.Owner)+duration);
+                CrownBuffRules.SetTimedAttributes(target,source,context.Unit.Owner,expiry,true,sourceActorId:context.Unit.Id,
+                    iconKey:context.Skill.IconKey);
             }
-            return EOnceState.Failed;
+            else CrownAttributeRules.SetTemporary(target,source);
+            var snapshot=CrownSummonEventSnapshot.Capture(target);
+            bool separate=!string.IsNullOrEmpty(AfterOverlay);
+            CrownSkillUtility.RequestAnimation(context,target,impactSnapshot:separate?null:snapshot);
+            if(separate)
+                CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownPresentation.UnitOverlayEventKind,
+                    Actor=target.Id,Target=target.Id,Cell=target.Cell,Player=target.Owner,SubjectId=AfterOverlay,
+                    Spawn=snapshot});
+            context.Resolved=true;
+            return EOnceState.Succeeded;
         }
     }
 }

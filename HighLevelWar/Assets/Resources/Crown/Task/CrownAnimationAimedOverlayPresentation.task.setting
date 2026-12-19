@@ -10,8 +10,8 @@
       "PlaybackRate":{"Source":"Blackboard","Value":"Overlay.PlaybackRate"},
       "Opacity":{"Source":"Blackboard","Value":"Overlay.Opacity"},
       "AimMode":{"Source":"Blackboard","Value":"Overlay.AimMode"},
-      "OriginOffsetX":{"Source":"Blackboard","Value":"Overlay.OriginOffsetX"},
-      "OriginOffsetY":{"Source":"Blackboard","Value":"Overlay.OriginOffsetY"}
+      "EffectOffsetX":{"Source":"Blackboard","Value":"EffectOffsetX"},
+      "EffectOffsetY":{"Source":"Blackboard","Value":"EffectOffsetY"}
     },"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}}
   ]
 }

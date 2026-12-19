@@ -34,6 +34,8 @@
 
 格奥里的火焰爆轰从受击者轮廓的几何中心扩散，近白的亮核叠在橙色光晕内，薄环和飞火从亮核向外展开。轻火着色贴合受击轮廓，细小的琥珀色火花沿目标身体向上飘散。深橙热浪铺在占格内并由内向外消散。
 
+火焰、冰霜、闪电、圣光和受疗的贴身光层对齐当前姿态的完整剪影，包括武器、骑手和坐骑。镜像和换帧时，火星、碎冰、电弧与绿叶从对应位置飘出，粒子各自保持比例。嗜血术的足底光环和甘露涟漪随地面透视压扁，升起的光点和水珠保持独立形状。
+
 格奥里造成的眩晕金圈跟随受术者当前姿势的头顶，未标注头部的姿势沿用轮廓上缘定位，金色掠过身体时，少量四角星从轮廓内升起。引燃的暖橙火团从各级施法姿势的杖头沿上抛弧线飞出，目标着火期间轮廓保留轻火着色与细小飞火。嗜血术的玫红底环以占格宽深决定透视形状，贴着脚底基线，几道断续的暖色环和粒子从底环向上升起。
 
 融合部队的连环爆炸以橙白火芯、暗橙烟团、稀疏飞火和贴地冲击环构成。相邻小爆点沿地格错开，近战锤孔喷焰仍属于武器动作图，格上爆点由 Shader 独立绘制。短促的重爆响使用 [工作台定稿音源说明](../../../../Tools/GrizzikAnimationWorkbench/audio/SOURCES.md) 中的素材。
@@ -47,6 +49,8 @@
 帝国骑乘设计源图以威尔、格里兹克的简洁明暗块和深色轮廓为细节密度参照，采用绯红、象牙白与冷钢色。乔治1～4级均露灰发短须，1～2级采用象牙白衣底与绯红披风，身甲从锁甲、半胸甲、重胸甲逐级增加至成套板甲，短披肩逐渐变成长披风；坐骑从轻甲逐级增加至包覆胸肩、躯干及后臀的完整马铠。五级才佩戴封闭桶盔配上弯片状翼冠的大翼盔。扈从源图采用包头钢盔、短肩巾、绗缝骑装与局部胸甲，保留原年轻面孔、浅棕黑鬃马，持直刃长剑且无十字纹章；骑士团骑士戴无翼条顿式桶盔，左臂持钢边白底阵营色十字盾，右手持从圆护手到枪尖连续收细的纯木骑枪。象牙白马罩从躯干覆盖整段马颈与眼周，眼孔、耳朵和口鼻外露。披风、罩袍滚边和十字随阵营换色。七种外观已接入正式模型。每种包含双待机、双移动、两张近战姿态、轻重受击及双疲劳帧，致死沿现有重受击表现。乔治的五级完整动作帧沿用本角色的深色轮廓与明暗块。右手握圆护手后的窄柄，左臂承托钢边白盾，马缰松垂。盾面绯红十字由角色染色材质显示为所属玩家色，白底保留本色。扈从的双待机、双移动和双疲劳姿态参照斥候的人马比例绘制。十张扈从动作各自设置显示比例与位置，剑尖、剑风和伸展的四肢不计入马躯长度。乔治的帧显示比例按同级普通待机 A 的骑手和马躯配准，普通与疲劳待机的双帧以鞍座、后腿与蹄底对齐。乔治各级地图外形以普通骑士的待机蹄底为共同地面基线，各自的动作共用该级纵向偏移。骑枪原画参照一级普通待机 A 的长度和连续锥形，枪尖、圆护手、握柄与柄尾共轴，三级尖端的铁覆层沿同一锥度收尖。前刺的短风痕沿枪轴向前，上挑的风痕从下方收至枪尖，三级和四级呈象牙白月牙形，中段较宽，尾端渐淡。乔治和骑士团骑士具有独立的低姿态平举冲锋帧。乔治另有独立英雄胸像、透明头像和以器物为主的升级图标。[乔治三级双阵营色与双向姿态](../../../media/art/george-shield-20261119/george-level-3-poses.png) · [乔治五级双阵营色与双向姿态](../../../media/art/george-shield-20261119/george-level-5-poses.png) · [斥候、扈从与骑士团骑士逐帧对照](../../../media/art/squire-20261119/cavalry-poses.jpg) · [普通骑士与骑士团骑士逐帧对照（双阵营、含冲锋）](../../../media/art/order-knight-20261120/poses.jpg) · [原生尺寸图标](../../../media/art/george-redraw-20261118/icons-native.png)。
 
 使用普通攻击表现的远程姿态保持主体原位，同姿态虚影放大并淡出；手枪等没有独立投射物的射击也遵循此规则。虚影复用完整人物帧，不烘焙进原画；近战位移保留。
+
+普通火枪射击沿用手枪骑兵的橙白枪口短闪和灰烟，火光贴住枪管末端，灰烟向前上方飘散。霰弹射击在开火瞬间展开一束连续的烟线。各方向的烟线都汇于枪口，随射击姿态左右镜像。烟线在整个扇面内自然聚散，允许局部重叠或留白。烟线起点灰白，沿弹道逐渐转为金黄，接近落点时外沿透出橙红。颜色随烟雾纹理变化，末端柔和收束。烟线留在原处，暖色退去后灰烟散尽。
 
 格里兹克的八个步弓单位以独立射击帧表现抬弓开弦，抛射从箭杆搭弓处发出。四个骑射单位使用鞍上持弓帧，出手点与原画握弓位置配准，弹道沿直线到达目标。
 
@@ -247,7 +251,7 @@
 
 神机侍卫（战＋矛＋爆）穿三层肩甲与系带胸甲，以双手持木杆十文字梨花枪，枪头由直刃和两侧横刃组成，枪头下方的黑铁火药管沿枪杆布置，侧视时管口只露一条窄边。平刺与斜上刺的短焰与火星沿管轴喷向枪尖。 [攻击姿态](../../../media/art/grizzik-cuff-shenji-20261123/shenji-guard-attacks.png) · [正式原图](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/)
 
-每个外观有 12 张完整源图和 6 个正式动画，包含双待机、双疲劳、四相移动、轻重受击与双攻击候选。移动沿接触 A、过步 A、接触 B、过步 B 循环，每相 0.3 秒，死亡复用重受击。足底按支撑足配准，捶地保留屈身高度差。Unity 编辑模式采样与网页绘制均核对左右朝向。 [神机侍卫全帧](../../../media/art/grizzik-cuff-shenji-20261123/shenji-perspective.png) · [爆裂拳手本轮验收](../../../Temp/2026-11-23-BlastFist-Forearm-Flame-Report.md)
+每个外观有 12 张完整源图和 6 个正式动画，包含双待机、双疲劳、四相移动、轻重受击与双攻击候选。移动沿接触 A、过步 A、接触 B、过步 B 循环，每相 0.3 秒，死亡复用重受击。足底按支撑足配准，捶地保留屈身高度差。Unity 编辑模式采样与网页绘制均核对左右朝向。 [神机侍卫全帧](../../../media/art/grizzik-cuff-shenji-20261123/shenji-perspective.png) · [爆裂拳手本轮验收](../../../Archive/20261220-references/2026-11-23-BlastFist-Forearm-Flame-Report.md)
 
 格里兹克双项“矛＋猪”的枪骑兵有[十三张完整独立原图](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/)与七项正式动画，外观键为 `Goblin_GrizzikFusion_BoarLancer`。橄榄绿骑手穿补缀骑衣、三片窄叠胸甲、双层肩甲、棕裤护胫和蓝围巾腰布。暖棕野猪以明暗色块塑造深鬃、两大獠牙、皮鞍和分瓣蹄。骑手前倾跨坐，长枪从铁尾经腋下、握点到小叶尖共轴，另一手握缰。
 
@@ -315,7 +319,19 @@
 
 沙漠部队沿用右向全身构图和深色描边。蒙面步兵和骆驼骑乘使用手绘块面与哑光明暗，白布仅露眼睛，披布用平织边收口。轻骑的长吻、小眼和窄腿塑造成年单峰骆驼体型，重装护甲集中在胸颈的分段护片。两类远程仰射帧可见近镜侧的两段弓弦与箭尾相接。弯刀风痕沿用部落民下劈的浅象牙色、中段饱满和两端收尖，按战场显示比例协调粗细。步兵用上下两道短风痕表现前刺，用下坠长弧表现下劈，用侧向弧线表现横劈。部落民和古拉姆的下劈弯刃沿用各自待机的比例与刀弧。古拉姆的持刀手降至腰下，刀尖下探至前腿胫部。骆驼骑兵和重装骆驼骑兵的近战由短直风痕的前刺和下坠弧线的下劈组成。骆驼骑射手近战使用单张下劈姿态。沙漠弓箭手的箭筒沿近镜侧配准。待机、走动、疲劳和受击时，近镜侧的握点和持弓倾角随动作变化。弓把清楚可见，弓弦从握拳外侧直连两梢。前刺和下劈沿用待机的暖米白布料、低饱和靛蓝与哑光棕色皮木材质。反曲木弓斜跨近镜侧肩背，皮带扣住中部握把。箭筒位于可见的同一侧，筒身从肩背延伸至腰封下方。两张近战使用同款棕皮箭筒，筒口包边、圆底与单行缝线一致。衣料和箭筒遮住腰封布尾、腰间小袋和腰带扣。马穆鲁克的乘骑和步战形态共用冷灰钢甲、素面圆盾、棱头锤和暖白披布，战马保留分层钢甲。骑乘马穆鲁克在待机、移动和疲惫时于腰前斜持长柄棱头锤，锤头朝向前上方。前刺时两道浅象牙色剑风在锤头上方沿前送方向收尖。下挥的弧形风痕沿锤头下落轨迹收尖。钢甲、米白布、靛蓝腰封与罩布及皮木材质以待机外观为基准。毒蝎甲壳与眼镜王蛇鳞片使用自然土色、连贯的深色描边和成组明暗。部落民、古拉姆和下马马穆鲁克在盾击时前推各自的圆盾，浅象牙色细弧贴着盾牌外缘，战锤或弯刀收在身侧。下马马穆鲁克的下砸用长弧跟随锤头落到胫部附近，前刺用短直风痕表现长锤平送。钢甲、圆盾与暖白蓝边长披风沿用其待机造型。队伍色在腰带、鞍毯、鳞纹、背甲或短羽带上切换，白衣、铁甲与刀刃保留原有材质色。两色和镜像沿共用单位材质显示。[沙漠游牧民动作图](../../../desert-nomads-faction.md)
 
+骑驼持杖的先知以白须、象牙色布袍、蓝紫衣饰和绿宝石杖统一各级轮廓。动作和待机预览采用部落民的蓝布染色，蓝紫头巾、外衣和鞍毯随队色变化。亚麻布使用柔和的哑光亮面，赭皮与驼毛保留暖色明暗，金边和杖头宝石保留本色。早期用围巾、水囊和铺卷区分，随后增加双旗垂幅、菱纹鞍毯和月牙杖，最高级用金冠、刺绣和驼颈护片。行走时四蹄小幅交替，杖尾靠近脚蹬。推击时双手分握横杖，下挥时近手握住斜杖，远手控缰。袖口与手背顺着前臂衔接，虎口两侧的杖杆沿同一直线延伸。攻击原画只画实体，Shader 在杖尾绘出短直风痕或向下收拢的浅金弧线。受击后仰时抓缰的手和持杖手分开，轻击保持四蹄落地，重击前腿抬起。金砂在杖头聚集，飞出时拖着细沙，命中时向外散开。治疗和主动技能共用伸掌姿态。
+
+穆萨的施法光纹单独由 Shader 绘制。甘露以青绿杖光和十字形扩散指示受益区域，涌泉的光纹向上升起，分甘的细光回到施法者。预知以暖金色杖光呼应脚下逆转的星盘，按受术者当前剪影生成两道逐渐收拢的残影。避祸加上盾形轮廓。前定论用金色眼纹标记保护，圣战施加疲劳时闪出金芒，封印的先知以青金色眼纹表现免伤。
+
 ### 狼人形态与器械
+
+带同伴的猎人将持弓主体和犬科动物分别绘制，前景同伴与后方猎人使用共同接地线。人形与狼形共享各级衣甲、肩饰和猎弓的辨识特征。布带保留阵营蓝色，木弓、毛发、皮革及金属保留本色。灰狼离身后，地图模型使用同一套狼人动作的独行版本，独立灰狼使用单独配准的四足姿态。
+
+布莱克的[分层校对页](../../../../ArtSources/Animations/FrameBakeSources/blake/Index.html)按等级对照本体与伙伴。各级以同形态待机 A 对照猎弓的长度、包角、缠线与材质分段。四个低位步相交替承重，弓随手腕转动，手指遮住握把。射击时两梢弯向拉弦侧，两段弓弦收在指间。
+
+弓身近战只画下挥命中的一帧。布莱克在弓的后段分开双手，后手从上方正握，前手从下方反握。后肘提起，转肩下压，弓梢落向前脚外侧，浅色弧形风痕从上方收在弓梢。伙伴退到本体后方。灰狼随行和独行共用相同位置、相同大小的狼人图层。
+
+[猎手特效](../../../../Assets/Resources/Crown/Art/Effects/Blake/)沿用战场透明材质。淡金的哨箭波纹沿箭矢切线展开，银蓝破风痕区分巨弓重箭。标记用深色轮廓托住骨白和暗灰的獠牙。灰狼跃出时残影跟随当帧轮廓，着地时沙尘贴地散开。恢复用绿色亮点，避开大面积染色。
 
 静态木制构装体以粗木柱、交叉支撑和亮边勾勒受力结构。高架岗楼用顶部月旗承担队色，底部石础保持同一落点。待机时仅旗面摆动，受击用木屑数量和横梁破损区分轻重。全身图保留透明轮廓，像素头像简化瓦片和木纹，参见[岗楼待机](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_Outpost/Crown_Werewolf_Outpost_IdleA.png)。
 
@@ -406,6 +422,10 @@
 
 ### 画布、颜色与单帧一致性
 
+眼镜王蛇展开蓝边颈罩，金色腹鳞沿地面弯曲。响尾蛇的蓝褐菱纹沿躯干延伸，浅色尾响随尾段摆动。两种蛇移动时展开盘身，停下后盘起。手枪骑兵的钢盔、刀和手枪随骑手保持朝向。食人魔战士双手握住刺棒，换步时红布垂在两腿间。爆破骑射手将带火的箭横持在竖弓前。五种单位的待机与四帧移动见[朝右](../../../media/art/movement-ground-1219/units-1-right.png)和[朝左](../../../media/art/movement-ground-1219/units-1-left.png)对照。
+
+游骑兵的弓、箭袋和鞍后刀鞘随鞍座起伏。野猪王骑兵的铁箍刺棒横在具装猪王上方。刀骑兵扬刀握缰，坐骑伸蹄后向腹下收腿。巨弓射手和巨型梨花枪手穿毛边皮衣，胸前铁片以交叉皮条相连，迈步时保持持弓或握枪的位置。五种召唤单位的待机与四帧移动见[朝右](../../../media/art/movement-ground-1219/units-2-right.png)和[朝左](../../../media/art/movement-ground-1219/units-2-left.png)对照。
+
 队色落在可连续辨认的衣饰或动物花纹上。深色面巾保留折痕，灰蓝袖布、围裙和腰带在动作切换时沿用待机色。草裙兵种以腰部为主，木盾与车轮保留木色。猎鹰的外侧飞羽、蝙蝠翼膜与野猪的深色毛束显示队色。重装坐骑鼻头、食人魔眼睛和摩根飞龙的暖棕翼膜保留固有色。
 
 哥布林萨满的治疗波与闪电链共用一张低头聚法帧。两手上下握住身前木杖，杖底与裸足对齐。保留骨环、羽饰与破袍，特效从杖头单独发射。 [施法原帧](../../../../ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_HealingWave_05.png)
@@ -467,7 +487,7 @@
 | 持械与盾牌 | 透明母版，完整刃尖、柄端与握持区；木杆、皮革、金属和盾面分材质 | 同主体各动作复用固定形制和比例，围绕握点或机械轴心转动；脱手后独立落定 |
 | 石质投射物 | 居中不规则多面灰石，克制深轮廓，四周透明；不烘焙烟尘、光焰或外部投影 | 保持石块原比例，散射使用较小显示尺度；离车后具有上升减速、下降加速的轨迹 |
 | 箭矢与弩矢 | 细长透明轮廓，杆身、箭头和尾羽比例一致 | 发射方向与器物朝向匹配，飞行转向不改变长度；释放位置沿主体配准 |
-| 法术与治疗效果 | 独立透明逐帧图片，治疗为翠绿/薄荷绿光点与短拖尾，白光束为半透明光芯和流动丝带 | 治疗与白光束分别采用十二张独立绘制帧；治疗上方错时生成、分别下行、闪烁与消散，粒子场不整体平移；白光束保持原模型比例尺寸与固定落地锚点，只改变光流和透明度，不烘焙进人物 |
+| 法术与治疗效果 | 通用受疗沿当前模型轮廓亮起绿光，翠绿和浅黄绿的叶片带弯曲叶脉。白光束为半透明光芯和流动丝带 | 受疗复用轻火焰受击的上升明暗，Shader 生成错时上浮、摆动和翻转的叶片。萨满治疗波保留独立命中光。白光束保持十二帧、原模型比例与落地锚点，只改变光流和透明度 |
 | 甘露 | 单滴半透明亮青露水，细椭圆高光和逐渐淡去的湿痕 | 露滴从头顶加速坠落，按脚底支撑点配准。涟漪前缘经过足尖，后缘与湿痕贴地。起浪时叠加共享牧师现用的受疗光层 |
 | 能量注入与施法虚影 | 独立重绘的紫色细线序列，象牙紫亮心与稀疏流动微光，独立于球体与施法者；虚影复用完整施法主体 | 单束细线从接收球体正上方插入，与祭司施法动作和注入音效同起；旧等级球保持至接触后渐隐，新等级球随后渐显，细线收束并随声音尾部消散。主体周围的同姿态虚影从明显放大的轮廓继续扩散淡出，人物保持原比例 |
 | 机械附属与碎片 | 与车架一致的木材和金属笔触，独立轮组、投臂与碎片保留形制 | 移动只改变可见木轮面的拼板/纹理或轮辐相位，轮毂、轮缘、车架和武器稳定；其他机械动作围绕固定轴心，散架或离场保留各部件轨迹；完整运行帧包含其遮挡关系 |
@@ -531,7 +551,7 @@
 | [1级](../../../media/art/unit-four-frame-movement/republic-elliott-level1.png)、[2级](../../../media/art/unit-four-frame-movement/republic-elliott-level2.png)、[3级](../../../media/art/unit-four-frame-movement/republic-elliott-level3.png)、[4级](../../../media/art/unit-four-frame-movement/republic-elliott-level4.png)、[5级](../../../media/art/unit-four-frame-movement/republic-elliott-level5.png) | 正式移动四帧的生产Controller同尺度双向Edit Mode对照，非游戏截图 | 剑盾英雄整帧重绘，蓝木盾/灰木盾/金属盾及各级护甲、低步换脚 |
 | [工装一级](../../../media/art/unit-four-frame-movement/republic-will-level1.png)、[二级](../../../media/art/unit-four-frame-movement/republic-will-level2.png)、[三级](../../../media/art/unit-four-frame-movement/republic-will-level3.png)、[四级](../../../media/art/unit-four-frame-movement/republic-will-level4.png)、[五级](../../../media/art/unit-four-frame-movement/republic-will-level5.png) | 正式移动四帧经生产Controller生成的同尺度双向Edit Mode对照，非游戏截图；五级二十张整帧重绘并作整图配准，原图只供角色/画风/装备参考 | 工装型成长英雄的真实低迈步、持械稳定、跨级衣甲和脚底配准 |
 | [投石车](../../../media/art/unit-four-frame-movement/empire-catapult.png)、[弩车](../../../media/art/unit-four-frame-movement/republic-ballista.png)、[大篷车](../../../media/art/unit-four-frame-movement/republic-will-caravan.png) | 正式移动四帧经生产Controller生成的同尺度双向Edit Mode对照，非游戏截图；保留原接触轮相位，新增完整车体生图过渡相位，投石车每帧的投斗都装有同一块灰石 | 载荷连续性、轮面相位与轮底配准 |
-| [骑士](../../../media/art/unit-four-frame-movement/empire-knight.png)、[斥候](../../../media/art/unit-four-frame-movement/empire-scoutcavalry.png)、[公民骑兵](../../../media/art/unit-four-frame-movement/republic-citizencavalry.png)、[手枪骑兵](../../../media/art/unit-four-frame-movement/republic-pistolcavalry.png) | 正式移动运行帧经生产Controller生成的同尺度双向Edit Mode对照，非游戏截图；前后两组腿均交换近远侧前后与承重，四蹄低位，骑手/马具/持械体量稳定 | 马匹骑乘主体的低迈步、四肢路线和蹄毛归属 |
+| [骑士](../../../media/art/unit-four-frame-movement/empire-knight.png)、[斥候](../../../media/art/unit-four-frame-movement/empire-scoutcavalry.png)、[公民骑兵](../../../media/art/unit-four-frame-movement/republic-citizencavalry.png)、手枪骑兵[朝右](../../../media/art/movement-ground-1219/units-1-right.png)和[朝左](../../../media/art/movement-ground-1219/units-1-left.png) | 正式移动运行帧经生产Controller生成的同尺度双向Edit Mode对照，非游戏截图；前后两组腿均交换近远侧前后与承重，四蹄低位，骑手/马具/持械体量稳定 | 马匹骑乘主体的低迈步、四肢路线和蹄毛归属 |
 | [牧师](../../../media/art/unit-four-frame-movement/shared-priest.png)、[持弩民兵](../../../media/art/unit-four-frame-movement/republic-crossbowmilitia.png)、[塔盾外观](../../../media/art/unit-four-frame-movement/republic-crossbowmilitia-towershield.png) | 完整新绘源图经正式导入与生产Controller生成的同尺度双向Edit Mode对照，非游戏截图；低位脚步、袍褶承重交换、贴背窄侧视巨盾与完整交叉腿可见 | 长袍与持弩/大盾人形的低迈步、持械及遮挡 |
 | [持矛民兵](../../../media/art/unit-four-frame-movement/republic-spearmilitia.png)、[持剑民兵全帧](../../../media/art/sword-militia-style/all-poses.png)、[长戟兵](../../../media/art/unit-four-frame-movement/republic-halberdier.png) | 正式帧通过生产Controller生成的同尺度Edit Mode预览，非游戏截图；开步与交叉步真实交换近远腿，低迈步、完整握点及原衣甲 | 布衣持盾与板甲长柄步兵的低迈步、关节遮挡及脚底配准 |
 | [布衣持盾上挑](../../../media/art/spear-upswing/republic-spear-militia-idle-upswing.png)、[甲衣持盾上挑](../../../media/art/spear-upswing/empire-spearman-idle-upswing.png) | 全新完整绘制帧经生产Controller固定镜头生成的双向Edit Mode对照；正常臂长、前伸握点、腋下露出后杆、待机武器尺度，长筒皮手套包覆前臂并与上臂深灰袖层区分，非游戏截图 | 持盾长柄武器人形的上挑姿态、腋下空间关系、原有手套材质与支撑配准 |
@@ -550,7 +570,7 @@
 | [全等级攻击对照](../../../media/art/karl-horizontal-slash/attack-comparison.png) | 正式运行帧经生产Controller固定镜头Edit Mode采样，非游戏截图 | 本级头身、衣甲、黑色剑体轮廓和下戳握持；高阶完整德国双手剑保留额外剑格 | 成长型大剑人形 |
 | [一级移动循环](../../../media/art/karl-final-2026-11-06/movement-level1.gif)、[四级双向](../../../media/art/karl-full-german-sword/level4-left.png)、[五级双向](../../../media/art/karl-full-german-sword/level5-left.png) | 正式四相及全姿态采样，非游戏录屏 | 原版体型、近远腿换步、低位过步与完整武器随行 | 四相大剑携行 |
 | [一级剑舞](../../../media/art/karl-final-2026-11-06/windmill-level1.gif)、[四级剑舞姿态](../../../media/art/karl-full-german-sword/level4-right.png)、[五级剑舞姿态](../../../media/art/karl-full-german-sword/level5-right.png) | 正式Controller采样；一级GIF展示姿态而非一次施法，高阶为当前全姿态静态对照 | 剑风收束至完整剑尖、转体屈膝、剑格完整 | 八向剑舞 |
-| [治疗粒子动态预览](../../../media/art/dynamic-skill-effects/healing-rain.gif)、[白光束动态预览](../../../media/art/dynamic-skill-effects/white-column.gif) | 正式十二张独立帧通过生产Controller采样并编码为GIF；上方生成、错时下行闪烁消散，白柱原尺寸半透明流光；末尾收起，非游戏截图 | 治疗及技能独立效果层；[提示词与交付来源](../../../../ArtSources/Animations/FrameBakeSources/skill-effects-12-2026-10-30/prompts.json) |
+| [白光束动态预览](../../../media/art/dynamic-skill-effects/white-column.gif) | 十二张独立帧通过生产控制器采样并编码为 GIF，白柱原尺寸半透明流光，末尾收起 | 技能独立效果层，[提示词与交付来源](../../../../ArtSources/Animations/FrameBakeSources/skill-effects-12-2026-10-30/prompts.json) |
 | [剑圣举剑姿态](../../../media/art/karl-full-german-sword/level5-right.png)、[飞锤脱手](../../../media/art/skill-single-poses/will-release.png)、[完整车体](../../../media/art/skill-single-poses/caravan.png) | 技能正式单帧及车体A经生产Controller生成的双向Edit Mode预览；沿同级衣甲、武器与脚底配准，动作如潮以短促金白闪光起势，独立叠层中的实心白柱沿脚底锚点收窄并淡出，英雄因经验升级、骑兵或骑士受勋时均在对应单位脚边复用该叠层；车轮落地；车体完整四帧见轮式移动对照，非游戏截图 | 技能生效/脱手姿态及移动替换外观 |
 | [工装双姿态](../../../media/art/will-channel-task/level-1-poses.png)、[护腕与肩甲](../../../media/art/will-channel-task/level-3-poses.png)、[金边甲与手套](../../../media/art/will-channel-task/level-5-poses.png) | 正式运行帧经生产Controller生成的双向Edit Mode预览；高举直柄、轻微后仰、落锤及同级装备连续性，非游戏截图 | 成长型工装人形的持续施工姿态与配准 |
 | [弓箭手握弓斜切](../../../media/art/unit-archers/archer-melee-grip.png)、[满弦抛射](../../../media/art/unit-archers/archer-full-draw.png) | 正式运行图经生产Controller生成的Edit Mode双向预览；前侧握把、刀风路径及抬弓V形弦 | 持弓人形的关节、握点与远程发射 |
@@ -568,6 +588,8 @@
 罗宾汉五级各有 15 张独立姿态，含普通站姿与瞄准半蹲各两张、双疲劳、四步移动、近战两张、射击一张及轻重受击。[1 级](../../../media/art/unit-redraw-20261213/robinhood-1.png) · [2 级](../../../media/art/unit-redraw-20261213/robinhood-2.png) · [3 级](../../../media/art/unit-redraw-20261213/robinhood-3.png) · [4 级](../../../media/art/unit-redraw-20261213/robinhood-4.png) · [5 级](../../../media/art/unit-redraw-20261213/robinhood-5.png)
 [蝙蝠后仰上挑原图](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Bat/Crown_GOB_BAT_Pose_PrimaryAttack_01.png)：当前完整透明原图，半后仰躯干、前上挥出的双后爪与后展双翼；淡蓝白风痕沿爪尖上挑路径，体现飞行兽类的发力与肢体连接。
 
+[穆萨重受击](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Musa_L5/Crown_Musa_L5_Recoil.png)与[单手下挥](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Musa_L5/Crown_Musa_L5_Blow.png)可对照宽袖、杖身与缰绳在身体前后的遮挡关系。
+
 ### 北境一本人物参考
 
 Northern_Hunter、Northern_Ascetic、Northern_VikingWarrior、Northern_VikingAxeman各自配置完整人物姿态；这四种外观均有独立疲劳双帧。猎人为毛皮帽冬衣弓手，苦修士为破袍赤足持杖，剑盾维京与巨斧维京共享北方毛皮、钢盔与蓝灰甲布语言；装备、肤色、钢铁、木质和布料保持独立材质。
@@ -582,7 +604,7 @@ Northern_BorderGuard、Northern_WarriorMonk、Northern_OrthodoxPriest、Northern
 
 飞龙保留双翼、两只后足、水平飞行轮廓及独立深蓝翼膜；骑乘主体保留鞍具、骑手与武器的完整组合。祷告图标Crown_Skill_NorthernPrayer位于Skills，单体冰息弹体Crown_NOR_FrostProjectile位于Units/Additional/Effects，其完整源位于General/Originals同镜像目录。实际参数以正式动画和CrownPresentationData为准。
 
-正教牧师的圣光弹以金白亮核和渐长尾迹表现飞行，命中时在目标模型中心展开金色星芒，同时在目标轮廓上叠加圣轻受击光层。祷告保持单张吟唱姿态，治疗生效时沿受疗者轮廓绘制绿光和向上飘散的光粒。
+正教牧师的圣光弹以金白亮核和渐长尾迹表现飞行，命中时在目标模型中心展开金色星芒，同时在目标轮廓上叠加圣轻受击光层。祷告保持单张吟唱姿态，治疗生效时沿受疗者轮廓绘制绿光和向上飘散的叶片。
 
 ### 波耶铁骑人物参考
 
@@ -702,7 +724,7 @@ Northern_BoyarCavalry使用十一张独立完整姿态：双待机、移动四�
 
 威尔瞭望塔的完成态发射沿用普通待机塔身。火枪短闪光与火药烟、希腊火喷口和飞行火束使用独立着色器，依据十六种火器外观的实际枪口挂接。希腊火命中使用火焰轻受击。[火器着色器采样](../../../media/art/unit-redraw-20261211/will-tower-weapon-shaders.png)
 
-威尔瞭望塔的木、石施工架及24种完成外观各有六张坍塌图：结构开裂、倾斜断裂、屋顶及构件落下、烟尘展开、烟尘散去、低矮废墟。保留原蓝瓦、蓝旗浅色塔徽、木梁或灰石，以及火枪管/黄铜喷口和瞭望台、射击孔差异。六帧使用共同透明画布与固定地面配准，未逐帧按废墟高度放大。[原始六帧总览](../../../Temp/TowerDeathAnimation-20261116/contact.png)、[生产Controller待机及死亡对照](../../../Temp/TowerDeathAnimation-20261116/production-contact.png)。塔受击本体不动，待机虚影反向退散；坍塌不叠加通用重受击渐隐。完整原图及提示词保存在ArtSources/Animations/Work/TowerDeath20261116，切帧完整源按Originals镜像归档。
+威尔瞭望塔的木、石施工架及24种完成外观各有六张坍塌图：结构开裂、倾斜断裂、屋顶及构件落下、烟尘展开、烟尘散去、低矮废墟。保留原蓝瓦、蓝旗浅色塔徽、木梁或灰石，以及火枪管/黄铜喷口和瞭望台、射击孔差异。六帧使用共同透明画布与固定地面配准，未逐帧按废墟高度放大。[生产Controller待机及死亡对照](../../../media/art/tower-death-20261116/production-contact.png)。塔受击本体不动，待机虚影反向退散；坍塌不叠加通用重受击渐隐。完整原图及提示词保存在ArtSources/Animations/Work/TowerDeath20261116，切帧完整源按Originals镜像归档。
 
 死亡帧源画布为576×576（512方形单元加32像素透明边），保持原生精度及完整Mip。24种完成塔在最大6×下理论长边需求约583—693像素，源图不足时保留576而不插值放大；施工态需求约422—428像素。该限制只涉及最大倍率下的纹理清晰度，不改变配准、播放帧数或时长。
 

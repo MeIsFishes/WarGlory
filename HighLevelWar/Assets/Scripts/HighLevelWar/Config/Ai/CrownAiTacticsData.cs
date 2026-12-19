@@ -11,9 +11,24 @@ namespace HighLevelWar
         public CrownAiBlackboard Parameters;
         public TaskBlackboardInjection Blackboard;
     }
+    public sealed class CrownAiCoordination
+    {
+        public int BeforeMove,NearRange,NearPriority;
+        public string[] PriorityModels;
+        public bool Flank,FollowHunt,Ambush;
+
+        internal int Priority(string visual,int distance,bool moved)
+        {
+            int result=moved?0:BeforeMove;
+            if(distance<=NearRange && (PriorityModels==null || Array.IndexOf(PriorityModels,visual)>=0))
+                result+=NearPriority;
+            return result;
+        }
+    }
     public sealed class CrownAiUnitTacticsData
     {
         internal bool CoordinateAttacks;
+        internal CrownAiCoordination Coordination;
         public string StandoffSkill;
         public Dictionary<string,string> VariantAttacks;
         public Dictionary<string,double> ChainSkillWeights;

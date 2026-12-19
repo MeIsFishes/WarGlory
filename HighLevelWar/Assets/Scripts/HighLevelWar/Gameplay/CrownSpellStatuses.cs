@@ -4,6 +4,7 @@ namespace HighLevelWar
 {
     public static partial class CrownBuffRules
     {
+        internal static bool ValidFreeze(CrownSkillCsvData skill)=>skill.EffectBlackboard.GetLong("FreezeOwnTurns") is >=1 and <=int.MaxValue;
         private const string StunnedSource = "status:stunned";
         private const string BloodlustSource = "status:bloodlust";
         private const string BloodlustAttackSource = BloodlustSource + ":attack";
@@ -135,7 +136,8 @@ namespace HighLevelWar
 
         internal static void StoreStatus(CrownUnitState unit, CrownUnitBuff status)
         {
-            int index = unit.Buffs.FindIndex(buff => buff.Kind == status.Kind);
+            int index = unit.Buffs.FindIndex(buff => buff.Kind == status.Kind &&
+                (status.Kind!=CrownBuffKind.LifeDrainProgress || buff.SourceId==status.SourceId));
             if (index < 0) unit.Buffs.Add(status);
             else unit.Buffs[index] = status;
             unit.CombatStatus=default;

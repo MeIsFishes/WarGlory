@@ -9,7 +9,9 @@ namespace HighLevelWar
         public string Id,UnitId,BehaviorTask,AttackId;
         public string[] AlternateAttackIds=Array.Empty<string>(),AlternateUpgradeIds=Array.Empty<string>();
         public int ConstructionTurns,Lifetime;
-        public bool CanActOnSpawn;
+        public bool CanActOnSpawn,InheritLevel;
+        public string OwnerState,SeparationSource;
+        public string[] SeparatedAttacks;
         public CrownTerrain[] AllowedTerrains=Array.Empty<CrownTerrain>();
         public CrownSummonControlMode ControlMode;
         public override string GetDataGroup()=>"Crown";
@@ -22,6 +24,12 @@ namespace HighLevelWar
             AlternateAttackIds=GetStringFromKey(nameof(AlternateAttackIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             AlternateUpgradeIds=GetStringFromKey(nameof(AlternateUpgradeIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             ConstructionTurns=ParseIntFromKey(nameof(ConstructionTurns));Lifetime=ParseIntFromKey(nameof(Lifetime));
+            InheritLevel=ParseIntFromKey(nameof(InheritLevel),0)!=0;
+            OwnerState=GetStringFromKey(nameof(OwnerState),"");
+            SeparationSource=GetStringFromKey(nameof(SeparationSource),"");
+            SeparatedAttacks=GetStringFromKey(nameof(SeparatedAttacks),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
+            if(string.IsNullOrEmpty(SeparationSource)!=(SeparatedAttacks.Length==0))
+                throw new ArgumentException("Invalid separation weapons: "+Id);
             CanActOnSpawn=ParseIntFromKey(nameof(CanActOnSpawn),0)!=0;
             ControlMode=ParseEnumFromKey<CrownSummonControlMode>(nameof(ControlMode),CrownSummonControlMode.Automatic);
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) || !Enum.IsDefined(typeof(CrownSummonControlMode),ControlMode) ||

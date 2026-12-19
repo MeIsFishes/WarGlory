@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownAiBranch { Deploy, Command, Tactical, Construction, Movement, EndTurn }
+    public enum CrownAiBranch { Deploy, Tactical=2, Construction, Movement, EndTurn }
 
     public sealed class TaskContextCrownAi : TaskContextBase
     {
@@ -39,7 +39,6 @@ namespace HighLevelWar
         internal int ProductionTotal,ProductionCapturers,ProductionFrontline,LivingUnits,LivingFrontline,LivingRanged;
         internal bool EmergencyProduction,HasProductionResult;
         internal ECrownResourcePhase ResourcePhase;
-        internal bool SavingResources;
         internal CrownAiDevelopmentPlan Development;
         internal ECrownRecruitGroup RecruitGroup;
         internal string RecruitCandidateTask,RecruitCandidateId;
@@ -95,7 +94,7 @@ namespace HighLevelWar
             ProductionRole=null;ProductionBuilding=null;ProductionCounts.Clear();
             ProductionTotal=ProductionCapturers=ProductionFrontline=LivingUnits=LivingFrontline=LivingRanged=0;
             EmergencyProduction=HasProductionResult=false;ProductionResult=default;
-            ResourcePhase=default;SavingResources=false;
+            ResourcePhase=default;
             Development=default;
             RecruitGroup=default;RecruitScore=0;RecruitCandidateTask=RecruitCandidateId=null;
             StrategyUnit=null;StrategyHome=StrategyTarget=StrategyEmergency=null;StrategyRole=null;GuardUnitIds.Clear();DefensePositions.Clear();StrategyAssigned=false;

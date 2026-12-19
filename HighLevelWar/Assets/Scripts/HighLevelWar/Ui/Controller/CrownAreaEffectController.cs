@@ -112,7 +112,9 @@ namespace HighLevelWar
                 float framePadding=playback.x==-4 && spellLayout.w>0?spellLayout.w:1.6f;
                 if(spellScale==default)spellScale=size/framePadding;
             }
-            if(spellScale!=default)surfaceProperties.SetVector("_SpellScale",new Vector4(spellScale.x,spellScale.y,0,0));
+            // XY is the source frame or spell's own coordinate system. ZW is the physical drawing plane.
+            if(spellScale==default)spellScale=Vector2.one;
+            surfaceProperties.SetVector("_SpellScale",new Vector4(spellScale.x,spellScale.y,size.x,size.y));
             CommitSurface();
         }
         protected override void OnUiHide(){ClearSurface();ReleaseAnimation();m_View.Sprite.sprite=null;}

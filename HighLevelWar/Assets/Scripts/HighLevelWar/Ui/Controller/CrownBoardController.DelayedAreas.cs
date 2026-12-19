@@ -73,7 +73,7 @@ namespace HighLevelWar
             int observer=CrownObserver.Player(component.State),count=0;
             CrownBattleEvent? current=!component.TurnBannerPending && component.State.Phase==CrownPhase.Presenting && component.PresentationIndex<component.PresentationEvents.Count?component.PresentationEvents[component.PresentationIndex]:null;
             var concurrent=current.HasValue?CrownDelayedAreaPresentation.ConcurrentInjection(component,current.Value):null;
-            bool castingInjection=concurrent.HasValue && current.Value.Kind=="技能动画";
+            bool castingInjection=concurrent.HasValue && current.Value.Kind==CrownEventKind.SkillAnimation;
             if(castingInjection)current=concurrent;
             foreach(var area in state.DelayedAreas)
                 if(!(current.HasValue && current.Value.Area?.Id==area.Id))
@@ -84,10 +84,10 @@ namespace HighLevelWar
             if(current.HasValue && current.Value.Area!=null)
             {
                 var e=current.Value;var area=e.Area;
-                bool injecting=e.Kind=="区域注入" && (!concurrent.HasValue || castingInjection);
+                bool injecting=e.Kind==CrownEventKind.AreaInjected && (!concurrent.HasValue || castingInjection);
                 float duration=injecting?CrownDelayedAreaPresentation.Injection(area).Duration:CrownPresentation.Duration(component,e);
                 float progress=duration>0?Mathf.Clamp01(component.PresentationTime/duration):1;
-                if(e.Kind=="区域爆炸")
+                if(e.Kind==CrownEventKind.AreaBurst)
                 {
                     var style=component.Animations.AreaBurst(component,e);
                     float burstTime=component.PresentationTime-CrownDelayedAreaPresentation.CameraSeconds(component);
@@ -271,6 +271,8 @@ namespace HighLevelWar
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var hit=component.PresentationEvents[index];
+            RenderHuntEvent(hit,map,ref count);
+            RenderBlessings(hit,map,ref count);
             if(hit.Delivery!=CrownDelivery.None){RenderDelivery(hit,map,ref count);return;}
             if(!string.IsNullOrEmpty(hit.DewHealingStyleId))
             {
@@ -285,7 +287,7 @@ namespace HighLevelWar
                 DrawRitualRing(map,hit.Cell,frozen,1,ref count,component.PresentationTime);
                 return;
             }
-            if(hit.Kind=="召唤" && hit.Spawn!=null && !string.IsNullOrEmpty(hit.SubjectId))
+            if(hit.Kind==CrownEventKind.Summon && hit.Spawn!=null && !string.IsNullOrEmpty(hit.SubjectId))
                 RenderMythicEntrance(map,observer,hit,ref count);
             if(hit.SpellEventCount>0 && hit.SpellEffect==ECrownSpellEffect.ForestFire)
             {
@@ -396,9 +398,9 @@ namespace HighLevelWar
                             options.GroupKey="Combat";
                             PlayElementalImpact(CrownHitType.FireLight,options);
                         }
-                        if(result.Target==first.Actor && (result.Kind is "治疗" or "区域治疗") && feedback.Kind==null && hitAge<CrownPresentation.FeedbackSeconds)
+                        if(result.Target==first.Actor && (result.Kind is CrownEventKind.Heal or CrownEventKind.AreaHeal) && feedback.Kind==null && hitAge<CrownPresentation.FeedbackSeconds)
                         {feedback=result;feedbackAge=hitAge;continue;}
-                        if(!CrownPresentation.IsDamage(result) && result.Kind is not ("治疗" or "区域治疗"))continue;
+                        if(!CrownPresentation.IsDamage(result) && result.Kind is not (CrownEventKind.Heal or CrownEventKind.AreaHeal))continue;
                         var target=component.VisualUnits.Find(unit=>unit.Id==result.Target);
                         if(target==null || UnitDrawing(target.Id)==null || !animatedTargets.Add(target.Id))continue;
                         result.StrikeIndex=beat.SpellBeat;
@@ -484,7 +486,7 @@ namespace HighLevelWar
                 var sprite=Sprite(pose.SpriteKey);
                 if(sprite==null)continue;
                 bool left=SpellFacingLeft(beat,source,map,observer);
-                var origin=caster.SpellFramePoint(sprite,pose,left,clip.SpellFocusPoint);
+                var origin=caster.SpellFramePoint(sprite,pose,left,clip);
                 var contact=drawing.SpellGeometryCenter;
                 float progress=1+hitAge/CrownPresentation.IgniteFlight;
                 if(progress<0)
@@ -556,8 +558,7 @@ namespace HighLevelWar
                 var pose=clip.Frames[0];
                 var sprite=Sprite(pose.SpriteKey);
                 if(sprite==null)return;
-                var tip=clip.SpellFocusPoint;
-                var center=caster.SpellFramePoint(sprite,pose,beat.ActorFacingLeft,tip);
+                var center=caster.SpellFramePoint(sprite,pose,beat.ActorFacingLeft,clip);
                 AreaItem(count++).Surface(material,center,Vector2.one*30.72f,0,new Vector4(-12,
                     Mathf.InverseLerp(TaskOnceCrownSkillAreaBarrier.WardRelease,TaskOnceCrownSkillAreaBarrier.WardSettle,time),0,0));
                 return;
@@ -586,10 +587,9 @@ namespace HighLevelWar
             var pose=clip.Frames[0];
             var sprite=Sprite(pose.SpriteKey);
             if(sprite==null)return;
-            var tip=clip.SpellFocusPoint;
             bool left=SpellFacingLeft(beat,actor,map,observer);
-            var origin=caster.SpellFramePoint(sprite,pose,left,tip);
-            var axis=caster.SpellFramePoint(sprite,pose,left,tip+Vector2.right)-origin;
+            var origin=caster.SpellFramePoint(sprite,pose,left,clip);
+            var axis=caster.SpellFramePoint(sprite,pose,left,clip,Vector2.right)-origin;
             AreaItem(count++).Surface(material,origin,Vector2.one*axis.magnitude,0,new Vector4(-9,phase,left?-1:1,0));
         }
 
@@ -603,6 +603,7 @@ namespace HighLevelWar
                 // The visual snapshot gates onset. The actual status also gates turn-end expiry,
                 // which may occur during an exclusive presentation with no event for this unit.
                 actualUnits.TryGetValue(pair.Key,out var actual);
+                RenderPrey(pair.Value,drawing,ref count);
                 drawing.SetFrozenSurface(pair.Value.Hp>0 && CrownBuffRules.IsFrozen(pair.Value) &&
                     CrownBuffRules.IsFrozen(actual),surfaceClock);
                 bool stunned=pair.Value.Hp>0 && CrownBuffRules.IsStunned(pair.Value) && CrownBuffRules.IsStunned(actual);
@@ -697,12 +698,12 @@ namespace HighLevelWar
                     float sign=caster.FacingLeft?-1:1;
                     var casterOffset=new Vector2(sign*style.CasterOffset.x,style.CasterOffset.y);
                     if(component.ChannelAnimations.TryGetValue(caster.Id,out var pose) &&
-                        pose.Clip?.ActionSettings.FrameEffectOrigins?.Length>0)
+                        pose.Clip?.ActionSettings is { } settings)
                     {
-                        if(pose.Clip.ActionSettings.FrameEffectOrigin(pose.Frame) is not Vector2 origin)break;
+                        if(settings.FrameEffectOrigins?.Length>0 && !settings.FrameEffectOrigin(pose.Frame).HasValue)break;
                         var layout=art.Find(CrownBoardRules.UnitData(caster).VisualId);
-                        if(layout.MirrorForFacing(caster.FacingLeft))origin.x=2*layout.FacingCenterX-origin.x;
-                        casterOffset=origin;
+                        var origin=settings.EffectOrigin(pose.Frame,pose.Clip.EffectOffset());
+                        casterOffset=layout.EffectPoint(origin,caster.FacingLeft);
                     }
                     var end=(unitDrawings.TryGetValue(caster.Id,out var casterView)?casterView.DrawPosition:UnitPoint(caster,map))+casterOffset;
                     var start=(unitDrawings.TryGetValue(target.Id,out var targetView)?targetView.DrawPosition:UnitPoint(target,map))+

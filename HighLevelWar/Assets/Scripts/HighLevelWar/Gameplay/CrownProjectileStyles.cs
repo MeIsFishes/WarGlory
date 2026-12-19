@@ -16,6 +16,8 @@ namespace HighLevelWar
         public float BeamHoldSeconds;
         public bool HasBallisticTrajectory;
         public Vector2 Velocity,Acceleration;
+        [NonSerialized] public Vector2 Start;
+        [NonSerialized] public Vector2? TetherOrigin;
         public float FlightSeconds;
         public void Validate()
         {
@@ -36,8 +38,14 @@ namespace HighLevelWar
     public sealed class TaskOnceCrownProjectileStyle : TaskOnceBase
     {
         public string ProjectileId;
-        public enum EField { ProjectileId }
-        protected override void RegisterFields()=>RegisterField(EField.ProjectileId,ProjectileId,(f,c)=>ProjectileId=ReadString(f,c));
+        public float EffectOffsetX,EffectOffsetY;
+        public enum EField { ProjectileId,EffectOffsetX,EffectOffsetY }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.ProjectileId,ProjectileId,(f,c)=>ProjectileId=ReadString(f,c));
+            RegisterField(EField.EffectOffsetX,EffectOffsetX,(f,c)=>EffectOffsetX=ReadFloat(f,c));
+            RegisterField(EField.EffectOffsetY,EffectOffsetY,(f,c)=>EffectOffsetY=ReadFloat(f,c));
+        }
         protected override EOnceState OnExecute()
         {
             var context=(TaskContextCrownAnimationEvent)TaskContext;
@@ -47,6 +55,23 @@ namespace HighLevelWar
             var style=new CrownProjectileStyle{SpriteKey=row.SpriteKey,AnimationId=row.AnimationId,SurfaceDefinition=row.HasSurface?row:null,Speed=row.Speed,Size=row.Size,ArcHeight=row.ArcHeight,
                 Beam=row.Beam,BeamHoldSeconds=row.BeamHoldSeconds,ReturnProjectile=row.ReturnProjectile,SpinSpeed=row.SpinSpeed,TetherKey=row.TetherKey};
             style.Validate();
+            // Resolve before computing clearance, velocity or the deterministic ballistic sample.
+            if(context.ProjectileModel is { } model && context.Animation is CrownAnimationData source)
+            {
+                var origin=context.ProjectileStart;
+                var delta=new Vector2(EffectOffsetX,EffectOffsetY);
+                var settings=source.ActionSettings;
+                var point=settings.EffectOrigin(context.Frame,delta);
+                context.ProjectileStart=origin+model.EffectPoint(point,context.ProjectileFacingLeft)/48;
+                if(settings.OverrideTetherOrigin && !string.IsNullOrEmpty(style.TetherKey))
+                    style.TetherOrigin=origin+model.EffectPoint(settings.EffectOrigin(context.Frame,delta,true),context.ProjectileFacingLeft)/48;
+            }
+            if(row.LaunchClearance>0 && context.HasProjectileEndpoints)
+            {
+                var travel=context.ProjectileEnd-context.ProjectileStart;
+                context.ProjectileStart+=travel.normalized*Math.Min(row.Size/48*row.LaunchClearance,travel.magnitude*.25f);
+            }
+            style.Start=context.ProjectileStart;
             if(!CrownProjectileStyle.Finite(Gravity) || Gravity<0)throw new InvalidOperationException("Invalid projectile gravity");
             if(!CrownProjectileStyle.Finite(FlightTimeScaleMin) || !CrownProjectileStyle.Finite(FlightTimeScaleMax) ||
                 FlightTimeScaleMin<1 || FlightTimeScaleMax<FlightTimeScaleMin)
@@ -92,7 +117,7 @@ namespace HighLevelWar
                 return hash/(double)uint.MaxValue;
             }
         }
-        protected override void OnTaskCollect()=>ProjectileId=null;
+        protected override void OnTaskCollect(){ProjectileId=null;EffectOffsetX=EffectOffsetY=0;}
     }
 
     public static class CrownProjectileStyles
@@ -102,7 +127,8 @@ namespace HighLevelWar
             =>Resolve(action.ProjectileId,animation,e,actor,interaction,start,end);
 
         public static CrownProjectileStyle Resolve(string projectileId,CrownAnimationData animation,
-            CrownBattleEvent e,CrownUnitState actor,CrownUnitState interaction,Vector2? start=null,Vector2? end=null)
+            CrownBattleEvent e,CrownUnitState actor,CrownUnitState interaction,Vector2? start=null,Vector2? end=null,
+            CrownUnitPoses model=null,bool facingLeft=false,int frame=0,TaskBlackboardInjection effectParameters=null)
         {
             var definition=CrownProjectileCsvData.Require(projectileId);
             var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
@@ -111,6 +137,10 @@ namespace HighLevelWar
                 context.Actor=actor;context.Interaction=interaction;context.Animation=animation;context.CombatEvent=e;
                 context.ProjectileStart=start.GetValueOrDefault();context.ProjectileEnd=end.GetValueOrDefault();
                 context.HasProjectileEndpoints=start.HasValue && end.HasValue;
+                context.ProjectileModel=model;context.ProjectileFacingLeft=facingLeft;context.Frame=frame;
+                var delta=model==null?Vector2.zero:animation.EffectOffset(effectParameters);
+                context.SetBlackBoardDoubleValue("EffectOffsetX",delta.x);
+                context.SetBlackBoardDoubleValue("EffectOffsetY",delta.y);
                 context.SetBlackBoardObjectValue("Crown.Projectile.Normal.Id",definition.Id);
                 context.SetBlackBoardObjectValue("Crown.Projectile.Strong.Id",definition.Strong.Id);
                 // Asset parameters cannot replace settled combat facts.

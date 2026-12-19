@@ -12,6 +12,8 @@ TaskOnceCrownSkillCells；HighLevelWar.TaskOnceCrownSkillCells。
 
 受控召唤以完整占地的几何中心到施法者占地的横纵距离之和判断射程；多格形状保留共享边的相邻落点保底，只有角接触不满足保底，配置的最小距离大于保底距离时不旁路该限制。候选格采用统一记录语义：存在中心单元格时记录中心格，否则记录左下格；提示区域从记录格还原完整占地。普通范围、侧向区域及施工召唤维持原选位语义。
 
+可附加伤员区域或行动消耗条件。启用前者时只保留能覆盖受伤友军的中心格，启用后者时只保留可恢复行动的己方单位。关闭时沿用原候选。
+
 ## 3. 字段列表
 
 - TargetType，ECrownSkillTarget，Instant/Enemy/Friendly/Cell 目标模式；不可空，默认 Instant。

@@ -164,8 +164,10 @@ namespace HighLevelWar
             if(Table!=null)ReadRow();
             Buffs.CopyTo(ref base.Buffs);
         }
+        [NonSerialized] internal string[] RestoredInnateSkills;
         void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize()
         {
+            RestoredInnateSkills=null;
             detachedCombat=default;
             if(Table!=null)WriteRow();
             Buffs.Restore(base.Buffs);
@@ -220,6 +222,7 @@ namespace HighLevelWar
         // Healed is retained as historical feedback, not a treatment eligibility gate.
         protected override void OnCollect()
         {
+            RestoredInnateSkills=null;
             CrownSkillRules.ClearPassives(this);
             // A recycled unit does not need a detached copy of its battlefield effects.
             Buffs.Clear();base.Buffs=null;
@@ -273,6 +276,9 @@ namespace HighLevelWar
         public int Prosperity,CapturePoints,CaptureOwner=-1;
         public bool CaptureCelebration;
         public CrownOrderKind Order;
+        // Only restored battles can have queued regular recruits.
+        public bool HasPendingRecruitment=>Order==CrownOrderKind.Recruit;
+        public bool ReadyToDeploy=>HasPendingRecruitment && Remaining==0;
         public string UnitId,PauseReason;
         public int SubmittedTurn,Remaining,PaidFood,PaidGold,PaidTribute,ProductionTotal,ProductionRemaining;
         public int SubmittedOwner=-1;
@@ -281,8 +287,6 @@ namespace HighLevelWar
         public string ConstructionStageId;
         public List<CrownSettlementBuiltStage> CompletedConstruction=new();
         public int AiMobilizationId;
-        public string AiObjective;
-        public ECrownStrategicTask AiObjectiveKind;
     }
     [Serializable] public sealed class CrownBattleState : UnityEngine.ISerializationCallbackReceiver
     {
@@ -344,6 +348,7 @@ namespace HighLevelWar
         public CrownPhase Phase;
         public string VictoryReason,LastMessage;
         public string HeroFeedbackMessage;
+        [NonSerialized] internal string SkillFailureKey;
         public CrownArmyState[] Armies={new(),new()};
         // Live roster changes go through AddUnit / RemoveUnitAt. Isolated previews
         // keep their own detached copies and never share the source battle's table.
@@ -438,6 +443,7 @@ namespace HighLevelWar
         [NonSerialized] public readonly List<CrownAttackDeath> PendingAttackDeaths=new();
         public List<CrownActionLog> History=new();
         [NonSerialized] public CrownBattleLog.Pending PendingLog;
+        [NonSerialized] internal CrownStatusCatalog StatusCatalog;
         [NonSerialized] public int PresentationPlayer;
         [NonSerialized] public CrownPhase PhaseAfterPresentation=CrownPhase.Ready;
         [NonSerialized] public List<CrownPresentation.BattleFrame> PresentationFrames;
@@ -461,13 +467,63 @@ namespace HighLevelWar
     }
     [Serializable] public sealed class CrownPlayerLog { public List<string> Lines=new(); }
     [Flags]
-    public enum CrownHitPresentationOptions { None=0, KeepPosition=1, KeepFacing=2, Simultaneous=4, MuteSound=8, ReplaceImpactEffect=16, CenteredFireBurst=32, BurningTick=64, DispelBurning=128, MuteDefaultSound=256 }
+    public enum CrownHitPresentationOptions { None=0, KeepPosition=1, KeepFacing=2, Simultaneous=4, MuteSound=8, ReplaceImpactEffect=16, CenteredFireBurst=32, BurningTick=64, DispelBurning=128, MuteDefaultSound=256,
+        Pounce=512, PackHunt=1024, HeavyArrow=2048, Fetch=4096, PierceImpact=8192,
+        DewBlessing=1<<14, Foresight=1<<15, ForesightShield=1<<16, Spring=1<<17, SharedDew=1<<18,
+        GrantWard=1<<19, WardSaved=1<<20, FatiguingHit=1<<21, MagicSealed=1<<22 }
 
     [Serializable] public struct CrownPropagationCell
     {
         public CrownCell Cell;
         public int Depth;
     }
+    // These values are serialized in saved battles and replays. Localize at the display boundary only.
+    public static class CrownEventKind
+    {
+        public const string AreaCreated="区域创建";
+        public const string AreaInjected="区域注入";
+        public const string AreaBurst="区域爆炸";
+        public const string AreaDamage="区域伤害";
+        public const string AreaHeal="区域治疗";
+        public const string Blocked="遭遇阻挡";
+        public const string Move="移动";
+        public const string Captured="占领完成";
+        public const string CaptureProgress="占领进度";
+        public const string Neutralized="村庄中立";
+        public const string Depart="撤离";
+        public const string Death="死亡";
+        public const string Heal="治疗";
+        public const string Attack="攻击";
+        public const string Counter="反击";
+        public const string Scatter="散射";
+        public const string ScatterMiss="散射落空";
+        public const string ResearchStarted="开始研发";
+        public const string ResearchCompleted="研发完成";
+        public const string Alchemy="炼金术";
+        public const string Festival="村庄庆典";
+        public const string CapitalUpgrade="主城升级";
+        public const string BuildStarted="开始建造";
+        public const string BuildCancelled="取消建造";
+        public const string BuildCompleted="建筑完成";
+        public const string Demolish="建筑拆除";
+        public const string Command="指挥能力";
+        public const string SkillAnimation="技能动画";
+        public const string SpRestore="SP恢复";
+        public const string Summon="召唤";
+        public const string TerritoryDamage="疆域伤害";
+        public const string TemporaryShield="临时护盾";
+        public const string KillFood="击杀军粮";
+        public const string Channel="持续施法";
+        public const string Plunder="掠夺";
+        public const string SummonCompleted="召唤完成";
+        public const string ShieldExpired="临时护盾到期";
+
+        public static bool IsDirectAttack(string kind)=>kind is Attack or Counter;
+        public static bool IsStrike(string kind)=>IsDirectAttack(kind) || kind==Scatter;
+        public static bool IsCombatDamage(string kind)=>IsStrike(kind) || kind==AreaDamage;
+        public static bool IsDamage(string kind)=>IsCombatDamage(kind) || kind==TerritoryDamage;
+    }
+
     [Serializable] public struct CrownBattleEvent
     {
         public CrownDelayedAreaState Area;
@@ -504,7 +560,7 @@ namespace HighLevelWar
         public string RecruitmentSiteName;
         public int ChainIndex;
         public bool HasEffectOrigin;
-        public bool IsBuildingAttack => Actor < 0 && Kind == "攻击" && HasEffectOrigin && !string.IsNullOrEmpty(SubjectId);
+        public bool IsBuildingAttack => Actor < 0 && Kind == CrownEventKind.Attack && HasEffectOrigin && !string.IsNullOrEmpty(SubjectId);
         public bool IsSettlementDefenseAttack;
         public UnityEngine.Vector2 EffectOrigin;
         public bool HasAimCell;
@@ -595,7 +651,7 @@ namespace HighLevelWar
             SchedulingVersion++;
         }
         public readonly ListenableVariable<int> Changed=new(0);
-        public readonly ListenableVariable<string> SkillFailure=new(null);
+        public readonly ListenableVariable<(string Message,string Key)> SkillFailure=new(default);
         public readonly ListenableVariable<CrownResourceChange> ViewedResourceChange=new(default);
         public readonly List<CrownPresentationTrack> Presentations=new();
         internal CrownPresentationTrack CurrentPresentation;
@@ -667,7 +723,7 @@ namespace HighLevelWar
             State?.SettlementChanges.MakeInvalid();State?.TerritoryInitialized.MakeInvalid();
             State?.Territory?.Changed.MakeInvalid();
             Changed.MakeInvalid(); Changed.SetValue(0); Commands.Clear();
-            SkillFailure.MakeInvalid();SkillFailure.SetValue(null);
+            SkillFailure.MakeInvalid();SkillFailure.SetValue(default);
             RecruitmentCommitted.MakeInvalid();RecruitmentCommitted.SetValue(default);
             PresentationEventCompleting.MakeInvalid();PresentationEventCompleting.SetValue(default);
             PresentationCompleted.MakeInvalid();PresentationCompleted.SetValue(0);

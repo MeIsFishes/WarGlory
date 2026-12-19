@@ -211,11 +211,11 @@ const Preview = (() => {
           y: (edge.y + dy / distance * AttackTimeline.SweepLeadCells) * Board.size - groundOffset };
         to = { x: aim.x * Board.size, y: aim.y * Board.size - groundOffset };
       }
-    } else if (AttackTimeline.UsesMuzzleClearance(projectile.Id)) {
+    } else if (Number(projectile.LaunchClearance) > 0) {
       const dx = to.x - from.x, dy = to.y - from.y;
       const distance = Math.hypot(dx, dy);
       const clearance = distance
-        ? AttackTimeline.MuzzleClearance(Number(projectile.Size) / Board.size, distance / Board.size) * Board.size / distance
+        ? Math.min(Number(projectile.Size) * Number(projectile.LaunchClearance) / distance, 0.25)
         : 0;
       from = { x: from.x + dx * clearance, y: from.y + dy * clearance };
     }

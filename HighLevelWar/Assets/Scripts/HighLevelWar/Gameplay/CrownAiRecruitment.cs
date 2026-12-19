@@ -93,7 +93,7 @@ namespace HighLevelWar
                 }
                 var s=c.State;int player=s.CurrentPlayer;long numerator=0,denominator=0;
                 foreach(var u in s.Units)if(u.Owner==player && u.Hp>0)Count(u.UnitId,1);
-                foreach(var b in s.Buildings)if(b.Owner==player && b.Order==CrownOrderKind.Recruit)Count(b.UnitId,CrownEconomyRules.PendingUnits(b));
+                foreach(var b in s.Buildings)if(b.Owner==player && b.HasPendingRecruitment)Count(b.UnitId,CrownEconomyRules.PendingUnits(b));
                 Count(unitId,CrownAttributeRules.ForPlayer(s,player,unitId).ProductionCount);
                 // Decimal preserves the exact comparison even for large configured percentages.
                 return (decimal)numerator*100<=(decimal)denominator*percent;
@@ -119,14 +119,14 @@ namespace HighLevelWar
             c.ProductionRole=CrownSetupRules.Role(army.Info.RoleId);
             if(c.ProductionRole==null || string.IsNullOrEmpty(c.ProductionRole.ResourceTask))throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0034")+army.Info.RoleId);
             var researchProblem=ResearchProblem(c.ProductionRole);if(researchProblem!=null)throw new InvalidOperationException(researchProblem);
-            c.SavingResources=false;c.HasProductionResult=false;
+            c.HasProductionResult=false;
             c.ProductionCounts.Clear();c.ProductionTotal=c.ProductionCapturers=c.ProductionFrontline=0;
             c.LivingUnits=c.LivingFrontline=c.LivingRanged=0;
             foreach(var u in c.Friendly)if(u.Hp>0)
             {
                 var stats=CrownBoardRules.UnitData(u);Count(c,stats,true);
             }
-            foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.Order==CrownOrderKind.Recruit)
+            foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.HasPendingRecruitment)
                 for(int i=0;i<Math.Max(1,b.ProductionRemaining);i++)Count(c,CrownAttributeRules.ForPlayer(s,b.Owner,b.UnitId),false);
             c.ProductionBuilding=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
             var status=TaskApi.RunImmediate(c.ProductionRole.ResourceTask,c);
@@ -172,8 +172,8 @@ namespace HighLevelWar
                         throw new ArgumentException("CandidateIsUnit requires a valid unit and an active recruit candidate scope");
                     return c.RecruitCandidateId==id;
                 case ECrownRecruitCondition.ProspectiveRatioAtMost:return ProspectiveRatioAtMost(c,id,group,threshold);
-                case ECrownRecruitCondition.SquadShortage:return CrownAiSquads.Shortage(c,id,false)>0;
-                case ECrownRecruitCondition.SquadMinimumShortage:return CrownAiSquads.Shortage(c,id,true)>0;
+                case ECrownRecruitCondition.SquadShortage:
+                case ECrownRecruitCondition.SquadMinimumShortage:return CrownAiSquads.Shortage(c,id)>0;
                 case ECrownRecruitCondition.Emergency:return c.EmergencyProduction;
                 case ECrownRecruitCondition.Peaceful:return !c.EmergencyProduction;
                 case ECrownRecruitCondition.MinimumPhase:return c.ResourcePhase==ECrownResourcePhase.Minimum;
@@ -187,19 +187,20 @@ namespace HighLevelWar
                     int total=c.ProductionTotal;
                     if(!string.IsNullOrEmpty(group)){total=0;foreach(var key in group.Split(';'))total+=Number(c,key);}
                     return threshold>0 && threshold<=100 && Number(c,id)*100<threshold*total;
-                case ECrownRecruitCondition.ArmorTarget:return ArmorTarget(c);
-                case ECrownRecruitCondition.SiegeTarget:return SiegeTarget(c);
+                case ECrownRecruitCondition.ArmorTarget:return ArmorTarget(c,string.IsNullOrEmpty(id)?c.RecruitCandidateId:id);
+                case ECrownRecruitCondition.SiegeTarget:return SiegeTarget(c,string.IsNullOrEmpty(id)?c.RecruitCandidateId:id);
                 default:return false;
             }
         }
-        private static bool ArmorTarget(TaskContextCrownAi c)
+        private static bool ArmorTarget(TaskContextCrownAi c,string candidate)
         {
-            if(c.ProductionFrontline<2)return false;
-            return Number(c,"Republic_WarhammerInfantry")==0 || c.Enemies.Exists(e=>e.EffectiveArmor>=3 && c.Friendly.Exists(u=>u.Hp>0 && CrownBoardRules.Footprint(u).DistanceTo(e.Footprint.Anchor)<=6));
+            if(c.ProductionFrontline<2 || string.IsNullOrEmpty(candidate) || DataApi.GetData<CrownUnitCsvData>(candidate)==null)return false;
+            return Number(c,candidate)==0 || c.Enemies.Exists(e=>e.EffectiveArmor>=3 && c.Friendly.Exists(u=>u.Hp>0 && CrownBoardRules.Footprint(u).DistanceTo(e.Footprint.Anchor)<=6));
         }
-        private static bool SiegeTarget(TaskContextCrownAi c)
+        private static bool SiegeTarget(TaskContextCrownAi c,string candidate)
         {
-            var s=c.State;var d=DataApi.GetData<CrownUnitCsvData>("Republic_Ballista");if(d==null || c.LivingFrontline<2)return false;
+            if(string.IsNullOrEmpty(candidate))return false;
+            var s=c.State;var d=DataApi.GetData<CrownUnitCsvData>(candidate);if(d==null || c.LivingFrontline<2)return false;
             var map=CrownBoardRules.Map(s);
             foreach(var enemy in c.Enemies)
             {
@@ -232,8 +233,8 @@ namespace HighLevelWar
             CrownAiGrandStrategy.DevelopmentCash(c,out long developmentFood,out long developmentGold);
             if(policy?.ReleaseDevelopmentReserve==true)developmentFood=developmentGold=0;
             if((long)a.Economy.Food-d.Food<developmentFood || (long)a.Economy.Gold-d.Gold<developmentGold)return false;
-            if(CrownAiSquads.Shortage(c,id,false)<=0)return false;
-            int turns=CrownEconomyRules.RecruitTurns(d);
+            if(CrownAiSquads.Shortage(c,id)<=0)return false;
+            int turns=CrownEconomyRules.InstantRecruitTurns;
             var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);var safety=CrownAiPlanner.CompletionSupported(c,def,turns);
             if(!safety.supported || c.EmergencyProduction && safety.arrival<turns)return false;
             c.ProductionResult=new CrownAction{Kind=CrownActionKind.Recruit,Player=s.CurrentPlayer,Revision=s.Revision,Building=b.Id,RecruitId=id};c.HasProductionResult=true;return true;
@@ -272,7 +273,7 @@ namespace HighLevelWar
                 if(!Recruit(c,id))continue;
                 int count=d.ProductionCount;
                 double burden=d.Food/food+d.Gold/gold+(double)d.Supply*count/supply;
-                double score=Math.Min(count,CrownAiSquads.Shortage(c,id,false))/(1+burden);
+                double score=Math.Min(count,CrownAiSquads.Shortage(c,id))/(1+burden);
                 if(score>bestScore){bestScore=score;best=c.ProductionResult;found=true;}
             }
             c.HasProductionResult=found;c.ProductionResult=best;c.RecruitScore=bestScore;return found;
@@ -343,7 +344,6 @@ namespace HighLevelWar
             if(operation!=ECrownResourceOperation.Save || Budget(c,food,gold))return false;
             long requiredFood=food,requiredGold=gold;
             if(a.Economy.Food<requiredFood && a.Economy.IncomeFood<=0 || a.Economy.Gold<requiredGold && a.Economy.IncomeGold<=0)return false;
-            c.SavingResources=true;
             UnityEngine.Debug.Log("[CrownFlow] ai-save player="+s.CurrentPlayer+" target="+(technology==null?"upgrade":technology.Id)+" required="+requiredFood+"/"+requiredGold);
             return true;
         }

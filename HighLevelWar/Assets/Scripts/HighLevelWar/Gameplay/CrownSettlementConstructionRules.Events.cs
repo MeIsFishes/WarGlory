@@ -78,7 +78,7 @@ namespace HighLevelWar
             CrownSettlementEffectRules.RemoveBuildingSources(state,building.Owner,building.Id);
             building.CompletedConstruction.Clear();building.UsedBuilds=0;CrownEconomyRules.ClearOrder(state,building);
             CrownSettlementDefenseRules.SyncMaximum(state,definition,building);
-            Record(state,definition,building,snapshot,"建筑拆除");
+            Record(state,definition,building,snapshot,CrownEventKind.Demolish);
             CrownResourceRules.Changed(state);
             return true;
         }

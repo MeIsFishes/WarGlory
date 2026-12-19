@@ -92,10 +92,7 @@ namespace HighLevelWar
             }
             return templates>0?null:"Missing squad templates: "+role.Id;
         }
-        private static int Count(TaskContextCrownAi c,CrownSquadState q,string id)
-        {int count=0;foreach(int member in q.Members)if(c.Friendly.Exists(u=>u.Id==member && u.Hp>0 && u.UnitId==id))count++;return count;}
-        private static bool Eligible(CrownBattleState s,string id)=>!string.IsNullOrEmpty(id) && DataApi.GetData<CrownUnitCsvData>(id) is CrownUnitCsvData d && d.Tier<=CrownEconomyRules.HeadquartersTier(s,s.CurrentPlayer);
-        internal static void Update(TaskContextCrownAi c,string selectionTask=null,bool assignOrders=true)
+        internal static void Update(TaskContextCrownAi c,bool assignOrders=true)
         {
             CrownAiMobilization.Maintain(c);
             if(assignOrders)AssignOrders(c);
@@ -191,7 +188,7 @@ namespace HighLevelWar
             // Formation policy is expressed by squad phase/order and member trees.
             return false;
         }
-        internal static int Shortage(TaskContextCrownAi c,string id,bool minimum)
+        internal static int Shortage(TaskContextCrownAi c,string id)
         {
             int count=0;foreach(var q in c.State.Armies[c.State.CurrentPlayer].Ai.Squads)
             {

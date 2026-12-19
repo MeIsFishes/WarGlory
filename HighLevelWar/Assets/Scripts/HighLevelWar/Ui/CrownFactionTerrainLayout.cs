@@ -45,7 +45,7 @@ namespace HighLevelWar
         public bool UnitOrdersLocked {get;private set;}
         internal TerrainWave Wave(int player)=>player>=0 && player<waves.Length?waves[player]:null;
 
-        // The front travels across the whole board, including neutral cells and units outside friendly territory.
+        // Freeze the reach for each direction before scheduling any arrivals.
         internal sealed class TerrainWave
         {
             internal const float CellSeconds=1f/2.5f,FormSeconds=1.5f;
@@ -156,7 +156,7 @@ namespace HighLevelWar
             Array.Fill(playerTints,Color.white);
             Update(null);
         }
-        public void Update(CrownBattleState state,bool animate=false)
+        public void Update(CrownBattleState state,bool animate=false,List<CrownUnitState> displayedUnits=null)
         {
             CrownFactionInfluence influence;
             if(state==null)
@@ -185,7 +185,7 @@ namespace HighLevelWar
                 if(state.Territory==null)throw new InvalidOperationException("Territory must be prepared before rendering");
                 influence=state.Territory.FactionInfluence;
                 bool snap=!animate || !liveInitialized;
-                UpdateTints(state,influence,snap);
+                UpdateTints(state,influence,snap,displayedUnits??state.Units);
                 bool changed=!initialized || !liveInitialized || (!animate && IsTransitioning);
                 if(influenceRevision!=influence.Revision || !liveInitialized)
                 {BuildInfluenceTexture(influence.PlayerWeights,influence.Cells);influenceRevision=influence.Revision;
@@ -274,7 +274,28 @@ namespace HighLevelWar
                 foreach(var building in map.Buildings)nearest=Mathf.Min(nearest,Vector2.Distance(new Vector2(cell.X,cell.Y),building.Centroid));
             return nearest==float.MaxValue?0:nearest;
         }
-        private void UpdateTints(CrownBattleState state,CrownFactionInfluence influence,bool snap)
+        private void MeasureWave(TerrainWave wave,int player,CrownFactionInfluence influence,List<CrownUnitState> units)
+        {
+            float farthest=-1;
+            void Include(CrownCell cell)
+            {
+                var offset=new Vector2(cell.X,cell.Y)-wave.Origin;
+                farthest=Mathf.Max(farthest,offset.sqrMagnitude);
+            }
+            for(int i=0;i<influence.PlayerCells.Length;i++)
+                if(influence.PlayerCells[i]==player)Include(new CrownCell(i%map.Width,i/map.Width));
+
+            foreach(var unit in units)
+            {
+                if(unit.Owner!=player || unit.Hp<=0)continue;
+                var area=CrownBoardRules.Footprint(unit);
+                for(int i=0;i<area.Width*area.Height;i++)Include(area.CellAt(i));
+            }
+            wave.Radius=Mathf.Sqrt(Mathf.Max(0,farthest));
+            wave.End=farthest<0?0:(wave.Radius+1)*TerrainWave.CellSeconds;
+        }
+
+        private void UpdateTints(CrownBattleState state,CrownFactionInfluence influence,bool snap,List<CrownUnitState> units)
         {
             int changedPlayers=0;
             for(int p=0;p<state.Armies.Length;p++)
@@ -299,9 +320,7 @@ namespace HighLevelWar
                     wave.Origin=map.Buildings[b].Centroid;
                     if(map.Buildings[b].Headquarters)break;
                 }
-                wave.Radius=new Vector2(Mathf.Max(wave.Origin.x,map.Width-1-wave.Origin.x),
-                    Mathf.Max(wave.Origin.y,map.Height-1-wave.Origin.y)).magnitude;
-                wave.End=(wave.Radius+1)*TerrainWave.CellSeconds;
+                MeasureWave(wave,p,influence,units);
                 wave.Time=snap?wave.End:0;
             }
             StartedWaves=snap?0:changedPlayers;

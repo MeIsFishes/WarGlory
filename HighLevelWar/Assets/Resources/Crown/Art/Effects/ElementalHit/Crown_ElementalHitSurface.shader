@@ -6,6 +6,7 @@ Shader "Crown/ElementalHit"
         [PerRendererData] _ReactionTex ("Current unit frame", 2D) = "white" {}
         [PerRendererData] _ReactionRect ("Frame in texture", Vector) = (0,0,1,1)
         [PerRendererData] _Reaction ("Kind, seconds, progress, opacity", Vector) = (0,0,0,0)
+        [PerRendererData] _ReactionLayout ("Quad padding XY, drawn pose size ZW", Vector) = (1.6,1.6,64,64)
         [PerRendererData] _Flash ("Flash preference", Float) = 1
         _SlowFrost ("Gradual heavy frost buildup", Float) = 0
         [PerRendererData] _Seed ("Unit seed", Float) = 0
@@ -13,7 +14,7 @@ Shader "Crown/ElementalHit"
         [PerRendererData] _FireburstLayout ("Frame proportions and facing", Vector) = (1,1,1,0)
         [PerRendererData] _Effect ("Ground progress + 1, cell to center, flash", Vector) = (0,0,0,0)
         [PerRendererData] _SpellLayout ("Spell layout or head circle", Vector) = (0,0,0,0)
-        [PerRendererData] _SpellScale ("Spell size", Vector) = (1,1,0,0)
+        [PerRendererData] _SpellScale ("Source and plane sizes", Vector) = (1,1,64,64)
         _FlameAtlas ("Flame, 12 frames in 4 columns", 2D) = "black" {}
         _Icicle ("Hanging icicle", 2D) = "black" {}
         _FleckShape ("Count, side spread, rise and radius",Vector)=(14,1,1,1)
@@ -38,7 +39,14 @@ Shader "Crown/ElementalHit"
             #include "UnityCG.cginc"
 
             sampler2D _ReactionTex, _FlameAtlas, _Icicle;
-            float4 _ReactionRect, _Reaction;
+            float4 _ReactionRect, _Reaction, _ReactionLayout;
+
+            // Anchors use the current frame UV. Free particles use a square 64-unit reference
+            // so pose changes, raster padding and non-square frames never stretch a particle.
+            float2 ParticleDelta(float2 uvOffset)
+            {
+                return uvOffset*(_ReactionLayout.zw/64.);
+            }
             float4 _FleckShape,_FleckFade,_FleckOuter,_FleckInner,_HolyMix,_HealingMix;
             float _Flash, _Seed, _HealingWave, _CenterFireBurst, _SlowFrost;
             float4 _FireburstLayout, _Effect, _SpellLayout, _SpellScale;
@@ -195,7 +203,9 @@ Shader "Crown/ElementalHit"
             {
                 Varyings o;
                 o.vertex=UnityObjectToClipPos(vertex);
-                float framePadding=_Effect.x==-4 && _SpellLayout.w>0?_SpellLayout.w:1.6;
+                float2 framePadding=_ReactionLayout.xy;
+                if(_CenterFireBurst>.5 || (_Effect.x!=0 && _Effect.x!=-5))framePadding=1.6;
+                if(_Effect.x==-4 && _SpellLayout.w>0)framePadding=_SpellLayout.ww;
                 o.uv=(uv-.5)*framePadding+.5;
                 o.mounts01=o.mounts23=-1;
                 o.edge0=o.edge1=o.edge2=o.edge3=float3(2,-1,0);
@@ -286,13 +296,13 @@ Shader "Crown/ElementalHit"
             {
                 if(anchor.x<0)return;
                 float size=lerp(.20,.31,Hash(float2(index,_Seed+7)));
-                FlameFrame(layer,uv-anchor,size,min(11,floor(progress*12)));
+                FlameFrame(layer,ParticleDelta(uv-anchor),size,min(11,floor(progress*12)));
             }
 
             void SettlementFireCluster(inout float4 layer,float2 uv,float2 anchor,int index)
             {
                 if(anchor.x<0)return;
-                float2 p=uv-anchor;
+                float2 p=(uv-anchor)*_SpellScale.zw/max(1,min(_SpellScale.z,_SpellScale.w));
                 if(abs(p.x)>.30 || p.y<-.13 || p.y>.62)return;
                 bool breached=_Effect.x==SettlementFireBreached;
                 float seed=SettlementFireSeed();
@@ -344,7 +354,7 @@ Shader "Crown/ElementalHit"
                     if(growth<.001)return;
                 }
                 float height=max(.035,growth*(1-melt));
-                float2 delta=(uv-anchor)/size;
+                float2 delta=ParticleDelta(uv-anchor)/size;
                 float2 q=float2(delta.x/(.72*(1-melt*.59))+.5,.93+delta.y/height);
                 if(fmod(index,2)==0)q.x=1-q.x;
                 float4 ice=tex2D(_Icicle,saturate(q));
@@ -373,11 +383,12 @@ Shader "Crown/ElementalHit"
                     float2 outwards=normalize(float2(side*2-1,(jitter-.5)*1.9));
                     float2 across=float2(-outwards.y,outwards.x);
                     float extent=lerp(.023,.053,jitter)*(heavy?1:.86);
-                    float2 a=anchor+outwards*(.004+life*extent);
+                    float2 sparkUV=ParticleDelta(uv-anchor);
+                    float2 a=outwards*(.004+life*extent);
                     float2 b=a+outwards*extent*(1-life*.64);
                     float2 bend=lerp(a,b,.50)+across*extent*(chance-.5)*.45;
-                    float d=min(SegmentDistance(uv,a,bend),SegmentDistance(uv,bend,b));
-                    d=min(d,length(uv-b-outwards*extent*.29-across*(jitter-.5)*.017)+.0004);
+                    float d=min(SegmentDistance(sparkUV,a,bend),SegmentDistance(sparkUV,bend,b));
+                    d=min(d,length(sparkUV-b-outwards*extent*.29-across*(jitter-.5)*.017)+.0004);
                     float tail=burst==0?1:(heavy?.79:.56)*(1-smoothstep(.66,1,_Reaction.z));
                     float brightness=(1-smoothstep(.09,1,life))*lerp(.82,1,chance)*tail;
                     sparks=max(sparks,(1-smoothstep(float2(.0018,.0015),float2(.0065,.014),d))*brightness);
@@ -427,6 +438,38 @@ Shader "Crown/ElementalHit"
                 Over(layer,light,(body.a*flash*.24+rim*aura*.62+outside*aura*.54)*_Flash*fade);
             }
 
+            // Use the fire hit's rising light on the current pose. Rotate each blade
+            // around its vein and vary the width as the leaf turns away.
+            void HealingLeaves(inout float4 layer,float2 uv,float progress)
+            {
+                float2 pixelSize=fwidth(ParticleDelta(uv));
+                float pixel=max(pixelSize.x,pixelSize.y);
+                float fade=(1-smoothstep(.72,1,progress))*lerp(.45,1,_Flash);
+                [loop] for(int i=0;i<12;i++)
+                {
+                    float id=i+_Seed*13;
+                    float r=Hash(float2(id,5)),s=Hash(float2(id,23));
+                    float life=saturate((progress-.23*s)/(.67+.10*r));
+                    float2 origin=float2((r-.5)*.74,.09+.36*Hash(float2(id,9)));
+                    if(AlphaLOD(origin+float2(.5,0))<.12)origin.x*=.60;
+                    float wave=life*5.3+id*2.4;
+                    float2 travel=float2(.085*sin(wave)+origin.x*.36*life,life*(.54+.31*s));
+                    float2 d=ParticleDelta(uv-origin-float2(.5,0))-travel;
+                    float reach=.038+.028*r;
+                    if(dot(d,d)>2.8*reach*reach)continue;
+                    float a=wave*.72+sin(wave)*.43;
+                    float2 axis=float2(cos(a),sin(a));
+                    float x=dot(d,axis),y=dot(d,float2(-axis.y,axis.x));
+                    y+=.16*x*x/reach;
+                    float edge=(reach-x*x/reach)*(.26+.24*abs(cos(wave*1.37)))-abs(y);
+                    float blade=smoothstep(-pixel*.52,pixel*.52,edge);
+                    float vein=1-smoothstep(0,pixel+.002,abs(y));
+                    float3 leaf=lerp(float3(.035,.62,.21),float3(.51,1,.29),smoothstep(-pixel,pixel,y));
+                    float opacity=smoothstep(0,.16,life)*(1-smoothstep(.68,1,life))*fade;
+                    Over(layer,lerp(leaf,float3(.88,1,.58),vein*.8),opacity*blade);
+                }
+            }
+
             void Flecks(inout float4 layer,float2 uv,float progress,bool frost)
             {
                 float coverage=0;
@@ -443,7 +486,7 @@ Shader "Crown/ElementalHit"
                     float2 delta=frost
                         ?normalize(origin+.0001)*(.08+s*.25)*life-float2(0,life*life*.16)
                         :float2(((r-.5)*.35*life+sin(life*7+id)*life*.029)*_FleckShape.y,(.18+s*.26)*life*_FleckShape.z);
-                    float2 d=uv-.5-origin-delta;
+                    float2 d=ParticleDelta(uv-.5-origin)-delta;
                     float radius=(s*.009+.005)*(1-life*.68)*max(.01,_FleckShape.w);
                     float distance=frost?abs(d.x)+abs(d.y)*.67:length(d*float2(1,.65));
                     float active=step(delay,progress)*(1-smoothstep(_FleckFade.y,max(_FleckFade.y+.001,_FleckFade.z),life));
@@ -470,7 +513,7 @@ Shader "Crown/ElementalHit"
                     float seed=float(i)+1.;
                     float x=(frac(sin(seed*19.13)*821.7)-.5)*(.20+.38*progress);
                     float y=.03-progress*(.29+.14*frac(seed*.618))+.075*cos(seed*3.2);
-                    float2 d=(p-float2(x,y))*float2(1.3,.58);
+                    float2 d=(ParticleDelta(p)-float2(x,y))*float2(1.3,.58);
                     sparks+=WaveGlow(d,.018+.007*frac(seed*.39));
                 }
                 float core=flash+fade*.59*sparks;
@@ -573,7 +616,7 @@ Shader "Crown/ElementalHit"
                     float q=frac(t*1.4+Hash(float2(moteIndex,9))),a=moteIndex*2.4+t*8;
                     float2 d=float2(cos(a)*.35,sin(a)*depth)*lerp(.62,1,Hash(float2(moteIndex,13)));
                     float2 delta=p-float2(d.x,d.y+q*rise);
-                    float mote=length(delta*float2(1.35,1));
+                    float mote=length(delta*(_SpellScale.zw/64.)*float2(1.35,1));
                     Over(layer,rose,(1-smoothstep(.004,.046,mote))*.60*fade);
                     Over(layer,hot,(1-smoothstep(.004,.013,mote))*.79*fade);
                 }
@@ -690,7 +733,7 @@ Shader "Crown/ElementalHit"
                     float halo=0;
                     [unroll] for(int j=0;j<8;j++)
                     {
-                        float2 offset=.055*float2(cos(j*.785398),sin(j*.785398));
+                        float2 offset=.055*float2(cos(j*.785398),sin(j*.785398))*min(_SpellScale.x,_SpellScale.y)/max(_SpellScale.xy,1.);
                         halo+=Frame(bodyUV+offset).a*.08;
                     }
                     tint=lerp(float3(.13,.5,1),float3(.88,1,1),saturate(bodyUV.y));
@@ -751,7 +794,7 @@ Shader "Crown/ElementalHit"
                             float a=.12+2.90*frac(k*.618+facet);
                             float2 chip=float2(cos(a),sin(a)*1.55)*(.25+.63*frac(k*.417+shape))*pulse;
                             chip.y-=.47*pulse*pulse;
-                            float2 delta=abs(q-chip);
+                            float2 delta=abs(q-chip)*(_SpellScale.zw/36.);
                             alpha+=(1-smoothstep(.02,.075,delta.x+delta.y*.6))*(1-pulse);
                         }
                     }
@@ -807,7 +850,15 @@ Shader "Crown/ElementalHit"
                 }
                 bool holy=kind==7, healing=kind==8;
                 if(healing && _HealingWave>.5)return HealingWaveHit(i.uv,saturate(progress));
-                if(holy || healing)kind=1;
+                if(healing)
+                {
+                    float4 heal=0;
+                    LightBody(heal,i.uv,Frame(i.uv),saturate(progress),1);
+                    heal.rgb=float3(heal.g*_HealingMix.x,lerp(heal.r,heal.g,_HealingMix.y),heal.g*_HealingMix.z+heal.b*_HealingMix.w);
+                    HealingLeaves(heal,i.uv,saturate(progress));
+                    return heal*_Reaction.w;
+                }
+                if(holy)kind=1;
                 float4 body=Frame(i.uv);
                 float4 layer=0;
                 if(kind==6)
@@ -868,7 +919,6 @@ Shader "Crown/ElementalHit"
                     Over(layer,float3(.96,.94,1),sparks.x);
                 }
                 if(holy)layer.rgb=float3(layer.r,lerp(layer.g,layer.r,_HolyMix.x),lerp(layer.b,layer.r,_HolyMix.y));
-                if(healing)layer.rgb=float3(layer.g*_HealingMix.x,lerp(layer.r,layer.g,_HealingMix.y),layer.g*_HealingMix.z+layer.b*_HealingMix.w);
                 return layer*_Reaction.w;
             }
             ENDCG

@@ -29,3 +29,5 @@
 - 节点摘要：TaskBtRoot_0（BbxCommon.TaskBtRoot）调用TaskOnceCrownSkillCells_1（HighLevelWar.TaskOnceCrownSkillCells）。
 - 字段来源摘要：Shape、TargetType、MinRange、Range、AreaRadius、GridColor、OwnerOnly、WoundedOnly读取同名Blackboard。
 - 输入由 CastCellBlackboard 和 CastEffectBlackboard 合并。药水和护盾的 Shape、AreaRadius 同时用于结算，连射和冰霜新星继续按技能配置执行目标图。
+
+CrownSkillCsvData.csv 的 CastCellBlackboard 提供筛选条件。musa-dew 通过 RequireWoundedAllyInArea 和 CastEffectBlackboard 的 AreaRadius 过滤十字中心，musa-foresight 通过 RequireSpentOrder 限制受控单位。两者分别用 SpellRangeModifier 读取施法者的距离修正。

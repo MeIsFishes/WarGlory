@@ -171,7 +171,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownMobilization_15",
+                "ToTask": "Village_0",
                 "FieldName": "Tasks",
                 "Index": 6,
                 "TaskType": "null",
@@ -190,7 +190,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownMilitaryPlanning_16",
+                "ToTask": "TaskOnceCrownMilitaryPlanning_17",
                 "FieldName": "Tasks",
                 "Index": 7,
                 "TaskType": "null",
@@ -209,7 +209,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Village_0",
+                "ToTask": "TaskOnceCrownGarrison_4",
                 "FieldName": "Tasks",
                 "Index": 8,
                 "TaskType": "null",
@@ -228,7 +228,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownMilitaryPlanning_17",
+                "ToTask": "TaskOnceCrownEmergencyResponders_14",
                 "FieldName": "Tasks",
                 "Index": 9,
                 "TaskType": "null",
@@ -247,7 +247,7 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownGarrison_4",
+                "ToTask": "TaskOnceCrownDefenseLine_10",
                 "FieldName": "Tasks",
                 "Index": 10,
                 "TaskType": "null",
@@ -266,47 +266,9 @@
                 },
                 "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "TaskOnceCrownEmergencyResponders_14",
-                "FieldName": "Tasks",
-                "Index": 11,
-                "TaskType": "null",
-                "Fields": {
-                    "Default.TypeInfo": {
-                        "SpecialType": "List",
-                        "GenericType1": {
-                            "FullType": "BbxCommon.TaskEditField"
-                        }
-                    }
-                }
-            },
-            "12": {
-                "Default.TypeInfo": {
-                    "FullType": "BbxCommon.GraphNodeLineEditData"
-                },
-                "FromTask": "TaskNodeSequence_1",
-                "FromPort": 3,
-                "ToTask": "TaskOnceCrownDefenseLine_10",
-                "FieldName": "Tasks",
-                "Index": 12,
-                "TaskType": "null",
-                "Fields": {
-                    "Default.TypeInfo": {
-                        "SpecialType": "List",
-                        "GenericType1": {
-                            "FullType": "BbxCommon.TaskEditField"
-                        }
-                    }
-                }
-            },
-            "13": {
-                "Default.TypeInfo": {
-                    "FullType": "BbxCommon.GraphNodeLineEditData"
-                },
-                "FromTask": "TaskNodeSequence_1",
-                "FromPort": 3,
                 "ToTask": "TaskOnceCrownMilitaryPlanning_11",
                 "FieldName": "Tasks",
-                "Index": 13,
+                "Index": 11,
                 "TaskType": "null",
                 "Fields": {
                     "Default.TypeInfo": {
@@ -406,7 +368,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 120,
-                "Y": 1285
+                "Y": 1135
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -469,7 +431,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 495,
-                "Y": 1285
+                "Y": 1135
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -675,7 +637,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 1960
+                "Y": 1660
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1196,7 +1158,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "FormSquads"
+                    "Value": "Squads"
                 }
             }
         },
@@ -1211,7 +1173,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 2260
+                "Y": 1960
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1608,7 +1570,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 2410
+                "Y": 2110
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1896,7 +1858,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 2110
+                "Y": 1810
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2030,157 +1992,12 @@
                 }
             }
         },
-        "15, Key": "TaskOnceCrownMobilization_15",
+        "15, Key": "TaskOnceCrownMilitaryPlanning_17",
         "15, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "TaskOnceCrownMobilization_15",
-            "Pos": {
-                "Default.TypeInfo": {
-                    "FullType": "Godot.Vector2"
-                },
-                "X": 870,
-                "Y": 1360
-            },
-            "m_PortIndexToFieldName": {
-                "Default.TypeInfo": {
-                    "SpecialType": "Dictionary",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    },
-                    "GenericType2": {
-                        "SpecialType": "string"
-                    }
-                },
-                "0, Key": 0,
-                "0, Value": "EnterCondition",
-                "1, Key": 1,
-                "1, Value": "Condition",
-                "2, Key": 2,
-                "2, Value": "ExitCondition"
-            },
-            "TaskType": "TaskOnceCrownMobilization",
-            "Fields": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "PointScoreTask",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "AiSharedCommonMobilizationPointScore"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Temperature",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Personality.MobilizationTemperature"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "MinimumScore",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "int",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "-500"
-                },
-                "3": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "MaximumAssemblyTurns",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Personality.AssemblyBudgetTurns"
-                },
-                "4": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "ObservationRadius",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "int",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
-                    "Value": "4"
-                }
-            }
-        },
-        "16, Key": "TaskOnceCrownMilitaryPlanning_16",
-        "16, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.GraphNodeEditData"
-            },
-            "Name": "TaskOnceCrownMilitaryPlanning_16",
+            "Name": "TaskOnceCrownMilitaryPlanning_17",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -2232,73 +2049,12 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "SquadOrders"
-                }
-            }
-        },
-        "17, Key": "TaskOnceCrownMilitaryPlanning_17",
-        "17, Value": {
-            "Default.TypeInfo": {
-                "FullType": "BbxCommon.GraphNodeEditData"
-            },
-            "Name": "TaskOnceCrownMilitaryPlanning_17",
-            "Pos": {
-                "Default.TypeInfo": {
-                    "FullType": "Godot.Vector2"
-                },
-                "X": 870,
-                "Y": 1810
-            },
-            "m_PortIndexToFieldName": {
-                "Default.TypeInfo": {
-                    "SpecialType": "Dictionary",
-                    "GenericType1": {
-                        "SpecialType": "int"
-                    },
-                    "GenericType2": {
-                        "SpecialType": "string"
-                    }
-                },
-                "0, Key": 0,
-                "0, Value": "EnterCondition",
-                "1, Key": 1,
-                "1, Value": "Condition",
-                "2, Key": 2,
-                "2, Value": "ExitCondition"
-            },
-            "TaskType": "TaskOnceCrownMilitaryPlanning",
-            "Fields": {
-                "Default.TypeInfo": {
-                    "SpecialType": "List",
-                    "GenericType1": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    }
-                },
-                "0": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Operation",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Value"
-                    },
                     "Value": "SquadTactics"
                 }
             }
         },
-        "18, Key": "Village_0",
-        "18, Value": {
+        "16, Key": "Village_0",
+        "16, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
@@ -2308,7 +2064,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 870,
-                "Y": 1660
+                "Y": 1360
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -2380,6 +2136,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicMayorMilitaryPlanning",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicMayorMilitaryPlanning",
     "m_BindingContextType": "TaskContextCrownAi"
 }

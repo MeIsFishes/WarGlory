@@ -31,7 +31,7 @@ MonoBehaviour:
       BuildingTier: 3
       Units:
       - UnitId: DesertNomads_Tribesman
-        X: 1
+        X: 10
         Y: 4
         Hp: -1
         Shield: -1
@@ -40,7 +40,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_DesertArcher
-        X: 2
+        X: 10
         Y: 3
         Hp: -1
         Shield: -1
@@ -49,8 +49,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_CamelRider
-        X: 0
-        Y: 4
+        X: 11
+        Y: 2
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -58,8 +58,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_Rattlesnake
-        X: 4
-        Y: 4
+        X: 9
+        Y: 14
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -67,7 +67,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_Ghulam
-        X: 1
+        X: 11
         Y: 3
         Hp: -1
         Shield: -1
@@ -76,16 +76,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_HeavyCamelRider
-        X: 3
-        Y: 3
-        Hp: -1
-        Shield: -1
-        BirthSpMode: 0
-        HeroLevel: 1
-        HeroExperience: 0
-        HeroUpgradeIds: []
-      - UnitId: DesertNomads_CamelArcher
-        X: 1
+        X: 11
         Y: 5
         Hp: -1
         Shield: -1
@@ -93,9 +84,18 @@ MonoBehaviour:
         HeroLevel: 1
         HeroExperience: 0
         HeroUpgradeIds: []
+      - UnitId: DesertNomads_CamelArcher
+        X: 9
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
       - UnitId: DesertNomads_Scorpion
-        X: 2
-        Y: 2
+        X: 9
+        Y: 13
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -103,8 +103,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_Mamluk
-        X: 2
-        Y: 6
+        X: 10
+        Y: 12
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -112,8 +112,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_DismountedMamluk
-        X: 5
-        Y: 4
+        X: 10
+        Y: 13
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -121,8 +121,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_KingCobra
-        X: 0
-        Y: 3
+        X: 10
+        Y: 14
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -130,12 +130,21 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: DesertNomads_Vulture
-        X: 4
-        Y: 3
+        X: 10
+        Y: 5
         Hp: -1
         Shield: -1
         BirthSpMode: 0
         HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: DesertNomads_Musa
+        X: 11
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
         HeroExperience: 0
         HeroUpgradeIds: []
     - Control: 0
@@ -151,7 +160,7 @@ MonoBehaviour:
       BuildingTier: 3
       Units:
       - UnitId: Werewolf_Trebuchet
-        X: 18
+        X: 14
         Y: 12
         Hp: -1
         Shield: -1
@@ -160,8 +169,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Farmer
-        X: 22
-        Y: 12
+        X: 13
+        Y: 6
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -169,8 +178,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Hunter
-        X: 19
-        Y: 11
+        X: 14
+        Y: 3
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -178,8 +187,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Carpenter
-        X: 21
-        Y: 11
+        X: 14
+        Y: 5
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -187,8 +196,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Nun
-        X: 19
-        Y: 13
+        X: 14
+        Y: 4
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -196,8 +205,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_SwordSergeant
-        X: 20
-        Y: 10
+        X: 13
+        Y: 3
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -205,8 +214,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_SpearSergeant
-        X: 20
-        Y: 14
+        X: 13
+        Y: 5
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -214,8 +223,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_GunnerSergeant
-        X: 17
-        Y: 12
+        X: 13
+        Y: 13
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -223,7 +232,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Pigeon
-        X: 23
+        X: 13
         Y: 12
         Hp: -1
         Shield: -1
@@ -232,8 +241,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Blacksmith
-        X: 18
-        Y: 11
+        X: 12
+        Y: 12
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -241,8 +250,8 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_MarketVendor
-        X: 22
-        Y: 11
+        X: 13
+        Y: 14
         Hp: -1
         Shield: -1
         BirthSpMode: 0
@@ -250,7 +259,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Cook
-        X: 18
+        X: 12
         Y: 13
         Hp: -1
         Shield: -1
@@ -259,12 +268,21 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Werewolf_Innkeeper
-        X: 22
-        Y: 13
+        X: 12
+        Y: 14
         Hp: -1
         Shield: -1
         BirthSpMode: 0
         HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Werewolf_Blake
+        X: 13
+        Y: 4
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
         HeroExperience: 0
         HeroUpgradeIds: []
     LeftFaction: 0

@@ -24,4 +24,4 @@
 
 - Assets/Resources/Crown/Task/CrownFullMoonEnd.json，行为树。己方回合开始达到结束回合时进入。
 - 同样的根和顺序节点依次运行 Fatigue（TaskOnceCrownFactionFatigue）、Cleanup（TaskOnceCrownFactionCleanUnitSources）、Model、Production、Terrain。Model、Production 和 Terrain 类型同起图。
-- Model.StateKey 和 Terrain.StateKey 固定为空，Suppressed 固定为 false。EndBlackboard 提供 CleanupSourceIds 和 BypassFatigueImmunity，分别控制撤销来源和疲劳免疫处理。棋盘沿用退出前的来源设置，月色从地图边缘收回大本营。结束后冷却按原施放回合继续计算。
+- Model.StateKey 和 Terrain.StateKey 固定为空，Suppressed 固定为 false。EndBlackboard 提供 CleanupSourceIds 和 BypassFatigueImmunity，分别控制撤销来源和疲劳免疫处理。棋盘沿用退出前的来源设置，按当前己方疆域和全部己方存活单位的占格重新计算半径，月色从最远受影响格收回大本营。结束后冷却按原施放回合继续计算。

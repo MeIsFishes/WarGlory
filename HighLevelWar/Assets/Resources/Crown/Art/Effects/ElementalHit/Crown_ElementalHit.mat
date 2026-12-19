@@ -41,10 +41,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _CenterFireBurst: 0
     - _Flash: 1
-    - _HealingWave: 1
+    - _HealingWave: 0
     - _Seed: 0
+    - _SlowFrost: 0
     m_Colors:
+    - _Effect: {r: 0, g: 0, b: 0, a: 0}
+    - _FireburstLayout: {r: 1, g: 1, b: 1, a: 0}
     - _FleckFade: {r: 0.2, g: 0.35, b: 0.98, a: 1}
     - _FleckInner: {r: 1, g: 0.72, b: 0.25, a: 1}
     - _FleckOuter: {r: 1, g: 0.24, b: 0.025, a: 1}
@@ -53,4 +57,6 @@ Material:
     - _HolyMix: {r: 0.82, g: 0.69, b: 0, a: 0}
     - _Reaction: {r: 8, g: 0.15, b: 0.288, a: 1}
     - _ReactionRect: {r: 0, g: 0, b: 1, a: 1}
+    - _SpellLayout: {r: 0, g: 0, b: 0, a: 0}
+    - _SpellScale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []

@@ -28,8 +28,7 @@ namespace HighLevelWar
             var from=CrownBoardRules.Footprint(target);
             var to=Destination(target,cell);
             var spec=skill?.EffectBlackboard;
-            string models=spec?.GetString("RelocationTargetModels");
-            if(!string.IsNullOrEmpty(models) && Array.IndexOf(models.Split('|'),CrownBoardRules.UnitData(target).VisualId)<0)return false;
+            if(skill?.AllowsRelocationModel(CrownBoardRules.UnitData(target).VisualId)==false)return false;
             int minimum=checked((int)(spec?.GetLong("RelocationMinimumRange")??0));
             var rangeOrigin=(spec?.GetLong("RelocationFromCaster")??0)!=0?CrownBoardRules.Footprint(caster):from;
             return !from.Anchor.Equals(to.Anchor) && CrownSkillAreaRules.InCastRange(rangeOrigin,to,minimum,range) &&
@@ -91,7 +90,7 @@ namespace HighLevelWar
             bool flight=c.GetBlackBoardLongValue("UseRelocationCell")!=0;
             if(flight)
             {
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=c.Unit.Id,
                     Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,AreaFlightSeconds=CrownSkillTossRules.FlightSeconds});
                 CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownSkillTossRules.FlightKind,Actor=c.Unit.Id,
                     Target=c.Target.Id,Cell=landing,HasDisplacement=true,DisplacementOrigin=c.Target.Cell});
@@ -121,12 +120,15 @@ namespace HighLevelWar
                 Actor=target.Id,Target=target.Id,Cell=target.Cell,Player=target.Owner,SubjectId=id});
         }
         internal static void RequestAnimation(TaskContextCrownSkill c, CrownUnitState target=null, int spellBeat=0,
-            ECrownSpellEffect spellEffect=default,CrownSummonEventSnapshot impactSnapshot=null)
+            ECrownSpellEffect spellEffect=default,CrownSummonEventSnapshot impactSnapshot=null,
+            CrownHitPresentationOptions presentation=default)
         {
             if(string.IsNullOrEmpty(c.Skill.AnimationGroup))return;
             var delivery=CrownDeliveryEffects.Read(c,"Delivery");
-            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=target?.Id??c.Unit.Id,
+            bool hasAim=(presentation&CrownHitPresentationOptions.DewBlessing)!=0;
+            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=target?.Id??c.Unit.Id,
                     Cell=delivery==CrownDelivery.None ? target?.Cell??c.Unit.Cell : c.Cell,Delivery=delivery,
+                    HitPresentation=presentation,HasAimCell=hasAim,AimCell=hasAim?c.Cell:default,
                     SubjectId=c.Skill.AnimationGroup,SpellBeat=spellBeat,SpellEffect=spellEffect,Spawn=impactSnapshot});
         }
     }

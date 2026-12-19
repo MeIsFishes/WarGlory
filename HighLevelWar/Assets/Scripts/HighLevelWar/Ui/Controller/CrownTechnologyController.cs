@@ -16,12 +16,8 @@ namespace HighLevelWar
         private string hoveredTechnology;
         private readonly List<CrownTechnologyCsvData> catalog=new();
         public CrownBattleComponent BattleData=>component;
-        public static string[] Buildings(CrownFaction faction)=>faction==CrownFaction.Empire?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0779"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0780"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0781"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_TRAINING_GROUND")}:
-            faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:
-            faction==CrownFaction.Northern?new[]{LocApi.GetLocText("CROWN_TECH_BUILDING_NORTHERN_COURT"),LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS")}:
-            faction==CrownFaction.Goblin?new[]{LocApi.GetLocText("CROWN_TECH_GOBLIN_ARMORY"),LocApi.GetLocText("CROWN_TECH_GOBLIN_PIT"),LocApi.GetLocText("CROWN_TECH_GOBLIN_SHAMAN_HUT")}:
-            faction==CrownFaction.Werewolf?new[]{LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),LocApi.GetLocText("CROWN_WOLF_MARKET")}:
-            faction==CrownFaction.DesertNomads?new[]{LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),LocApi.GetLocText("CROWN_TECH_DNM_OASIS")}:System.Array.Empty<string>();
+        public static string[] Buildings(CrownFaction faction)
+            =>System.Array.ConvertAll(CrownFactionCsvData.Get(faction).TechnologyBuildingKeys,key=>LocApi.GetLocText(key));
         public static string TierName(CrownFaction faction,int tier)=>CrownUiText.BaseName(faction,tier);
         public void Open(RectTransform icon,CrownBattleComponent data=null)
         {
@@ -38,7 +34,7 @@ namespace HighLevelWar
             m_View.Technologies.ClearItems();catalog.Clear();
             var s=component?.State;if(s==null){Hide();return;}
             var faction=s.Armies[CrownObserver.PanelPlayer(s)].Info.Faction;
-            var buildings=Buildings(faction);catalog.AddRange(CrownTechnologyRules.Catalog(faction));
+            var buildings=CrownFactionCsvData.Get(faction).TechnologyBuildingKeys;catalog.AddRange(CrownTechnologyRules.Catalog(faction));
             if(buildings.Length>m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
             CrownTechnologyRules.ValidateCatalog();
             positions.Clear();m_View.Connections.ClearItems();
@@ -46,7 +42,7 @@ namespace HighLevelWar
             float[] tops=new float[buildings.Length+1];tops[0]=118;
             for(int row=0;row<buildings.Length;row++)
             {
-                var remaining=catalog.FindAll(d=>d.Building(faction)==buildings[row]);
+                var remaining=catalog.FindAll(d=>d.BuildingKey(faction)==buildings[row]);
                 float cursor=tops[row]+20;
                 for(int start=0;start<remaining.Count;)
                 {
@@ -106,7 +102,7 @@ namespace HighLevelWar
                 bool showLabel=row<buildings.Length;
                 m_View.BuildingLabels[row].gameObject.SetActive(showLabel);
                 if(!showLabel)continue;
-                m_View.BuildingLabels[row].text=buildings[row];var label=m_View.BuildingLabels[row].rectTransform;
+                m_View.BuildingLabels[row].text=LocApi.GetLocText(buildings[row]);var label=m_View.BuildingLabels[row].rectTransform;
                 label.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,tops[row+1]-tops[row]);
                 label.anchoredPosition=new Vector2(label.anchoredPosition.x,-(tops[row]+tops[row+1])*.5f);
             }

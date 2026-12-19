@@ -13,11 +13,12 @@ namespace HighLevelWar
     public static class CrownDelayedAreaPresentation
     {
         public const float ChaosBurstSeconds=3.5f,ChaosRelease=.44f,ChaosRainStart=.90f,ChaosFirstLanding=2.05f;
-        public static bool IsChaosOrb(CrownDelayedAreaState area)=>area.SkillId=="goblin-chaos-orb";
+        public static bool IsChaosOrb(CrownDelayedAreaState area)=>!string.IsNullOrEmpty(area.SkillId) &&
+            DataApi.GetData<CrownSkillCsvData>(area.SkillId)?.EffectBlackboard.GetString("AreaBurstStyle")=="ChaosOrb";
         public static int BurstBatchEnd(CrownBattleComponent battle)
         {
             int index=battle.PresentationIndex;var events=battle.PresentationEvents;
-            if(index>=events.Count || events[index].Kind!="区域爆炸")return index;
+            if(index>=events.Count || events[index].Kind!=CrownEventKind.AreaBurst)return index;
             return Math.Min(events.Count,index+1+Math.Max(0,events[index].AreaResultCount));
         }
         public static float CameraSeconds(CrownBattleComponent battle)=>Math.Max(0,battle.EventCameraPanSeconds);
@@ -31,12 +32,12 @@ namespace HighLevelWar
         // Adjacent cast/area events share one presentation clock; keep both journal entries.
         public static CrownBattleEvent? ConcurrentInjection(CrownBattleComponent battle,CrownBattleEvent e)
         {
-            if(e.Kind!="技能动画" && e.Kind!="区域注入")return null;
+            if(e.Kind!=CrownEventKind.SkillAnimation && e.Kind!=CrownEventKind.AreaInjected)return null;
             var events=battle.PresentationEvents;int index=events.IndexOf(e);
-            if(e.Kind=="区域注入")index--;
+            if(e.Kind==CrownEventKind.AreaInjected)index--;
             if(index<0 || index+1>=events.Count)return null;
             var cast=events[index];var injection=events[index+1];
-            return cast.Kind=="技能动画" && injection.Kind=="区域注入" && injection.Area!=null && cast.Actor==injection.Actor
+            return cast.Kind==CrownEventKind.SkillAnimation && injection.Kind==CrownEventKind.AreaInjected && injection.Area!=null && cast.Actor==injection.Actor
                 ?injection:(CrownBattleEvent?)null;
         }
         public static CrownAnimationData Loop(CrownDelayedAreaState area,int injections=-1)

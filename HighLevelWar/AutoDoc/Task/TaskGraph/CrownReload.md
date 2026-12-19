@@ -78,15 +78,3 @@
 攻击后当前使用CrownAfterAttack，启用UseAttackReloadTurns，按实际武器读取回合数；原CrownApplyReload仍为默认false、固定Turns1，资源保留，当前事件入口不再引用。攻击组内的事件关联见CrownCombat。
 
 共享入口亦监听HealCompleted并关联CrownAfterHeal，完整关系见[CrownHealing](CrownHealing.md)。
-
-
-### 关联图：CrownAfterMove
-
-- json路径：Assets/Resources/Crown/Task/CrownAfterMove.json。
-- 驱动类型：行为树。
-- 进入条件：MoveCompleted，整段移动结算后实际位置改变；中途受阻且有位移也派发。
-- 图内职责：空基础序列，移动不消耗强行军；后续支持全局MoveCompleted科技响应。
-- 节点摘要：Root（BbxCommon.TaskBtRoot）→ Apply（BbxCommon.TaskNodeSequence，空）。
-- 字段来源摘要：无字段。
-- Blackboard来源摘要：本图不读取Blackboard；后续CSV响应由科技绑定注入。
-- 后续图：匹配的CSV响应图。

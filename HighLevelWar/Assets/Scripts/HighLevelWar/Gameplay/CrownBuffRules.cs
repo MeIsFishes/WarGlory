@@ -4,14 +4,14 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding, Poisoned, PendingAttributeSource }
+    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding, Poisoned, PendingAttributeSource, DeathWard, FatiguingStrike }
     public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted, LethalDamagePending, SettlementCaptured, ArmyJoined, ArmyLeft }
     public enum CrownBuffOperation { ApplyReload, Expire, ActivateScheduled, ExpireScheduled }
     [Serializable] public struct CrownUnitBuff
     {
         public CrownBuffKind Kind;
         public int ExpiresOnOwnTurn;
-        public string SourceId;
+        public string SourceId,MarkSkillId;
         public int StartsOnOwnTurn;
         public double DamagePercent;
         public string DisplayName;
@@ -202,7 +202,8 @@ namespace HighLevelWar
                 var buff=unit.Buffs[i];
                 if(buff.Kind is not (CrownBuffKind.ArmorShred or CrownBuffKind.SpawnMovement or CrownBuffKind.ConsumeSpawnMovement
                     or CrownBuffKind.DelayedDamage or CrownBuffKind.Arrears or CrownBuffKind.TimedAttributes
-                    or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.PendingAttributeSource))continue;
+                    or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.PendingAttributeSource
+                    or CrownBuffKind.DeathWard or CrownBuffKind.FatiguingStrike))continue;
                 if(!string.IsNullOrEmpty(buff.SourceId))unit.AttributeSources.RemoveAll(source=>source.Id==buff.SourceId);
                 if(buff.Kind==CrownBuffKind.Bloodlust)unit.AttributeSources.RemoveAll(source=>source.Id==BloodlustAttackSource);
                 unit.Buffs.RemoveAt(i);unit.CombatStatus=default;
@@ -379,13 +380,18 @@ namespace HighLevelWar
                         var buff=subject.Buffs[i];
                         bool expires=buff.ExpiresAtSourceTurnStart?
                             kind==CrownCombatEventKind.OwnTurnStarted && buff.SourcePlayer==player && buff.ExpiresOnOwnTurn<=OwnTurn(state,player):
-                            kind==CrownCombatEventKind.OwnTurnEnded && (buff.Kind==CrownBuffKind.Bloodlust?buff.SourcePlayer==player && buff.ExpiresOnOwnTurn<=OwnTurn(state,player):
+                            kind==CrownCombatEventKind.OwnTurnEnded && (buff.Kind is CrownBuffKind.Bloodlust or CrownBuffKind.FatiguingStrike?buff.SourcePlayer==player && buff.ExpiresOnOwnTurn<=OwnTurn(state,player):
                             subject.Owner==player && (buff.Kind is CrownBuffKind.TimedAttributes or CrownBuffKind.Frozen or CrownBuffKind.Stunned) &&
                             buff.ExpiresOnOwnTurn<=OwnTurn(state,subject.Owner));
                         if(!expires)continue;
                         RemoveAt(subject,i);
                         CrownUnitChanges.Detail(subject);
                         subject.AttributesReady=false;
+                        if (buff.Kind == CrownBuffKind.DeathWard && subject.Hp > 0)
+                        {
+                            var blessing = DataApi.GetData<CrownSkillCsvData>(buff.SourceId);
+                            CrownSharedRecovery.Recover(state, subject, blessing.EffectBlackboard.GetString("RecoverySkillId"));
+                        }
                     }
                 }
             if(kind==CrownCombatEventKind.OwnTurnStarted)
@@ -393,6 +399,7 @@ namespace HighLevelWar
                 foreach(var subject in state.Units)
                 {
                     if(subject.Owner!=player || subject.Hp<=0)continue;
+                    CrownFollowUpRules.Reset(subject);
                     int turn=OwnTurn(state,player);
                     for(int i=subject.Buffs.Count-1;i>=0;i--)
                     {
@@ -610,7 +617,7 @@ namespace HighLevelWar
                 if(buff.Kind==CrownBuffKind.Bleeding){bleedLayers++;continue;}
                 if(buff.Kind==CrownBuffKind.Poisoned){poisonLayers++;continue;}
                 if(buff.Kind==CrownBuffKind.LifeDrainProgress)
-                {text.Append('\n').Append(CrownLifeDrainRules.ProgressDescription(buff));continue;}
+                {text.Append('\n').Append(CrownKillGrowth.ProgressDescription(unit,buff));continue;}
                 if(buff.Kind==CrownBuffKind.Arrears)
                 {text.Append('\n').Append(BbxCommon.LocApi.GetLocText("CROWN_UPKEEP_ARREARS_DESC",DataApi.GetData<CrownUnitCsvData>(unit.UnitId).GoldUpkeep));continue;}
                 if(buff.Kind!=CrownBuffKind.DelayedDamage || buff.ExpiresOnOwnTurn<turn)continue;

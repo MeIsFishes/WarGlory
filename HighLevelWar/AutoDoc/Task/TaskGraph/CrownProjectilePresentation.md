@@ -4,7 +4,7 @@
 
 入口图：CrownProjectileStyle
 
-配置Assets/Resources/Crown/Task/CrownProjectileStyle.json，BehaviorTree，绑定TaskContextCrownAnimationEvent。攻击表的ProjectileId引用CrownProjectileCsvData，空值不发射，Inherit沿当前动作选用投射物。LaunchOffset由动作提供。图根据已结算掷值选择普通或强行，同步提交完整样式与可选端点解。
+配置Assets/Resources/Crown/Task/CrownProjectileStyle.json，BehaviorTree，绑定TaskContextCrownAnimationEvent。攻击表的ProjectileId引用CrownProjectileCsvData，空值不发射，Inherit沿当前动作选用投射物。动作逐帧挂点优先，缺省读取 LaunchOffset。叠加通用偏移后统一镜像，先计算出膛距离再求弹道。图根据已结算掷值选择普通或强击配置行，同步提交完整样式与可选端点解。
 
 投射物表的 `DescendAtTarget` 将下降型 Shader 的落点固定在目标处。`CrownProjectileSystem` 使用同一位置作为飞行起止地面坐标，`CrownBoardController` 从该点向上绘制天空电弧并按下降进度揭示。大祭司普攻使用该选项，摩根落雷沿原地面横扫轨迹播放。
 
@@ -20,8 +20,8 @@
 
 - 路径：Assets/Resources/Crown/Task/CrownProjectileStyle.json；行为树。
 - 节点摘要：Root→Select→Strong、Default；两分支复用TaskOnceCrownProjectileStyle。Strong.Enter使用独立HasRoll、AboveMidpoint条件，失败后由Default提交。
-- 字段来源：Strong.ProjectileId读取Crown.Projectile.Strong.Id，Default读取Crown.Projectile.Normal.Id；条件继续读取HasDamageRoll、DamageRoll与DamageMidpoint，输出节点只有ProjectileId。
-- Blackboard来源：调用端从解析后的ProjectileId及表中StrongProjectileId填入两行ID，再写入已结算事实。Context保留原参与者与ProjectileStart/End。
+- 字段来源：Strong.ProjectileId读取Crown.Projectile.Strong.Id，Default读取Crown.Projectile.Normal.Id；条件继续读取HasDamageRoll、DamageRoll与DamageMidpoint，普通与强击节点均读取 EffectOffsetX 和 EffectOffsetY。
+- Blackboard来源：调用端从解析后的ProjectileId及表中StrongProjectileId填入两行ID，再写入已结算事实。动画的偏移参数由攻击行按轴覆盖，默认 0。Context 提供参与者、模型布局、朝向、帧号和 ProjectileStart/End。
 - 关联图：无。样式复制后Context回池，原池化飞行对象持有快照。
 
 原CrownProjectileTowerArrow/Musket/GreekFire三份模板已归档到Assets/Editor/ArchivedProjectileTasks，保留GUID供追溯，不参与Resources加载；三类箭塔改为共享表行并走本通用入口。

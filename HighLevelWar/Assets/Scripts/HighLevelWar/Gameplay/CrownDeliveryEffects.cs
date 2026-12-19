@@ -41,11 +41,11 @@ namespace HighLevelWar
             foreach(var skill in unit.Skills)
             {
                 if(skill.ReadyOwnTurn>ownTurn)continue;
-                stock|=skill.Id switch
+                stock|=DataApi.GetData<CrownSkillCsvData>(skill.Id)?.EffectBlackboard?.GetString("Delivery") switch
                 {
-                    "werewolf-power-potion"=>CrownPotionStock.Power,
-                    "werewolf-heal-potion"=>CrownPotionStock.Heal,
-                    "werewolf-fatigue-potion"=>CrownPotionStock.Fatigue,
+                    nameof(CrownDelivery.PowerPotion)=>CrownPotionStock.Power,
+                    nameof(CrownDelivery.HealPotion)=>CrownPotionStock.Heal,
+                    nameof(CrownDelivery.FatiguePotion)=>CrownPotionStock.Fatigue,
                     _=>CrownPotionStock.None
                 };
             }

@@ -12,6 +12,9 @@ TaskOnceCrownDamageSplash；HighLevelWar.TaskOnceCrownDamageSplash。
 
 ## 3. 字段列表
 
+- `BehindTargetFacing`，可选布尔黑板键，默认 false。开启时按主目标受击前的水平朝向选取背面紧邻格，纵坐标取接触格。该选择优先于按攻击轴计算的后方范围。
+- `IncludeAllies`，可选布尔黑板键，默认 false。开启时友方单位也参与筛选，仍排除主目标和攻击者。
+
 - Radius，int，围绕选定中心格的曼哈顿距离上限；不可空，默认0，允许非负数，0只涵盖占据中心格的其他单位，负数拒绝。
 - Multiplier，double，主目标本击税前伤害的比例；不可空，默认0无效，必须为有限正数，零、负数、非数及无穷拒绝。
 - `HitType`，`CrownHitType`，命中时的受击表现。可空，默认 `Inherit`，沿用主目标命中类型。`Physical` 使用物理受击，`FireLight` 和 `FireHeavy` 为火焰轻重击，`FrostLight` 和 `FrostHeavy` 为冰霜轻重击，`LightningLight` 和 `LightningHeavy` 为闪电轻重击。

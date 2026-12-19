@@ -484,16 +484,16 @@ namespace HighLevelWar
                     var moving=component.State.Units.Find(x=>x.Id==relocationTarget);
                     if(moving==null || moving.Hp<=0)
                     {relocationTarget=-1;ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET"));Refresh();return;}
-                    string problem=CrownSkillRules.Error(component.State,unit,skill,moving,moving.Cell);
-                    if(problem!=null){ShowSkillProblem(problem);return;}
+                    string problem=CrownSkillRules.Error(component.State,unit,skill,moving,moving.Cell,out var movingKey);
+                    if(problem!=null){ShowSkillProblem(problem,movingKey);return;}
                     if(CrownMythicRitualRules.BlocksEntry(component.State,moving.Owner,CrownSkillRelocationRules.Destination(moving,cell)))
                     {ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);return;}
                     if(!CrownSkillRelocationRules.IsDestination(component.State,unit,moving,cell,relocationRange,skill))
                     {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_RELOCATION_INVALID"));return;}
                     QueueSkill(skill,moving.Id,cell);return;
                 }
-                var target=CrownBoardRules.UnitAt(component.State,cell);string error=CrownSkillRules.Error(component.State,unit,skill,target,cell);
-                if(error!=null){ShowSkillProblem(error);return;}
+                var target=CrownBoardRules.UnitAt(component.State,cell);string error=CrownSkillRules.Error(component.State,unit,skill,target,cell,out var key);
+                if(error!=null){ShowSkillProblem(error,key);return;}
                 if(CrownSkillTossRules.Enabled(skill))
                 {
                     int side=CrownSkillTossRules.Side(unit,cell,skill);
@@ -606,14 +606,14 @@ namespace HighLevelWar
             var skill=DataApi.GetData<CrownSkillCsvData>(id);var unit=component.State.Units.Find(x=>x.Id==selected);
             if(skill==null || skill.IsPassive || unit==null)return;
             if(component.UnitQueued(unit.Id)){ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_COMMAND_PENDING"));return;}
-            string availability=CrownSkillRules.AvailabilityProblem(component.State,unit,skill);
-            if(availability!=null){CancelSkillSelection();ShowSkillProblem(availability);return;}
+            string availability=CrownSkillRules.AvailabilityProblem(component.State,unit,skill,out var availabilityKey);
+            if(availability!=null){CancelSkillSelection();ShowSkillProblem(availability,availabilityKey);return;}
             if(CrownSkillRules.IsInstant(component.State,unit,skill))
             {
                 var target=skill.CastMode==ECrownSkillCastMode.Self?unit:null;
-                string error=CrownSkillRules.Error(component.State,unit,skill,target,unit.Cell);
+                string error=CrownSkillRules.Error(component.State,unit,skill,target,unit.Cell,out var instantKey);
                 if(error==null)QueueSkill(skill,target?.Id??-1,unit.Cell);
-                else{CancelSkillSelection();ShowSkillProblem(error);}
+                else{CancelSkillSelection();ShowSkillProblem(error,instantKey);}
             }
             else{selectedSkill=id;relocationTarget=-1;tossSide=-1;hovered=null;RefreshBoard(selectionOnly:true);}
         }
@@ -629,11 +629,10 @@ namespace HighLevelWar
             tossSide=-1;relocationTarget=-1;
             selectedSkill=null;hovered=null;Refresh();
         }
-        private void ShowSkillProblem(string reason)
+        private void ShowSkillProblem(string reason,string key=null)
         {
             component.State.LastMessage=reason;
-            if(reason==LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey))ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);
-            else PostSkillFailure(reason);
+            PostSkillFailure((reason,key));
             CrownAudio.Play("Invalid");
         }
         private string SkillStatus(CrownUnitState unit,CrownSkillCsvData skill)
@@ -878,6 +877,8 @@ namespace HighLevelWar
                         var center=CrownSkillRules.CastArea(skill,cell).Center;
                         PaintTarget(map,cell,1,color,new Vector2(center.x-cell.X,cell.Y-center.y)*48);
                     }
+                    if(!aim.HasValue && !string.IsNullOrEmpty(skill.CastCellBlackboard.GetString("SpreadPassive")))
+                        foreach(var cell in grid.HintCells)PaintTarget(map,cell,1,new Color(color.r,color.g,color.b,color.a*.65f));
                     if(aim.HasValue && CrownSkillRules.Error(component.State,unit,skill,CrownBoardRules.UnitAt(component.State,aim.Value),aim.Value)==null)
                         foreach(var cell in grid.HintCells)PaintTarget(map,cell,1,new Color(color.r,color.g,color.b,Mathf.Min(1,color.a*2)));
                     if(aim.HasValue && skill.DelayedArea!=null)DrawAreaHints(map,unit,skill,aim.Value);

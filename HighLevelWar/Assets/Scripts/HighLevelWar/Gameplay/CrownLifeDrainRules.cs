@@ -4,10 +4,86 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
+    internal static class CrownKillGrowth
+    {
+        // The description key is also the persistent stack identity used by older battle saves.
+        internal static void Settle(CrownUnitState caster,TaskContextCrownBuff context)
+        {
+            if(context.Deaths.Count==0)return;
+            foreach(var owned in caster.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                string key=skill?.EffectBlackboard?.GetString("GrowthKey");
+                if(!string.IsNullOrEmpty(key))Credit(context,caster,skill,key);
+            }
+        }
+
+        private static int Index(CrownUnitState unit,string key)
+        {
+            for(int i=0;i<unit.Buffs.Count;i++)
+                if(unit.Buffs[i].Kind==CrownBuffKind.LifeDrainProgress && unit.Buffs[i].SourceId==key)return i;
+            return -1;
+        }
+        internal static int Bonus(CrownUnitState unit,CrownSkillCsvData skill)
+        {
+            int index=Index(unit,skill.EffectBlackboard.GetString("GrowthKey"));
+            return index<0?0:Bonus(skill,unit.Buffs[index].Stacks);
+        }
+
+        internal static void Validate(CrownSkillCsvData skill)
+        {
+            var (interval,cap)=Growth(skill);
+            _=checked(interval*cap);
+        }
+        private static (int interval,int cap) Growth(CrownSkillCsvData skill)
+        {
+            int interval=checked((int)skill.EffectBlackboard.GetLong("GrowthInterval"));
+            int cap=checked((int)skill.EffectBlackboard.GetLong("GrowthCap",-1));
+            if(interval<=0 || cap<0)throw new InvalidOperationException("Invalid kill growth");
+            return (interval,cap);
+        }
+
+        private static void Credit(TaskContextCrownBuff context,CrownUnitState caster,CrownSkillCsvData skill,string key)
+        {
+            var (interval,cap)=Growth(skill);
+            int limit=checked(interval*cap);
+            int index=Index(caster,key);
+            var progress=index>=0?caster.Buffs[index]:new CrownUnitBuff{Kind=CrownBuffKind.LifeDrainProgress,
+                SourceId=key,ExpiresOnOwnTurn=int.MaxValue};
+            if(progress.Stacks>=limit)return;
+            var seen=SimplePool<HashSet<int>>.Alloc();
+            seen.Clear();
+            try
+            {
+                foreach(var death in context.Deaths)
+                    if(death.IsEnemyKillBy(context.State,caster))seen.Add(death.TargetId);
+                if(seen.Count==0)return;
+                progress.Stacks+=Math.Min(seen.Count,limit-progress.Stacks);
+                CrownBuffRules.StoreStatus(caster,progress);
+            }
+            finally{seen.Clear();seen.CollectToPool();}
+        }
+
+        private static int Bonus(CrownSkillCsvData skill,int kills)
+        {
+            var (interval,cap)=Growth(skill);
+            return Math.Min(cap,kills/interval);
+        }
+
+        internal static string ProgressDescription(CrownUnitState unit,CrownUnitBuff buff)
+        {
+            foreach(var owned in unit.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                if(skill?.EffectBlackboard?.GetString("GrowthKey")==buff.SourceId)
+                    return LocApi.GetLocText(buff.SourceId,buff.Stacks,Bonus(skill,buff.Stacks));
+            }
+            return string.Empty;
+        }
+    }
+
     public static class CrownLifeDrainRules
     {
-        private const string SkillId = "morgan-life-drain";
-        private const string ProgressKey = "CROWN_MORGAN_DRAIN_GROWTH";
 
         internal static bool Begin(TaskContextCrownSkill context,int duration,int breakDistance)
         {
@@ -17,14 +93,14 @@ namespace HighLevelWar
                 return false;
             var state=context.State;
             int turn=CrownBuffRules.OwnTurn(state,caster.Owner);
-            caster.Channel=new CrownChannelState
+            var channel=new CrownChannelState
             {
                 Kind=ECrownChannelKind.LifeDrain,SkillId=context.Skill.Id,OriginCell=caster.Cell,
                 CasterOwner=caster.Owner,TargetOwner=target.Owner,TargetUnitId=target.Id,
                 ReadyOwnTurn=turn,LastTickOwnTurn=turn-1,RemainingTicks=duration,BreakDistance=breakDistance
             };
             ApplyWeakness(caster,target);
-            CrownChannelRules.Capture(state,caster);
+            CrownChannelRules.Start(state,caster,channel);
             return true;
         }
 
@@ -72,86 +148,22 @@ namespace HighLevelWar
             CrownSkillRules.SetCooldown(caster,index,owned);
         }
 
-        public static void OwnTurnEnded(CrownBattleState state)
+        public static void OwnTurnEnded(CrownBattleState state)=>CrownChannelRules.OwnTurnEnded(state);
+        internal static void Advance(CrownBattleState state,CrownUnitState caster,CrownChannelState channel)
         {
-            CrownChannelRules.Validate(state);
-            int player=state.CurrentPlayer;
-            int turn=CrownBuffRules.OwnTurn(state,player);
-            var casters=SimplePool<List<CrownUnitState>>.Alloc();
-            casters.Clear();
-            try
-            {
-                foreach(var unit in state.Units)
-                    if(unit.Owner==player && unit.Channel?.Kind==ECrownChannelKind.LifeDrain)casters.Add(unit);
-                bool death=false;
-                foreach(var caster in casters)
-                {
-                    var channel=caster.Channel;
-                    if(channel?.Kind!=ECrownChannelKind.LifeDrain || channel.LastTickOwnTurn>=turn)continue;
-                    var target=state.Units.Find(unit=>unit.Id==channel.TargetUnitId);
-                    if(!Valid(state,caster,channel,target))
-                    {
-                        CrownChannelRules.Cancel(state,caster,"interrupted");
-                        continue;
-                    }
-                    caster.Acted=true;
-                    CrownUnitChanges.Detail(caster);
-                    channel.LastTickOwnTurn=turn;
-                    channel.RemainingTicks--;
-                    ApplyWeakness(caster,target);
-                    Tick(state,caster,target,channel);
-                    death|=target.Hp<=0;
-                    if(caster.Channel!=channel)continue;
-                    if(target.Hp<=0 || channel.RemainingTicks<=0)CrownChannelRules.Cancel(state,caster,"resolved");
-                    else CrownChannelRules.Capture(state,caster);
-                }
-                if(death)CrownCombatRules.CollectDead(state);
-            }
-            finally
-            {
-                casters.Clear();
-                casters.CollectToPool();
-            }
+            int turn=CrownBuffRules.OwnTurn(state,caster.Owner);
+            if(channel.LastTickOwnTurn>=turn)return;
+            var target=state.UnitById(channel.TargetUnitId);
+            caster.Acted=true;
+            CrownUnitChanges.Detail(caster);
+            channel.LastTickOwnTurn=turn;
+            channel.RemainingTicks--;
+            ApplyWeakness(caster,target);
+            Tick(state,caster,target,channel);
+            if(caster.Channel!=channel)return;
+            if(target.Hp<=0 || channel.RemainingTicks<=0)CrownChannelRules.Cancel(state,caster,"resolved");
+            else CrownChannelRules.Capture(state,caster);
         }
-
-        private static (int interval,int cap) Growth(CrownSkillCsvData skill)
-        {
-            int interval=checked((int)skill.EffectBlackboard.GetLong("GrowthInterval"));
-            int cap=checked((int)skill.EffectBlackboard.GetLong("GrowthCap"));
-            if(interval<=0 || cap<0)throw new InvalidOperationException("Invalid life drain growth");
-            return (interval,cap);
-        }
-
-        internal static void SettleKills(CrownBattleState state,CrownUnitState caster)
-        {
-            if(!caster.Skills.Exists(skill=>skill.Id==SkillId))return;
-            var (interval,cap)=Growth(DataApi.GetData<CrownSkillCsvData>(SkillId));
-            int limit=checked(interval*cap);
-            int index=caster.Buffs.FindIndex(buff=>buff.Kind==CrownBuffKind.LifeDrainProgress);
-            var progress=index>=0?caster.Buffs[index]:new CrownUnitBuff{Kind=CrownBuffKind.LifeDrainProgress,
-                SourceId=ProgressKey,ExpiresOnOwnTurn=int.MaxValue};
-            if(progress.Stacks>=limit)return;
-            var seen=SimplePool<HashSet<int>>.Alloc();
-            seen.Clear();
-            try
-            {
-                foreach(var death in state.PendingAttackDeaths)
-                    if(death.IsEnemyKillBy(state,caster))seen.Add(death.TargetId);
-                if(seen.Count==0)return;
-                progress.Stacks+=Math.Min(seen.Count,limit-progress.Stacks);
-                CrownBuffRules.StoreStatus(caster,progress);
-            }
-            finally{seen.Clear();seen.CollectToPool();}
-        }
-
-        private static int Bonus(CrownSkillCsvData skill,int kills)
-        {
-            var (interval,cap)=Growth(skill);
-            return Math.Min(cap,kills/interval);
-        }
-
-        internal static string ProgressDescription(CrownUnitBuff buff)
-            =>LocApi.GetLocText(buff.SourceId,buff.Stacks,Bonus(DataApi.GetData<CrownSkillCsvData>(SkillId),buff.Stacks));
 
         private static void Tick(CrownBattleState state,CrownUnitState caster,CrownUnitState target,CrownChannelState channel)
         {
@@ -159,22 +171,22 @@ namespace HighLevelWar
             int amount=checked((int)skill.EffectBlackboard.GetLong("DrainAmount"));
             if(amount<=0)throw new InvalidOperationException("Invalid life drain configuration");
             using var resources=CrownResourceRules.Batch(state);
-            int kills=caster.Buffs.Find(buff=>buff.Kind==CrownBuffKind.LifeDrainProgress).Stacks;
+            int growth=CrownKillGrowth.Bonus(caster,skill);
             int first=state.Events.Count;
             int pendingFirst=state.PendingLog?.Entries.Count??-1;
             int loss=CrownCombatRules.ApplyEffectLifeLoss(state,caster,target,
-                checked(amount+Bonus(skill,kills)),channel.SkillId);
+                checked(amount+growth),channel.SkillId);
             if(loss<=0)return;
             if(CrownHealingRules.ApplySingle(state,caster,caster,loss,regeneration:true)>0)
                 CrownBattleLog.CompleteAreaBurst(state,first,pendingFirst);
             int sp=Math.Min(target.Sp,CrownHeroRules.ModifierAmount(caster,"LifeDrainSp"));
             if(sp<=0 || !CrownSkillRules.HasSpResource(target))return;
             target.Sp-=sp;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",Actor=caster.Id,Target=target.Id,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,Actor=caster.Id,Target=target.Id,
                 Cell=target.Cell,SpChange=-sp,SpAfter=target.Sp});
             int before=caster.Sp;
             CrownSkillRules.Restore(caster,sp);
-            if(caster.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",Actor=caster.Id,
+            if(caster.Sp>before)CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,Actor=caster.Id,
                 Target=caster.Id,Cell=caster.Cell,SpChange=caster.Sp-before,SpAfter=caster.Sp});
         }
     }

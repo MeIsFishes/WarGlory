@@ -65,7 +65,7 @@
 | TaskOnceCrownDevelopmentGoal.md | HighLevelWar.TaskOnceCrownDevelopmentGoal | TaskOnceBase | AI发展 | 选择指定发展目标并计算未付前置成本。 |
 | TaskOnceCrownDevelopmentWeight.md | HighLevelWar.TaskOnceCrownDevelopmentWeight | TaskOnceBase | AI发展 | 配置目标权重调整及等待回合增长。 |
 | TaskConditionCrownDevelopment.md | HighLevelWar.TaskConditionCrownDevelopment | TaskConditionBase | AI发展 | 查询可见情势、军力及权重阈值。 |
-| TaskOnceCrownSquadSelection.md | HighLevelWar.TaskOnceCrownSquadSelection | TaskOnceBase | 旧AI编成 | 已停用；旧图执行明确报错，当前使用动员节点。 |
+| TaskOnceCrownSquadSelection.md | HighLevelWar.TaskOnceCrownSquadSelection | TaskOnceBase | 兼容 | 仅识别旧图，执行返回 Failed。 |
 | TaskOnceCrownArmyBudget.md | HighLevelWar.TaskOnceCrownArmyBudget | TaskOnceBase | AI总体战略 | 设置保留已消费金额的回合征兵额度与编成规模。 |
 | TaskOnceCrownArmyPosture.md | HighLevelWar.TaskOnceCrownArmyPosture | TaskOnceBase | AI总体战略 | 应用明确选定的全军态势。 |
 | TaskOnceCrownMilitaryPlanning.md | HighLevelWar.TaskOnceCrownMilitaryPlanning | TaskOnceBase | AI军事 | 执行显式观察、刷新、编成、命令、姿态或成员调度阶段。 |
@@ -89,7 +89,7 @@
 | TaskOnceCrownModifier.md | HighLevelWar.TaskOnceCrownModifier | TaskOnceBase | 修正查询 | 筛选目标并返回只读参数。 |
 
 | TaskConditionCrownUnitTags.md | HighLevelWar.TaskConditionCrownUnitTags | TaskConditionBase | 单位标签 | 只读指定参与方的任意/全部标签匹配。 |
-| TaskOnceCrownProjectileStyle.md | HighLevelWar.TaskOnceCrownProjectileStyle | TaskOnceBase | 动画投射物 | 按投射物ID读取独立配置表并提交完整样式，沿原端点与重力规则求解弹道。 |
+| TaskOnceCrownProjectileStyle.md | HighLevelWar.TaskOnceCrownProjectileStyle | TaskOnceBase | 动画投射物 | 按投射物ID读取独立配置表并提交完整样式，叠加挂点微调后按端点与重力求解弹道。 |
 | TaskOnceCrownShader.md | HighLevelWar.TaskOnceCrownShader | TaskOnceBase | 战斗特效 | 读取字符串并提交着色器材质、形态和时长配置。 |
 | TaskOnceCrownSquadFront.md | HighLevelWar.TaskOnceCrownSquadFront | TaskOnceBase | AI战线 | 重置、评分并选择当前小队的战线。 |
 | TaskConditionCrownSquadSituation.md | HighLevelWar.TaskConditionCrownSquadSituation | TaskConditionBase | AI小队 | 判断使命、存活成员职责、健康、受压与掩护容量。 |
@@ -100,7 +100,7 @@
 
 | TaskOnceCrownDispatchFronts.md | HighLevelWar.TaskOnceCrownDispatchFronts | TaskOnceBase | AI战略 | 依战略点优先级派遣距离最近的合格小队。 |
 
-| TaskOnceCrownMobilization.md | HighLevelWar.TaskOnceCrownMobilization | TaskOnceBase | AI动员 | 系统逐点评分与逐模板评分，经softmax提交持久生产编成。 |
+| TaskOnceCrownMobilization.md | HighLevelWar.TaskOnceCrownMobilization | TaskOnceBase | 兼容 | 仅识别旧图，执行返回 Failed。 |
 
 | `TaskOnceCrownAiPlan.md` | `HighLevelWar.TaskOnceCrownAiPlan` | `TaskOnceBase` | AI | 运行独立战略支点规划并输出一个普通行动。 |
 | `TaskOnceCrownAttributeSourceSet.md` | `HighLevelWar.TaskOnceCrownAttributeSourceSet` | `TaskOnceBase` | 属性来源 | 原子替换限定命名空间的来源集，空集合撤回且不补生命护盾。 |
@@ -146,7 +146,7 @@
 | TaskOnceCrownAnimationEcho.md | HighLevelWar.TaskOnceCrownAnimationEcho | TaskOnceBase | 角色程序表现 | 同步提交独立比例、透明度、延迟、时长和缓动的虚影。 |
 | TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 单帧保持、多帧按配置间隔轮换，保持循环相位，无音效或特效。 |
 | TaskCrownMovementModel.md | HighLevelWar.TaskCrownMovementModel | TaskBase | 移动外观表现 | 监听自身移动起止，启用配置移动模型，结束或卸载撤回输出。 |
-| TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交主体或互动方特效、位置、延迟、速度、透明度、末帧渐隐和喷口至区域布局。 |
+| TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交主体或互动方特效、挂点微调、延迟、速度、透明度、末帧渐隐和喷口至区域布局。 |
 | TaskOnceCrownImpactFootprintScale.md | HighLevelWar.TaskOnceCrownImpactFootprintScale | TaskOnceBase | 目标命中特效 | 按附着单位占地短边提交等比缩放与脚底定位样式。 |
 | TaskOnceCrownGroundImpactPlacement.md | HighLevelWar.TaskOnceCrownGroundImpactPlacement | TaskOnceBase | 目标命中特效 | 提交命中格内偏移和射击朝向镜像。 |
 | TaskOnceCrownSkillKnighthood.md | HighLevelWar.TaskOnceCrownSkillKnighthood | TaskOnceBase | 授勋 | 为合法友方骑兵登记持续授勋来源。 |
@@ -161,7 +161,7 @@
 | TaskOnceCrownSkillDamage.md | HighLevelWar.TaskOnceCrownSkillDamage | TaskOnceBase | 技能效果 | 验证或提交载荷命中、抽样及固定伤害并输出结果。 |
 | TaskOnceCrownAnimationDisplacement.md | HighLevelWar.TaskOnceCrownAnimationDisplacement | TaskOnceBase | 位移表现 | 从已提交事件输出延迟、缓动与弧高。 |
 | TaskOnceCrownAnimationFollowEcho.md | HighLevelWar.TaskOnceCrownAnimationFollowEcho | TaskOnceBase | 虚影表现 | 施放者姿态虚影随交互方位移，按配置缩放并渐隐。 |
-| TaskOnceCrownDamageSplash.md | HighLevelWar.TaskOnceCrownDamageSplash | TaskOnceBase | 伤害结算 | 按主击减伤前的伤害结算横扫、贯穿、霰弹扩散与连环爆炸。副目标归入原攻击组去重。 |
+| TaskOnceCrownDamageSplash.md | HighLevelWar.TaskOnceCrownDamageSplash | TaskOnceBase | 伤害结算 | 按主击减伤前的伤害结算横扫、贯穿、霰弹扩散与连环爆炸。支持按攻击 ID 筛选、按主目标朝向选择背后格和允许友伤。副目标归入原攻击组去重。 |
 
 | TaskOnceCrownHeroSummonSkills.md | HighLevelWar.TaskOnceCrownHeroSummonSkills | TaskOnceBase | 召唤 | 根据本单位已学升级按组匹配召唤组合，并通过正式技能槽入口幂等替换。 |
 | TaskOnceCrownSummonUnit.md | HighLevelWar.TaskOnceCrownSummonUnit | TaskOnceBase | 召唤 | 读取技能的零工期受控或自动召唤定义，完整复查目标占地并调用正式生成入口，登记到期回收和表现事件；实际生成成功才设置Resolved。 |
@@ -173,3 +173,5 @@
 | TaskOnceCrownSkillAreaBarrier.md | HighLevelWar.TaskOnceCrownSkillAreaBarrier | TaskOnce | 单位技能 | 为范围友军施加护盾及疆域治疗。 |
 | TaskOnceCrownAdjacentLanding.md | HighLevelWar.TaskOnceCrownAdjacentLanding | TaskOnceBase | 技能结算 | 为飞行单位选择距出发点最近的合法敌军相邻空位，按行列顺序打破平局。 |
 | TaskOnceCrownSkillKillCooldown.md | HighLevelWar.TaskOnceCrownSkillKillCooldown | TaskOnceBase | 技能结算 | 指定技能完成并写入冷却后，检查本次死亡记录。 |
+| TaskOnceCrownSkillShareRecovery.md | HighLevelWar.TaskOnceCrownSkillShareRecovery | TaskOnceBase | 单位技能 | 按范围筛选受伤友军，每名受益者独立结算免费恢复。 |
+| TaskOnceCrownSkillRefreshAlly.md | HighLevelWar.TaskOnceCrownSkillRefreshAlly | TaskOnceBase | 单位技能 | 恢复己方非英雄单位已用的移动和攻击机会，保留装填、SP 与冷却。 |

@@ -10,7 +10,8 @@ namespace HighLevelWar
         public CrownFaction Id;
         public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId,UnitBackdropKey;
         public string DisplayNameKey,DescriptionKey;
-        public string[] GlobalSkillIds;
+        public string[] GlobalSkillIds,TechnologyBuildingKeys,RitualIds;
+        public bool RecheckSkillsAfterMove;
         public int DifficultyStars;
         public string TerrainJsonKey;
         public CrownFaction? SettlementAppearanceFaction;
@@ -52,9 +53,16 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=ParseEnumFromKey<CrownFaction>(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));
-            GlobalSkillIds=GetStringFromKey(nameof(GlobalSkillIds),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
-            if(new HashSet<string>(GlobalSkillIds).Count!=GlobalSkillIds.Length)
-                throw new ArgumentException("Duplicate global skill: "+Id);
+            string[] Keys(string column)
+            {
+                var keys=GetStringFromKey(column,"").Split(';',StringSplitOptions.RemoveEmptyEntries);
+                if(new HashSet<string>(keys).Count!=keys.Length)throw new ArgumentException("Duplicate "+column+": "+Id);
+                return keys;
+            }
+            GlobalSkillIds=Keys(nameof(GlobalSkillIds));
+            RitualIds=Keys(nameof(RitualIds));
+            TechnologyBuildingKeys=Keys(nameof(TechnologyBuildingKeys));
+            RecheckSkillsAfterMove=ParseIntFromKey(nameof(RecheckSkillsAfterMove),0)!=0;
             DescriptionKey=GetStringFromKey(nameof(DescriptionKey),string.Empty);
             string stars=GetStringFromKey(nameof(DifficultyStars),null);
             if(stars!=null && (!int.TryParse(stars,out DifficultyStars) || DifficultyStars<1 || DifficultyStars>5))

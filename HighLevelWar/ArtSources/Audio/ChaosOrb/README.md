@@ -18,4 +18,4 @@
 
 作者rubberduck，来源[40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx)。来源页标注CC0，2026-11-08获取并核对；许可为[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)，允许商用和修改，无强制署名。源页面完整快照保存在Sources；运行目录亦有唯一命名的来源说明。
 
-三个键已接入混沌球表现：五级 Loop 动画的 CompanionTaskKey 执行 CrownChaosOrbCompanion 循环播放存在声，InteractionTaskKey 执行 CrownChaosOrbInject 播放一次注入声；五级 Burst 动画的 CompanionTaskKey 执行 CrownChaosOrbBurstCompanion。声音句柄由独立表现实例持有并在销毁时停止，原球销毁后才建立爆炸实例。Task 的局部音量基于已烘焙素材，不重复施加上述增益。资源证据为unity-import-verification.txt、resource-key-verification.txt及archive-verification.json；Task与生命周期验证见AutoDoc/Temp/TaskAudio/verification.txt（编辑模式请求捕获，未进入游戏试听）。
+三个键已接入混沌球表现：五级 Loop 动画的 CompanionTaskKey 执行 CrownChaosOrbCompanion 循环播放存在声，InteractionTaskKey 执行 CrownChaosOrbInject 播放一次注入声；五级 Burst 动画的 CompanionTaskKey 执行 CrownChaosOrbBurstCompanion。声音句柄由独立表现实例持有并在销毁时停止，原球销毁后才建立爆炸实例。Task 的局部音量基于已烘焙素材，不重复施加上述增益。资源证据为unity-import-verification.txt、resource-key-verification.txt及archive-verification.json；Task与生命周期验证见ArtSources/Audio/ChaosOrb/task-audio-verification.txt（编辑模式请求捕获，未进入游戏试听）。

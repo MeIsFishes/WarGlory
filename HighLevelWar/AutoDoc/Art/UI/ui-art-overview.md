@@ -36,7 +36,7 @@
 
 全局页面使用居中的16:9内容区，区域外由无纹理的纯黑色UI填充。`Assets/Resources/Crown/Art/UI/Crown_MapOutside_BluePattern.png`仍用于有效画面内的战场地图外侧底纹。
 
-公共滚动皮肤使用 `Assets/Resources/Crown/Art/UI/Crown_UI_ScrollTrack.png`、`Crown_UI_ScrollHandle.png` 与 `Crown_UI_ScrollArrow.png`，归入 UI-STYLE-001 通用资产池。征兵、英雄悬浮选项、日志、建筑详情、配置与地图编辑器等现有滚动条共用该组；背景与滑块保持原配色，箭头通过统一着色区分正常、悬停、按下和禁用状态；到达首尾端点不减暗。滑块运动区域的两端留白缩至20，贴近箭头并保留清楚间隙。
+公共滚动皮肤使用 `Assets/Resources/Crown/Art/UI/Crown_UI_ScrollTrack.png`、`Crown_UI_ScrollHandle.png` 与 `Crown_UI_ScrollArrow.png`，归入 UI-STYLE-001 通用资产池。征兵、英雄悬浮选项、日志、配置与地图编辑器等现有滚动条共用该组；背景与滑块保持原配色，箭头通过统一着色区分正常、悬停、按下和禁用状态；到达首尾端点不减暗。滑块运动区域的两端留白缩至20，贴近箭头并保留清楚间隙。
 
 专用鼠标位图保存在 `Assets/Resources/Crown/Art/Cursors/`，默认指针与圆角折线方向变体共用 UI-STYLE-001。素材使用透明背景与抗锯齿边缘，原生尺寸保持清晰。代表性素材：
 
@@ -54,7 +54,6 @@
 | [遭遇战配置](setup/setup.md) | 遭遇战配置展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_Role_Mayor.png`、`Assets/Resources/Crown/Art/UI/Crown_Role_Consul.png`、`Assets/Resources/Crown/Art/UI/Crown_Skirmish_Background.png` |
 | [战场 HUD](battle/battle.md) | 战场 HUD展示 | 战场信息及一体式据点菜单、旁侧悬停说明 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_MapBorder.png`、`Assets/Resources/Crown/Art/UI/Crown_MapOutside_BluePattern.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Empire.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Republic.png` |
 | [部队生产](production/production.md) | 部队生产展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_ProductionAttributeIcons.png` |
-| [建筑详情](building/building.md) | 建筑详情展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |
 | [战斗日志](log/log.md) | 战斗日志展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |
 | [战役结算](result/result.md) | 战役结算展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |
 | [设置](settings/settings.md) | 设置展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |

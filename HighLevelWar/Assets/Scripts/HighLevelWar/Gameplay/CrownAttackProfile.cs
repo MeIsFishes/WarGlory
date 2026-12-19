@@ -71,20 +71,21 @@ namespace HighLevelWar
         {
             get
             {
-                if(Definition.DamageSourceAttackId!=CrownAttackCsvData.OwnMeleeDamageSource)
+                if(Definition.DamageSourceAttackId is not (CrownAttackCsvData.OwnMeleeDamageSource or CrownAttackCsvData.OwnRangedDamageSource))
                     return new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_ContextTags);
                 return new CrownAttackProfile(Unit,ResolveAttackId(Unit,Definition.DamageSourceAttackId),m_ContextTags);
             }
         }
         internal static string ResolveAttackId(ICrownUnitStats unit,string attackId)
         {
-            if(attackId!=CrownAttackCsvData.OwnMeleeDamageSource)return attackId;
+            if(attackId is not (CrownAttackCsvData.OwnMeleeDamageSource or CrownAttackCsvData.OwnRangedDamageSource))return attackId;
+            var tag=attackId==CrownAttackCsvData.OwnRangedDamageSource?ECrownAttackTag.Ranged:ECrownAttackTag.Melee;
             foreach(var id in unit.AttackIds)
             {
                 var attack=DataApi.GetData<CrownAttackCsvData>(id);
-                if(attack!=null && !attack.SkillOnly && !attack.IsHealing && (attack.Tags&ECrownAttackTag.Melee)!=0)return id;
+                if(attack!=null && !attack.SkillOnly && !attack.IsHealing && (attack.Tags&tag)!=0)return id;
             }
-            throw new ArgumentException("No melee weapon for skill attack: "+unit.Id);
+            throw new ArgumentException("No "+tag+" weapon for skill attack: "+unit.Id);
         }
         private int ScaleDamage(int value)
         {

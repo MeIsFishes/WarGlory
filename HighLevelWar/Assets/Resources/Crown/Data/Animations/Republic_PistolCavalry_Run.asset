@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_PistolCavalry_Run
-  Script: "\u56DB\u5F20\u5B8C\u6574\u9A91\u4E58\u59FF\u6001\u6309\u539F\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\u3001\u603B\u957F1.2\u79D2\uFF1B\u5168\u8EAB\u751F\u56FE\u6362\u8E44\u4FDD\u6301\u9A91\u624B\u3001\u9A6C\u5339\u3001\u8863\u7532\u3001\u9A6C\u5177\u3001\u6B66\u5668\u548C\u539F\u58F0\u97F3\u65F6\u523B\uFF1B\u9A91\u624B\u5934\u90E8\u53CA\u8E44\u5E95\u6CBF\u751F\u4EA7Controller\u57FA\u51C6\u914D\u51C6\uFF0C\u65E0\u9A91\u624B\u3001\u9A6C\u8EAB\u3001\u80A2\u4F53\u6216\u6B66\u5668\u62FC\u63A5\u3002"
+  Script: "\u9A91\u624B\u4E3E\u5F2F\u5200\u3001\u5E73\u6301\u624B\u67AA\uFF0C\u84DD\u767D\u978D\u5E03\u968F\u6817\u9A6C\u524D\u79FB\uFF0C\u767D\u889C\u540E\u8E44\u4E0E\u6DF1\u8272\u524D\u8E44\u4EA4\u66FF\u4F38\u51FA\u3001\u6536\u62E2\u3002\u56DB\u5E27\u6309\u8868\u73B0\u65F6\u95F4\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\uFF0C\u8FDE\u7EED\u8DE8\u683C\u4FDD\u6301\u76F8\u4F4D\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_PCV_Movement_A
-      Offset: {x: 1.0739443, y: -2.1627154}
+      Offset: {x: 1.5351686, y: -1.9755014}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5566683
+      Scale: 0.6999561
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4951212, y: 0.7951535, z: 0.0610669}
-      Foot: {x: 0.6973684, y: 0.0350877, z: 0.4210526, w: 0.9736842}
-      FootEdgeYOffsets: {x: 0.0119617, y: 0.0103668}
+      Head: {x: 0.4821683, y: 0.7967914, z: 0.0470756}
+      Foot: {x: 0.4964337, y: 0.0276292, z: 0.0570613, w: 0.935806}
+      FootEdgeYOffsets: {x: 0.0008913, y: 0}
     - SpriteKey: Crown_REP_PCV_Movement_PassingA
-      Offset: {x: 2.043362, y: -1.7099065}
+      Offset: {x: 1.5379566, y: -1.5547067}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5498376
+      Scale: 0.6328882
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -45,13 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4573693, y: 0.7998597, z: 0.0600252}
-      Foot: {x: 0.4062998, y: 0.0199362, z: 0.1778309, w: 0.6347687}
-      FootEdgeYOffsets: {x: 0.0055821, y: 0.0135566}
+      Head: {x: 0.4801829, y: 0.793161, z: 0.054878}
+      Foot: {x: 0.4123476, y: 0.0266889, z: 0.1387195, w: 0.6859756}
+      FootEdgeYOffsets: {x: 0.0050042, y: 0}
     - SpriteKey: Crown_REP_PCV_Movement_B
-      Offset: {x: 1.0446188, y: -2.2173488}
+      Offset: {x: 1.1052406, y: -1.6449672}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.545858
+      Scale: 0.6467996
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -60,13 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4993862, y: 0.7928311, z: 0.0495708}
-      Foot: {x: 0.5183413, y: 0.0239234, z: 0.1905901, w: 0.8460925}
-      FootEdgeYOffsets: {x: 0.0119617, y: 0.0055821}
+      Head: {x: 0.4951529, y: 0.7953964, z: 0.0499627}
+      Foot: {x: 0.5246085, y: 0.0196078, z: 0.0775541, w: 0.9716629}
+      FootEdgeYOffsets: {x: 0, y: 0.0025575}
     - SpriteKey: Crown_REP_PCV_Movement_PassingB
-      Offset: {x: 1.0570012, y: -2.1707237}
+      Offset: {x: 1.2416636, y: -2.2703195}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.5498276
+      Scale: 0.5730432
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -75,9 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4989011, y: 0.7964699, z: 0.0507892}
-      Foot: {x: 0.3624402, y: 0.0255183, z: 0.0773525, w: 0.6475279}
-      FootEdgeYOffsets: {x: 0.0119617, y: 0.0047847}
+      Head: {x: 0.4882943, y: 0.7954373, z: 0.0660535}
+      Foot: {x: 0.583194, y: 0.0494297, z: 0.5267559, w: 0.6396321}
+      FootEdgeYOffsets: {x: 0, y: 0.0022814}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

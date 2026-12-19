@@ -44,7 +44,7 @@ namespace HighLevelWar
             if(state.RuleDiagnosticsEnabled)
                 UnityEngine.Debug.Log("[CrownRule] settlement actionRevision="+(state.PendingLog==null?"none":state.Revision.ToString())+
                     " ruleRevision="+state.Revision+" direct="+(state.PendingLog==null)+" eventIndex="+(state.Events.Count-1)+
-                    " event="+UnityEngine.JsonUtility.ToJson(new Result{value=kind})+" reason="+(kind=="建筑拆除"?snapshot.ClearReason.ToString():"none")+
+                    " event="+UnityEngine.JsonUtility.ToJson(new Result{value=kind})+" reason="+(kind==CrownEventKind.Demolish?snapshot.ClearReason.ToString():"none")+
                     " before="+snapshot.RuleBefore+" after="+Capture(state,building));
             snapshot.RuleBefore=null;
 #endif

@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: DesertNomads_Musa_L4_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_Musa_L4_Fatigue
+  Script: "\u7A46\u84284\u7EA7\u3002\u9A91\u624B\u5026\u6020\u4FEF\u8EAB\uFF0C\u9A86\u9A7C\u5782\u9996\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Musa_L4_Tired_A
+      Offset: {x: 0.8842001, y: 1.1023124}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.045
+      RasterPadding: 0
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.53, y: 0.77, z: 0.081}
+      Foot: {x: 0.439595, y: 0.016746, z: 0.20096, w: 0.67823}
+      FootEdgeYOffsets: {x: 0.00239, y: 0.00558}
+    - SpriteKey: Crown_Musa_L4_Tired_B
+      Offset: {x: 0.8842001, y: 1.0382354}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.045
+      RasterPadding: 0
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.55, y: 0.71, z: 0.081}
+      Foot: {x: 0.45993, y: 0.019139, z: 0.20415, w: 0.71571}
+      FootEdgeYOffsets: {x: 0.0008, y: 0.00399}
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: DesertNomads_Musa_L4_Fatigue
+  VisualId: DesertNomads_Musa_L4
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

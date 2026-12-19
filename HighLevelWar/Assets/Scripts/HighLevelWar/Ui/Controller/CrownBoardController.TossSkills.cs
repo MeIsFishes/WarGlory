@@ -28,7 +28,7 @@ namespace HighLevelWar
             var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
             try
             {
-                string error=CrownSkillTossRules.Plan(component.State,unit,cell,targets,skill);
+                string error=CrownSkillTossRules.PlanProblemKey(component.State,unit,cell,targets,skill);
                 foreach(var toss in targets)
                 {
                     var from=CrownBoardRules.Footprint(toss.Unit);

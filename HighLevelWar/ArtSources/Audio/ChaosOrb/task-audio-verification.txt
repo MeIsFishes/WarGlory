@@ -1,0 +1,141 @@
+PASS valid synchronous Task: CrownAnimationSound
+PASS exactly one request: CrownAnimationSound
+PASS independent voices: CrownAnimationSound
+PASS configured loop mode: CrownAnimationSound
+PASS valid synchronous Task: CrownChaosOrbCompanion
+PASS exactly one request: CrownChaosOrbCompanion
+PASS independent voices: CrownChaosOrbCompanion
+PASS configured loop mode: CrownChaosOrbCompanion
+PASS baked gain is not multiplied twice: CrownChaosOrbCompanion
+PASS valid synchronous Task: CrownChaosOrbInject
+PASS exactly one request: CrownChaosOrbInject
+PASS independent voices: CrownChaosOrbInject
+PASS configured loop mode: CrownChaosOrbInject
+PASS baked gain is not multiplied twice: CrownChaosOrbInject
+PASS valid synchronous Task: CrownChaosOrbBurstCompanion
+PASS exactly one request: CrownChaosOrbBurstCompanion
+PASS independent voices: CrownChaosOrbBurstCompanion
+PASS configured loop mode: CrownChaosOrbBurstCompanion
+PASS baked gain is not multiplied twice: CrownChaosOrbBurstCompanion
+PASS valid synchronous Task: CrownSoundSelect
+PASS exactly one request: CrownSoundSelect
+PASS independent voices: CrownSoundSelect
+PASS configured loop mode: CrownSoundSelect
+PASS valid synchronous Task: CrownSoundConfirm
+PASS exactly one request: CrownSoundConfirm
+PASS independent voices: CrownSoundConfirm
+PASS configured loop mode: CrownSoundConfirm
+PASS valid synchronous Task: CrownSoundInvalid
+PASS exactly one request: CrownSoundInvalid
+PASS independent voices: CrownSoundInvalid
+PASS configured loop mode: CrownSoundInvalid
+PASS valid synchronous Task: CrownSoundArrow
+PASS exactly one request: CrownSoundArrow
+PASS independent voices: CrownSoundArrow
+PASS configured loop mode: CrownSoundArrow
+PASS valid synchronous Task: CrownSoundHeal
+PASS exactly one request: CrownSoundHeal
+PASS independent voices: CrownSoundHeal
+PASS configured loop mode: CrownSoundHeal
+PASS valid synchronous Task: CrownSoundCapture
+PASS exactly one request: CrownSoundCapture
+PASS independent voices: CrownSoundCapture
+PASS configured loop mode: CrownSoundCapture
+PASS valid synchronous Task: CrownSoundTurn
+PASS exactly one request: CrownSoundTurn
+PASS independent voices: CrownSoundTurn
+PASS configured loop mode: CrownSoundTurn
+PASS valid synchronous Task: CrownSoundVictory
+PASS exactly one request: CrownSoundVictory
+PASS independent voices: CrownSoundVictory
+PASS configured loop mode: CrownSoundVictory
+PASS valid synchronous Task: CrownSoundDefeat
+PASS exactly one request: CrownSoundDefeat
+PASS independent voices: CrownSoundDefeat
+PASS configured loop mode: CrownSoundDefeat
+PASS valid synchronous Task: CrownSoundMove
+PASS exactly one request: CrownSoundMove
+PASS independent voices: CrownSoundMove
+PASS configured loop mode: CrownSoundMove
+PASS valid synchronous Task: CrownSoundHeavy
+PASS exactly one request: CrownSoundHeavy
+PASS independent voices: CrownSoundHeavy
+PASS configured loop mode: CrownSoundHeavy
+PASS valid synchronous Task: CrownSoundMagic
+PASS exactly one request: CrownSoundMagic
+PASS independent voices: CrownSoundMagic
+PASS configured loop mode: CrownSoundMagic
+PASS valid synchronous Task: CrownSoundCaptureFlagLand
+PASS exactly one request: CrownSoundCaptureFlagLand
+PASS independent voices: CrownSoundCaptureFlagLand
+PASS configured loop mode: CrownSoundCaptureFlagLand
+PASS valid synchronous Task: CrownSoundFullMoon
+PASS exactly one request: CrownSoundFullMoon
+PASS independent voices: CrownSoundFullMoon
+PASS configured loop mode: CrownSoundFullMoon
+PASS unique resource key: CannonFire
+PASS audio loads: CannonFire
+PASS unique resource key: Crown_ChaosOrb_ExistLoop
+PASS audio loads: Crown_ChaosOrb_ExistLoop
+PASS unique resource key: Crown_ChaosOrb_Inject
+PASS audio loads: Crown_ChaosOrb_Inject
+PASS unique resource key: Crown_ChaosOrb_Burst
+PASS audio loads: Crown_ChaosOrb_Burst
+PASS unique resource key: Crown_Sfx_Select
+PASS audio loads: Crown_Sfx_Select
+PASS unique resource key: Crown_Sfx_Confirm
+PASS audio loads: Crown_Sfx_Confirm
+PASS unique resource key: Crown_Sfx_Invalid
+PASS audio loads: Crown_Sfx_Invalid
+PASS unique resource key: Crown_Sfx_Arrow
+PASS audio loads: Crown_Sfx_Arrow
+PASS unique resource key: Crown_Sfx_Heal
+PASS audio loads: Crown_Sfx_Heal
+PASS unique resource key: Crown_Sfx_Capture
+PASS audio loads: Crown_Sfx_Capture
+PASS unique resource key: Crown_Sfx_Turn
+PASS audio loads: Crown_Sfx_Turn
+PASS unique resource key: Crown_Sfx_Victory
+PASS audio loads: Crown_Sfx_Victory
+PASS unique resource key: Crown_Sfx_Defeat
+PASS audio loads: Crown_Sfx_Defeat
+PASS unique resource key: footstep_grass_000
+PASS audio loads: footstep_grass_000
+PASS unique resource key: impactWood_heavy_000
+PASS audio loads: impactWood_heavy_000
+PASS unique resource key: impactGlass_heavy_000
+PASS audio loads: impactGlass_heavy_000
+PASS unique resource key: Crown_WolfHowl
+PASS audio loads: Crown_WolfHowl
+PASS healing results and unconfigured events are silent
+PASS orb links: 1
+PASS independent burst link: 1
+PASS companion Task dependencies: 1
+PASS orb links: 2
+PASS independent burst link: 2
+PASS companion Task dependencies: 2
+PASS orb links: 3
+PASS independent burst link: 3
+PASS companion Task dependencies: 3
+PASS orb links: 4
+PASS independent burst link: 4
+PASS companion Task dependencies: 4
+PASS orb links: 5
+PASS independent burst link: 5
+PASS companion Task dependencies: 5
+PASS level change preserves instance companion
+PASS one injection despite 100 redraws and level change
+PASS new event injects once
+PASS destroy stops only its own loop and injections
+PASS pooled instance resets event token and restarts once
+PASS all owned handles stopped on collection
+PASS injection keeps its authored audio pitch
+PASS legacy output accepts original default request
+PASS pooled extended node restores defaults for an unchanged legacy graph
+PASS legacy output rejects unsupported options
+PASS invalid pitch rejected
+PASS legacy group settings preserve independent volume
+PASS production board deduplicates redraws and upgrade
+PASS production burst destroys original before creating its own instance
+PASS invisible or expired instances removed
+PASS battle/board teardown clears all companions

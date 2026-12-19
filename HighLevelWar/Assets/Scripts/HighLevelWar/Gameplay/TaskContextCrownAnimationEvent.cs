@@ -17,6 +17,9 @@ namespace HighLevelWar
         public CrownShaderPresentation ShaderPresentation;
         public bool HasProjectileStyle;
         public Vector2 ProjectileStart,ProjectileEnd;
+        // Null for an explicit world origin (e.g. the previous link of a chain).
+        internal CrownUnitPoses ProjectileModel;
+        internal bool ProjectileFacingLeft;
         public bool HasProjectileEndpoints;
         public new enum EField { Actor,Interaction,Animation,CombatEvent,ProjectileStart,ProjectileEnd,HasProjectileEndpoints,Frame,AudioOutput,FirstCandidateFrame,LastCandidateFrame,PreviousCandidateFrame,AttackHoldSeconds,ReactionDuration }
         public override Type GetFieldEnumType()=>typeof(EField);
@@ -32,7 +35,11 @@ namespace HighLevelWar
             RegisterFloat(EField.AttackHoldSeconds,AttackHoldSeconds);RegisterFloat(EField.ReactionDuration,ReactionDuration);
         }
         protected override void OnContextCollect()
-        {base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;ShaderPresentation=null;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;FirstCandidateFrame=LastCandidateFrame=0;PreviousCandidateFrame=-1;AttackHoldSeconds=ReactionDuration=0;}
+        {
+            base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;ShaderPresentation=null;
+            ProjectileModel=null;ProjectileFacingLeft=false;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;
+            PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;FirstCandidateFrame=LastCandidateFrame=0;PreviousCandidateFrame=-1;AttackHoldSeconds=ReactionDuration=0;
+        }
     }
 
 

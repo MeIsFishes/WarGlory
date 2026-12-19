@@ -30,7 +30,7 @@ namespace HighLevelWar
                     if(!component.Animations.PrepareCurrent(component,hit))return;
                     var clip=component.Animations.Event(component,hit.SubjectId,CrownBoardRules.UnitData(actor).VisualId,hit);
                     var pose=clip.Frames[0];
-                    start=source.SpellFramePoint(Sprite(pose.SpriteKey),pose,left,clip.SpellFocusPoint);
+                    start=source.SpellFramePoint(Sprite(pose.SpriteKey),pose,left,clip);
                 }
             }
             else

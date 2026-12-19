@@ -28,8 +28,7 @@ namespace HighLevelWar
             if(loading!=null && loading.IsShown()){front.UiInputConsumedFrame=UnityEngine.Time.frameCount;if(loading.IsFailure)HighLevelWarGameEngine.Instance.ReturnAfterFailure();return;}
             UiControllerBase top=null;int order=int.MinValue;
             Consider(UiApi.GetUiController<CrownSetupController>(),ref top,ref order);
-            Consider(UiApi.GetUiController<CrownProductionController>(),ref top,ref order);Consider(UiApi.GetUiController<CrownUpgradeController>(),ref top,ref order);
-            Consider(UiApi.GetUiController<CrownBuildingController>(),ref top,ref order);
+            Consider(UiApi.GetUiController<CrownProductionController>(),ref top,ref order);
             Consider(UiApi.GetUiController<CrownPauseController>(),ref top,ref order);
             Consider(UiApi.GetUiController<CrownResultController>(),ref top,ref order);
             Consider(UiApi.GetUiController<CrownLogController>(),ref top,ref order);

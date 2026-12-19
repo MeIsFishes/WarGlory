@@ -6,6 +6,9 @@ namespace HighLevelWar
 {
     internal static class CrownBaptismRules
     {
+        internal static bool ValidInputs(CrownSkillCsvData skill)
+            =>skill.EffectBlackboard.GetLong("CriticalAllyHpPercent",-1) is >=0 and <=100 && skill.EffectBlackboard.GetLong("AreaRadius")>=1;
+
         internal static int HealingBonus(CrownBattleState state, CrownUnitState healer, CrownUnitState target,CrownUnitFootprint origin,TaskBlackboardInjection inputs)
         {
             if (healer.Id != target.Id)

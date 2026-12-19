@@ -32,7 +32,9 @@ namespace HighLevelWar.Editor
                 var karl=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_PrimaryAttack");
                 Check(karl.DamageMin==8 && karl.DamageMax==15 && karl.Strikes==2,"Karl primary damage is 8 to 15 and keeps double strike");
                 var windmill=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_Windmill");
-                Check(windmill.DamageMin==14 && windmill.DamageMax==21,"Karl windmill remains independent");
+                Check(windmill.DamageMin==8 && windmill.DamageMax==15 && windmill.Strikes==1 &&
+                    windmill.SkillOnly && windmill.Scatter && string.IsNullOrEmpty(windmill.DamageSourceAttackId),
+                    "Karl windmill uses its own single-strike scatter profile");
             }
             var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1}};
             var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=10,Cell=new CrownCell(2,0)};
@@ -54,6 +56,20 @@ namespace HighLevelWar.Editor
                 "pistol presentation holds through the muzzle overlay");
             Check(!style.Echo.Sample(.70f,out _,out _) && muzzle.Sample(1.4f,out _),
                 "pistol smoke continues after the pose echo has ended");
+            var overlayArgs="Overlay.AnimationKey,string,"+muzzle.Animation.Id+";Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1";
+            Check(TaskBlackboardInjection.TryParse(overlayArgs+";EffectOffsetX,float,4;EffectOffsetY,float,-2",out var inputs,out _),
+                "effect offsets parse as a generic Task input");
+            var shifted=CrownAnimationPresentationStyles.Resolve(pistol,e,actor,target,false,false,
+                "CrownAnimationOverlayPresentation",inputs,overlayOnly:true,overlayFrame:style.Frame).Overlay;
+            Check(shifted.OriginOffset==muzzle.OriginOffset+new Vector2(4,-2),"Task adds the delta once to the selected frame");
+            var layout=new CrownUnitPoses{FacingCenterX=3};
+            var launch=CrownProjectileStyles.Resolve("Projectile_Shotgun_Fan",pistol,e,actor,target,Vector2.zero,Vector2.right,layout,true,style.Frame,inputs);
+            Check(launch.Start*48==new Vector2(6-shifted.OriginOffset.x,shifted.OriginOffset.y),"projectile and overlay share one mirrored origin");
+            var chain=CrownProjectileStyles.Resolve("Projectile_Shotgun_Fan",pistol,e,actor,target,Vector2.up,Vector2.right,effectParameters:inputs);
+            Check(chain.Start==Vector2.up,"world origins bypass unit offsets");
+            Check(TaskBlackboardInjection.TryParse(overlayArgs,out var plain,out _) &&
+                CrownAnimationPresentationStyles.Resolve(pistol,e,actor,target,false,false,"CrownAnimationOverlayPresentation",plain,
+                    overlayOnly:true,overlayFrame:style.Frame).Overlay.OriginOffset==muzzle.OriginOffset,"pooled nodes reset both offsets");
             var properties=new MaterialPropertyBlock();
             muzzle.Shader.Apply(properties);
             Check(properties.GetFloat("_Mode")==2,"pistol uses the flash and smoke Shader mode");
@@ -95,7 +111,17 @@ namespace HighLevelWar.Editor
                     var clip=CrownAnimationRules.Action(battle,e,actor);
                     if(clip.PresentationTaskKey!="CrownAnimationActionPresentation")continue;
                     var ranged=CrownPresentation.Style(battle,clip,e,actor,target);
-                    Check(!ranged.Motion.Enabled,id+" common ranged attack never lunges");count++;
+                    var motion=ranged.Motion;
+                    if(clip.PresentationInjection.GetDouble("Recoil.Enabled")==1)
+                    {
+                        float middle=motion.Delay+motion.Duration*.5f;
+                        Check(motion.Enabled && motion.Direction==ECrownAnimationDirection.OppositeFacing &&
+                            motion.FromDistance>=0 && motion.ToDistance>motion.FromDistance &&
+                            motion.At(middle,false,actor,target).x<0 && motion.At(middle,true,actor,target).x>0,
+                            id+" configured recoil moves backward in both facings");
+                    }
+                    else Check(!motion.Enabled,id+" common ranged attack stays at origin");
+                    count++;
                 }
             }
             Check(count>1,"all unit ranged modes using the common attack Task were covered");

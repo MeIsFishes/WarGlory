@@ -30,8 +30,6 @@
           "TaskOnceCrownMilitaryPlanning_3",
           "TaskNodeSelector_5",
           "TaskOnceCrownMilitaryPlanning_9",
-          "TaskOnceCrownMobilization_15",
-          "TaskOnceCrownMilitaryPlanning_16",
           "Village_0",
           "TaskOnceCrownMilitaryPlanning_17",
           "TaskOnceCrownGarrison_4",
@@ -201,7 +199,7 @@
       "Fields": {
         "Operation": {
           "Source": "Value",
-          "Value": "FormSquads"
+          "Value": "Squads"
         }
       },
       "ConnectPoints": {},
@@ -382,54 +380,6 @@
         "ThreatReachBonus": {
           "Source": "Value",
           "Value": 2
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownMobilization_15",
-      "Type": "HighLevelWar.TaskOnceCrownMobilization",
-      "Fields": {
-        "PointScoreTask": {
-          "Source": "Value",
-          "Value": "AiSharedCommonMobilizationPointScore"
-        },
-        "Temperature": {
-          "Source": "Blackboard",
-          "Value": "Personality.MobilizationTemperature"
-        },
-        "MinimumScore": {
-          "Source": "Value",
-          "Value": -500
-        },
-        "MaximumAssemblyTurns": {
-          "Source": "Blackboard",
-          "Value": "Personality.AssemblyBudgetTurns"
-        },
-        "ObservationRadius": {
-          "Source": "Value",
-          "Value": 4
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "TaskOnceCrownMilitaryPlanning_16",
-      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
-      "Fields": {
-        "Operation": {
-          "Source": "Value",
-          "Value": "SquadOrders"
         }
       },
       "ConnectPoints": {},

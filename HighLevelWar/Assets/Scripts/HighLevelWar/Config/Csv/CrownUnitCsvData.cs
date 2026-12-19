@@ -7,9 +7,11 @@ namespace HighLevelWar
     public enum CrownMovement { Foot, Mounted }
     public enum CrownTerrain { Plain, Road, Forest, Hill, Mountain, Shoal, Water, Bridge }
 
+    public enum ECrownImpactStyle { Slash, Spear, Arrow, Spell, Smash }
     public sealed class CrownUnitCsvData : CsvDataBase<CrownUnitCsvData>, ICrownUnitStats
     {
         public string Id,PortraitKey,AvatarKey;
+        public ECrownImpactStyle ImpactStyle;
         public int AvatarDyeTile = -1;
         public int FootprintWidth {get;set;}=1;
         public int FootprintHeight {get;set;}=1;
@@ -57,7 +59,7 @@ namespace HighLevelWar
         public int HealMax=>HealingAttack?.DamageMax??0;
         public int HealRange=>HealingAttack?.MaxRange??0;
         public bool SupportsFaction(CrownFaction faction)=>Array.IndexOf(CrownFactionCsvData.Get(faction).UnitIds,Id)>=0 ||
-            faction==CrownFaction.Northern && CrownMythicRitualRules.Candidate(Id)!=null;
+            CrownMythicRitualRules.Supports(faction,Id);
         public ECrownUnitTag Tags;
         [NonSerialized] internal CrownUnitStats BaseStats, InnateStats;
         public int Attack => (DamageMin+DamageMax)/2;
@@ -66,6 +68,7 @@ namespace HighLevelWar
         public override EDataLoad GetDataLoadType() => EDataLoad.Override;
         protected override void ReadLine()
         {
+            ImpactStyle=ParseEnumFromKey<ECrownImpactStyle>(nameof(ImpactStyle),ECrownImpactStyle.Slash);
             Id = GetStringFromKey(nameof(Id)); DisplayName = GetStringFromKey(nameof(DisplayName));
             PortraitKey = GetStringFromKey(nameof(PortraitKey));
             AvatarKey = GetStringFromKey(nameof(AvatarKey));

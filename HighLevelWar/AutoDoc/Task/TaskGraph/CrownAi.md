@@ -19,13 +19,28 @@
 - Blackboard来源摘要：未直接读取Blackboard。 Tactics.Fact由候选发布，Tactics.Unit由兵种Parameters，Front.Config由角色战线参数注入；单位Policy由既有行为节点解释。
 - 后续图：默认经济规划按角色 Core.UpgradeScoreTask 调用 AiMayorUpgradeScore、AiConsulUpgradeScore 或 AiBaronUpgradeScore，并与 AiSkipDevelopmentScore 比较；单位行为节点依兵种配置进入战术评分。
 
+### 兼容图：AiSharedCommonDecision
+
+- 配置路径为 Assets/Resources/Crown/Task/AiSharedCommonDecision.json。该行为树绑定 TaskContextCrownAi，供显式指定该键的旧调用方使用。
+- 根节点通过选择器依次尝试部署、战术、建设、移动和结束回合。各 TaskOnceCrownAiBranch 从 Value 读取分支，成功即停止，不读取指挥分支或额外黑板键。
+
+### 兼容图：AiRepublicMayorMilitaryPlanning
+
+- 配置路径为 Assets/Resources/Crown/Task/AiRepublicMayorMilitaryPlanning.json。该行为树绑定 TaskContextCrownAi，保留显式调用入口。
+- 根节点进入顺序节点，先观察与刷新，再由 TaskOnceCrownMilitaryPlanning 的 Squads 操作维护编成并分配命令，继续执行目标、战术和成员调度。阶段枚举来自 Value，刷新和成员任务键由角色上下文提供。编成阶段不依赖旧动员黑板。
+
+### 兼容图：AiRepublicConsulMilitaryPlanning
+
+- 配置路径为 Assets/Resources/Crown/Task/AiRepublicConsulMilitaryPlanning.json。该行为树绑定 TaskContextCrownAi，保留显式调用入口。
+- 根节点进入顺序节点，先观察与刷新，再由 TaskOnceCrownMilitaryPlanning 的 Squads 操作维护编成并分配命令，继续执行目标、战术和成员调度。阶段枚举来自 Value，刷新和成员任务键由角色上下文提供。编成阶段不依赖旧动员黑板。
+
 ### 关联图：AiRepublicConsulHammerFormationScore
 
 - json路径：Assets/Resources/Crown/Task/AiRepublicConsulHammerFormationScore.json。行为树绑定 TaskContextCrownAi。
 - 图内职责：战锤编队评分，供编队 DecisionTask 引用。当前执政官编队表未绑定此图。
 - 节点摘要：TaskBtRoot 通过 TaskNodeSequence 依次调用 TaskOnceRunImmediate 和两组 TaskOnceBlackboardNumber。
 - 字段来源摘要：操作、权重及子图键使用 Value，敌方护甲和持盾单位数量使用 Blackboard。
-- Blackboard来源摘要：动员过程发布 Mobilization.Fact.EnemyArmor 和 Mobilization.Fact.EnemyTag.ShieldBearer。评分图用 Mobilization.Scratch 暂存加权结果，累加至 Mobilization.Score。
+- Blackboard来源摘要：该旧评分图要求调用方提供 Mobilization.Fact.EnemyArmor 和 Mobilization.Fact.EnemyTag.ShieldBearer。默认决策不发布这组事实。评分图用 Mobilization.Scratch 暂存加权结果，累加至 Mobilization.Score。
 - 后续图：评分开始时同步调用 AiSharedCommonFormationBudgetScore。
 
 ### 关联图：AiStrategicTargetDirectionScore

@@ -59,7 +59,7 @@ namespace HighLevelWar
                     if(context.Event!=CrownCombatEventKind.HealCompleted || context.Target==null)return false;
                     int previousSp=context.Target.Sp;
                     CrownSkillRules.Restore(context.Target,(int)context.GetBlackBoardValue<long>("SpRestored"));
-                    if(context.Target.Sp>previousSp)CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="SP恢复",Actor=context.Unit.Id,Target=context.Target.Id,Cell=context.Target.Cell,SpChange=context.Target.Sp-previousSp,SpAfter=context.Target.Sp});
+                    if(context.Target.Sp>previousSp)CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,Actor=context.Unit.Id,Target=context.Target.Id,Cell=context.Target.Cell,SpChange=context.Target.Sp-previousSp,SpAfter=context.Target.Sp});
                     return true;
                 case ECrownTechnologyEffect.InstantReload:
                     if(context.Event!=CrownCombatEventKind.AttackCompleted || context.Unit==null)return false;
@@ -105,7 +105,7 @@ namespace HighLevelWar
                             int gain=Math.Min(food,int.MaxValue-owner.Economy.Food);
                             owner.Economy.Food+=gain;
                             if(gain!=0)CrownResourceRules.Changed(state);
-                            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="击杀军粮",Actor=kill.ActorId,Target=kill.ActorId,
+                            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.KillFood,Actor=kill.ActorId,Target=kill.ActorId,
                                 Player=context.Player,Cell=kill.ActorCell,FoodDelta=gain});
                         }
                         return true;
@@ -120,7 +120,7 @@ namespace HighLevelWar
                         if(duplicate)continue;
                         var army=state.Armies[death.ActorOwner];int actual=(int)Math.Min(reward,(long)int.MaxValue-army.Economy.Gold);army.Economy.Gold+=actual;
                         if(actual!=0)CrownResourceRules.Changed(state);
-                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="炼金术",Actor=context.Unit.Id,Target=context.Unit.Id,Player=death.ActorOwner,Cell=context.Unit.Cell,GoldDelta=actual});
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Alchemy,Actor=context.Unit.Id,Target=context.Unit.Id,Player=death.ActorOwner,Cell=context.Unit.Cell,GoldDelta=actual});
                         if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] alchemy actor="+death.ActorId+" target="+death.TargetId+" player="+death.ActorOwner+" gold="+actual);
                     }
                     return true;
@@ -218,8 +218,6 @@ namespace HighLevelWar
             return true;
         }
 
-        private static bool Unfiltered(CrownAttributeSource source)=>string.IsNullOrEmpty(source.UnitId) && string.IsNullOrEmpty(source.ExcludedUnitId) &&
-            source.AllTags==0 && source.AnyTags==0 && source.ExcludedTags==0 && (source.AnyUnitIds==null || source.AnyUnitIds.Length==0);
 
     }
     public enum CrownHitStatusOperation { StunWithDamage, Bleed, Poison }

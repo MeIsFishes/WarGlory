@@ -15,14 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_GiantFireLancer_Movement
-  Script: "\u53CC\u4F4E\u6B65\u6BCF\u5E270.6\u79D2\uFF0C\u8FD1\u817F\u5411\u524D/\u8FDC\u817F\u540E\u6491\u4E0E\u8FD1\u817F\u540E\u6491/\u8FDC\u817F\u524D\u8E0F\u771F\u5B9E\u4EA4\u6362\uFF0C\u4F4E\u811A\u81EA\u7136\u819D\u5173\u8282\uFF1B\u4E0A\u8EAB\u7A33\u6301\u957F\u68A8\u82B1\u67AA\uFF0C\u71C3\u70E7\u5F15\u7EBF/\u706B\u661F\u4FDD\u6301\uFF0C\u65E0\u653B\u51FB\u98CE\u3002
-    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
+  Script: "\u5DE8\u578B\u68A8\u82B1\u67AA\u624B\u53CC\u624B\u659C\u63E1\u957F\u67AA\uFF0C\u67AA\u5934\u5F15\u7EBF\u71C3\u70E7\uFF0C\u80A9\u8180\u548C\u67AA\u8EAB\u968F\u88F9\u811A\u6362\u6B65\u8F7B\u5FAE\u8D77\u4F0F\u3002\u56DB\u5E27\u6309\u8868\u73B0\u65F6\u95F4\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\uFF0C\u8FDE\u7EED\u8DE8\u683C\u4FDD\u6301\u76F8\u4F4D\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_GiantFireLancer_Move_A
-      Offset: {x: 1.3726346, y: -0.5691412}
+      Offset: {x: -0.9119006, y: -0.5333172}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.99183
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -31,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4013454, y: 0.8710801, z: 0.0784884}
-      Foot: {x: 0.3626943, y: 0.024883373, z: 0.10751294, w: 0.62435234}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4286754, y: 0.8707424, z: 0.080786}
+      Foot: {x: 0.4421397, y: 0.0227074, z: 0.1528384, w: 0.731441}
+      FootEdgeYOffsets: {x: 0.0034934, y: 0.0026201}
     - SpriteKey: Crown_GOB_GrizzikFusion_GiantFireLancer_Move_PassingA
-      Offset: {x: 0.933283, y: 0.6813004}
+      Offset: {x: -0.1075927, y: -0.2649072}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9172998
+      Scale: 1.0101972
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -46,13 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4460329, y: 0.8118467, z: 0.0974039}
-      Foot: {x: 0.4154412, y: 0.03676474, z: 0.2529412, w: 0.5964706}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4126638, y: 0.8759825, z: 0.080786}
+      Foot: {x: 0.4352256, y: 0.0244541, z: 0.3522562, w: 0.5181951}
+      FootEdgeYOffsets: {x: 0.0008734, y: 0.0026201}
     - SpriteKey: Crown_GOB_GrizzikFusion_GiantFireLancer_Move_B
-      Offset: {x: 2.208547, y: -0.9845052}
+      Offset: {x: -0.5733036, y: -0.6010733}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.18375
+      Scale: 0.9845237
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -61,13 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4394181, y: 0.8571429, z: 0.0698488}
-      Foot: {x: 0.38692948, y: 0.0077760424, z: 0.07676351, w: 0.69709545}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4206696, y: 0.8724891, z: 0.0815138}
+      Foot: {x: 0.4592431, y: 0.0209607, z: 0.371179, w: 0.5473071}
+      FootEdgeYOffsets: {x: 0.0061135, y: 0.0026201}
     - SpriteKey: Crown_GOB_GrizzikFusion_GiantFireLancer_Move_PassingB
-      Offset: {x: 1.6828021, y: 0.6813004}
+      Offset: {x: 0.0429808, y: -0.3335306}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9172998
+      Scale: 1.0138808
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -76,9 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4633412, y: 0.8118467, z: 0.0972656}
-      Foot: {x: 0.4507353, y: 0.03676474, z: 0.22500001, w: 0.6}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4097525, y: 0.8733624, z: 0.0800582}
+      Foot: {x: 0.3700873, y: 0.0279476, z: 0.2358079, w: 0.5043668}
+      FootEdgeYOffsets: {x: 0.0008734, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

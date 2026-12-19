@@ -106,7 +106,8 @@ namespace HighLevelWar
             long lower=Minimum-TemporaryMinimum,upper=Maximum-TemporaryMaximum;
             ShieldMinimum=(int)Math.Min(target.Shield,lower);ShieldMaximum=(int)Math.Min(target.Shield,upper);
             HpMinimum=(int)Math.Min(target.Hp,lower-ShieldMinimum);HpMaximum=(int)Math.Min(target.Hp,upper-ShieldMaximum);
-            if(target.Hp>0 && HpMaximum==target.Hp && target.ResourceState!=null && target.Skills.Count>0)
+            if(target.Hp>0 && HpMaximum==target.Hp && target.ResourceState!=null &&
+                (target.Skills.Count>0 || target.Buffs.Exists(buff => buff.Kind == CrownBuffKind.DeathWard)))
             {
                 long shields=(long)eligible+target.Shield;
                 HpMaximum=ForecastLethalLoss(target,data.DamageMaximum,strikes,shields);
@@ -128,7 +129,7 @@ namespace HighLevelWar
             {
                 skills.AddRange(target.Skills);
                 for(int i=skipped;i<strikes && hp>0;i++)
-                    hp=Math.Max(0,hp-CrownTemporaryShieldRules.ResolveHpLoss(target,hp,i==skipped?firstLoss:perStrike,skills,out _));
+                    hp=Math.Max(0,hp-CrownTemporaryShieldRules.ResolveHpLoss(target,hp,i==skipped?firstLoss:perStrike,skills,out _,out _));
                 return target.Hp-hp;
             }
             finally { skills.Clear();skills.CollectToPool(); }
@@ -208,7 +209,7 @@ namespace HighLevelWar
         public static int EffectiveArmor(int armor,int ignorePercent)=>(int)(((long)Math.Max(0,armor)*(100-ignorePercent)+99)/100);
         public readonly CrownRowList<CrownAttackFactor> Factors=new();
         public readonly CrownRowList<CrownAttackExplanation> Explanations=new();
-        internal bool Cached;
+        internal bool Cached,PackHunt;
         internal int Revision,ActorId,TargetId;
         internal CrownCell ActorCell,TargetCell;
         internal int TargetHp,TargetShield;
@@ -250,7 +251,7 @@ namespace HighLevelWar
             TargetCurrentHp=targetHp;TargetFromBehindFact=targetFromBehind;
             TargetTerrainMask=targetTerrainMask;
             Profile=profile;TargetStats=target;TargetBaseArmor=CrownUnitStats.BaseArmorOf(target);TargetTags=targetTags;TargetMaxHp=targetMaxHp;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
-            Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=false;
+            Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;PackHunt=MuteDefaultHitSound=Healing=Initialized=false;
             var context=TaskApi.CreateContext<TaskContextCrownAttackBuild>();
             try
             {
@@ -300,6 +301,7 @@ namespace HighLevelWar
                 }
                 return;
             }
+            CrownMarkRules.ApplyMark(state,actor,target,this);
             foreach(var source in state.Units)
             {
                 if(source.Id==target.Id || source.Hp<=0 || source.HeroUpgrades.Count==0 ||
@@ -344,7 +346,7 @@ namespace HighLevelWar
             finally{items.Clear();items.CollectToPool();}
         }
         public void Process(TaskContextCrownAttack context,CrownUnitState target,CrownCell cell,string kind,
-            int index,int count,int chainIndex=0,CrownSkillChainStep chainStep=default)
+            int index,int count,int chainIndex=0,CrownSkillChainStep chainStep=default,bool pounce=false)
         {
             var state=context.State;var attacker=context.Attacker;
             if(!Initialized || Healing || attacker.Hp<=0 && !context.ForcedContact || target.Hp<=0)
@@ -365,6 +367,7 @@ namespace HighLevelWar
             {
                 damage.DamageTags=Profile.EffectiveTags;damage.Actor=attacker;damage.Target=target;damage.AttackId=Profile.Definition.Id;damage.AttackRound=context;
                 damage.DirectionalArea=area;
+                damage.TargetFacingLeft=target.FacingLeft;
                 damage.HitType=context.HitType==CrownHitType.Inherit?Profile.Definition.HitType:context.HitType;
                 if(damage.HitType==CrownHitType.FrostHeavy && context.Skill &&
                     !CrownTeamRules.IsEnemy(context.State,context.Attacker.Owner,target.Owner))damage.HitType=CrownHitType.Physical;
@@ -397,15 +400,31 @@ namespace HighLevelWar
                     AttackPoseGroup=group,AttackPoseMirror=mirror,
                     FixedImpactTime=context.PoseTime,Pose=context.Pose,HasAimCell=true,AimCell=context.Scatter?context.Center:target.Cell,
                     AimOrigin=CrownBoardRules.Footprint(attacker).Center};
+                if(pounce)hit.HitPresentation|=CrownHitPresentationOptions.Pounce;
+                if(PackHunt)hit.HitPresentation|=CrownHitPresentationOptions.PackHunt;
+                hit.HitPresentation|=CrownHeroRules.HitVisual(attacker,hit.AttackId);
+                bool fatigueStrike=!context.Counter && !context.ForcedContact &&
+                    attacker.Buffs.Exists(b=>b.Kind==CrownBuffKind.FatiguingStrike) && CrownTeamRules.IsEnemy(state,attacker.Owner,target.Owner);
+                bool canFatigue=fatigueStrike && target.Hp>0 && CrownMythicRitualRules.Candidate(target.UnitId)==null;
+                if(canFatigue && !CrownBuffRules.IsFatigueImmune(target) && !CrownBuffRules.IsFatigued(target))
+                    hit.HitPresentation|=CrownHitPresentationOptions.FatiguingHit;
+                hit.SpellStatus=CrownMarkRules.OnHit(state,attacker,target,Profile.Definition);
                 damage.Loss=hit;CrownBattleLog.Add(state,hit);context.ReceivedAttackTargets.Add(target.Id);
                 if(wasAlive && target.Hp<=0)
                 {
                     if(target.Owner>=0)state.Armies[target.Owner].Info.Lost++;
                     var death=new CrownAttackDeath{ActorId=attacker.Id,ActorOwner=attacker.Owner,TargetId=target.Id,
                         TargetOwner=target.Owner,Tags=TargetTags,ActorCell=attacker.Cell,TargetCell=target.Cell,
-                        TargetMaxHp=CrownBoardRules.UnitData(target).Hp,DirectAttack=true};
+                        TargetMaxHp=CrownBoardRules.UnitData(target).Hp,DirectAttack=true,AttackId=damage.AttackId};
                     context.Deaths.Add(death);state.PendingAttackDeaths.Add(death);
-                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});
+                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Death,Actor=attacker.Id,Target=target.Id,Cell=target.Cell});
+                }
+
+                if (fatigueStrike)
+                {
+                    CrownBuffRules.Remove(attacker, CrownBuffKind.FatiguingStrike);
+                    if (canFatigue)
+                        CrownBuffRules.ApplyFatigue(target);
                 }
                 if(damage.StunTurns>0 && loss.DamageRoll>0 && target.Hp>0)CrownBuffRules.Stun(state,target,damage.StunTurns,attacker);
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,attacker,target:target,attackId:damage.AttackId,damage:damage);
@@ -426,7 +445,7 @@ namespace HighLevelWar
         protected override void OnCollect()
         {
             Profile=default;TargetStats=null;TargetBaseArmor=0;TargetTags=0;TargetTerrainMask=0;TargetMaxHp=0;TargetCurrentHp=-1;TargetFromBehindFact=false;InputArmor=0;Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;
-            IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
+            IgnoreArmorPercent=0;PackHunt=MuteDefaultHitSound=Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
             Counter=false;Directional=default;
             BindAttack(null);
             DependsOnTargetHealth=false;

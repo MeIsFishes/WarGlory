@@ -48,9 +48,11 @@ ID：`Goblin_GrizzikFusion_OgreArcher`；所属哥布林军阀召唤部队，由
 
 ## 8. 动画剧本
 
+[`Goblin_GrizzikFusion_OgreArcher_Movement`](../../../../Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_OgreArcher_Movement.asset) 由 `CrownAnimationMoving` 选用，四帧各 0.3 秒，跨格连续循环。巨弓射手保持箭袋和肩部高度，手握硬弓与粗木箭，裹脚交替承重，过步时低抬脚。同一镜头下的待机与移动见[朝右](../../../media/art/movement-ground-1219/units-2-right.png)和[朝左](../../../media/art/movement-ground-1219/units-2-left.png)对照。
+
 移动落脚时，从草地脚步声中随机取样。
 
-普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程平伸弓手、拉弦手贴面，画面中的箭尾扣在弓弦上。放箭时即命中，箭矢沿射击方向偏入命中格并斜插入地，尖端被部分遮住。命中帧同步播放 Lydmakeren 短脱手声，跳过目标原击中声。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B。近战接触姿态与实际挥动方向一致；远程平伸弓手、拉弦手贴面，画面中的箭尾扣在弓弦上。放箭时即命中，箭矢沿射击方向偏入命中格并斜插入地，尖端被部分遮住。命中帧同步播放 Lydmakeren 短脱手声，跳过目标原击中声。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

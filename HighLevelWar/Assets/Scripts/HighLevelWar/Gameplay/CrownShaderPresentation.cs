@@ -32,7 +32,7 @@ namespace HighLevelWar
 
         private static readonly Dictionary<string,CrownShaderPresentation> parsed=new(StringComparer.Ordinal);
         private static readonly HashSet<string> rendererProperties=new(StringComparer.Ordinal)
-        {"_Playback","_Impact","_ImpactAge","_BeamSpan","_Reaction","_ReactionRect","_ReactionTex","_Flash","_Seed","_MainTex","_Color"};
+        {"_Playback","_Impact","_ImpactAge","_BeamSpan","_Reaction","_ReactionRect","_ReactionLayout","_ReactionTex","_Flash","_Seed","_MainTex","_Color"};
         private readonly Settings settings;
         public Material Material { get; }
         public float Duration=>settings.duration;

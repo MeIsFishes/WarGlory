@@ -166,8 +166,6 @@ namespace HighLevelWar
                     view.transform.localPosition=Vector3.zero;view.transform.localScale=Vector3.one;
                 }
                 AddPage(exporter,"CrownProduction",1);
-                AddPage(exporter,"CrownUpgrade",1);
-                AddPage(exporter,"CrownBuilding",1);
                 AddPage(exporter,"CrownAttributeTooltip",2);
                 AddPage(exporter,"CrownTechnology",1);
                 AddPage(exporter,"CrownPause",1);

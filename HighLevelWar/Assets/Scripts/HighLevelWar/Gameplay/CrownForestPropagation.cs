@@ -85,7 +85,7 @@ namespace HighLevelWar
                 var entry=reached[i];
                 cells[i]=new CrownPropagationCell{Cell=entry.Cell,Depth=entry.Depth};
             }
-            CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="技能动画",Actor=context.Unit.Id,
+            CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=context.Unit.Id,
                 Target=context.Target?.Id??context.Unit.Id,Cell=context.Cell,SubjectId=context.Skill.AnimationGroup});
             var struck=SimplePool<HashSet<int>>.Alloc();
             struck.Clear();

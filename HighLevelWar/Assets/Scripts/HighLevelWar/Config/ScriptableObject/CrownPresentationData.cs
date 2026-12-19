@@ -48,13 +48,18 @@ namespace HighLevelWar
         public bool CanTurn=true;
         public bool ResolveFacing(bool left)=>CanTurn && left;
         public bool MirrorForFacing(bool left)=>ResolveFacing(left);
+        public Vector2 EffectPoint(Vector2 local,bool left)=>EffectPoint(local,FacingCenterX,MirrorForFacing(left));
+        public static Vector2 EffectPoint(Vector2 local,float facingCenter,bool mirror)
+        {
+            if(mirror)local.x=2*facingCenter-local.x;
+            return local;
+        }
         public Vector2 RegisteredCenter(Vector2 frameOffset,bool left)
             =>RegisteredCenter(MapOffset,frameOffset,MapSize,FacingCenterX,ResolveFacing(left));
         public static Vector2 RegisteredCenter(Vector2 modelOffset,Vector2 frameOffset,float size,float facingCenter,bool mirror)
         {
             var center=modelOffset+frameOffset*(size/46);
-            if(mirror)center.x=2*facingCenter-center.x;
-            return center;
+            return EffectPoint(center,facingCenter,mirror);
         }
         [Range(0,1), Tooltip("治疗叠层透明度；保留原特效并避免高亮遮住主体。")]
         public float HealingEffectOpacity=1;
@@ -158,14 +163,14 @@ namespace HighLevelWar
         public string Impact(CrownUnitState unit)
         {
             if(unit==null)return Smash;
-            switch(unit.UnitId)
+            return DataApi.GetData<CrownUnitCsvData>(unit.UnitId)?.ImpactStyle switch
             {
-                case "Empire_PeasantLevy":case "Empire_Spearman":case "Republic_SpearMilitia":case "Republic_Halberdier":case "Empire_Knight":case "Empire_ScoutCavalry":case "Republic_CitizenCavalry":return Spear;
-                case "Empire_Archer":case "Republic_CrossbowMilitia":case "Republic_Ballista":return Arrow;
-                case "Empire_Mage":case "Shared_Priest":return Spell;
-                case "Empire_Catapult":case "Republic_WarhammerInfantry":return Smash;
-                default:return Slash;
-            }
+                ECrownImpactStyle.Spear=>Spear,
+                ECrownImpactStyle.Arrow=>Arrow,
+                ECrownImpactStyle.Spell=>Spell,
+                ECrownImpactStyle.Smash=>Smash,
+                _=>Slash
+            };
         }
         private bool MovementTimingValid=>CrownUnitPoses.PositiveFinite(MovementCellsPerSecond) &&
             CrownUnitPoses.PositiveFinite(1f/MovementCellsPerSecond) &&

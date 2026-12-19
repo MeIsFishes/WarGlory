@@ -8,6 +8,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownChannelState
     {
         public ECrownChannelKind Kind;
+        internal CrownChannelPolicy Policy=>CrownChannelRules.Policy(Kind);
         public int CasterOwner,TargetOwner,PaidSp;
         public string AttackId;
         public string DefinitionId,SkillId;
@@ -27,12 +28,56 @@ namespace HighLevelWar
             var copy=(CrownSummonState)MemberwiseClone();copy.InheritedUpgrades=new List<string>(InheritedUpgrades);return copy;
         }
     }
+    // Policies are shared by all channels. Only the existing kind and per-cast state enter saves.
+    internal sealed class CrownChannelPolicy
+    {
+        internal delegate bool TargetTest(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,CrownUnitState target);
+        internal delegate void Callback(CrownBattleState state,CrownUnitState caster,CrownChannelState channel);
+        internal readonly TargetTest Valid;
+        internal delegate void OnCancel(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,string reason);
+        internal readonly OnCancel Interrupted;
+        internal readonly Callback Restore,AtStart,AtEnd;
+        internal readonly bool InterruptOnAction,SuppressRecovery,DeferAttackCost;
+        internal CrownChannelPolicy(TargetTest valid,OnCancel interrupted,Callback restore=null,
+            Callback atStart=null,Callback atEnd=null,bool suppressRecovery=false,bool deferAttackCost=false)
+        {
+            Valid=valid;Interrupted=interrupted;Restore=restore;AtStart=atStart;AtEnd=atEnd;
+            InterruptOnAction=restore!=null;SuppressRecovery=suppressRecovery;DeferAttackCost=deferAttackCost;
+        }
+    }
+
     public static class CrownChannelRules
     {
+        private static readonly CrownChannelPolicy Construction=new(
+            (s,u,c,t)=>u.Hp>0 && u.Cell.Equals(c.OriginCell) && t!=null && t.Hp>0,RemoveScaffold);
+        private static readonly CrownChannelPolicy Prayer=new(PrayerValid,RefundPrayer,atStart:ResolvePrayer,suppressRecovery:true);
+        private static readonly CrownChannelPolicy Drain=new(CrownLifeDrainRules.Valid,(s,u,c,_)=>CrownLifeDrainRules.End(s,u,c),
+            CrownLifeDrainRules.RestoreInterruptedCast,atEnd:CrownLifeDrainRules.Advance,deferAttackCost:true);
+
+        internal static CrownChannelPolicy Policy(ECrownChannelKind kind)=>kind switch
+        {
+            ECrownChannelKind.Construction=>Construction,
+            ECrownChannelKind.Prayer=>Prayer,
+            ECrownChannelKind.LifeDrain=>Drain,
+            _=>throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+
+        internal static void Start(CrownBattleState state,CrownUnitState caster,CrownChannelState channel)
+        {
+            caster.Channel=channel;
+            if(!channel.Policy.InterruptOnAction)caster.Acted=caster.Moved=true;
+            Capture(state,caster);
+        }
+        internal static void Complete(CrownBattleState state,CrownUnitState caster)
+        {
+            caster.Channel=null;
+            Capture(state,caster);
+        }
         internal static bool BlocksActions(CrownUnitState unit)
-            =>unit.Channel!=null && unit.Channel.Kind!=ECrownChannelKind.LifeDrain ||
+            =>unit.Channel?.Policy.InterruptOnAction==false ||
                 unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.PendingAttributeSource);
 
+        internal static bool ValidDelay(CrownSkillCsvData skill)=>skill.EffectBlackboard.GetLong("DelayOwnTurns") is >=1 and <=int.MaxValue;
         public static int PrayerRange(CrownUnitState caster,CrownSkillCsvData skill)
         {
             var cells=skill.CastCellBlackboard;
@@ -48,11 +93,9 @@ namespace HighLevelWar
                 CrownBoardRules.Distance(caster,caster.Cell,target)>PrayerRange(caster,skill))return false;
             int cost=CrownSkillRules.Cost(caster,skill);
             if(caster.Sp<cost)return false;
-            caster.Channel=new CrownChannelState{Kind=ECrownChannelKind.Prayer,SkillId=skill.Id,AttackId=skill.AttackId,
+            Start(state,caster,new CrownChannelState{Kind=ECrownChannelKind.Prayer,SkillId=skill.Id,AttackId=skill.AttackId,
                 TargetUnitId=target.Id,CasterOwner=caster.Owner,TargetOwner=target.Owner,PaidSp=cost,
-                OriginCell=caster.Cell,ReadyOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+(int)skill.EffectBlackboard.GetLong("DelayOwnTurns"))};
-            caster.Acted=caster.Moved=true;
-            Capture(state,caster);
+                OriginCell=caster.Cell,ReadyOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+(int)skill.EffectBlackboard.GetLong("DelayOwnTurns"))});
             if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-start caster="+caster.Id+" target="+target.Id+" paid="+cost+" ready="+caster.Channel.ReadyOwnTurn);
             return true;
         }
@@ -61,30 +104,45 @@ namespace HighLevelWar
               target!=null && target.Hp>0 && CrownTeamRules.SameTeam(state,caster.Owner,target.Owner) &&
               CrownBoardRules.Distance(caster,caster.Cell,target)<=PrayerRange(caster,DataApi.GetData<CrownSkillCsvData>(channel.SkillId));
         internal static void Capture(CrownBattleState state,CrownUnitState caster)
-            =>CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
+            =>CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Channel,Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true,ChannelAfter=caster.Channel?.Copy()});
-        public static void CompletePrayers(CrownBattleState state)
+        public static void CompletePrayers(CrownBattleState state)=>OwnTurnStarted(state);
+        internal static void OwnTurnStarted(CrownBattleState state)=>Advance(state,true);
+        internal static void OwnTurnEnded(CrownBattleState state)=>Advance(state,false);
+        private static void Advance(CrownBattleState state,bool start)
         {
             Validate(state);
+            int player=state.CurrentPlayer,turn=CrownBuffRules.OwnTurn(state,player);
             var due=SimplePool<List<CrownUnitState>>.Alloc();due.Clear();
+            bool death=false;
             try
             {
-                int player=state.CurrentPlayer,turn=state.Armies[player].Info.OwnTurn;
                 foreach(var unit in state.Units)
-                    if(unit.Owner==player && unit.Channel?.Kind==ECrownChannelKind.Prayer && unit.Channel.ReadyOwnTurn<=turn)due.Add(unit);
+                    if(unit.Owner==player && unit.Channel is {} c && c.ReadyOwnTurn<=turn &&
+                        (start?c.Policy.AtStart:c.Policy.AtEnd)!=null)due.Add(unit);
                 foreach(var caster in due)
                 {
                     var channel=caster.Channel;
-                    if(channel?.Kind!=ECrownChannelKind.Prayer)continue;
-                    var target=state.Units.Find(u=>u.Id==channel.TargetUnitId);
-                    if(!PrayerValid(state,caster,channel,target)){Cancel(state,caster,"interrupted");continue;}
-                    string error=CrownHealingRules.Resolve(state,caster,target,channel.AttackId,true,true);
-                    if(error!=null){Cancel(state,caster,"invalid-target");continue;}
-                    caster.SpRecoveryBlockedOwnTurn=turn;caster.Channel=null;Capture(state,caster);
-                    if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-complete caster="+caster.Id+" target="+target.Id+" ownTurn="+turn+" hp="+target.Hp+" sp="+caster.Sp);
+                    if(channel==null || channel.ReadyOwnTurn>turn)continue;
+                    var tick=start?channel.Policy.AtStart:channel.Policy.AtEnd;
+                    if(tick==null)continue;
+                    var target=state.UnitById(channel.TargetUnitId);
+                    if(!channel.Policy.Valid(state,caster,channel,target)){Cancel(state,caster,"interrupted");continue;}
+                    tick(state,caster,channel);
+                    death|=target.Hp<=0;
                 }
+                if(death)CrownCombatRules.CollectDead(state);
             }
             finally{due.Clear();due.CollectToPool();}
+        }
+        private static void ResolvePrayer(CrownBattleState state,CrownUnitState caster,CrownChannelState channel)
+        {
+            var target=state.UnitById(channel.TargetUnitId);
+            string error=CrownHealingRules.Resolve(state,caster,target,channel.AttackId,true,true);
+            if(error!=null){Cancel(state,caster,"invalid-target");return;}
+            caster.SpRecoveryBlockedOwnTurn=CrownBuffRules.OwnTurn(state,caster.Owner);
+            Complete(state,caster);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-complete caster="+caster.Id+" target="+target.Id+" ownTurn="+caster.SpRecoveryBlockedOwnTurn+" hp="+target.Hp+" sp="+caster.Sp);
         }
         internal static bool Begin(CrownBattleState state,CrownUnitState caster,string summonId,CrownCell cell,CrownSkillCsvData skill)
         {
@@ -96,10 +154,8 @@ namespace HighLevelWar
             var summon=CrownSummonRules.Create(state,caster,skill,definition,cell);
             if(summon==null)return false;
             int ready=summon.Summon.ReadyOwnTurn;
-            caster.Channel=new CrownChannelState{Kind=ECrownChannelKind.Construction,DefinitionId=definition.Id,
-                SkillId=skill.Id,TargetUnitId=summon.Id,OriginCell=caster.Cell,ReadyOwnTurn=ready};
-            caster.Acted=caster.Moved=true;
-            Capture(state,caster);
+            Start(state,caster,new CrownChannelState{Kind=ECrownChannelKind.Construction,DefinitionId=definition.Id,
+                SkillId=skill.Id,TargetUnitId=summon.Id,OriginCell=caster.Cell,ReadyOwnTurn=ready});
             CrownSummonRules.RecordSpawn(state,summon);
             if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] channel-start caster="+caster.Id+" summon="+summon.Id+" ready="+ready+" cell="+summon.Cell);
             return true;
@@ -109,30 +165,27 @@ namespace HighLevelWar
             var channel=caster.Channel;if(channel==null)return;
             caster.Channel=null;
             CrownUnitChanges.Detail(caster);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Channel,Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true});
-            if(channel.Kind==ECrownChannelKind.LifeDrain)
+            channel.Policy.Interrupted(state,caster,channel,reason);
+            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] channel-cancel caster="+caster.Id+" reason="+reason);
+        }
+        private static void RefundPrayer(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,string reason)
+        {
+            if(caster.Hp>0)
             {
-                CrownLifeDrainRules.End(state,caster,channel);
-                return;
+                int before=caster.Sp;
+                caster.Sp=(int)Math.Min(CrownBoardRules.UnitData(caster).SpMax,(long)before+channel.PaidSp);
+                caster.SpRecoveryBlockedOwnTurn=state.Armies[caster.Owner].Info.OwnTurn;
+                CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
+                    SpChange=caster.Sp-before,SpAfter=caster.Sp,SpFeedbackLocKey="CROWN_PRAYER_INTERRUPTED"});
+                state.LastMessage=LocApi.GetLocText("CROWN_PRAYER_INTERRUPTED",caster.Sp-before);
             }
-            if(channel.Kind==ECrownChannelKind.Prayer)
-            {
-                if(caster.Hp>0)
-                {
-                    int before=caster.Sp;
-                    caster.Sp=(int)Math.Min(CrownBoardRules.UnitData(caster).SpMax,(long)before+channel.PaidSp);
-                    caster.SpRecoveryBlockedOwnTurn=state.Armies[caster.Owner].Info.OwnTurn;
-                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="SP恢复",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
-                        SpChange=caster.Sp-before,SpAfter=caster.Sp,SpFeedbackLocKey="CROWN_PRAYER_INTERRUPTED"});
-                    state.LastMessage=LocApi.GetLocText("CROWN_PRAYER_INTERRUPTED",caster.Sp-before);
-                }
-                if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] prayer-cancel caster="+caster.Id+" reason="+reason+" alive="+(caster.Hp>0)+" sp="+caster.Sp);
-                return;
-            }
+        }
+        private static void RemoveScaffold(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,string reason)
+        {
             var tower=state.Units.Find(u=>u.Id==channel.TargetUnitId && u.Summon?.Completed==false);
             if(tower!=null)CrownSummonRules.Remove(state,tower,reason);
-            if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] channel-cancel caster="+caster.Id+" reason="+reason);
         }
         public static void Validate(CrownBattleState state)
         {
@@ -146,17 +199,7 @@ namespace HighLevelWar
                     var channel=unit.Channel;
                     if(channel==null)continue;
                     var tower=state.Units.Find(u=>u.Id==channel.TargetUnitId);
-                    if(channel.Kind==ECrownChannelKind.LifeDrain)
-                    {
-                        if(!CrownLifeDrainRules.Valid(state,unit,channel,tower))Cancel(state,unit,"interrupted");
-                        continue;
-                    }
-                    if(channel.Kind==ECrownChannelKind.Prayer)
-                    {
-                        if(!PrayerValid(state,unit,channel,tower))Cancel(state,unit,"interrupted");
-                        continue;
-                    }
-                    if(unit.Hp<=0 || !unit.Cell.Equals(channel.OriginCell) || tower==null || tower.Hp<=0)
+                    if(!channel.Policy.Valid(state,unit,channel,tower))
                         Cancel(state,unit,"interrupted");
                 }
             }

@@ -108,6 +108,7 @@ namespace HighLevelWar
                     var skill=DataApi.GetData<CrownFactionSkillCsvData>(cast.Id);
                     Run(state,player,i,skill.EndTask,skill.EndBlackboard);
                     slots[i]=new CrownFactionSkillState{Id=cast.Id,ReadyOwnTurn=cast.ReadyOwnTurn};
+                    if(!string.IsNullOrEmpty(cast.ModelState))CrownCompanionRules.Recall(state,player);
                     CrownResourceRules.Changed(state);
                 }
                 if(cast.ReadyOwnTurn<=army.Info.OwnTurn)slots.RemoveAt(i);

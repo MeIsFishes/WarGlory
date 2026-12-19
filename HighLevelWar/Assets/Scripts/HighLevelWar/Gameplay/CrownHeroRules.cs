@@ -31,7 +31,7 @@ namespace HighLevelWar
             foreach (var unit in state.Units) if (RosterOwner(unit) == owner && unit.UnitId == unitId && unit.Summon == null) return true;
             foreach (var unit in state.FallenHeroes) if (RosterOwner(unit) == owner && unit.UnitId == unitId) return true;
             foreach (var building in state.Buildings)
-                if (!ReferenceEquals(building, excludeOrder) && building.Owner == owner && building.Order == CrownOrderKind.Recruit &&
+                if (!ReferenceEquals(building, excludeOrder) && building.Owner == owner && building.HasPendingRecruitment &&
                     building.UnitId == unitId && CrownEconomyRules.PendingUnits(building) > 0) return true;
             return false;
         }
@@ -42,7 +42,7 @@ namespace HighLevelWar
                 if(RosterOwner(unit)==owner && unit.Summon==null && Definition(unit.UnitId)!=null)count++;
             foreach(var unit in state.FallenHeroes)if(RosterOwner(unit)==owner)count++;
             foreach(var building in state.Buildings)
-                if(!ReferenceEquals(building,excludeOrder) && building.Owner==owner && building.Order==CrownOrderKind.Recruit &&
+                if(!ReferenceEquals(building,excludeOrder) && building.Owner==owner && building.HasPendingRecruitment &&
                     Definition(building.UnitId)!=null)count+=CrownEconomyRules.PendingUnits(building);
             return count;
         }
@@ -69,7 +69,7 @@ namespace HighLevelWar
             }
             finally{owned.Clear();owned.CollectToPool();}
             foreach(var building in state.Buildings)
-                if(building.Owner==owner && building.Order==CrownOrderKind.Recruit && Definition(building.UnitId)!=null)
+                if(building.Owner==owner && building.HasPendingRecruitment && Definition(building.UnitId)!=null)
                     for(int i=0;i<CrownEconomyRules.PendingUnits(building);i++)if(index--==0){unitId=building.UnitId;return null;}
             return null;
         }

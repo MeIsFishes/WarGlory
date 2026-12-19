@@ -64,7 +64,7 @@ namespace HighLevelWar
         public static int SourceReduction(CrownAttackProfile attack,ICrownUnitStats target)
             =>CrownIncomingDamageListeners.Reduction(attack.Tags,target);
         public static int DamageFromStats(long attack,int armor,int reduction=0,int sourceReduction=0)
-            =>(int)Math.Min(int.MaxValue,Math.Max(1,Math.Max(0,attack-Math.Max(0,armor))*(100-Math.Max(0,Math.Min(100,reduction)))*(100-Math.Max(0,Math.Min(100,sourceReduction)))/10000));
+            =>sourceReduction>=100?0:(int)Math.Min(int.MaxValue,Math.Max(1,Math.Max(0,attack-Math.Max(0,armor))*(100-Math.Max(0,Math.Min(100,reduction)))*(100-Math.Max(0,Math.Min(100,sourceReduction)))/10000));
         public static int DamageBound(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,bool upper,string attackId=null)
         {
             var a=CrownBoardRules.UnitData(attacker);
@@ -97,7 +97,7 @@ namespace HighLevelWar
             long count=(long)maximum-minimum+1;
             if(count<=0)throw new ArgumentOutOfRangeException(nameof(maximum));
             int factor=(100-Math.Clamp(reduction,0,100))*(100-Math.Clamp(sourceReduction,0,100));
-            if(factor==0)return strikes;
+            if(factor==0)return sourceReduction>=100?0:strikes;
             long offset=(long)bonus-Math.Max(0,armor);
             // The transform is constant below damage 2 and above the int saturation point.
             long start=Math.Max(minimum,(20000L+factor-1)/factor-offset);
@@ -408,18 +408,27 @@ namespace HighLevelWar
                 ApplyPreviewArmorShred(state,actor,defender);
                 var attack=CrownAttackRules.Available(state,actor,CrownBoardRules.Distance(actor,actor.Cell,defender),requestedId:attackId,scatter:false).Value;
                 attackId=attack.Definition.Id;
+                string followUp=CrownFollowUpRules.Resolve(actor,defender,ref attackId);
                 var rollData=CrownAttackData.Acquire(state,actor,defender,attackId);
                 try{result.RollInfo=rollData.RollInfo;}finally{rollData.Release();}
                 result.DamageMinimum=DamageBound(state,actor,defender,false,attackId);result.DamageMaximum=DamageBound(state,actor,defender,true,attackId);
                 var chain=MagicAttackChain(state,actor,attack);
                 var chainOrigin=chain.Enabled?CrownBoardRules.Footprint(defender):default;
-                AppendPreviewStrikes(state,actor,defender,false,result.Hits,attackId);
+                AppendPreviewStrikes(state,actor,defender,false,result.Hits,attackId,combo:followUp!=null);
+                if(followUp!=null && defender.Hp>0)
+                {
+                    result.DamageMinimum+=DamageBound(state,actor,defender,false,followUp);
+                    result.DamageMaximum+=DamageBound(state,actor,defender,true,followUp);
+                    AppendPreviewStrikes(state,actor,defender,false,result.Hits,followUp,combo:true,continuation:true);
+                }
                 if(chain.Enabled)AppendPreviewChain(state,actor,defender,attack,chain,chainOrigin,result.Hits);
                 result.TargetHp=defender.Hp;result.TargetShield=defender.Shield;result.TargetTemporaryShield=defender.TemporaryShield;
                 var data=CrownBoardRules.UnitData(defender);int distance=CrownBoardRules.Distance(actor,actor.Cell,defender);
-                var counterAttack=CrownAttackRules.Available(state,defender,distance,counter:true,scatter:false);
-                result.CounterReason=defender.Hp<=0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0172"):!counterAttack.HasValue?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0173"):counterAttack.Value.Definition.Reload && CrownBuffRules.CannotAttack(state,defender)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0174"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0175");
-                if(result.CounterReason==BbxCommon.LocApi.GetLocText("CROWN_TEXT_0175"))
+                var counterAttack=CrownAttackRules.FindAvailable(state,defender,distance,false,null,true,false,false,true,out bool reloading);
+                bool canCounter=defender.Hp>0 && counterAttack.HasValue;
+                result.CounterReason=LocApi.GetLocText(defender.Hp<=0?"CROWN_TEXT_0172":
+                    canCounter?"CROWN_TEXT_0175":reloading?"CROWN_TEXT_0174":"CROWN_TEXT_0173");
+                if(canCounter)
                 {
                     CrownBoardRules.FaceToward(defender,actor);
                     ApplyPreviewArmorShred(state,defender,actor);
@@ -569,6 +578,9 @@ namespace HighLevelWar
         internal static CrownSkillChainSpec MagicAttackChain(CrownBattleState state,CrownUnitState attacker,CrownAttackProfile attack)
         {
             if(attack.DamageType!=CrownDamageType.Magical)return default;
+            // Adjacent targets tie on distance, so NearestEnemy resolves by lowest current HP.
+            if ((attack.Tags & ECrownAttackTag.Ranged) != 0 && CrownHeroRules.ModifierAmount(attacker, "SandBounce") > 0)
+                return new CrownSkillChainSpec(2, 1, ECrownSkillChainPolicy.NearestEnemy);
             var modifier=CrownTechnologyRules.Capability(state,attacker.Owner,attack.Unit,"MagicAttackBounce");
             return modifier is CrownTechnologyModifier value && value.EffectAmount>0 && value.EffectRange>0?
                 new CrownSkillChainSpec(checked(1+value.EffectAmount),value.EffectRange,ECrownSkillChainPolicy.NearestEnemy):default;
@@ -596,9 +608,9 @@ namespace HighLevelWar
         }
 
         private static void AppendPreviewStrikes(CrownBattleState state,CrownUnitState attacker,CrownUnitState target,
-            bool counter,List<CrownBattleEvent> events,string attackId,int chainIndex=0,CrownSkillChainStep chainStep=default)
+            bool counter,List<CrownBattleEvent> events,string attackId,int chainIndex=0,CrownSkillChainStep chainStep=default,bool combo=false,bool continuation=false)
         {
-            var attack=chainIndex>1?new CrownAttackProfile(CrownBoardRules.UnitData(attacker),attackId):
+            var attack=combo || chainIndex>1?new CrownAttackProfile(CrownBoardRules.UnitData(attacker),attackId):
                 CrownAttackRules.Available(state,attacker,CrownBoardRules.Distance(attacker,attacker.Cell,target),
                     requestedId:attackId,counter:counter,scatter:false).Value;
             bool fromBehind=CrownAttackRollRules.FromBehind(attacker,target);
@@ -615,7 +627,7 @@ namespace HighLevelWar
                     if(CrownBuffRules.TrySpendMeleeGuard(state,target,attack.EffectiveTags,damage))damage=0;
                     var hit=CrownTemporaryShieldRules.Absorb(target,damage,tags:attack.EffectiveTags);
                     CrownBoardRules.FaceToward(target,attacker);
-                    hit.Actor=attacker.Id;hit.Target=target.Id;hit.Cell=target.Cell;hit.Kind=counter?"反击":"攻击";
+                    hit.Actor=attacker.Id;hit.Target=target.Id;hit.Cell=target.Cell;hit.Kind=counter?CrownEventKind.Counter:CrownEventKind.Attack;
                     hit.AttackId=attack.Definition.Id;
                     hit.RollMode=rollInfo.Mode;hit.AdvantageLayers=rollInfo.Advantage;hit.DisadvantageLayers=rollInfo.Disadvantage;
                     hit.StrikeIndex=i+1;hit.StrikeCount=count;
@@ -623,16 +635,11 @@ namespace HighLevelWar
                     if(chainIndex>1){hit.DamageMinimum=payload.DamageMinimum;hit.DamageMaximum=payload.DamageMaximum;}
                     events.Add(hit);
                 }
-                if(count>0)CrownBuffRules.RecordAttackRound(target);
+                if(count>0 && !continuation)CrownBuffRules.RecordAttackRound(target);
                 if(count>0 && counter && (attack.Definition.Tags&ECrownAttackTag.Melee)!=0 && !attacker.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds))
                     CrownBuffRules.StoreStatus(attacker,new CrownUnitBuff{Kind=CrownBuffKind.MeleeCounterRounds,ReceivedAttackRounds=1});
             }
             finally{payload.CollectToPool();}
-        }
-        private static CrownBattleEvent Hit(int actor,int target,CrownCell cell,int damage,ref int hp,ref int shield,string kind)
-        {
-            int sl=Math.Min(shield,damage),hl=Math.Min(hp,damage-sl);shield-=sl;hp-=hl;
-            return new CrownBattleEvent{Kind=kind,Actor=actor,Target=target,Cell=cell,HpLoss=hl,ShieldLoss=sl,HpAfter=hp,ShieldAfter=shield};
         }
         public static List<CrownCell> ScatterArea(CrownBattleState s,CrownCell center)
         {
@@ -688,7 +695,7 @@ namespace HighLevelWar
             if(target==null && scatter && selectedCells==null)CrownBoardRules.FaceHorizontally(attacker,center.X-CrownBoardRules.Footprint(attacker).Center.x);
             if(!RunGroup(s,attacker,target,center,scatter,false,attackId,out bool directional,skill,selectedCells,poseSteps,damageScale,hitType,weapon:weapon))return false;
             if(!skill)attacker.Acted=true;
-            if(!scatter && target!=null && target.Hp>0 && attacker.Hp>0)
+            if(!skill && !scatter && target!=null && target.Hp>0 && attacker.Hp>0)
             {
                 int distance=CrownBoardRules.Distance(target,target.Cell,attacker);
                 var counter=CrownAttackRules.Available(s,target,distance,counter:true,scatter:false);
@@ -709,6 +716,7 @@ namespace HighLevelWar
                 CrownChannelRules.Validate(s);
                 if(s.PendingAttackDeaths.Count>0)
                     CrownBuffRules.Dispatch(s,CrownCombatEventKind.DeathsSettled,deaths:s.PendingAttackDeaths);
+                CrownCompanionRules.Settle(s);
                 CrownHeroRules.SettleKillRewards(s);
                 CrownHeroRules.SettleDeathExperience(s);
                 for(int i=s.Units.Count-1;i>=0;i--)
@@ -825,7 +833,7 @@ namespace HighLevelWar
                         if(victim==null || victim.Hp<=0 || context.PoseSteps!=null && !CrownTeamRules.IsEnemy(s,victim.Owner,attacker.Owner) || !hitUnits.Add(victim.Id))
                         {
                             if(context.PoseSteps!=null)continue;
-                            CrownBattleLog.Add(s,new CrownBattleEvent{Kind="散射落空",Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval,
+                            CrownBattleLog.Add(s,new CrownBattleEvent{Kind=CrownEventKind.ScatterMiss,Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval,
                                 HasAimCell=true,AimCell=context.Center,AimOrigin=CrownBoardRules.Footprint(attacker).Center});
                         }
                         else
@@ -835,7 +843,7 @@ namespace HighLevelWar
                                 var step=context.PoseSteps[i];context.Pose=step.Pose;
                                 if((emitted&1)!=0 && step.AlternateFrame.HasValue)context.Pose.Frame=step.AlternateFrame.Value;
                             }
-                            ApplyStrike(context,victim,cell,"散射",context.PoseSteps!=null?emitted+1:i+1,count);
+                            ApplyStrike(context,victim,cell,CrownEventKind.Scatter,context.PoseSteps!=null?emitted+1:i+1,count);
                             if(context.PoseSteps!=null)context.PoseTime+=context.Pose.Seconds;
                         }
                         emitted++;
@@ -852,7 +860,11 @@ namespace HighLevelWar
             {
                 var chain=!context.Counter && !context.Skill && !context.ForcedContact?MagicAttackChain(s,attacker,attack):default;
                 var chainOrigin=chain.Enabled?CrownBoardRules.Footprint(target):default;
-                var payload=CrownAttackData.Acquire(s,attacker,target,context.AttackId,counter:context.Counter);
+                string opening=context.AttackId;
+                string followUp=context.Counter || context.Skill || context.ForcedContact ? null :
+                    CrownFollowUpRules.Resolve(attacker,target,ref opening);
+                if(followUp!=null)CrownFollowUpRules.Record(attacker);
+                var payload=CrownAttackData.Acquire(s,attacker,target,opening,counter:context.Counter);
                 try
                 {
                     int count=payload.Strikes;
@@ -861,18 +873,22 @@ namespace HighLevelWar
                     for(int i=0;i<count && target.Hp>0 && (attacker.Hp>0 || context.ForcedContact);i++)
                     {
                         if(i>0)payload.BuildForTarget(s,attacker,target,new CrownAttackProfile(CrownBoardRules.UnitData(attacker),context.AttackId),context.Counter,fromBehind);
-                        payload.Process(context,target,target.Cell,context.Counter?"反击":"攻击",i+1,count);
+                        payload.Process(context,target,target.Cell,context.Counter?CrownEventKind.Counter:CrownEventKind.Attack,i+1,count);
+                    }
+                    if(followUp!=null && target.Hp>0 && attacker.Hp>0)
+                    {
+                        ApplyStrike(context,target,target.Cell,CrownEventKind.Attack,1,1,pounceWeapon:followUp);
                     }
                 }
                 finally{payload.Release();}
-                if(chain.Enabled)
+                if(chain.Enabled && context.ReceivedAttackTargets.Contains(target.Id))
                 {
                     for(int index=2;index<=chain.MaxTargets && attacker.Hp>0 && s.Winner==-2;index++)
                     {
                         var next=CrownSkillChainRules.Next(s,attacker,chain,chainOrigin,context.ReceivedAttackTargets);
                         if(next==null)break;
                         var step=new CrownSkillChainStep(next,chainOrigin);
-                        ApplyStrike(context,next,next.Cell,"攻击",1,1,index,step);
+                        ApplyStrike(context,next,next.Cell,CrownEventKind.Attack,1,1,index,step);
                         chainOrigin=step.Footprint;
                     }
                 }
@@ -884,11 +900,11 @@ namespace HighLevelWar
             return true;
         }
         private static void ApplyStrike(TaskContextCrownAttack context,CrownUnitState target,CrownCell cell,string kind,
-            int index,int count,int chainIndex=0,CrownSkillChainStep chainStep=default)
+            int index,int count,int chainIndex=0,CrownSkillChainStep chainStep=default,string pounceWeapon=null)
         {
             using var profile=attackStrikeMarker.Auto();
-            var data=CrownAttackData.Acquire(context.State,context.Attacker,target,context.AttackId);
-            try{data.Process(context,target,cell,kind,index,count,chainIndex,chainStep);}finally{data.Release();}
+            var data=CrownAttackData.Acquire(context.State,context.Attacker,target,pounceWeapon??context.AttackId);
+            try{data.Process(context,target,cell,kind,index,count,chainIndex,chainStep,pounce:pounceWeapon!=null);}finally{data.Release();}
         }
         /// <summary>One already-validated skill impact, including allies; no ordinary attack or counter selection.</summary>
         internal static int SkillImpact(CrownBattleState state,CrownUnitState actor,CrownUnitState target,string attackId,double damageScale=1,CrownHitType hitType=CrownHitType.Inherit,bool preserveFacing=false,int flatBonus=0)
@@ -904,7 +920,7 @@ namespace HighLevelWar
                 {
                     data.Minimum=checked(data.Minimum+flatBonus);
                     data.Maximum=checked(data.Maximum+flatBonus);
-                    data.Process(context,target,target.Cell,"区域伤害",1,1);
+                    data.Process(context,target,target.Cell,CrownEventKind.AreaDamage,1,1);
                     CrownBuffRules.CompleteAttackRound(context);
                     CrownResourceRules.RepairsChanged(state);
                     return data.LastRoll;

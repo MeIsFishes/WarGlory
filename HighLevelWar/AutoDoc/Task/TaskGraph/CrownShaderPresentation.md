@@ -17,4 +17,6 @@
 | `CrownShaderFireReaction`、`CrownShaderHolyReaction`、`CrownShaderPriestHealing` | 攻击表的 `ReactionShaderTask`，配置贴身轮廓层。 |
 | `CrownMageFireImpactSound` | 法师攻击表的 `ReactionAudioTask`，提交原火焰轻击和受击声。 |
 
+贴身反应的 `width` 和 `height` 控制绘制区域相对于当前帧的扩展，控制器另为粒子预留空间。轮廓始终按本体尺寸取样。运行时属性 `_ReactionLayout` 由控制器提交，不可写入 Task 自定义属性列表。
+
 萨满治疗波通过投射行与攻击行的 JSON 属性分别启用金白光带与金色光粒。攻击的 `ReactionAudioKey` 可直接指定每次命中时播放的音频资源，音频可在本段战斗演出结束后继续播放至片尾。圣光弹设置为「圣光迸裂」，治疗波设置为「水纹回响」。

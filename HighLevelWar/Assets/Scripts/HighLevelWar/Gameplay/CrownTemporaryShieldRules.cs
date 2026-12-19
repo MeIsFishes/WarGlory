@@ -15,14 +15,14 @@ namespace HighLevelWar
             if(type==CrownDamageType.Physical)unit.PhysicalBarrier+=amount;
             if(type==CrownDamageType.Magical)unit.MagicalBarrier+=amount;
             unit.TemporaryShieldExpiresOnOwnTurn=expiry;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="临时护盾",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.TemporaryShield,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,
                 SubjectId=source,TemporaryShieldAfter=unit.TemporaryShield,PhysicalBarrierAfter=unit.PhysicalBarrier,MagicalBarrierAfter=unit.MagicalBarrier});
         }
         public static void Expire(CrownBattleState state,CrownUnitState unit)
         {
             if(unit.TemporaryShield<=0 || CrownBuffRules.OwnTurn(state,unit.Owner)<unit.TemporaryShieldExpiresOnOwnTurn)return;
             Clear(unit);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="临时护盾到期",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell});
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.ShieldExpired,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell});
         }
         public static void Clear(CrownUnitState unit)
         {unit.TemporaryShield=unit.TemporaryShieldExpiresOnOwnTurn=unit.PhysicalBarrier=unit.MagicalBarrier=0;}
@@ -35,10 +35,14 @@ namespace HighLevelWar
         }
         // The target's listener gets the final unshielded loss before death or kill rewards.
         internal static int ResolveHpLoss(CrownUnitState target,int hpBefore,int pending,
-            List<CrownUnitSkillState> forecastSkills,out string impactTask)
+            List<CrownUnitSkillState> forecastSkills,out string impactTask,out bool ward)
         {
             impactTask=null;
-            if(hpBefore<=0 || pending<hpBefore || target.ResourceState==null || target.Skills.Count==0)return pending;
+            ward=false;
+            if (hpBefore <= 0 || pending < hpBefore) return pending;
+            ward=target.Buffs.Exists(buff => buff.Kind == CrownBuffKind.DeathWard);
+            if (ward) return hpBefore - 1;
+            if (target.ResourceState == null || target.Skills.Count == 0) return pending;
             var hit=ObjectPool<CrownDamageEvent>.Alloc();
             var context=TaskApi.CreateContext<TaskContextCrownBuff>();
             try
@@ -63,12 +67,13 @@ namespace HighLevelWar
             // Record the whole hit for feedback and lifesteal. Only the target's HP is bounded.
             int hp=damage-temporary-shield;
             bool wasAlive=target.Hp>0;
-            hp=ResolveHpLoss(target,target.Hp,hp,null,out var impactTask);
+            hp=ResolveHpLoss(target,target.Hp,hp,null,out var impactTask,out bool ward);
             target.TemporaryShield-=temporary;target.Shield-=shield;target.Hp=Math.Max(0,target.Hp-hp);
             target.GrantedShieldRemaining=Math.Max(0,target.GrantedShieldRemaining-shield);
             CrownFormationRules.ShieldDamaged(target,shield);
             if(target.Hp<=0){if(!bypassShields)Clear(target);if(wasAlive)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
-            return new CrownBattleEvent{ImpactTask=impactTask,TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
+            return new CrownBattleEvent{HitPresentation=ward?CrownHitPresentationOptions.WardSaved:0,
+                ImpactTask=impactTask,TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
                 PhysicalBarrierAfter=target.PhysicalBarrier,MagicalBarrierAfter=target.MagicalBarrier,TemporaryShieldAfter=target.TemporaryShield,ShieldAfter=target.Shield,HpAfter=target.Hp};
         }
     }

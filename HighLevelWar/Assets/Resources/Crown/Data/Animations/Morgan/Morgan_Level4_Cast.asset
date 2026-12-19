@@ -32,6 +32,7 @@ MonoBehaviour:
         height: 1
       Head: {x: 0.54343, y: 0.61688, z: 0.03339}
       Foot: {x: 0.42271504, y: 0.115591414, z: 0.025537642, w: 0.8495224}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events: []
     Dependencies: []
@@ -48,7 +49,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: 
-    LaunchOffset: {x: 0, y: 0}
+    LaunchOffset: {x: -9.03, y: 61.29}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []
@@ -57,7 +58,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 0
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-9.03;Overlay.OriginOffsetY,float,61.29
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

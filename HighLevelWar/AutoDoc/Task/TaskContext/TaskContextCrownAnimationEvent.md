@@ -40,7 +40,10 @@ TaskContextCrownAnimationEvent；HighLevelWar.TaskContextCrownAnimationEvent。�
 - AudioOutput，IFrameAnimationAudioOutput，继承的通用音频请求出口；条件可空，音效Task不可空，其他事件可空，默认null。
 - ProjectileStyle，CrownProjectileStyle，本次选中表行的图片、AnimationId、Beam/保持、回旋/SpinSpeed及可选弹道解；条件可空，HasProjectileStyle为false时忽略，默认空结构。HasBallisticTrajectory为false时使用Speed/ArcHeight；为true时Velocity与Acceleration为Y向上坐标的XY初速度及加速度，FlightSeconds为求出的正有限落地时间。
 - HasProjectileStyle，bool，本次是否已提交投射样式；可空，默认false表示尚未提交，true表示已有唯一有效输出。
-- ProjectileStart，Vector2，投射物发射点，逻辑格坐标且Y向上；条件可空，重力模式不可空，默认zero且原点合法；所有分量须有限。
+- ProjectileModel，CrownUnitPoses，可空，单位发射时引用当前布局，Frame 选定姿态。世界起点和连锁续段为空，回池清空。
+- ProjectileFacingLeft，bool，单位发射朝向，默认 false，按布局的 CanTurn 决定镜像，回池重置。
+- EffectOffsetX / EffectOffsetY，浮点黑板参数，单位为地图像素，默认 0。攻击行按轴覆盖动画 Task 参数，主体层与投射物共用。互动方使用 TargetOverlay 和 TargetBackdrop 前缀。
+- ProjectileStart，Vector2，输入单位中心或显式世界起点，节点解析挂点与出膛距离后写回发射点，逻辑格坐标且Y向上；条件可空，重力模式不可空，默认zero且原点合法；所有分量须有限。
 - ProjectileEnd，Vector2，投射物落点，与发射点同坐标系；条件可空，重力模式不可空，默认zero且原点合法；所有分量须有限。
 - HasProjectileEndpoints，bool，端点存在标记；可空，默认false表示未提供端点，true表示两个端点均已提供；重力模式必须为true。
 

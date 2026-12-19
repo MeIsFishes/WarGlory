@@ -16,6 +16,7 @@ namespace HighLevelWar
         public sealed class FieldUnit
         {
             public string UnitId,Class,Profile,Artillery;
+            public CrownAiCoordination Coordination;
             public Dictionary<string,double> Weights;
         }
         public sealed class FieldRoster
@@ -192,7 +193,7 @@ namespace HighLevelWar
                         weights[key]=change.Value;
                     }
                     rows.Add(new CrownAiUnitTacticsData{
-                        UnitId=id,CoordinateAttacks=true,PrimaryAttackId=unit.HealingAttack?.Id??unit.PrimaryAttack?.Id??"",
+                        UnitId=id,CoordinateAttacks=true,Coordination=entry.Coordination,PrimaryAttackId=unit.HealingAttack?.Id??unit.PrimaryAttack?.Id??"",
                         TargetTask=template.TargetTask,PositionTask=template.PositionTask,
                         Parameters=new CrownAiBlackboard{Double=weights},StandoffSkill=entry.Artillery,
                         ChainSkillWeights=template.ChainSkillWeights
@@ -456,7 +457,7 @@ namespace HighLevelWar
                         int amount=hit.HpLoss+hit.ShieldLoss+hit.TemporaryShieldLoss;
                         if(amount<=0)continue;
                         hits++;damage+=amount;
-                        if(splash!=null && hit.Kind=="区域伤害" && hit.Target!=action.Target)
+                        if(splash!=null && hit.Kind==CrownEventKind.AreaDamage && hit.Target!=action.Target)
                         {extra++;loss+=amount;}
                     }
                     int turn=s.Armies[action.Player].Info.OwnTurn;
@@ -497,14 +498,14 @@ namespace HighLevelWar
                     for(int i=0;i<s.Events.Count;i++)
                     {
                         var entry=s.Events[i];
-                        if(entry.Kind=="治疗" && entry.AttackId=="Northern_OrthodoxPriest_Prayer")prayersCompleted++;
-                        if(entry.Kind!="区域爆炸" || entry.Area?.SkillId!="goblin-chaos-orb")continue;
+                        if(entry.Kind==CrownEventKind.Heal && entry.AttackId=="Northern_OrthodoxPriest_Prayer")prayersCompleted++;
+                        if(entry.Kind!=CrownEventKind.AreaBurst || entry.Area?.SkillId!="goblin-chaos-orb")continue;
                         orbBursts++;
                         int beforeBurst=orbDamage;
                         for(int j=1;j<=entry.AreaResultCount;j++)
                         {
                             var hit=s.Events[i+j];
-                            if(hit.Actor!=entry.Actor || hit.Kind!="区域伤害")continue;
+                            if(hit.Actor!=entry.Actor || hit.Kind!=CrownEventKind.AreaDamage)continue;
                             int loss=hit.HpLoss+hit.ShieldLoss+hit.TemporaryShieldLoss;
                             if(loss>0){orbHits++;orbDamage+=loss;}
                         }

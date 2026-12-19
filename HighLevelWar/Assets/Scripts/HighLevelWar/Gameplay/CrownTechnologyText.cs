@@ -80,7 +80,9 @@ namespace HighLevelWar
                     if(unit is CrownUnitStats && attack.SkillOnly && (string.IsNullOrEmpty(attack.DamageSourceAttackId) ||
                         Array.IndexOf(unit.AttackIds,attack.DamageSourceAttackId)>=0 ||
                         attack.DamageSourceAttackId==CrownAttackCsvData.OwnMeleeDamageSource &&
-                        CrownTaskInputs.HasMatchingAttack(unit,ECrownAttackTag.Melee,0,ECrownAttackTag.Healing|ECrownAttackTag.Skill)))
+                        CrownTaskInputs.HasMatchingAttack(unit,ECrownAttackTag.Melee,0,ECrownAttackTag.Healing|ECrownAttackTag.Skill) ||
+                        attack.DamageSourceAttackId==CrownAttackCsvData.OwnRangedDamageSource &&
+                        CrownTaskInputs.HasMatchingAttack(unit,ECrownAttackTag.Ranged,0,ECrownAttackTag.Healing|ECrownAttackTag.Skill)))
                     {
                         var profile=new CrownAttackProfile(unit,attackId);
                         return key=="Attack.DamageMin"?profile.Minimum:profile.Maximum;

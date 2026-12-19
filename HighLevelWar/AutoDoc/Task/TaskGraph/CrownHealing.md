@@ -13,8 +13,8 @@
 - json路径：Assets/Resources/Crown/Task/CrownBuffEvents.json。
 - 驱动类型：行为树。
 - 图内职责：订阅本次攻击前后、治疗、出生、移动完成、己方回合开始/结束事件并同步派发；监听回调先运行基础图，再按已研发科技ResponseTargets和TaskKeys选择响应图。
-- 节点摘要：TaskBtRoot_0（BbxCommon.TaskBtRoot）；TaskNodeSequence_1（BbxCommon.TaskNodeSequence）；TaskOnceCrownListenCombatEvent_2（HighLevelWar.TaskOnceCrownListenCombatEvent）；TaskOnceCrownListenCombatEvent_3（HighLevelWar.TaskOnceCrownListenCombatEvent）；TaskOnceCrownDispatchCombatEvent_4（HighLevelWar.TaskOnceCrownDispatchCombatEvent）；TaskOnceCrownListenCombatEvent_5（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenHeal（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenSpawn（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenEnd（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenMove（HighLevelWar.TaskOnceCrownListenCombatEvent）。
-- 字段来源摘要：TaskOnceCrownListenCombatEvent_2.Event ← Value.AttackCompleted；TaskOnceCrownListenCombatEvent_2.EffectTask ← Value.CrownAfterAttack；TaskOnceCrownListenCombatEvent_3.Event ← Value.OwnTurnStarted；TaskOnceCrownListenCombatEvent_3.EffectTask ← Value.CrownExpireBuffs；TaskOnceCrownListenCombatEvent_5.Event ← Value.AttackStarted；TaskOnceCrownListenCombatEvent_5.EffectTask ← Value.CrownBeforeAttack；ListenHeal.Event ← Value.HealCompleted；ListenHeal.EffectTask ← Value.CrownAfterHeal；ListenSpawn.Event ← Value.UnitSpawned；ListenSpawn.EffectTask ← Value.CrownAfterSpawn；ListenEnd.Event ← Value.OwnTurnEnded；ListenEnd.EffectTask ← Value.CrownAtOwnTurnEnd；ListenMove.Event ← Value.MoveCompleted；ListenMove.EffectTask ← Value.CrownAfterMove。
+- 节点摘要：TaskBtRoot_0（BbxCommon.TaskBtRoot）；TaskNodeSequence_1（BbxCommon.TaskNodeSequence）；TaskOnceCrownListenCombatEvent_2（HighLevelWar.TaskOnceCrownListenCombatEvent）；TaskOnceCrownListenCombatEvent_3（HighLevelWar.TaskOnceCrownListenCombatEvent）；TaskOnceCrownDispatchCombatEvent_4（HighLevelWar.TaskOnceCrownDispatchCombatEvent）；TaskOnceCrownListenCombatEvent_5（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenHeal（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenSpawn（HighLevelWar.TaskOnceCrownListenCombatEvent）；ListenEnd（HighLevelWar.TaskOnceCrownListenCombatEvent）。
+- 字段来源摘要：TaskOnceCrownListenCombatEvent_2.Event ← Value.AttackCompleted；TaskOnceCrownListenCombatEvent_2.EffectTask ← Value.CrownAfterAttack；TaskOnceCrownListenCombatEvent_3.Event ← Value.OwnTurnStarted；TaskOnceCrownListenCombatEvent_3.EffectTask ← Value.CrownExpireBuffs；TaskOnceCrownListenCombatEvent_5.Event ← Value.AttackStarted；TaskOnceCrownListenCombatEvent_5.EffectTask ← Value.CrownBeforeAttack；ListenHeal.Event ← Value.HealCompleted；ListenHeal.EffectTask ← Value.CrownAfterHeal；ListenSpawn.Event ← Value.UnitSpawned；ListenSpawn.EffectTask ← Value.CrownAfterSpawn；ListenEnd.Event ← Value.OwnTurnEnded；ListenEnd.EffectTask ← Value.CrownAtOwnTurnEnd。
 - Blackboard来源摘要：本图不直接读取Blackboard。
 - 可能打开的关联图：基础监听图及匹配的CSV事件响应图，见下列关联项。
 
@@ -119,17 +119,6 @@
 - 后续图：无图内后续调用；监听回调可以继续执行其他匹配响应。
 
 
-
-### 关联图：CrownAfterMove
-
-- json路径：Assets/Resources/Crown/Task/CrownAfterMove.json。
-- 驱动类型：行为树。
-- 进入条件：MoveCompleted，整段移动结算后实际位置改变；中途受阻且有位移也派发。
-- 图内职责：空基础序列，移动不消耗强行军；后续支持全局MoveCompleted科技响应。
-- 节点摘要：Root（BbxCommon.TaskBtRoot）→ Apply（BbxCommon.TaskNodeSequence，空）。
-- 字段来源摘要：无字段。
-- Blackboard来源摘要：本图不读取Blackboard；后续CSV响应由科技绑定注入。
-- 后续图：匹配的CSV响应图。
 
 ### 关联图：CrownTechRestoreSp
 

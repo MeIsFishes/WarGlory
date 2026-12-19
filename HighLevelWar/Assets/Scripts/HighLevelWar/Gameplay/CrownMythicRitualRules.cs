@@ -10,6 +10,16 @@ namespace HighLevelWar
             foreach(var row in DataApi.GetEnumerator<CrownMythicRitualCsvData>())if(row.UnitId==unitId)return row;
             return null;
         }
+        internal static bool Enabled(CrownFaction faction)=>CrownFactionCsvData.Get(faction).RitualIds.Length>0;
+        internal static bool Supports(CrownFaction faction,string unitId)
+        {
+            foreach(var id in CrownFactionCsvData.Get(faction).RitualIds)
+                if(Definition(id).UnitId==unitId)return true;
+            return false;
+        }
+        internal static CrownMythicRitualCsvData Definition(string id)
+            =>DataApi.GetData<CrownMythicRitualCsvData>(id)??throw new ArgumentException("Unknown ritual: "+id);
+
         public static bool HasMythic(CrownBattleState state,int player)
         {
             foreach(var unit in state.Units)if(unit.Owner==player && unit.Hp>0 && Candidate(unit.UnitId)!=null)return true;
@@ -52,17 +62,24 @@ namespace HighLevelWar
         }
 
         public static string Problem(CrownBattleState state,CrownBuildingState building,string unitId)
+            =>Problem(state,building,unitId,out _);
+        internal static string Problem(CrownBattleState state,CrownBuildingState building,string unitId,out bool clearHeadquarters)
         {
+            clearHeadquarters=false;
             if(state==null || building==null || !state.Buildings.Contains(building) || building.Owner!=state.CurrentPlayer ||
                 building.Owner<0 || building.Owner>=state.Armies.Length)return LocApi.GetLocText("CROWN_TEXT_0197");
-            if(state.Armies[building.Owner].Info.Faction!=CrownFaction.Northern)return LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
+            if(!Enabled(state.Armies[building.Owner].Info.Faction))return LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
             if(CrownTechnologyRules.Headquarters(state,building.Owner)!=building)return LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
             var ritual=Candidate(unitId);var definition=DataApi.GetData<CrownUnitCsvData>(unitId);
-            if(ritual==null || definition==null)return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
+            if(ritual==null || definition==null || !Supports(state.Armies[building.Owner].Info.Faction,unitId))return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
             if(HasMythic(state,building.Owner))return LocApi.GetLocText("CROWN_RITUAL_UNIQUE");
             var home=CrownBoardRules.Map(state).Buildings[state.Buildings.IndexOf(building)];
             foreach(var unit in state.Units)
-                if(unit.Hp>0 && CrownBoardRules.Footprint(unit).Intersects(home))return LocApi.GetLocText(ClearHeadquartersKey);
+                if(unit.Hp>0 && CrownBoardRules.Footprint(unit).Intersects(home))
+                {
+                    clearHeadquarters=true;
+                    return LocApi.GetLocText(ClearHeadquartersKey);
+                }
             string error=CrownEconomyRules.BuildingError(state,building,true);if(error!=null)return error;
             if(building.Tier<definition.Tier)return LocApi.GetLocText("CROWN_TEXT_0198");
             var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);

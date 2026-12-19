@@ -68,7 +68,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: 
-    LaunchOffset: {x: 0, y: 0}
+    LaunchOffset: {x: 21.4, y: 5}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []
@@ -77,7 +77,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 1
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationPairedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Forge_AnvilSparks;Overlay.Delay,float,0.4;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.FadeOutSeconds,float,0;Overlay.OriginOffsetX,float,21.4;Overlay.OriginOffsetY,float,5;TargetOverlay.AnimationKey,string,Forge_HammerMark;TargetOverlay.Delay,float,0.1;TargetOverlay.PlaybackRate,float,1;TargetOverlay.Opacity,float,1;TargetOverlay.FadeOutSeconds,float,0.3;TargetOverlay.OriginOffsetX,float,0;TargetOverlay.OriginOffsetY,float,30;TargetBackdrop.AnimationKey,string,Forge_WhiteColumn;TargetBackdrop.Delay,float,0.4;TargetBackdrop.PlaybackRate,float,1.5625;TargetBackdrop.Opacity,float,0.86;TargetBackdrop.FadeOutSeconds,float,0;TargetBackdrop.OriginOffsetX,float,0;TargetBackdrop.OriginOffsetY,float,0;TargetBackdrop.UniformScale,float,2
+  PresentationTaskParameters: Overlay.AnimationKey,string,Forge_AnvilSparks;Overlay.Delay,float,0.4;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.FadeOutSeconds,float,0;TargetOverlay.AnimationKey,string,Forge_HammerMark;TargetOverlay.Delay,float,0.1;TargetOverlay.PlaybackRate,float,1;TargetOverlay.Opacity,float,1;TargetOverlay.FadeOutSeconds,float,0.3;TargetOverlay.EffectOffsetX,float,0;TargetOverlay.EffectOffsetY,float,30;TargetBackdrop.AnimationKey,string,Forge_WhiteColumn;TargetBackdrop.Delay,float,0.4;TargetBackdrop.PlaybackRate,float,1.5625;TargetBackdrop.Opacity,float,0.86;TargetBackdrop.FadeOutSeconds,float,0;TargetBackdrop.EffectOffsetX,float,0;TargetBackdrop.EffectOffsetY,float,0;TargetBackdrop.UniformScale,float,2
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

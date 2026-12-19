@@ -55,7 +55,7 @@ namespace HighLevelWar
             var role=CrownSetupRules.Role(state.Armies[c.Unit.Owner].Info.RoleId);
             var tactics=state.PointScenario?.TacticsFor(c.Unit.Owner) ?? role?.Tactics ?? throw new InvalidOperationException("Missing unit decision configuration");
             if(role!=null)c.ApplyBlackBoardInjection(role.Blackboard);
-            string key=tactics.Behavior(c.Unit.UnitId)?.BehaviorTask;bool found=false;
+            string key=tactics.Behavior(c.Unit.UnitId)?.BehaviorTask ?? role?.UnitTask;bool found=false;
             for(int i=0;role!=null && i<role.UnitOverrideIds.Length;i++)
                 if(role.UnitOverrideIds[i]==c.Unit.UnitId)
                 {
@@ -77,7 +77,7 @@ namespace HighLevelWar
             bool blocked=false,useful=false;
             foreach(var ev in s.Events)
                 if(ev.Actor==u.Id)
-                {if(ev.Kind=="遭遇阻挡")blocked=true;if(ev.HpLoss!=0 || ev.ShieldLoss>0 || ev.TemporaryShieldLoss>0)useful=true;}
+                {if(ev.Kind==CrownEventKind.Blocked)blocked=true;if(ev.HpLoss!=0 || ev.ShieldLoss>0 || ev.TemporaryShieldLoss>0)useful=true;}
             bool moved=!before.Equals(u.Cell),arrived=CrownAiStrategy.Arrived(s,u,u.Cell);
             bool cooldown=turn<u.NextAttackTurn;
             bool holding=!moved && action.Kind==CrownActionKind.Wait &&

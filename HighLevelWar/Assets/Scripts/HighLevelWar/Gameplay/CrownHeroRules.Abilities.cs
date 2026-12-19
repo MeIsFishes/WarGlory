@@ -12,7 +12,6 @@ namespace HighLevelWar
             foreach(var unit in state.Units)
             {
                 if(unit.Hp<=0 || unit.Owner<0 || !IsHero(CrownBoardRules.UnitData(unit)))continue;
-                CrownLifeDrainRules.SettleKills(state,unit);
                 foreach(var id in unit.HeroUpgrades)
                 {
                     var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>(id);
@@ -30,14 +29,32 @@ namespace HighLevelWar
             }
         }
 
+        internal static CrownHitPresentationOptions HitVisual(CrownUnitState hero,string attackId,bool blockedMagic=false)
+        {
+            var options=CrownHitPresentationOptions.None;
+            foreach(string id in hero.HeroUpgrades)
+            {
+                var upgrade=DataApi.GetData<CrownHeroUpgradeCsvData>(id);
+                if(upgrade==null)continue;
+                if(blockedMagic)options|=upgrade.BlockedMagicVisual;
+                else if(string.IsNullOrEmpty(upgrade.HitAttackId) || upgrade.HitAttackId==attackId)
+                    options|=upgrade.HitVisual;
+            }
+            return options;
+        }
+
         internal static int ModifierAmount(CrownUnitState hero,string kind)
-            =>ModifierValue(hero,kind,false);
+            =>ModifierValue(hero,kind,false,out _);
 
         internal static int ModifierRange(CrownUnitState hero,string kind)
-            =>ModifierValue(hero,kind,true);
+            =>ModifierValue(hero,kind,true,out _);
 
-        private static int ModifierValue(CrownUnitState hero,string kind,bool range)
+        internal static int ModifierAmount(CrownUnitState hero,string kind,out CrownHeroUpgradeCsvData source)
+            =>ModifierValue(hero,kind,false,out source);
+
+        private static int ModifierValue(CrownUnitState hero,string kind,bool range,out CrownHeroUpgradeCsvData source)
         {
+            source=null;
             if(string.IsNullOrEmpty(kind))return 0;
             int result=0;
             foreach(var id in hero.HeroUpgrades)
@@ -50,7 +67,11 @@ namespace HighLevelWar
                     context.Unit=CrownBoardRules.UnitData(hero);context.Requested=kind;context.DisplayName=upgrade.DisplayName;
                     upgrade.Responses.Run(ECrownTaskResponse.UnitModifiers,context);
                     if(context.Result.HasValue)
-                        result=checked(result+(range?context.Result.Value.EffectRange:context.Result.Value.EffectAmount));
+                    {
+                        int amount=range?context.Result.Value.EffectRange:context.Result.Value.EffectAmount;
+                        if(amount>0)source??=upgrade;
+                        result=checked(result+amount);
+                    }
                 }
                 finally{context.CollectToPool();}
             }
@@ -106,7 +127,7 @@ namespace HighLevelWar
                     {
                         int beforeSp=hero.Sp;
                         CrownSkillRules.Restore(hero,SelfRestoreSp);
-                        if(hero.Sp!=beforeSp)CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="SP恢复",Actor=hero.Id,Target=hero.Id,Cell=hero.Cell,SpChange=hero.Sp-beforeSp,SpAfter=hero.Sp});
+                        if(hero.Sp!=beforeSp)CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind=CrownEventKind.SpRestore,Actor=hero.Id,Target=hero.Id,Cell=hero.Cell,SpChange=hero.Sp-beforeSp,SpAfter=hero.Sp});
                         int healed=SelfHeal>0?CrownHealingRules.ApplySingle(context.State,hero,hero,SelfHeal,regeneration:true):0;
                         UnityEngine.Debug.Log("[CrownFlow] kill-reward source="+context.SourceId+" hero="+hero.Id+" death="+death.TargetId+" healed="+healed);
                         continue;

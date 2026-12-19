@@ -302,27 +302,27 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
-                    "FieldName": "OriginOffsetX",
+                    "FieldName": "EffectOffsetX",
                     "ValueSource": {
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Overlay.OriginOffsetX"
+                    "Value": "EffectOffsetX"
                 },
                 "6": {
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskFieldInfo"
                     },
-                    "FieldName": "OriginOffsetY",
+                    "FieldName": "EffectOffsetY",
                     "ValueSource": {
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Overlay.OriginOffsetY"
+                    "Value": "EffectOffsetY"
                 },
                 "7": {
                     "Default.TypeInfo": {

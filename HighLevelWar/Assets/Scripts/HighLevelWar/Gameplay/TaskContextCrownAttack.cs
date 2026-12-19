@@ -11,6 +11,7 @@ namespace HighLevelWar
         public CrownCell ActorCell,TargetCell;
         public int TargetMaxHp;
         public bool DirectAttack;
+        public string AttackId;
 
         internal bool IsEnemyKillBy(CrownBattleState state,CrownUnitState unit)
             =>ActorId==unit.Id && ActorOwner==unit.Owner && TargetOwner>=0 &&

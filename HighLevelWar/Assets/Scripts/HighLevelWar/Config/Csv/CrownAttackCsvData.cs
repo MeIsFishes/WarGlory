@@ -15,8 +15,28 @@ namespace HighLevelWar
         public string Id,AnimationGroupId,ImpactAnimationGroupId,BuildTask;
         public string AttackEffectTask,ProjectileId,ReactionShaderConfig;
         public TaskBlackboardInjection AttackEffectBlackboard=TaskBlackboardInjection.Empty;
-        public const string OwnMeleeDamageSource="@melee";
+        public const string OwnMeleeDamageSource="@melee", OwnRangedDamageSource="@ranged";
         public string DamageSourceAttackId;
+        public string FollowUpModifier,CloseOpeningId,MarkSkillId,ConsumeMarkId,KillHealModifier;
+        public bool BlockFollowUp;
+        public enum Cue { None, Sand, Whistle }
+        public Cue VisualCue;
+        public readonly struct Sound
+        {
+            public readonly string Key;
+            public readonly float Volume;
+            internal Sound(string value)
+            {
+                var parts=value.Split(';');
+                if(parts.Length!=2 || string.IsNullOrWhiteSpace(parts[0]) ||
+                   !float.TryParse(parts[1],System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out float volume) ||
+                   !(volume>=0 && volume<=1))throw new ArgumentException("Invalid attack sound: "+value);
+                Key=parts[0];Volume=volume;
+            }
+        }
+        public Sound ReleaseSound,BounceSound,ContactSound,BounceContactSound;
+        internal static CrownAttackCsvData Find(string id)=>string.IsNullOrEmpty(id)?null:DataApi.GetData<CrownAttackCsvData>(id);
+        internal static bool HasCue(string id,Cue cue)=>Find(id)?.VisualCue==cue;
         public double DamageMultiplier=1;
         public TaskBlackboardInjection BuildBlackboard;
         public string DisplayNameKey,IconKey;
@@ -52,7 +72,7 @@ namespace HighLevelWar
         {
             get
             {
-                if(string.IsNullOrEmpty(DamageSourceAttackId) || DamageSourceAttackId==OwnMeleeDamageSource)return this;
+                if(string.IsNullOrEmpty(DamageSourceAttackId) || DamageSourceAttackId is OwnMeleeDamageSource or OwnRangedDamageSource)return this;
                 var source=DataApi.GetData<CrownAttackCsvData>(DamageSourceAttackId);
                 if(source==null || source.IsHealing || source.SkillOnly || !string.IsNullOrEmpty(source.DamageSourceAttackId))
                     throw new ArgumentException("Invalid ordinary damage source: "+Id);
@@ -68,6 +88,22 @@ namespace HighLevelWar
             Id=GetStringFromKey(nameof(Id)); DisplayName=GetStringFromKey(nameof(DisplayName));
             IconKey=GetStringFromKey(nameof(IconKey));
             if(string.IsNullOrWhiteSpace(IconKey))throw new ArgumentException("Missing attack icon: "+Id);
+            FollowUpModifier=GetStringFromKey(nameof(FollowUpModifier),"");
+            CloseOpeningId=GetStringFromKey(nameof(CloseOpeningId),"");
+            MarkSkillId=GetStringFromKey(nameof(MarkSkillId),"");
+            ConsumeMarkId=GetStringFromKey(nameof(ConsumeMarkId),"");
+            KillHealModifier=GetStringFromKey(nameof(KillHealModifier),"");
+            BlockFollowUp=ParseIntFromKey(nameof(BlockFollowUp),0)!=0;
+            VisualCue=ParseEnumFromKey<Cue>(nameof(VisualCue),Cue.None);
+            Sound ReadSound(string column)
+            {
+                string value=GetStringFromKey(column,"");
+                return string.IsNullOrEmpty(value)?default:new Sound(value);
+            }
+            ReleaseSound=ReadSound(nameof(ReleaseSound));
+            BounceSound=ReadSound(nameof(BounceSound));
+            ContactSound=ReadSound(nameof(ContactSound));
+            BounceContactSound=ReadSound(nameof(BounceContactSound));
             DamageSourceAttackId=GetStringFromKey(nameof(DamageSourceAttackId),"");
             string multiplier=GetStringFromKey(nameof(DamageMultiplier),"");
             DamageMultiplier=multiplier.Length==0?1:double.Parse(multiplier,CultureInfo.InvariantCulture);
@@ -141,8 +177,8 @@ namespace HighLevelWar
         {
             if(!(ReactionAudioVolume>=0 && ReactionAudioVolume<=1))
                 throw new ArgumentException("Invalid reaction sound volume: "+Id);
-            if((string.IsNullOrWhiteSpace(AttackEffectTask) || AttackEffectTask=="Inherit") && AttackEffectBlackboard.Entries.Count>0)
-                throw new ArgumentException("Attack effect parameters require a Task: "+Id);
+            CrownAnimationData.ValidateEffectParameters(Id,AttackEffectBlackboard,
+                !string.IsNullOrWhiteSpace(AttackEffectTask) && AttackEffectTask!="Inherit");
             if(DamageMultiplier<=0 || double.IsNaN(DamageMultiplier) || double.IsInfinity(DamageMultiplier) ||
                 DamageSourceAttackId==Id || IsHealing && !string.IsNullOrEmpty(DamageSourceAttackId) ||
                 AnimationGroupId==OwnMeleeDamageSource && DamageSourceAttackId!=OwnMeleeDamageSource)

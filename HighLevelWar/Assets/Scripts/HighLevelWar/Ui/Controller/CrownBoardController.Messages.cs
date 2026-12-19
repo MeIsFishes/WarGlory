@@ -96,14 +96,16 @@ namespace HighLevelWar
             if(playerNoticeTime>=PlayerNoticeEnterTime+PlayerNoticeHoldTime)ExitPlayerNotice();
         }
 
-        private void PostSkillFailure(string reason)
+        private void PostSkillFailure((string Message,string Key) failure)
         {
-            if(reason==LocApi.GetLocText("CROWN_SKILL_COOLING"))ShowPlayerNotice("CROWN_SKILL_COOLING");
-            else if(reason==LocApi.GetLocText("CROWN_SKILL_SP_LOW"))ShowPlayerNotice("CROWN_PLAYER_NOTICE_ACTION_POINTS");
-            else if(reason==LocApi.GetLocText("CROWN_SKILL_ACTION_USED"))ShowPlayerNotice("CROWN_SKILL_ACTION_USED");
-            else if(reason==LocApi.GetLocText(CrownSkillTossRules.LandingOccupiedLocKey))ShowPlayerNotice(CrownSkillTossRules.LandingOccupiedLocKey);
-            else if(reason==LocApi.GetLocText(CrownSkillTossRules.NoLandingLocKey))ShowPlayerNotice(CrownSkillTossRules.NoLandingLocKey);
-            else PostBattleMessage(reason);
+            switch(failure.Key)
+            {
+                case "CROWN_SKILL_SP_LOW":ShowPlayerNotice("CROWN_PLAYER_NOTICE_ACTION_POINTS");break;
+                case "CROWN_SKILL_COOLING":case "CROWN_SKILL_ACTION_USED":
+                case CrownSkillTossRules.LandingOccupiedLocKey:case CrownSkillTossRules.NoLandingLocKey:
+                case CrownMythicRitualRules.NoEntryKey:ShowPlayerNotice(failure.Key);break;
+                default:PostBattleMessage(failure.Message);break;
+            }
         }
 
         private static float DropdownColumn(RectTransform frame,RectTransform hud)
@@ -118,8 +120,7 @@ namespace HighLevelWar
             if(source==m_View.CellInfo)return space.InverseTransformPoint(source.position);
             var dropdown=Match(Dropdown) ?? Match(headquartersDropdown) ??
                 Match(UiApi.GetUiController<CrownTechnologyController>()?.VisibleDropdown) ??
-                Match(UiApi.GetUiController<CrownUnitOverviewController>()?.VisibleDropdown) ??
-                Match(UiApi.GetUiController<CrownUpgradeController>()?.VisibleDropdown);
+                Match(UiApi.GetUiController<CrownUnitOverviewController>()?.VisibleDropdown);
             if(dropdown==null)return null;
 
             var hud=(RectTransform)BattleMessageRoot.parent;
@@ -152,7 +153,6 @@ namespace HighLevelWar
             IncludeDropdown(headquartersDropdown.Frame);
             IncludeDropdown(UiApi.GetUiController<CrownTechnologyController>()?.VisibleDropdownFrame);
             IncludeDropdown(unitOverview);
-            IncludeDropdown(UiApi.GetUiController<CrownUpgradeController>()?.VisibleDropdownFrame);
 
             var preview=UiApi.GetUiController<CrownHeroPreviewController>();
             var detail=preview?.VisiblePanelFor(heroMenu) ?? preview?.VisiblePanelFor(unitOverview);
@@ -257,7 +257,7 @@ namespace HighLevelWar
                     PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",OwnerName(state,entry.Player)));
                 else if(entry.Kind==CrownMythicRitualRules.InterruptedKind)
                     PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",OwnerName(state,entry.Player)));
-                else if(entry.Kind=="召唤" && entry.Spawn!=null && !string.IsNullOrEmpty(entry.SubjectId) &&
+                else if(entry.Kind==CrownEventKind.Summon && entry.Spawn!=null && !string.IsNullOrEmpty(entry.SubjectId) &&
                     DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId)!=null)
                     PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",OwnerName(state,entry.Player),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
             }
@@ -284,7 +284,7 @@ namespace HighLevelWar
                     PostBattleMessage(LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_HIT",entry.HpLoss,entry.HpAfter),true);
                 return;
             }
-            bool healing=entry.Kind is "治疗" or "区域治疗";
+            bool healing=entry.Kind is CrownEventKind.Heal or CrownEventKind.AreaHeal;
             if(!healing && !CrownPresentation.IsDamage(entry))return;
             long amount=healing?-(long)entry.HpLoss:(long)entry.HpLoss+entry.ShieldLoss+entry.TemporaryShieldLoss;
             if(amount<=0)return;

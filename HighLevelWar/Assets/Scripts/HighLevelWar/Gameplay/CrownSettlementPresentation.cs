@@ -11,10 +11,10 @@ namespace HighLevelWar
         public const string CollapseSound = "Crown_Settlement_RubbleCollapse";
         public const float ModelSwapSeconds = 2.4f;
         public const float TransitionSeconds = 3.5f;
-        internal const string CompletedKind = "建筑完成";
+        internal const string CompletedKind = CrownEventKind.BuildCompleted;
 
         public static bool IsAnimated(CrownBattleEvent entry) =>
-            (entry.Kind == CompletedKind || entry.Kind == "建筑拆除" || entry.Kind == "取消建造");
+            (entry.Kind == CompletedKind || entry.Kind == CrownEventKind.Demolish || entry.Kind == CrownEventKind.BuildCancelled);
 
         public static float Duration(CrownBattleEvent entry,CrownBuildingDefinition definition)
         {

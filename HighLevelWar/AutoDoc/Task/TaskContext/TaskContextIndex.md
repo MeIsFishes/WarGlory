@@ -22,7 +22,7 @@
 | TaskContextCrownGlobalIncome.md | HighLevelWar.TaskContextCrownGlobalIncome | 否 | 玩家经济 | 承载玩家本次全局收入增量。 |
 | TaskContextCrownModifier.md | HighLevelWar.TaskContextCrownModifier | 否 | 修正查询 | 承载目标、种类及只读查询结果。 |
 
-| TaskContextCrownAnimationEvent.md | HighLevelWar.TaskContextCrownAnimationEvent | 否 | 动画事件 | 承载区域炸裂、主体、互动方、候选帧范围及选择输出、事件帧/音频出口、投射物与位移、虚影、独立特效样式。 |
+| TaskContextCrownAnimationEvent.md | HighLevelWar.TaskContextCrownAnimationEvent | 否 | 动画事件 | 承载区域炸裂、主体、互动方、候选帧范围及选择输出、事件帧/音频出口、发射布局与朝向、投射物与位移、虚影、独立特效样式。 |
 | `TaskContextCrownAttributeSourceSet.md` | `HighLevelWar.TaskContextCrownAttributeSourceSet` | 否 | 属性来源 | 承载一次玩家命名空间与完整属性来源集合替换输入。 |
 | TaskContextCrownSkill.md | HighLevelWar.TaskContextCrownSkill | 否 | 单位技能 | 承载技能施放格查询、区域或确定性链目标、足迹值快照、效果输入与同步回调。 |
 | TaskContextCrownUnitModel.md | HighLevelWar.TaskContextCrownUnitModel | 否 | 模型条件 | 只读单位与军队事实及独立候选条件黑板。 |

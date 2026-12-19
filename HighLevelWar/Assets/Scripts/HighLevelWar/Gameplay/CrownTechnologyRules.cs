@@ -92,7 +92,7 @@ namespace HighLevelWar
     public static class CrownTechnologyRules
     {
         public const string SourcePrefix="technology:";
-        internal const string CompletedKind="研发完成";
+        internal const string CompletedKind=CrownEventKind.ResearchCompleted;
         public static bool HasCatalog(CrownFaction faction)
         {
             foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.SupportsFaction(faction))return true;
@@ -171,6 +171,9 @@ namespace HighLevelWar
         private static void ValidatePrerequisites(CrownTechnologyCsvData data,HashSet<string> visiting,HashSet<string> complete)
         {
             if(complete.Contains(data.Id))return;
+            foreach(var faction in data.Factions)
+                if(Array.IndexOf(CrownFactionCsvData.Get(faction).TechnologyBuildingKeys,data.BuildingKey(faction))<0)
+                    throw new ArgumentException("Technology building is not in the faction catalog: "+data.Id+"/"+faction);
             if(!visiting.Add(data.Id))throw new ArgumentException("Technology prerequisite cycle: "+data.Id);
             var references=new HashSet<string>();
             foreach(var id in data.Prerequisites)
@@ -246,7 +249,7 @@ namespace HighLevelWar
             CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer,technology.Food,technology.Gold);
             army.Progression.Research=new CrownResearchState{TechnologyId=id,Remaining=technology.Turns,SubmittedTurn=army.Info.OwnTurn};
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0417")+technology.DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0418");
-            Record(state,home,technology,"开始研发");
+            Record(state,home,technology,CrownEventKind.ResearchStarted);
             CrownResourceRules.Changed(state);
             UnityEngine.Debug.Log("[CrownFlow] research-start player="+state.CurrentPlayer+" technology="+id+" turn="+army.Info.OwnTurn+" paid="+technology.Food+"/"+technology.Gold);
             return null;
@@ -340,7 +343,7 @@ namespace HighLevelWar
                 (long)modifier.Value.EffectAmount*Math.Max(0,prosperityLost)+(long)modifier.Value.SecondaryAmount*Math.Max(0,buildingsRemoved));
             if(reward<=0)return;
             economy.Gold+=reward;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="掠夺",GoldDelta=reward,Player=player,SubjectId=building.Id,Cell=building.Anchor});
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Plunder,GoldDelta=reward,Player=player,SubjectId=building.Id,Cell=building.Anchor});
             CrownResourceRules.Changed(state);
         }
 
@@ -405,7 +408,7 @@ namespace HighLevelWar
             if(building==null || building.Order==CrownOrderKind.None)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0425");
             string name=building.Order==CrownOrderKind.Construction?BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_Order"):
                 building.Order==CrownOrderKind.Upgrade?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0120"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0427")+DataApi.GetData<CrownUnitCsvData>(building.UnitId)?.DisplayName;
-            if(building.Order==CrownOrderKind.Recruit && building.ProductionTotal>1)name+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0128")+building.ProductionRemaining+"/"+building.ProductionTotal+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0428");
+            if(building.HasPendingRecruitment && building.ProductionTotal>1)name+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0128")+building.ProductionRemaining+"/"+building.ProductionTotal+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0428");
             return name+" · "+(building.Remaining==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0429"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0430")+building.Remaining+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0431"))+
                 (string.IsNullOrEmpty(building.PauseReason)?"":BbxCommon.LocApi.GetLocText("CROWN_TEXT_0432")+building.PauseReason);
         }

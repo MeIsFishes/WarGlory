@@ -191,7 +191,7 @@ namespace HighLevelWar
                 int owner=building.Owner;
                 var faction=owner>=0?shown.Armies[owner].Info.Faction:CrownFaction.Empire;
                 int tier=definition.Headquarters?Mathf.Max(1,building.Tier):1;
-                bool upgrading=definition.Headquarters&&hasEvent&&entry.Kind=="主城升级"&&entry.Cell.Equals(definition.Anchor)&&CrownBattleLog.CanRead(entry,observer);
+                bool upgrading=definition.Headquarters&&hasEvent&&entry.Kind==CrownEventKind.CapitalUpgrade&&entry.Cell.Equals(definition.Anchor)&&CrownBattleLog.CanRead(entry,observer);
                 if(upgrading)tier=entry.HpAfter;
                 if(definition.Headquarters)model=catalog.HeadquartersTemplate(faction,tier);
                 var appearance=layout.Document.Find(faction,definition.Headquarters?"tier-"+tier:"empty",owner>=0,definition.TemplateId,

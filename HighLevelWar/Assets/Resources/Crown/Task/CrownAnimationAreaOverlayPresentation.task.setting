@@ -82,13 +82,13 @@
           "Source": "Blackboard",
           "Value": "Overlay.AimMode"
         },
-        "OriginOffsetX": {
+        "EffectOffsetX": {
           "Source": "Blackboard",
-          "Value": "Overlay.OriginOffsetX"
+          "Value": "EffectOffsetX"
         },
-        "OriginOffsetY": {
+        "EffectOffsetY": {
           "Source": "Blackboard",
-          "Value": "Overlay.OriginOffsetY"
+          "Value": "EffectOffsetY"
         },
         "FadeOutSeconds": {
           "Source": "Blackboard",

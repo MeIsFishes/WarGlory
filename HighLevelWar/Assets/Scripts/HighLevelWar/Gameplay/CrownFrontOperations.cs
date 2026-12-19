@@ -21,7 +21,7 @@ namespace HighLevelWar
         }
         internal static long PendingPopulation(CrownBattleState s,int player,int squadId)
         {
-            long n=0;foreach(var b in s.Buildings)if(b.Owner==player && b.AiMobilizationId==squadId && b.Order==CrownOrderKind.Recruit)
+            long n=0;foreach(var b in s.Buildings)if(b.Owner==player && b.AiMobilizationId==squadId && b.HasPendingRecruitment)
                 n+=(long)CrownAttributeRules.ForPlayer(s,b.Owner,b.UnitId).Supply*CrownEconomyRules.PendingUnits(b);
             return n;
         }
@@ -164,7 +164,7 @@ namespace HighLevelWar
                 {
                     var squad=Squad(s,player,route.SquadId);if(squad==null)continue;
                     foreach(int id in squad.Members){var u=c.Friendly.Find(x=>x.Id==id);if(u!=null){u.Strategy.Clear();u.SquadRole=ECrownSquadMemberRole.None;}}
-                    foreach(var b in s.Buildings)if(b.Owner==player && b.AiMobilizationId==squad.MobilizationId){b.AiMobilizationId=0;b.AiObjective=null;}
+                    foreach(var b in s.Buildings)if(b.Owner==player && b.AiMobilizationId==squad.MobilizationId){b.AiMobilizationId=0;}
                     army.Ai.Squads.Remove(squad);
                 }
             }
@@ -272,7 +272,7 @@ namespace HighLevelWar
                     {if(unit!=null){unit.Strategy.Clear();unit.SquadRole=ECrownSquadMemberRole.None;}q.Members.RemoveAt(i);}
                     else SetDuty(s,unit,batch,route,q);
                 }
-                foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId){b.AiMobilizationId=0;b.AiObjective=null;}
+                foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId){b.AiMobilizationId=0;}
                 route.RealizedPopulation=Population(s,q);route.PlannedPopulation=route.RealizedPopulation;
             }
             // Released production can serve a successor during this same own turn.

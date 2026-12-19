@@ -97,7 +97,7 @@ namespace HighLevelWar
             properties.SetVector("_CrownUvRect",rectangle);
             Renderer.SetPropertyBlock(properties);
         }
-        private void RefreshGeometry()
+        internal void RefreshGeometry()
         {
             if(Renderer==null || Renderer.sprite==null)return;
             var spriteBounds=Renderer.sprite.bounds;var rect=rectTransform.rect;

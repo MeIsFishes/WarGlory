@@ -5,6 +5,7 @@ Shader "Crown/Effects/SummonEntranceSmoke"
         [PerRendererData] _MainTex ("Sprite texture", 2D) = "white" {}
         [PerRendererData] _Playback ("Seconds and opacity", Vector) = (0,0,1,0)
         [PerRendererData] _Impact ("Normalized playback", Float) = 0
+        [PerRendererData] _BeamSpan ("Smoke trail length in half heights", Float) = 0
     }
     SubShader
     {
@@ -19,7 +20,7 @@ Shader "Crown/Effects/SummonEntranceSmoke"
             #include "UnityCG.cginc"
 
             float4 _Playback;
-            float _Impact;
+            float _Impact, _BeamSpan;
             static const float Ground = -.72;
 
             struct Varyings
@@ -70,9 +71,39 @@ Shader "Crown/Effects/SummonEntranceSmoke"
                 return front + back*(1-front.a);
             }
 
+            float4 SmokeTrail(float2 uv)
+            {
+                // The full muzzle-to-impact line is visible immediately. Only the smoke drifts.
+                float span=max(.01,_BeamSpan-1);
+                float x=(uv.x+1)*.5*_BeamSpan;
+                float t=saturate(x/span);
+                float age=_Playback.x;
+                float seed=frac(_BeamSpan*7.73+_Playback.w*.319)*37;
+                float curl=Noise(float2(x*1.45-age*1.9,seed+age));
+                float diffusion=saturate(age*3.5);
+                float y=uv.y-(curl-.5)*(.08+.24*diffusion)*smoothstep(0,.15,t);
+                float2 p=float2(x*1.8-age*3,y*5+seed);
+                float grain=.62*Noise(p)+.25*Noise(p*2.1)+.13*Noise(p*4.3);
+                float width=(.14+.16*diffusion+.04*t)*(.64+grain);
+                float body=1-smoothstep(width*.22,width*1.62,abs(y));
+                float core=1-smoothstep(.035,.115,abs(y));
+                float edge=x-span+abs(y)*1.25+(.5-grain)*.28;
+                float alpha=max(core*(.74-.45*diffusion),body*(.30+.48*grain))*(1-smoothstep(-.32,.38,edge));
+                float3 ash=lerp(float3(.46,.48,.51),float3(.91,.90,.86),saturate(grain*1.45-.12));
+                // Tint the same smoke from cool ash to gold and ember, without a separate tip.
+                float heat=saturate(t+(grain-.5)*.10);
+                float3 gold=float3(1,.76,.32);
+                float3 ember=float3(1,.29,.085);
+                float3 warm=lerp(gold,ember,smoothstep(.59,1,heat)*(1-.27*core));
+                float tint=smoothstep(.12,.90,heat)*(1-.65*diffusion);
+                float3 smoke=lerp(ash,warm*(.78+.36*grain),tint);
+                return float4(smoke*alpha,alpha);
+            }
+
             float4 frag(Varyings input) : SV_Target
             {
                 float2 uv=input.uv;
+                if(_BeamSpan>0)return SmokeTrail(uv)*saturate(_Playback.z);
                 float4 smoke=Puff(uv,-.35,float2(-.22,.56),float2(.34,.39),0,.82,1.5);
                 smoke=Over(Puff(uv,.32,float2(.22,.60),float2(.35,.40),.02,.81,7.1),smoke);
                 smoke=Over(Puff(uv,-.03,float2(-.20,.81),float2(.37,.38),.09,.88,12.7),smoke);

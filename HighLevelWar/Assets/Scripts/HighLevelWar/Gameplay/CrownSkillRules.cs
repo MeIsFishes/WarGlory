@@ -13,6 +13,34 @@ namespace HighLevelWar
     }
     public static partial class CrownSkillRules
     {
+        // The same graph can be used by any number of skills. Only graph-specific constraints belong here.
+        private static readonly Dictionary<string,Func<CrownSkillCsvData,bool>> InputChecks=new(StringComparer.Ordinal)
+        {
+            ["CrownSkillCrossCells"]=CrownSkillAreaRules.ValidCross,
+            ["CrownSkillDirectionalCells"]=CrownSkillAreaRules.ValidDirection,
+            ["CrownSkillLocalAreaEffects"]=CrownSkillAreaRules.MatchesCastArea,
+            ["CrownSkillAreaBarrier"]=CrownSkillAreaRules.MatchesCastArea,
+            ["CrownSkillFrostBreath"]=CrownBuffRules.ValidFreeze,
+            ["CrownSkillFrostfall"]=CrownBuffRules.ValidFreeze,
+            ["CrownSkillPrayer"]=CrownChannelRules.ValidDelay,
+            ["CrownSkillBaptism"]=CrownBaptismRules.ValidInputs,
+            ["CrownSkillHornToss"]=CrownSkillTossRules.ValidArea,
+            ["CrownSkillFireblast"]=TaskOnceCrownRollSpellCount.ValidRepeat,
+            ["CrownSkillIgnite"]=TaskOnceCrownRollSpellCount.ValidRepeat,
+            ["CrownSkillBloodlust"]=TaskOnceCrownRollSpellCount.ValidBloodlust,
+            ["CrownSkillReload"]=s=>!string.IsNullOrEmpty(s.RequiredBuff),
+            ["CrownSkillBuildWatchtower"]=s=>!string.IsNullOrEmpty(s.SummonId)
+        };
+
+        internal static void ValidateInputs(CrownSkillCsvData skill)
+        {
+            if(InputChecks.TryGetValue(skill.CastCellTask,out var cells) && !cells(skill))
+                throw new ArgumentException("Invalid skill geometry: "+skill.Id+" / "+skill.CastCellTask);
+            if(InputChecks.TryGetValue(skill.EffectTask,out var effect) && !effect(skill))
+                throw new ArgumentException("Invalid skill parameters: "+skill.Id+" / "+skill.EffectTask);
+            if(!string.IsNullOrEmpty(skill.EffectBlackboard.GetString("GrowthKey")))CrownKillGrowth.Validate(skill);
+        }
+
         private static readonly Unity.Profiling.ProfilerMarker executeMarker=new("HighLevelWar.Logic.Skill");
         public static string Description(CrownSkillCsvData skill,string unitId=null)
             =>DescriptionFor(skill,string.IsNullOrEmpty(unitId)?null:DataApi.GetData<CrownUnitCsvData>(unitId));
@@ -85,6 +113,7 @@ namespace HighLevelWar
             if(skill.IsPassive)MountPassive(unit,skill);
             if(unit.Skills.Exists(x=>x.Id==id))return;
             unit.Skills.Add(new CrownUnitSkillState{Id=id});
+            if(skill.IsPassive)unit.RestoredInnateSkills=null;
             CrownUnitChanges.Detail(unit,CrownUnitChangeKind.SkillSet);
         }
         public static void SetActiveSlot(CrownUnitState unit,string slotKey,string skillId,int slotOrder=0)
@@ -135,64 +164,24 @@ namespace HighLevelWar
         {
             foreach(var mounted in unit.PassiveSkills)mounted.CollectToPool();
             unit.PassiveSkills.Clear();
+            unit.RestoredInnateSkills=null;
         }
         internal static void EnsurePassives(CrownUnitState unit)
         {
-            const string legacySplash="mammoth-splash", meleeBlast="grizzik-chain-blast", rangedBlast="grizzik-ranged-splash";
             var definition=DataApi.GetData<CrownUnitCsvData>(unit.UnitId);
-            if(definition?.IsSummon==true)
+            var innate=definition?.SkillIds ?? Array.Empty<string>();
+            if(!ReferenceEquals(unit.RestoredInnateSkills,innate))
             {
-                RemoveRetiredSummonBlast(unit,definition.SkillIds,meleeBlast);
-                RemoveRetiredSummonBlast(unit,definition.SkillIds,rangedBlast);
+                CrownBattleMigration.RestorePassiveLoadout(unit,definition);
+                unit.RestoredInnateSkills=innate;
             }
-            int legacy=unit.Skills.FindIndex(owned=>owned.Id==legacySplash);
-            bool ownsMelee=unit.Skills.Exists(owned=>owned.Id==meleeBlast);
-            bool restoresMelee=(legacy>=0 || ownsMelee) && definition!=null &&
-                Array.IndexOf(definition.SkillIds,meleeBlast)>=0;
-            if(restoresMelee && legacy>=0)
-            {
-                int mounted=unit.PassiveSkills.FindIndex(passive=>passive.Skill.Id==legacySplash);
-                if(mounted>=0)
-                {
-                    var passive=unit.PassiveSkills[mounted];
-                    unit.PassiveSkills.RemoveAt(mounted);passive.CollectToPool();
-                }
-                CrownUnitChanges.Detail(unit,CrownUnitChangeKind.SkillSet);
-                if(ownsMelee)unit.Skills.RemoveAt(legacy);
-                else
-                {
-                    var owned=unit.Skills[legacy];
-                    owned.Id=meleeBlast;unit.Skills[legacy]=owned;
-                }
-            }
-            // Restored summons can predate passive abilities now innate to their recipe.
-            if(definition?.IsSummon==true)
-            {
-                foreach(string id in definition.SkillIds)
-                    if(!unit.Skills.Exists(owned=>owned.Id==id) && DataApi.GetData<CrownSkillCsvData>(id)?.IsPassive==true)
-                        Grant(unit,id);
-            }
-            else if(restoresMelee && Array.IndexOf(definition.SkillIds,rangedBlast)>=0 && !unit.Skills.Exists(owned=>owned.Id==rangedBlast))
-                Grant(unit,rangedBlast);
             foreach(var owned in unit.Skills)
             {
                 var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
                 if(skill?.IsPassive==true)MountPassive(unit,skill);
             }
         }
-        private static void RemoveRetiredSummonBlast(CrownUnitState unit,string[] innateSkills,string skillId)
-        {
-            if(Array.IndexOf(innateSkills,skillId)>=0)return;
-            int owned=unit.Skills.FindIndex(s=>s.Id==skillId);
-            if(owned<0)return;
-            int mounted=unit.PassiveSkills.FindIndex(passive=>passive.Skill.Id==skillId);
-            if(mounted>=0)
-            {
-                var passive=unit.PassiveSkills[mounted];
-                unit.PassiveSkills.RemoveAt(mounted);passive.CollectToPool();
-            }
-            if(unit.Skills.RemoveAll(s=>s.Id==skillId)>0)CrownUnitChanges.Detail(unit,CrownUnitChangeKind.SkillSet);
-        }
+
         internal static CrownAttributeSource DescribePassiveSource(CrownSkillCsvData skill)
         {
             var c=TaskApi.CreateContext<TaskContextCrownPassive>();
@@ -240,6 +229,8 @@ namespace HighLevelWar
                 // Serialized snapshots carry identities only; rebuild listeners lazily before the first event.
                 EnsurePassives(unit);
                 foreach(var mounted in unit.PassiveSkills)DispatchMounted(mounted,source);
+                if(source.Event==CrownCombatEventKind.DeathsSettled && source.Deaths!=null)
+                    CrownKillGrowth.Settle(unit,source);
             }
         }
         private static void DispatchMounted(TaskContextCrownPassive mount,TaskContextCrownBuff source)
@@ -334,14 +325,19 @@ namespace HighLevelWar
             try{return c.MaximumRange;}finally{c.CollectToPool();}
         }
         public static string AvailabilityProblem(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill)
+            =>AvailabilityProblem(state,unit,skill,out _);
+        internal static string AvailabilityProblem(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,out string key)
         {
-            string problem=AvailableCells(state,unit,skill,out var range,cacheGrid:false);
+            string problem=AvailableCells(state,unit,skill,out var range,out key,cacheGrid:false);
             range?.CollectToPool();
             return problem;
         }
         internal static string AvailableCells(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,out TaskContextCrownSkill range,bool cacheGrid=true)
+            =>AvailableCells(state,unit,skill,out range,out _,cacheGrid);
+        private static string AvailableCells(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,
+            out TaskContextCrownSkill range,out string key,bool cacheGrid=true)
         {
-            range=null;
+            range=null;key=null;
             if(unit==null || unit.Hp<=0 || skill==null || unit.Owner!=state.CurrentPlayer)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             if(skill.IsPassive)return LocApi.GetLocText("CROWN_SKILL_PASSIVE_STATUS");
             if(!MatchesModel(unit,skill))return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
@@ -352,12 +348,12 @@ namespace HighLevelWar
             if(ownedIndex<0)return LocApi.GetLocText("CROWN_SKILL_UNOWNED");
             if(CrownBuffRules.SkillStatusTurns(state,unit,skill.Id)>0)return LocApi.GetLocText("CROWN_SKILL_ALREADY_ACTIVE");
             var owned=unit.Skills[ownedIndex];
-            if(skill.UsesAttackAction && unit.Acted && !skill.FreeAttackActionOnSelf)return LocApi.GetLocText("CROWN_SKILL_ACTION_USED");
-            if(unit.Sp<Cost(unit,skill))return LocApi.GetLocText("CROWN_SKILL_SP_LOW");
+            if(skill.UsesAttackAction && unit.Acted && !skill.FreeAttackActionOnSelf)return LocApi.GetLocText(key="CROWN_SKILL_ACTION_USED");
+            if(unit.Sp<Cost(unit,skill))return LocApi.GetLocText(key="CROWN_SKILL_SP_LOW");
             var economy=state.Armies[unit.Owner].Economy;
             if(skill.GoldCost>0 && economy.Gold<skill.GoldCost)return LocApi.GetLocText("CROWN_SKILL_GOLD_LOW");
             if(skill.FoodCost>0 && economy.Food<skill.FoodCost)return LocApi.GetLocText("CROWN_SKILL_FOOD_LOW");
-            if(owned.ReadyOwnTurn>state.Armies[unit.Owner].Info.OwnTurn)return LocApi.GetLocText("CROWN_SKILL_COOLING");
+            if(owned.ReadyOwnTurn>state.Armies[unit.Owner].Info.OwnTurn)return LocApi.GetLocText(key="CROWN_SKILL_COOLING");
             if(!string.IsNullOrEmpty(skill.RequiredBuff) && !unit.Buffs.Exists(x=>x.Kind==Enum.Parse<CrownBuffKind>(skill.RequiredBuff)))return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
             TaskContextCrownSkill query=null;
             try
@@ -387,13 +383,15 @@ namespace HighLevelWar
             finally{query?.CollectToPool();}
         }
         public static string Error(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,CrownUnitState target,CrownCell cell)
+            =>Error(state,unit,skill,target,cell,out _);
+        internal static string Error(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,CrownUnitState target,CrownCell cell,out string key)
         {
-            string problem=AvailableCells(state,unit,skill,out var range);if(problem!=null)return problem;
+            string problem=AvailableCells(state,unit,skill,out var range,out key);if(problem!=null)return problem;
             try
             {
                 ResolveCastMode(unit,skill,ref target,ref cell);
                 var c=QueryCells(state,unit,skill,cell,range:range);
-                try{return TargetError(c,target);}finally{c.CollectToPool();}
+                try{string error=TargetError(c,target);key=c.ProblemKey;return error;}finally{c.CollectToPool();}
             }
             finally{range.CollectToPool();}
         }
@@ -422,7 +420,7 @@ namespace HighLevelWar
         private static string TargetProblem(TaskContextCrownSkill c,CrownUnitState target,CrownCell cell)
         {
             if(c.Problem!=null)return c.Problem;
-            if(c.Unit.Acted && c.Skill.FreeAttackActionOnSelf && c.Unit!=target)return LocApi.GetLocText("CROWN_SKILL_ACTION_USED");
+            if(c.Unit.Acted && c.Skill.FreeAttackActionOnSelf && c.Unit!=target)return LocApi.GetLocText(c.ProblemKey="CROWN_SKILL_ACTION_USED");
             if(c.Skill.CastMode!=ECrownSkillCastMode.Default || c.TargetType==ECrownSkillTarget.Instant)return null;
             if(c.TargetType is ECrownSkillTarget.Enemy or ECrownSkillTarget.Friendly)
             {
@@ -485,13 +483,14 @@ namespace HighLevelWar
             string error=TargetProblem(query,target,query.Cell);
             if(error!=null || string.IsNullOrEmpty(query.Skill.PreviewTargetTask))return error;
             var preview=PreviewTargets(query.State,query.Unit,query.Skill,target,query.Cell);
-            try{return preview.Problem;}finally{preview.CollectToPool();}
+            try{query.ProblemKey=preview.ProblemKey;return preview.Problem;}finally{preview.CollectToPool();}
         }
 
         public static string Execute(CrownBattleState state,CrownAction action)
-            =>Execute(state,action,null);
-        internal static string Execute(CrownBattleState state,CrownAction action,CastTarget? supplied)
+            =>Execute(state,action,null,out _);
+        internal static string Execute(CrownBattleState state,CrownAction action,CastTarget? supplied,out string failureKey)
         {
+            failureKey=null;
             using var profile=executeMarker.Auto();
             var unit=state.Units.Find(x=>x.Id==action.Unit);var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
             var target=state.Units.Find(x=>x.Id==action.Target);
@@ -499,7 +498,7 @@ namespace HighLevelWar
             TaskContextCrownSkill query=null;
             if(!supplied.HasValue)
             {
-                string error=AvailableCells(state,unit,skill,out var range);if(error!=null)return error;
+                string error=AvailableCells(state,unit,skill,out var range,out failureKey);if(error!=null)return error;
                 try
                 {
                     ResolveCastMode(unit,skill,ref target,ref action.Destination);
@@ -514,7 +513,7 @@ namespace HighLevelWar
             {
                 if(query!=null)
                 {
-                    string error=TargetError(query,target);if(error!=null)return error;
+                    string error=TargetError(query,target);if(error!=null){failureKey=query.ProblemKey;return error;}
                 }
                 var selected=supplied??new CastTarget(query,target,false);
                 // Only explicitly shared CSV inputs recur across stages, never runtime writes.
@@ -555,7 +554,7 @@ namespace HighLevelWar
                         context.CombatEvents.AttackId=skill.AttackId;context.CombatEvents.SkillId=skill.Id;
                         context.CombatEvents.SourceId="skill:"+skill.Id;context.CombatEvents.SourceName=skill.DisplayName;
                         var previousChannel=unit.Channel;
-                        bool interrupts=previousChannel?.Kind==ECrownChannelKind.LifeDrain && !skill.CancelChannel;
+                        bool interrupts=previousChannel?.Policy.InterruptOnAction==true && !skill.CancelChannel;
                         int interruptionEvent=state.Events.Count;
                         int interruptionLog=state.PendingLog?.Entries.Count??-1;
                         if(interrupts)CrownChannelRules.Cancel(state,unit,"skill");
@@ -565,7 +564,7 @@ namespace HighLevelWar
                         {
                             if(interrupts)
                             {
-                                CrownLifeDrainRules.RestoreInterruptedCast(state,unit,previousChannel);
+                                previousChannel.Policy.Restore(state,unit,previousChannel);
                                 state.Events.RemoveAt(interruptionEvent);
                                 if(interruptionLog>=0)state.PendingLog.Entries.RemoveAt(interruptionLog);
                             }
@@ -603,15 +602,14 @@ namespace HighLevelWar
                         }
                         unit.Sp-=Cost(unit,skill);int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);var owned=unit.Skills[index];
                         owned.ReadyOwnTurn=checked(state.Armies[unit.Owner].Info.OwnTurn+skill.Cooldown);SetCooldown(unit,index,owned);
-                        bool deferred=unit.Channel?.Kind==ECrownChannelKind.LifeDrain && unit.Channel.SkillId==skill.Id;
+                        bool deferred=unit.Channel?.Policy.DeferAttackCost==true && unit.Channel.SkillId==skill.Id;
                         if(skill.UsesAttackAction && !deferred && !(skill.FreeAttackActionOnSelf && selected.Target==unit))unit.Acted=true;
                         CrownBuffRules.Dispatch(state,CrownCombatEventKind.SkillCompleted,unit,target:selected.Target,skillId:skill.Id,deaths:state.PendingAttackDeaths);
                         if(unit.Hp>0 && selected.Target!=null && context.GetBlackBoardLongValue("RefreshActionOnKill")!=0)
                             foreach(var death in state.PendingAttackDeaths)
                                 if(death.TargetId==selected.Target.Id && death.IsEnemyKillBy(state,unit))
                                 {
-                                    unit.Acted=false;unit.Moved=false;unit.MovementSpent=0;
-                                    CrownUnitChanges.Detail(unit);
+                                    CrownSkillRecovery.RefreshAction(unit);
                                     break;
                                 }
                         committed=true;
@@ -627,9 +625,25 @@ namespace HighLevelWar
             }
             finally{query?.CollectToPool();CrownCombatRules.CollectDead(state);}
         }
+        private static CrownAiUnitTacticsData UnitTactics(CrownBattleState state,CrownUnitState unit)
+            =>(state.PointScenario?.TacticsFor(unit.Owner) ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
+
+        private static bool GeneralCandidate(CrownSkillCsvData skill,CrownAiUnitTacticsData row)
+            =>!skill.IsPassive && skill.Id!=row?.StandoffSkill && row?.ChainSkillWeights?.ContainsKey(skill.Id)!=true;
+
+        internal static CrownSkillCsvData FindPolicy(CrownUnitState unit,ECrownSkillAiPolicy policy)
+        {
+            foreach(var owned in unit.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                if(skill?.AiPolicy==policy)return skill;
+            }
+            return null;
+        }
+
         internal static CrownAction? AiAction(CrownBattleState state,CrownUnitState unit)
         {
-            var tactics=(state.PointScenario?.TacticsFor(unit.Owner) ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
+            var tactics=UnitTactics(state,unit);
             if(tactics?.StandoffSkill!=null)
             {
                 var shot=PlanBombardment(state,unit,DataApi.GetData<CrownSkillCsvData>(tactics.StandoffSkill));
@@ -642,9 +656,8 @@ namespace HighLevelWar
             }
             foreach(var owned in unit.Skills)
             {
-                if(owned.Id==tactics?.StandoffSkill || tactics?.ChainSkillWeights?.ContainsKey(owned.Id)==true)continue;
                 var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
-                if(skill.IsPassive || AvailableCells(state,unit,skill,out var candidates)!=null)continue;
+                if(!GeneralCandidate(skill,tactics) || AvailableCells(state,unit,skill,out var candidates)!=null)continue;
                 try
                 {
                     int relocationRange=CrownSkillRelocationRules.Range(skill);

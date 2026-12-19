@@ -41,6 +41,14 @@
                 "ProjectileId": {
                     "Source": "Blackboard",
                     "Value": "Crown.Projectile.Strong.Id"
+                },
+                "EffectOffsetX": {
+                    "Source": "Blackboard",
+                    "Value": "EffectOffsetX"
+                },
+                "EffectOffsetY": {
+                    "Source": "Blackboard",
+                    "Value": "EffectOffsetY"
                 }
             },
             "ConnectPoints": {},
@@ -108,6 +116,14 @@
                 "ProjectileId": {
                     "Source": "Blackboard",
                     "Value": "Crown.Projectile.Normal.Id"
+                },
+                "EffectOffsetX": {
+                    "Source": "Blackboard",
+                    "Value": "EffectOffsetX"
+                },
+                "EffectOffsetY": {
+                    "Source": "Blackboard",
+                    "Value": "EffectOffsetY"
                 }
             },
             "ConnectPoints": {},

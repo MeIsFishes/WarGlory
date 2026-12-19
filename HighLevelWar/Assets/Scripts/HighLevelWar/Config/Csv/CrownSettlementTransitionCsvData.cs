@@ -144,8 +144,8 @@ namespace HighLevelWar
                 throw new InvalidOperationException("Missing whole settlement event.");
             var from = CrownSettlementModels.Snapshot(definition.SettlementTemplateId, entry.Settlement.Before);
             var to = CrownSettlementModels.Snapshot(definition.SettlementTemplateId, entry.Settlement.After);
-            var kind = entry.Kind == "建筑完成" ? ECrownSettlementTransitionKind.Build :
-                entry.Kind == "取消建造" ? ECrownSettlementTransitionKind.Cancel : ECrownSettlementTransitionKind.Demolish;
+            var kind = entry.Kind == CrownEventKind.BuildCompleted ? ECrownSettlementTransitionKind.Build :
+                entry.Kind == CrownEventKind.BuildCancelled ? ECrownSettlementTransitionKind.Cancel : ECrownSettlementTransitionKind.Demolish;
             string action = null;
             int sites = 0;
             foreach (var part in entry.Settlement.Before)

@@ -15,14 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: DesertNomads_KingCobra_Movement
-  Script: "\u56DB\u5F20\u72EC\u7ACB\u79FB\u52A8\u59FF\u6001\u6CBF\u8868\u73B0\u65F6\u949F\u5FAA\u73AF\u3002\u4E24\u5F20\u8FC7\u6E21\u59FF\u6001\u8FDE\u63A5\u539F\u6709\u652F\u6491\u76F8\u4F4D\u3002\u811A\u6B65\u6216\u7FFC\u62CD\u6CBF\u539F\u652F\u6491\u76F8\u4F4D\u89E6\u53D1\uFF0C\u8DE8\u683C\u5EF6\u7EED\u6362\u5E27\u65F6\u949F\uFF0C\u8D77\u6B65\u548C\u6536\u6B65\u6CBF\u8DEF\u5F84\u7F13\u52A8\u3002"
+  Script: "\u91D1\u8272\u773C\u955C\u738B\u86C7\u62AC\u9888\u524D\u884C\uFF0C\u84DD\u8FB9\u9888\u7F69\u4FDD\u6301\u5C55\u5F00\uFF0C\u8179\u90E8\u5F2F\u66F2\u5411\u7EC6\u5C3E\u4F20\u9012\u3002\u56DB\u5E27\u6309\u8868\u73B0\u65F6\u95F4\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\uFF0C\u8FDE\u7EED\u8DE8\u683C\u4FDD\u6301\u76F8\u4F4D\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_DNM_KCB_Move_A
-      Offset: {x: -0.85104936, y: -0.07220429}
+      Offset: {x: -14.830966, y: 4.855703}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0218956
-      RasterPadding: 0.2524
+      Scale: 1.6834399
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -30,14 +30,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.598892, y: 0.9404432, z: 0.052265}
-      Foot: {x: 0.4265928, y: 0.20498616, z: 0.1135734, w: 0.7700831}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.8521341, y: 0.8106756, z: 0.0487805}
+      Foot: {x: 0.5887957, y: 0.1426188, z: 0.4077744, w: 0.7698171}
+      FootEdgeYOffsets: {x: 0.0166806, y: 0.0250209}
     - SpriteKey: Crown_DNM_KCB_Move_AB
-      Offset: {x: -0.7213811, y: -0.6920348}
+      Offset: {x: -15.880257, y: 3.3377786}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0189608
-      RasterPadding: 0.1862
+      Scale: 1.7144377
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -45,14 +45,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.7385802, y: 0.9234568, z: 0.0520253}
-      Foot: {x: 0.49228397, y: 0.1851852, z: 0.08641978, w: 0.9074074}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.8681402, y: 0.8123436, z: 0.0503049}
+      Foot: {x: 0.7317073, y: 0.1701418, z: 0.6059451, w: 0.8574695}
+      FootEdgeYOffsets: {x: 0.0191827, y: 0.0150125}
     - SpriteKey: Crown_DNM_KCB_Move_B
-      Offset: {x: -0.59171283, y: 0.033101916}
+      Offset: {x: -14.861355, y: 3.2907288}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0160259
-      RasterPadding: 0.2537
+      Scale: 1.7110447
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -60,14 +60,14 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6053371, y: 0.9384831, z: 0.052265}
-      Foot: {x: 0.45926967, y: 0.2022472, z: 0.14044943, w: 0.76404494}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.8528963, y: 0.8106756, z: 0.0495427}
+      Foot: {x: 0.625, y: 0.1701418, z: 0.4268293, w: 0.8231707}
+      FootEdgeYOffsets: {x: 0.0125104, y: 0.0100083}
     - SpriteKey: Crown_DNM_KCB_Move_BA
-      Offset: {x: -0.7213811, y: -0.3556315}
+      Offset: {x: -14.908843, y: 5.003832}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0189608
-      RasterPadding: 0.2593
+      Scale: 1.6699167
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -75,9 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6438547, y: 0.9463687, z: 0.052265}
-      Foot: {x: 0.45251396, y: 0.20949721, z: 0.13687152, w: 0.7793296}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.8528963, y: 0.8106756, z: 0.0495427}
+      Foot: {x: 0.4641768, y: 0.1376147, z: 0.3353659, w: 0.5929878}
+      FootEdgeYOffsets: {x: 0.0141785, y: 0.0200167}
     DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []

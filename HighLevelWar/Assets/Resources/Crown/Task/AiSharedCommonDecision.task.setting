@@ -25,7 +25,6 @@
             "ConnectPoints": {
                 "Tasks": [
                     "TaskOnceCrownAiBranch_2",
-                    "TaskOnceCrownAiBranch_3",
                     "TaskOnceCrownAiBranch_5",
                     "TaskOnceCrownAiBranch_4",
                     "TaskOnceCrownAiBranch_6",
@@ -45,22 +44,6 @@
                 "Branch": {
                     "Source": "Value",
                     "Value": "Deploy"
-                }
-            },
-            "ConnectPoints": {},
-            "Conditions": {
-                "Enter": [],
-                "During": [],
-                "Exit": []
-            }
-        },
-        {
-            "Name": "TaskOnceCrownAiBranch_3",
-            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
-            "Fields": {
-                "Branch": {
-                    "Source": "Value",
-                    "Value": "Command"
                 }
             },
             "ConnectPoints": {},

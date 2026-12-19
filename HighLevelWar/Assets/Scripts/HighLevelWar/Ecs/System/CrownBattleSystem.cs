@@ -98,8 +98,9 @@ namespace HighLevelWar
             {
                 if((action.Kind==CrownActionKind.FactionAbility || action.Kind==CrownActionKind.Skill && action.QueuedIntent) && CrownObserver.CanControl(s))
                 {
-                    if(c.SkillFailure.Value==error)c.SkillFailure.SetDirty();
-                    else c.SkillFailure.SetValue(error);
+                    var failure=(error,s.SkillFailureKey);
+                    if(c.SkillFailure.Value==failure)c.SkillFailure.SetDirty();
+                    else c.SkillFailure.SetValue(failure);
                 }
                 CrownAudio.Play("Invalid");
             }

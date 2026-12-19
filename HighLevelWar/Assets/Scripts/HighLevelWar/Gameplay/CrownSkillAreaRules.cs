@@ -5,6 +5,21 @@ namespace HighLevelWar
     /// <summary>Pure footprint-relative geometry shared by skill queries, previews and AI.</summary>
     public static class CrownSkillAreaRules
     {
+        internal static bool ValidCross(CrownSkillCsvData skill)=>skill.CastCellBlackboard.GetLong("Shape",-1) is 0 or 2;
+        internal static bool ValidDirection(CrownSkillCsvData skill)
+        {
+            var cells=skill.CastCellBlackboard;
+            return cells.GetLong("Shape")==1 && cells.GetLong("AreaWidth")>=1 &&
+                cells.GetLong("MinRange")>=1 && cells.GetLong("Range")>=cells.GetLong("MinRange");
+        }
+        internal static bool MatchesCastArea(CrownSkillCsvData skill)
+        {
+            var effect=skill.EffectBlackboard;
+            return ValidCross(skill) && effect.GetLong("AreaRadius",-1)>=0 &&
+                skill.CastCellBlackboard.GetLong("AreaRadius",-1)==effect.GetLong("AreaRadius") &&
+                skill.CastCellBlackboard.GetLong("Shape")==effect.GetLong("Shape",-1);
+        }
+
         // Use the same contact cell and exit edge for both the damage listener and tactical previews.
         internal static CrownCell NearestCell(CrownUnitFootprint actor,CrownUnitFootprint target)
         {

@@ -49,7 +49,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: 
-    LaunchOffset: {x: 0, y: 0}
+    LaunchOffset: {x: 59.35, y: 19.35}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []
@@ -58,7 +58,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 0
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAreaOverlayPresentation
-  PresentationTaskParameters: Pose.HoldSeconds,float,1.8;Overlay.AnimationKey,string,Northern_FrostDragon_IceWind;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.5;Overlay.Opacity,float,0.9;Overlay.AimMode,int,4;Overlay.OriginOffsetX,float,59.35;Overlay.OriginOffsetY,float,19.35;Overlay.FadeOutSeconds,float,0.6;Overlay.Placement,int,1
+  PresentationTaskParameters: Pose.HoldSeconds,float,1.8;Overlay.AnimationKey,string,Northern_FrostDragon_IceWind;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.5;Overlay.Opacity,float,0.9;Overlay.AimMode,int,4;Overlay.FadeOutSeconds,float,0.6;Overlay.Placement,int,1
   EffectSize: 76
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

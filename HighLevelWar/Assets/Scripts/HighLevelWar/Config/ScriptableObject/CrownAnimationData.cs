@@ -8,6 +8,7 @@ namespace HighLevelWar
     public class CrownAnimationActionSettings
     {
         public string ProjectileId;
+        [Tooltip("动作的默认特效挂点，相对单位绘制锚点的地图像素坐标，向右、向上为正。")]
         public Vector2 LaunchOffset;
         public bool OverrideTetherOrigin;
         public Vector2 TetherOriginOffset;
@@ -15,6 +16,11 @@ namespace HighLevelWar
         public Vector2[] FrameEffectOrigins=Array.Empty<Vector2>();
         public Vector2? FrameEffectOrigin(int frame)=>FrameEffectOrigins!=null && (uint)frame<(uint)FrameEffectOrigins.Length
             ?FrameEffectOrigins[frame]:null;
+        public Vector2 EffectOrigin(int frame,Vector2 effectOffset,bool tether=false)
+        {
+            var anchor=tether && OverrideTetherOrigin?TetherOriginOffset:FrameEffectOrigin(frame)??LaunchOffset;
+            return anchor+effectOffset;
+        }
         [Tooltip("动作开始后到接触或投射物发射的表现秒数；零表示立即生效。")]
         public float ContactSeconds;
         [Min(0),Tooltip("施法姿态独立显示的秒数；后续事件继续使用原动作时序。零表示随事件结束。")]
@@ -72,6 +78,29 @@ namespace HighLevelWar
         }
         public CrownAnimationActionSettings ActionSettings=new();
         public string PresentationTaskKey,PresentationTaskParameters;
+        internal static void ValidateEffectParameters(string id,TaskBlackboardInjection input,bool hasTask)
+        {
+            for(int i=0;i<input.Count;i++)
+            {
+                var entry=input[i];
+                if(entry.Key is "EffectOffsetX" or "EffectOffsetY")
+                {
+                    if(entry.ValueType is not (ETaskBlackboardInjectionValueType.Float or ETaskBlackboardInjectionValueType.Double) ||
+                        !float.IsFinite((float)entry.DoubleValue))throw new ArgumentException(id+": invalid "+entry.Key);
+                }
+                else if(!hasTask)throw new ArgumentException(id+": parameter requires a Task key: "+entry.Key);
+            }
+        }
+        public Vector2 EffectOffset(TaskBlackboardInjection overrides=null)
+        {
+            var input=PresentationInjection;
+            var x=input.GetDouble("EffectOffsetX");
+            var y=input.GetDouble("EffectOffsetY");
+            var offset=new Vector2((float)(overrides?.GetDouble("EffectOffsetX",x)??x),
+                (float)(overrides?.GetDouble("EffectOffsetY",y)??y));
+            if(!float.IsFinite(offset.x) || !float.IsFinite(offset.y))throw new ArgumentException(Id+": invalid effect offset");
+            return offset;
+        }
         [NonSerialized] private TaskBlackboardInjection presentationInjection;
         [NonSerialized] private string presentationInjectionText;
         public TaskBlackboardInjection PresentationInjection
@@ -119,7 +148,8 @@ namespace HighLevelWar
         {
             Script=Script,Frames=frames,FrameSeconds=seconds,
             ProjectileId=ActionSettings.ProjectileId,LaunchOffset=ActionSettings.LaunchOffset,ContactSeconds=ActionSettings.ContactSeconds,
-            OverrideTetherOrigin=ActionSettings.OverrideTetherOrigin,TetherOriginOffset=ActionSettings.TetherOriginOffset
+            OverrideTetherOrigin=ActionSettings.OverrideTetherOrigin,TetherOriginOffset=ActionSettings.TetherOriginOffset,
+            FrameEffectOrigins=ActionSettings.FrameEffectOrigins
         };
         public override void Validate()
         {
@@ -137,8 +167,8 @@ namespace HighLevelWar
             if(Kind==CrownAnimationKind.Idle && (!CrownUnitPoses.PositiveFinite(IdleFrameInterval.x) ||
                     !CrownUnitPoses.PositiveFinite(IdleFrameInterval.y) || IdleFrameInterval.y<IdleFrameInterval.x))
                 throw new ArgumentException(Id+": invalid idle interval");
-            if(!string.IsNullOrWhiteSpace(PresentationTaskKey))_=PresentationInjection;
-            else if(!string.IsNullOrWhiteSpace(PresentationTaskParameters))throw new ArgumentException(Id+": presentation parameters require a Task key");
+            if(!string.IsNullOrWhiteSpace(PresentationTaskParameters))
+                ValidateEffectParameters(Id,PresentationInjection,!string.IsNullOrWhiteSpace(PresentationTaskKey));
             SettlementBody?.Validate(Id,Sequence.Frames.Length);
             if(SettlementBody!=null && Kind!=CrownAnimationKind.Presentation)
                 throw new ArgumentException(Id+": complete settlement subject requires Presentation kind");

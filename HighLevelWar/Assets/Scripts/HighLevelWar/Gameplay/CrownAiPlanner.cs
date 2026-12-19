@@ -78,7 +78,6 @@ namespace HighLevelWar
             switch(branch)
             {
                 case CrownAiBranch.Deploy: action=Deploy(context);break;
-                case CrownAiBranch.Command:break;
                 case CrownAiBranch.Tactical:
                     CrownAiSystem.BuildUnitActions(context);
                     if(context.Candidate.Kind!=CrownActionKind.Wait && context.Candidate.Kind!=CrownActionKind.EndTurn)action=context.Candidate;
@@ -102,7 +101,7 @@ namespace HighLevelWar
             CrownAction New(CrownActionKind kind)=>CrownAiPlanner.New(s,kind);
             foreach(var b in s.Buildings)
             {
-                if(b.Owner!=p || b.Order!=CrownOrderKind.Recruit || b.Remaining!=0)continue;
+                if(b.Owner!=p || !b.ReadyToDeploy)continue;
                 var def=map.Buildings.Find(x=>x.Id==b.Id);
                 if(enemies.Exists(u=>u.Footprint.Intersects(def)))continue;
                 if(CrownEconomyRules.DeploymentCell(s,b,out var cell))

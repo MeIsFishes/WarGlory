@@ -186,7 +186,14 @@ namespace HighLevelWar
         public float Delay,PlaybackRate,Opacity,FadeOutSeconds;
         public ECrownOverlayAimMode AimMode;
         public ECrownOverlayPlacement Placement;
-        public Vector2 OriginOffset;
+        // Keep the Task delta separate so selecting another pose never accumulates offsets.
+        public Vector2 EffectOffset,OriginOffset;
+        internal void BindOrigin(CrownAnimationActionSettings settings,int frame)
+        {
+            if(Animation==null)return;
+            UseFrameOrigin=settings.FrameEffectOrigin(frame).HasValue;
+            OriginOffset=settings.EffectOrigin(frame,EffectOffset);
+        }
         public float UniformScale;
         public bool UseFrameOrigin;
         public float Duration=>Animation==null?0:Delay+Animation.Duration/PlaybackRate+FadeOutSeconds;
@@ -221,8 +228,8 @@ namespace HighLevelWar
         public float Delay,PlaybackRate=1,Opacity=1,FadeOutSeconds;
         public ECrownOverlayAimMode AimMode;
         public ECrownOverlayPlacement Placement;
-        public float OriginOffsetX,OriginOffsetY,UniformScale=1;
-        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity,AimMode,OriginOffsetX,OriginOffsetY,FadeOutSeconds,Placement,UniformScale }
+        public float EffectOffsetX,EffectOffsetY,UniformScale=1;
+        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity,AimMode,EffectOffsetX,EffectOffsetY,FadeOutSeconds,Placement,UniformScale }
         protected override void RegisterFields()
         {
             RegisterField(EField.AnimationKey,AnimationKey,(f,c)=>AnimationKey=ReadString(f,c));
@@ -230,8 +237,8 @@ namespace HighLevelWar
             RegisterField(EField.PlaybackRate,PlaybackRate,(f,c)=>PlaybackRate=ReadFloat(f,c));
             RegisterField(EField.Opacity,Opacity,(f,c)=>Opacity=ReadFloat(f,c));
             RegisterField(EField.AimMode,AimMode,(f,c)=>AimMode=ReadEnum<ECrownOverlayAimMode>(f,c));
-            RegisterField(EField.OriginOffsetX,OriginOffsetX,(f,c)=>OriginOffsetX=ReadFloat(f,c));
-            RegisterField(EField.OriginOffsetY,OriginOffsetY,(f,c)=>OriginOffsetY=ReadFloat(f,c));
+            RegisterField(EField.EffectOffsetX,EffectOffsetX,(f,c)=>EffectOffsetX=ReadFloat(f,c));
+            RegisterField(EField.EffectOffsetY,EffectOffsetY,(f,c)=>EffectOffsetY=ReadFloat(f,c));
             RegisterField(EField.FadeOutSeconds,FadeOutSeconds,(f,c)=>FadeOutSeconds=ReadFloat(f,c));
             RegisterField(EField.UniformScale,UniformScale,(f,c)=>UniformScale=ReadFloat(f,c));
             RegisterField(EField.Placement,Placement,(f,c)=>Placement=ReadEnum<ECrownOverlayPlacement>(f,c));
@@ -247,7 +254,9 @@ namespace HighLevelWar
             var effect=DataApi.GetData<CrownAnimationData>(AnimationKey)
                 ??throw new InvalidOperationException("Missing independent effect: "+AnimationKey);
             if(ReferenceEquals(effect,c.Animation))throw new InvalidOperationException("An overlay cannot reference its actor animation");
-            var overlay=new CrownAnimationOverlay{Animation=effect,Delay=Delay,PlaybackRate=PlaybackRate,Opacity=Opacity,AimMode=AimMode,OriginOffset=new Vector2(OriginOffsetX,OriginOffsetY),FadeOutSeconds=FadeOutSeconds,Placement=Placement};
+            var delta=new Vector2(EffectOffsetX,EffectOffsetY);
+            var overlay=new CrownAnimationOverlay{Animation=effect,Delay=Delay,PlaybackRate=PlaybackRate,Opacity=Opacity,AimMode=AimMode,
+                EffectOffset=delta,OriginOffset=delta,FadeOutSeconds=FadeOutSeconds,Placement=Placement};
             overlay.Validate();
             if(backdrop)
             {
@@ -261,7 +270,7 @@ namespace HighLevelWar
             else{c.PresentationStyle.Overlay=overlay;c.HasOverlay=true;}
             return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){AnimationKey=null;Delay=FadeOutSeconds=0;PlaybackRate=Opacity=1;AimMode=default;Placement=default;OriginOffsetX=OriginOffsetY=0;UniformScale=1;}
+        protected override void OnTaskCollect(){AnimationKey=null;Delay=FadeOutSeconds=0;PlaybackRate=Opacity=1;AimMode=default;Placement=default;EffectOffsetX=EffectOffsetY=0;UniformScale=1;}
     }
 
     [TaskComment("同步提交当前动画所属单位的纯视觉位移，不改变棋盘格或持有UI")]
@@ -354,7 +363,7 @@ namespace HighLevelWar
             =>Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,animation.PresentationTaskKey,animation.PresentationInjection);
         public static CrownAnimationPresentationStyle Resolve(CrownAnimationData animation,CrownBattleEvent e,
             CrownUnitState actor,CrownUnitState interaction,bool contactAttack,bool meleeAttack,string taskKey,TaskBlackboardInjection parameters,
-            int previousFrame=-1,float attackHoldSeconds=-1,float reactionSpan=0,bool overlayOnly=false)
+            int previousFrame=-1,float attackHoldSeconds=-1,float reactionSpan=0,bool overlayOnly=false,int overlayFrame=0)
         {
             if(string.IsNullOrWhiteSpace(taskKey))return default;
             var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
@@ -368,6 +377,12 @@ namespace HighLevelWar
                 context.LastCandidateFrame=explicitPose?e.Pose.Frame:animation.Kind==CrownAnimationKind.Action?animation.Frames.Length-1:0;
                 if(context.FirstCandidateFrame<0 || context.LastCandidateFrame>=animation.Frames.Length)
                     throw new InvalidOperationException("Explicit pose outside animation candidate list: "+animation.Id);
+                if(overlayOnly)
+                {
+                    var defaults=animation.EffectOffset();
+                    context.SetBlackBoardDoubleValue("EffectOffsetX",defaults.x);
+                    context.SetBlackBoardDoubleValue("EffectOffsetY",defaults.y);
+                }
                 context.ApplyBlackBoardInjection(parameters);
                 var direction=actor==null?default:CrownSkillAreaRules.Cardinal(actor.Cell,e.Cell);
                 context.SetBlackBoardDoubleValue("Crown.Presentation.AimVertical",direction.Y);
@@ -383,7 +398,9 @@ namespace HighLevelWar
                 context.SetBlackBoardDoubleValue("Crown.Presentation.IsNonFatal",CrownPresentation.IsFatalImpact(e)?0:1);
                 if(TaskApi.RunImmediate(taskKey,context)!=ETaskRunState.Succeeded)
                     throw new InvalidOperationException("Animation presentation Task must complete synchronously: "+taskKey);
-                var style=context.PresentationStyle;style.Motion.Validate();style.Echo.Validate();style.Overlay.Validate();
+                var style=context.PresentationStyle;
+                style.Overlay.BindOrigin(animation.ActionSettings,explicitPose?e.Pose.Frame:overlayOnly?overlayFrame:style.Frame);
+                style.Motion.Validate();style.Echo.Validate();style.Overlay.Validate();
                 if(overlayOnly && !context.HasOverlay)
                     throw new InvalidOperationException("Attack effect Task must submit an overlay: "+taskKey);
                 if(!overlayOnly && animation.Kind==CrownAnimationKind.Action && animation.Frames.Length>1 && !style.HasFrame)

@@ -96,29 +96,7 @@ namespace HighLevelWar
             if (state == null || unit == null || unit.Owner < -1 || unit.Owner >= state.Armies.Length)
                 throw new ArgumentException("Invalid unit attribute binding");
             if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
-            // Older battle states serialized the former incoming advantage on the frozen source.
-            foreach(var source in unit.AttributeSources)
-            {
-                if(source.Id==CrownBuffRules.FrozenSourceId && source.IncomingRollRules?.Length>0)
-                    source.IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
-                // Legacy saves only stored the weapon source. The original caster was not recorded.
-                if(source.Id=="weapon:werewolf-fine-weapons" && unit.Owner>=0 &&
-                    !unit.Buffs.Exists(b=>b.SourceId==source.Id && b.Kind==CrownBuffKind.TimedAttributes))
-                {
-                    var skill=DataApi.GetData<CrownSkillCsvData>("werewolf-fine-weapons");
-                    int turns=checked((int)skill.EffectBlackboard.GetLong("DurationOwnTurns"));
-                    if(CrownTechnologyRules.Completed(state.Armies[unit.Owner],"werewolf-refine"))
-                        turns+=DataApi.GetData<CrownTechnologyCsvData>("werewolf-refine").Modifier("LoadoutDuration",
-                            DataApi.GetData<CrownUnitCsvData>("Werewolf_Blacksmith"))?.EffectTurns??0;
-                    unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=source.Id,
-                        SourcePlayer=unit.Owner,ExpiresAtSourceTurnStart=true,ExpiresOnOwnTurn=CrownBuffRules.OwnTurn(state,unit.Owner)+turns});
-                }
-                // Saved weapon changes used to include the model's skill-only payloads.
-                if(source.AttackIdsOverride is { Length: >0 } ids && source.Id?.StartsWith("weapon:",StringComparison.Ordinal)==true &&
-                    Array.Exists(ids,IsSkillPayload))
-                    source.AttackIdsOverride=Array.FindAll(ids,id=>!IsSkillPayload(id));
-            }
-            static bool IsSkillPayload(string id)=>DataApi.GetData<CrownAttackCsvData>(id)?.SkillOnly==true;
+            CrownBattleMigration.RestoreSources(state,unit);
             if(unit.HeroUpgrades.Count>0)CrownHeroRules.ValidateUpgradeSelection(unit.HeroUpgrades);
             var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
                 ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
@@ -422,6 +400,90 @@ namespace HighLevelWar
             return text.ToString();
             void Add(ECrownUnitTag tag, string name)
             { if ((tags & tag) != 0) { if (text.Length > 0) text.Append("、"); text.Append(name); } }
+        }
+    }
+    // Serialized identities are upgraded before attributes are projected or passive listeners attached.
+    internal static class CrownBattleMigration
+    {
+        internal const string LegacyMarkSkill="blake-whistle";
+
+        internal static void RestoreSources(CrownBattleState state,CrownUnitState unit)
+        {
+            // Older battle states serialized the former incoming advantage on the frozen source.
+            foreach(var source in unit.AttributeSources)
+            {
+                if(source.Id==CrownBuffRules.FrozenSourceId && source.IncomingRollRules?.Length>0)
+                    source.IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
+                // Legacy saves only stored the weapon source. The original caster was not recorded.
+                if(source.Id=="weapon:werewolf-fine-weapons" && unit.Owner>=0 &&
+                    !unit.Buffs.Exists(b=>b.SourceId==source.Id && b.Kind==CrownBuffKind.TimedAttributes))
+                {
+                    var skill=DataApi.GetData<CrownSkillCsvData>("werewolf-fine-weapons");
+                    int turns=checked((int)skill.EffectBlackboard.GetLong("DurationOwnTurns"));
+                    if(CrownTechnologyRules.Completed(state.Armies[unit.Owner],"werewolf-refine"))
+                        turns+=DataApi.GetData<CrownTechnologyCsvData>("werewolf-refine").Modifier("LoadoutDuration",
+                            DataApi.GetData<CrownUnitCsvData>("Werewolf_Blacksmith"))?.EffectTurns??0;
+                    unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=source.Id,
+                        SourcePlayer=unit.Owner,ExpiresAtSourceTurnStart=true,ExpiresOnOwnTurn=CrownBuffRules.OwnTurn(state,unit.Owner)+turns});
+                }
+                // Saved weapon changes used to include the model's skill-only payloads.
+                if(source.AttackIdsOverride is { Length: >0 } ids && source.Id?.StartsWith("weapon:",StringComparison.Ordinal)==true &&
+                    Array.Exists(ids,IsSkillPayload))
+                    source.AttackIdsOverride=Array.FindAll(ids,id=>!IsSkillPayload(id));
+            }
+            static bool IsSkillPayload(string id)=>DataApi.GetData<CrownAttackCsvData>(id)?.SkillOnly==true;
+        }
+
+        internal static void RestorePassiveLoadout(CrownUnitState unit,CrownUnitCsvData definition)
+        {
+            const string legacySplash="mammoth-splash", meleeBlast="grizzik-chain-blast", rangedBlast="grizzik-ranged-splash";
+            if(definition?.IsSummon==true)
+            {
+                RemoveRetiredSummonBlast(unit,definition.SkillIds,meleeBlast);
+                RemoveRetiredSummonBlast(unit,definition.SkillIds,rangedBlast);
+            }
+            int legacy=unit.Skills.FindIndex(owned=>owned.Id==legacySplash);
+            bool ownsMelee=unit.Skills.Exists(owned=>owned.Id==meleeBlast);
+            bool restoresMelee=(legacy>=0 || ownsMelee) && definition!=null &&
+                Array.IndexOf(definition.SkillIds,meleeBlast)>=0;
+            if(restoresMelee && legacy>=0)
+            {
+                int mounted=unit.PassiveSkills.FindIndex(passive=>passive.Skill.Id==legacySplash);
+                if(mounted>=0)
+                {
+                    var passive=unit.PassiveSkills[mounted];
+                    unit.PassiveSkills.RemoveAt(mounted);passive.CollectToPool();
+                }
+                CrownUnitChanges.Detail(unit,CrownUnitChangeKind.SkillSet);
+                if(ownsMelee)unit.Skills.RemoveAt(legacy);
+                else
+                {
+                    var owned=unit.Skills[legacy];
+                    owned.Id=meleeBlast;unit.Skills[legacy]=owned;
+                }
+            }
+            // Restored summons can predate passive abilities now innate to their recipe.
+            if(definition?.IsSummon==true)
+            {
+                foreach(string id in definition.SkillIds)
+                    if(!unit.Skills.Exists(owned=>owned.Id==id) && DataApi.GetData<CrownSkillCsvData>(id)?.IsPassive==true)
+                        CrownSkillRules.Grant(unit,id);
+            }
+            else if(restoresMelee && Array.IndexOf(definition.SkillIds,rangedBlast)>=0 && !unit.Skills.Exists(owned=>owned.Id==rangedBlast))
+                CrownSkillRules.Grant(unit,rangedBlast);
+        }
+        private static void RemoveRetiredSummonBlast(CrownUnitState unit,string[] innateSkills,string skillId)
+        {
+            if(Array.IndexOf(innateSkills,skillId)>=0)return;
+            int owned=unit.Skills.FindIndex(s=>s.Id==skillId);
+            if(owned<0)return;
+            int mounted=unit.PassiveSkills.FindIndex(passive=>passive.Skill.Id==skillId);
+            if(mounted>=0)
+            {
+                var passive=unit.PassiveSkills[mounted];
+                unit.PassiveSkills.RemoveAt(mounted);passive.CollectToPool();
+            }
+            if(unit.Skills.RemoveAll(s=>s.Id==skillId)>0)CrownUnitChanges.Detail(unit,CrownUnitChangeKind.SkillSet);
         }
     }
 }

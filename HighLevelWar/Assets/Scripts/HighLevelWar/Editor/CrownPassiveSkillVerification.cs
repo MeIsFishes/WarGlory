@@ -58,7 +58,7 @@ namespace HighLevelWar.Editor
                         Check(!definition.SkillIds.Any(x=>x=="hero-road" || x=="morgan-proficiency"),"George has no growth passive");
                         continue;
                     }
-                    bool proficiency=hero.Id is "GRIZZIK" or "GEORI" or "MARTIN" or "MORGAN" or "ANNA";
+                    bool proficiency=hero.Id is "GRIZZIK" or "GEORI" or "MARTIN" or "MORGAN" or "ANNA" or "MUSA";
                     string road=proficiency?"morgan-proficiency":"hero-road";
                     Check(definition.SkillIds.Count(x=>x==road)==1 && definition.SkillIds.Count(x=>x=="hero-tenacity")==1,hero.Id+" owns both innate passives");
                     Check(!definition.SkillIds.Contains(road=="hero-road"?"morgan-proficiency":"hero-road"),hero.Id+" owns one growth variant");

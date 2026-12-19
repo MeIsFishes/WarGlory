@@ -32,7 +32,19 @@ namespace HighLevelWar.Editor
                 Check(CrownFactionCsvData.Get(CrownFaction.Republic).UnitIds.Contains(definition.Id),"Republic recruitment contains assassin");
                 foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
                     if(unit.AttackIds.Any(id=>DataApi.GetData<CrownAttackCsvData>(id).Strikes==2))
-                        Check(unit.SkillIds.Contains("double-strike"),"double strike notice: "+unit.Id);
+                    {
+                        Check(unit.SkillIds.Count(id=>id=="double-strike")==1,"double strike notice: "+unit.Id);
+                        var owner=CrownEconomyRules.AddUnit(State(),unit.Id,0,new CrownCell(4,5),false);
+                        Check(owner.Skills.Count(s=>s.Id=="double-strike")==1,"notice granted at creation: "+unit.Id);
+                        CrownSkillRules.Grant(owner,"double-strike");
+                        Check(owner.Skills.Count(s=>s.Id=="double-strike")==1 &&
+                            owner.AttributeSources.Single(x=>x.Id=="skill:double-strike").Changes.Count==0,
+                            "notice is unique and has no modifiers: "+unit.Id);
+                        foreach(var attackId in unit.AttackIds)
+                            if(DataApi.GetData<CrownAttackCsvData>(attackId).Strikes==2)
+                                Check(new CrownAttackProfile(CrownBoardRules.UnitData(owner),attackId).Strikes==2,
+                                    "notice does not change strike count: "+attackId);
+                    }
                 var s=State();var actor=CrownEconomyRules.AddUnit(s,definition.Id,0,new CrownCell(4,5),false);
                 var target=CrownEconomyRules.AddUnit(s,"Empire_Spearman",1,new CrownCell(5,5),false);
                 Check(actor.Skills.Count==2 && !CrownSkillRules.HasActiveSkill(actor),"both innate abilities are passive");

@@ -6,13 +6,15 @@ namespace HighLevelWar
     public static partial class CrownCombatRules
     {
         internal static decimal MitigatedAmount(decimal amount,int armor,int reduction)
-            =>Math.Max(1m,Math.Max(0m,amount-Math.Max(0,armor))*(100-Math.Clamp(reduction,0,100))/100m);
+            =>reduction>=100?0m:Math.Max(1m,Math.Max(0m,amount-Math.Max(0,armor))*(100-Math.Clamp(reduction,0,100))/100m);
         /// <summary>Commit resolved damage through the same shield/HP primitive and carry its presentation choice.</summary>
         public static CrownBattleEvent ApplyDamage(CrownDamageEvent damage,bool bypassShields=false)
         {
             int amount=(int)Math.Min(int.MaxValue,Math.Max(0,decimal.Floor(damage.Amount)));
             var hit=CrownTemporaryShieldRules.Absorb(damage.Target,amount,bypassShields,damage.DamageTags);
             hit.DamageRoll=amount;hit.EmpoweredDamage=damage.Empowered;
+            if(amount==0 && (damage.DamageTags&ECrownAttackTag.Magical)!=0)
+                hit.HitPresentation|=CrownHeroRules.HitVisual(damage.Target,null,blockedMagic:true);
             hit.SuppressHitReaction=!damage.PlayHitReaction;
             hit.HitType=damage.HitType;
             return damage.Loss=hit;
@@ -28,12 +30,12 @@ namespace HighLevelWar
             {
                 damage.Target=target;damage.Amount=amount;damage.PlayHitReaction=false;
                 var hit=ApplyDamage(damage,bypassShields:true);
-                hit.Kind="疆域伤害";hit.Actor=-1;hit.Target=target.Id;hit.Cell=target.Cell;hit.SubjectId=sourceNameKey;
+                hit.Kind=CrownEventKind.TerritoryDamage;hit.Actor=-1;hit.Target=target.Id;hit.Cell=target.Cell;hit.SubjectId=sourceNameKey;
                 damage.Loss=hit;CrownBattleLog.Add(state,hit);
                 if(target.Hp<=0)
                 {
                     if(target.Owner>=0)state.Armies[target.Owner].Info.Lost++;
-                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=-1,Target=target.Id,Cell=target.Cell});
+                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Death,Actor=-1,Target=target.Id,Cell=target.Cell});
                 }
             }
             finally{damage.CollectToPool();CrownResourceRules.RepairsChanged(state);}
@@ -80,7 +82,7 @@ namespace HighLevelWar
             if(site==null)return false;
             CrownSettlementDefenseRules.Absorb(state,CrownBoardRules.Building(state,site.Id),new CrownBattleEvent
             {
-                Kind="区域伤害",Actor=creatorId,Cell=target.Cell,HitType=hitType,StrikeIndex=1,StrikeCount=1,
+                Kind=CrownEventKind.AreaDamage,Actor=creatorId,Cell=target.Cell,HitType=hitType,StrikeIndex=1,StrikeCount=1,
                 DamageRoll=(int)Math.Min(int.MaxValue,Math.Max(1,amount))
             });
             return true;
@@ -102,7 +104,7 @@ namespace HighLevelWar
                         int roll=RollDamage(state,payload.Minimum,payload.Maximum,payload.RollInfo.Mode);
                         CrownSettlementDefenseRules.Absorb(state,defense,new CrownBattleEvent
                         {
-                            Kind="攻击",Actor=-1,Cell=target.Cell,AttackId=attack.Definition.Id,HitType=attack.Definition.HitType,
+                            Kind=CrownEventKind.Attack,Actor=-1,Cell=target.Cell,AttackId=attack.Definition.Id,HitType=attack.Definition.HitType,
                             HasDamageRoll=true,StrikeIndex=strike,StrikeCount=attack.Strikes,
                             DamageRoll=CrownSettlementDefenseRules.StrikeDamage(payload,roll),
                             DamageMinimum=payload.DamageMinimum,DamageMaximum=payload.DamageMaximum
@@ -144,12 +146,12 @@ namespace HighLevelWar
                 if(prepareDamage)CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,actor,player:owner,target:target,skillId:skillId,attackId:damage.AttackId,damage:damage);
                 if((presentation&CrownHitPresentationOptions.BurningTick)!=0)damage.PlayHitReaction=false;
                 var hit=ApplyDamage(damage,bypassShields:lifeLoss);int final=hit.DamageRoll;
-                hit.Kind="区域伤害";hit.Actor=creatorId;hit.Target=target.Id;hit.Cell=target.Cell;
+                hit.Kind=CrownEventKind.AreaDamage;hit.Actor=creatorId;hit.Target=target.Id;hit.Cell=target.Cell;
                 hit.HitPresentation|=presentation;
                 hit.Player=owner;hit.StrikeIndex=hit.StrikeCount=1;hit.DamageRoll=final;hit.DamageMinimum=hit.DamageMaximum=final;
                 if (building != null)
                 {
-                    hit.Kind = "攻击"; hit.SubjectId = building.Id; hit.AttackId = damage.AttackId;
+                    hit.Kind = CrownEventKind.Attack; hit.SubjectId = building.Id; hit.AttackId = damage.AttackId;
                     hit.HasEffectOrigin = hit.HasDamageRoll = true;
                     var center = building.Centroid;
                     hit.EffectOrigin = new UnityEngine.Vector2(center.x, -center.y);
@@ -163,7 +165,7 @@ namespace HighLevelWar
                     state.PendingAttackDeaths.Add(new CrownAttackDeath{ActorId=creatorId,ActorOwner=owner,TargetId=target.Id,
                         TargetOwner=target.Owner,Tags=CrownBoardRules.UnitData(target).Tags,TargetCell=target.Cell,
                         TargetMaxHp=CrownBoardRules.UnitData(target).Hp});
-                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=creatorId,Target=target.Id,Cell=target.Cell});
+                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Death,Actor=creatorId,Target=target.Id,Cell=target.Cell});
                 }
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,actor,player:owner,target:target,skillId:skillId,attackId:damage.AttackId,damage:damage);
                 return hit.HpLoss;
@@ -183,7 +185,7 @@ namespace HighLevelWar
             int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
             target.Hp+=Math.Min(amount,missing);
             if(missing>0)target.Healed=true;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域治疗",Player=target.Owner,Actor=creatorId,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.AreaHeal,Player=target.Owner,Actor=creatorId,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
                 HitPresentation=burning?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None});
             CrownResourceRules.RepairsChanged(state);
             return amount;

@@ -32,6 +32,7 @@ MonoBehaviour:
         height: 1
       Head: {x: 0.52778, y: 0.61667, z: 0.03889}
       Foot: {x: 0.41356385, y: 0.11303193, z: 0.038563825, w: 0.8252896}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.6
     Events:
     - Frame: 0
@@ -68,7 +69,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 0
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffArcs;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-10.32;Overlay.OriginOffsetY,float,64.52
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffArcs;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

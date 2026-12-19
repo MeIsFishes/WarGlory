@@ -245,7 +245,7 @@ namespace HighLevelWar
             var cell=new CrownCell(CrownScanRules.Integer(X,nameof(X)),CrownScanRules.Integer(Y,nameof(Y)));
             if(!CrownBoardRules.Footprint(unit,cell).InBounds(CrownBoardRules.Map(c.State)) ||
                 CrownBoardRules.SettlementEntryProblem(c.State,unit.Owner,CrownBoardRules.Footprint(unit,cell))!=null || CrownBoardRules.FootprintCost(c.State,CrownBoardRules.UnitData(unit),cell)<0 || CrownBoardRules.Occupant(c.State,unit,cell)!=null)return EOnceState.Failed;
-            if(!string.IsNullOrEmpty(AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=unit.Id,SubjectId=AnimationGroup,
+            if(!string.IsNullOrEmpty(AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=unit.Id,SubjectId=AnimationGroup,
                 HasDisplacement=true,DisplacementOrigin=unit.Cell,Cell=cell,HasAimCell=true,AimCell=c.Cell,
                 HasPresentationValue=hasValue,PresentationValue=value});
             bool changed=!unit.Cell.Equals(cell);CrownScanRules.Move(c.State,unit,cell);
@@ -297,7 +297,7 @@ namespace HighLevelWar
                         float duration=arrival-runSeconds;
                         CrownBoardRules.FaceHorizontally(unit,dx);
                         CrownScanRules.Move(state,unit,cell);
-                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="移动",Actor=unit.Id,Target=unit.Id,Cell=cell,
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Move,Actor=unit.Id,Target=unit.Id,Cell=cell,
                             SubjectId=CrownPresentation.ChargeRunGroup,ActionDuration=duration,PresentationValue=runSeconds});
                         runSeconds=arrival;
                     }

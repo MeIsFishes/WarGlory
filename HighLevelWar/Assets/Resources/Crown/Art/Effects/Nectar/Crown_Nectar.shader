@@ -3,6 +3,7 @@ Shader "Crown/Effects/Nectar"
     Properties
     {
         [PerRendererData] _Effect ("Layer, time, fall", Vector) = (0,0,0,0)
+        [PerRendererData] _SpellScale ("Source and plane sizes", Vector) = (1,1,40,13.2)
     }
     SubShader
     {
@@ -20,7 +21,7 @@ Shader "Crown/Effects/Nectar"
 
             struct Vertex { float4 position : POSITION; float2 uv : TEXCOORD0; };
             struct Varying { float4 position : SV_POSITION; float2 uv : TEXCOORD0; };
-            float4 _Effect;
+            float4 _Effect, _SpellScale;
 
             Varying vert(Vertex v)
             {
@@ -83,6 +84,7 @@ Shader "Crown/Effects/Nectar"
                             crest * fade * (front ? 0.82 : 0.56)));
                     }
                 }
+                float beadAA = max(0.006, fwidth(p.x) * _SpellScale.z / 40.0 * 0.66);
                 if (front && age < 0.32)
                 {
                     float progress = age / 0.32;
@@ -92,8 +94,8 @@ Shader "Crown/Effects/Nectar"
                         float angle = n * 1.256637 + 0.25;
                         float2 center = float2(cos(angle), sin(angle)) * (0.07 + progress * 0.28);
                         center.y += lift * lerp(0.22, 0.55, frac(n * 0.37));
-                        float2 away = (p - center) * float2(1.0, 0.65);
-                        float bead = 1.0 - smoothstep(0.010, 0.022 + aa, length(away));
+                        float2 away = (p - center) * (_SpellScale.zw / 40.0) * float2(1.0, 0.65);
+                        float bead = 1.0 - smoothstep(0.010, 0.022 + beadAA, length(away));
                         effect = Over(effect, Layer(float3(0.74, 1.0, 0.94), bead * (1.0 - progress) * 0.86));
                     }
                 }

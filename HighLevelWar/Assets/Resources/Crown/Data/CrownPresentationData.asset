@@ -3674,10 +3674,10 @@ MonoBehaviour:
       height: 0
   - UnitId: DesertNomads_KingCobra
     PreviewSpriteKey: Crown_DNM_KCB_Preview
-    PreviewScale: 0.94225544
-    PreviewOffset: {x: -0.62021255, y: -0.140625}
+    PreviewScale: 1.4224288
+    PreviewOffset: {x: -1.0024141, y: -0.212285}
     PreviewRasterPadding: 0.051053554
-    PreviewFoot: {x: 0.50390625, y: 0.21679689, z: 0.2578125, w: 0.75390625}
+    PreviewFoot: {x: 0.5005682, y: 0.21405628, z: 0.25707728, w: 0.75506437}
     PreviewFootEdgeYOffsets: {x: 0, y: 0}
     MapSize: 38.594597
     MapOffset: {x: 0.45945945, y: -1.6936932}
@@ -4275,6 +4275,384 @@ MonoBehaviour:
     PreviewFootEdgeYOffsets: {x: 0.0038762093, y: 0.044576705}
     MapSize: 62
     MapOffset: {x: 0, y: 7}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Human1
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Human1
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 0.984375, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.4670455, y: 0.032393277, z: 0.19571424, w: 0.73837686}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Human2
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Human2
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 1.171875, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46144846, y: 0.032393277, z: 0.19011721, w: 0.73277986}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Human3
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Human3
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 1.171875, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46144846, y: 0.032393277, z: 0.19011721, w: 0.73277986}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Human4
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Human4
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 0.515625, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.481038, y: 0.032393277, z: 0.20970675, w: 0.7523694}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Human5
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Human5
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 0.796875, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.47264248, y: 0.032393277, z: 0.20131123, w: 0.74397385}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Wolf1
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Wolf1
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: 0.515625, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46143162, y: 0.029677838, z: 0.137151, w: 0.78585}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Wolf2
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Wolf2
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: 0.46875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46283478, y: 0.029677838, z: 0.13855419, w: 0.78725314}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Wolf3
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Wolf3
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: 0.515625, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46153954, y: 0.032393277, z: 0.13816643, w: 0.78505003}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Wolf4
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Wolf4
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: -0.1875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.4824793, y: 0.029677838, z: 0.15819871, w: 0.8068977}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Wolf5
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Wolf5
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: 0.46875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.46283478, y: 0.029677838, z: 0.13855419, w: 0.78725314}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Solo1
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Solo1
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: -1.921875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.5232434, y: 0.029677838, z: 0.22361085, w: 0.822876}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Solo2
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Solo2
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: -1.921875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.5220041, y: 0.029677838, z: 0.22209617, w: 0.82204974}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Solo3
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Solo3
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: -1.875, y: -0.09375}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.5209552, y: 0.032393277, z: 0.22147465, w: 0.82057315}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Solo4
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Solo4
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: -2.625, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.54305184, y: 0.029677838, z: 0.24383241, w: 0.842409}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_Blake_Solo5
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_Blake_Solo5
+    PreviewScale: 0.7262228
+    PreviewOffset: {x: -1.921875, y: -0.046875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.5224172, y: 0.029677838, z: 0.2227847, w: 0.82204974}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Werewolf_GreyWolf
+    PreviewSpriteKey: Crown_IdlePreview_Werewolf_GreyWolf
+    PreviewScale: 0.6589674
+    PreviewOffset: {x: 0, y: -6.421875}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.442941, y: 0.19198513, z: 0.08556369, w: 0.80031836}
+    PreviewFootEdgeYOffsets: {x: 0, y: 0}
+    MapSize: 91.2
+    MapOffset: {x: 0, y: 12.244}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Musa_L1
+    PreviewSpriteKey: Crown_IdlePreview_DesertNomads_Musa_L1
+    PreviewScale: 0.9146128
+    PreviewOffset: {x: 0.72845685, y: -2.1977959}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.45679867, y: 0.026190847, z: 0.15523303, w: 0.75836444}
+    PreviewFootEdgeYOffsets: {x: 0.0018775463, y: 0.0075336993}
+    MapSize: 69
+    MapOffset: {x: 3, y: 14}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Musa_L2
+    PreviewSpriteKey: Crown_IdlePreview_DesertNomads_Musa_L2
+    PreviewScale: 0.918502
+    PreviewOffset: {x: 0.6777485, y: -2.1086774}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.45778254, y: 0.02644962, z: 0.16351634, w: 0.75204873}
+    PreviewFootEdgeYOffsets: {x: 0.00092321634, y: 0.0073628426}
+    MapSize: 69
+    MapOffset: {x: 3, y: 14}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Musa_L3
+    PreviewSpriteKey: Crown_IdlePreview_DesertNomads_Musa_L3
+    PreviewScale: 0.9491262
+    PreviewOffset: {x: -0.3871075, y: -1.3503737}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.48323932, y: 0.02410841, z: 0.20162228, w: 0.76485634}
+    PreviewFootEdgeYOffsets: {x: 0.0026314259, y: 0.006143689}
+    MapSize: 69
+    MapOffset: {x: 3, y: 14}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Musa_L4
+    PreviewSpriteKey: Crown_IdlePreview_DesertNomads_Musa_L4
+    PreviewScale: 0.93424463
+    PreviewOffset: {x: 0.59082216, y: -1.7437775}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.45977485, y: 0.02538389, z: 0.1745612, w: 0.74498844}
+    PreviewFootEdgeYOffsets: {x: 0.0017785728, y: 0.008031279}
+    MapSize: 69
+    MapOffset: {x: 3, y: 14}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Musa_L5
+    PreviewSpriteKey: Crown_IdlePreview_DesertNomads_Musa_L5
+    PreviewScale: 0.9682596
+    PreviewOffset: {x: -0.63159, y: -0.9456649}
+    PreviewRasterPadding: 0
+    PreviewFoot: {x: 0.48820153, y: 0.025001526, z: 0.21214405, w: 0.7642591}
+    PreviewFootEdgeYOffsets: {x: 0.0017159879, y: 0.005158812}
+    MapSize: 69
+    MapOffset: {x: 3, y: 14}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1

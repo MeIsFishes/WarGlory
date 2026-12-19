@@ -31,7 +31,6 @@
                     "TaskOnceCrownListenCombatEvent_6",
                     "TaskOnceCrownListenCombatEvent_7",
                     "TaskOnceCrownListenCombatEvent_8",
-                    "TaskOnceCrownListenCombatEvent_9",
                     "TaskOnceCrownDispatchCombatEvent_4"
                 ]
             },
@@ -163,26 +162,6 @@
                 "EffectTask": {
                     "Source": "Value",
                     "Value": "CrownAtOwnTurnEnd"
-                }
-            },
-            "ConnectPoints": {},
-            "Conditions": {
-                "Enter": [],
-                "During": [],
-                "Exit": []
-            }
-        },
-        {
-            "Name": "TaskOnceCrownListenCombatEvent_9",
-            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
-            "Fields": {
-                "Event": {
-                    "Source": "Value",
-                    "Value": "MoveCompleted"
-                },
-                "EffectTask": {
-                    "Source": "Value",
-                    "Value": "CrownAfterMove"
                 }
             },
             "ConnectPoints": {},

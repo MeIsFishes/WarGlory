@@ -195,7 +195,7 @@ namespace HighLevelWar
             var definition=Definition(state,building);var stage=Stage(definition,building.ConstructionStageId,out _);
             var snapshot=Snapshot(state,definition,building,stage?.Name);
             CrownEconomyRules.ClearOrder(state,building);
-            Record(state,definition,building,snapshot,"取消建造");
+            Record(state,definition,building,snapshot,CrownEventKind.BuildCancelled);
             CrownResourceRules.Changed(state);
             return null;
         }

@@ -27,142 +27,131 @@ namespace HighLevelWar
                 material.SetVector(DyeRegionProperties[i],new Vector4(region.x,region.y,region.width,region.height));
             }
         }
+        // First matching row wins. Alternatives within one column share the same treatment.
+        private readonly struct SpriteRule<T>
+        {
+            public readonly T Value;
+            private readonly string[] prefixes, names, parts;
+            private readonly string except;
+            public SpriteRule(T value,string[] prefixes=null,string[] names=null,string[] parts=null,string except=null)
+            {
+                Value=value;
+                this.prefixes=prefixes;
+                this.names=names;
+                this.parts=parts;
+                this.except=except;
+            }
+            public bool Matches(string key)
+            {
+                if(except!=null && key.StartsWith(except,System.StringComparison.Ordinal))return false;
+                if(names!=null && System.Array.IndexOf(names,key)>=0)return true;
+                if(prefixes!=null)
+                    foreach(var prefix in prefixes)
+                        if(key.StartsWith(prefix,System.StringComparison.Ordinal))return true;
+                if(parts!=null)
+                    foreach(var part in parts)
+                        if(key.Contains(part))return true;
+                return false;
+            }
+        }
+
+        private static T Lookup<T>(string key,SpriteRule<T>[] rules,T fallback)
+        {
+            foreach(var rule in rules)
+                if(rule.Matches(key))return rule.Value;
+            return fallback;
+        }
+
+        private static readonly string[] MusaFrames={"Crown_Musa_L","Crown_IdlePreview_DesertNomads_Musa_L"};
+        private static readonly SpriteRule<bool> Fusion=new(true,new[]{"Crown_GOB_GrizzikFusion_","Crown_Goblin_GrizzikFusion_","Goblin_GrizzikFusion_"});
         // Full-body frames and previews. Channels: warm ink, brush relief, contour, matte highlights.
+        private static readonly SpriteRule<Vector4>[] Finishes=
+        {
+            new(new Vector4(.18f,.44f,.44f,.7f),MusaFrames),
+            new(new Vector4(.82f,.82f,0,1),new[]{"Crown_IMP_KARL_L","Crown_IdlePreview_Empire_Karl_Level"}),
+            new(new Vector4(.92f,.96f,0,0),new[]{"Crown_IMP_ROBINHOOD_L","Crown_Empire_RobinHood_Level","Crown_IdlePreview_Empire_RobinHood_Level"}),
+            new(new Vector4(0,.32f,.94f,0),new[]{"Crown_REP_ASN_","Crown_REP_MARTIN_L","Crown_Republic_Martin_Level","Crown_Martin_Level"},
+                new[]{"Crown_IdlePreview_Republic_Assassin"}),
+            new(new Vector4(0,.77f,.54f,0),new[]{"Crown_NOR_ASC_","Crown_NOR_WMK_","Crown_NOR_WIT_","Crown_Northern_Ascetic_",
+                "Crown_Northern_WarriorMonk_","Crown_Northern_IceWitch_"},
+                new[]{"Crown_IdlePreview_Northern_Ascetic","Crown_IdlePreview_Northern_WarriorMonk","Crown_IdlePreview_Northern_IceWitch"},
+                except:"Crown_Northern_IceWitch_Anna_"),
+            new(new Vector4(0,.96f,.46f,0),new[]{"Crown_NOR_MAM_","Crown_NOR_PBR_","Crown_Northern_HalfMammoth_","Crown_Northern_PolarBear_"},
+                new[]{"Crown_IdlePreview_Northern_HalfMammoth","Crown_IdlePreview_Northern_PolarBear"})
+        };
+        private static readonly SpriteRule<Vector4>[] FusionFinishes=
+        {
+            new(new Vector4(.65f,.86f,0,0),parts:new[]{"_WandererOgreAssassin_","_WandererOgreAssault_","_WandererOgreSpearman_","_WandererOgreBomber_"}),
+            new(new Vector4(1,1,0,0),parts:new[]{"_ArmoredOgre_","_OgreBomber_","_BoarKingCavalry_","_RocketOgre_","_OgreHunter_","_GrenadierHunter_"})
+        };
         public static Vector4 UnitFinish(string spriteName)
         {
             const System.StringComparison ordinal=System.StringComparison.Ordinal;
             if(string.IsNullOrEmpty(spriteName) || spriteName.EndsWith("_Portrait",ordinal))return Vector4.zero;
-            if(spriteName.StartsWith("Crown_IMP_KARL_L",ordinal) || spriteName.StartsWith("Crown_IdlePreview_Empire_Karl_Level",ordinal))
-                return new Vector4(.82f,.82f,0,1);
-            if(spriteName.StartsWith("Crown_IMP_ROBINHOOD_L",ordinal) || spriteName.StartsWith("Crown_Empire_RobinHood_Level",ordinal) ||
-               spriteName.StartsWith("Crown_IdlePreview_Empire_RobinHood_Level",ordinal))
-                return new Vector4(.92f,.96f,0,0);
-            if(spriteName.StartsWith("Crown_REP_ASN_",ordinal) || spriteName=="Crown_IdlePreview_Republic_Assassin" ||
-               spriteName.StartsWith("Crown_REP_MARTIN_L",ordinal) || spriteName.StartsWith("Crown_Republic_Martin_Level",ordinal) ||
-               spriteName.StartsWith("Crown_Martin_Level",ordinal))
-                return new Vector4(0,.32f,.94f,0);
-            // The hooded Anna levels have their own art, including their movement in-betweens.
-            if(spriteName.StartsWith("Crown_NOR_ASC_",ordinal) || spriteName.StartsWith("Crown_NOR_WMK_",ordinal) ||
-               spriteName.StartsWith("Crown_NOR_WIT_",ordinal) || spriteName.StartsWith("Crown_Northern_Ascetic_",ordinal) ||
-               spriteName.StartsWith("Crown_Northern_WarriorMonk_",ordinal) ||
-               (spriteName.StartsWith("Crown_Northern_IceWitch_",ordinal) && !spriteName.StartsWith("Crown_Northern_IceWitch_Anna_",ordinal)) ||
-               spriteName=="Crown_IdlePreview_Northern_Ascetic" || spriteName=="Crown_IdlePreview_Northern_WarriorMonk" ||
-               spriteName=="Crown_IdlePreview_Northern_IceWitch")
-                return new Vector4(0,.77f,.54f,0);
-            if(spriteName.StartsWith("Crown_NOR_MAM_",ordinal) || spriteName.StartsWith("Crown_NOR_PBR_",ordinal) ||
-               spriteName.StartsWith("Crown_Northern_HalfMammoth_",ordinal) || spriteName.StartsWith("Crown_Northern_PolarBear_",ordinal) ||
-               spriteName=="Crown_IdlePreview_Northern_HalfMammoth" || spriteName=="Crown_IdlePreview_Northern_PolarBear")
-                return new Vector4(0,.96f,.46f,0);
-            if(spriteName.StartsWith("Crown_GOB_GrizzikFusion_",ordinal) || spriteName.StartsWith("Crown_Goblin_GrizzikFusion_",ordinal) ||
-               spriteName.StartsWith("Goblin_GrizzikFusion_",ordinal))
-            {
-                if(spriteName.EndsWith("_GroundImpact",ordinal) || spriteName.EndsWith("_Bomb",ordinal))return Vector4.zero;
-                if(spriteName.Contains("_WandererOgreAssassin_") || spriteName.Contains("_WandererOgreAssault_") ||
-                   spriteName.Contains("_WandererOgreSpearman_") || spriteName.Contains("_WandererOgreBomber_"))
-                    return new Vector4(.65f,.86f,0,0);
-                if(spriteName.Contains("_ArmoredOgre_") || spriteName.Contains("_OgreBomber_") || spriteName.Contains("_BoarKingCavalry_") ||
-                   spriteName.Contains("_RocketOgre_") || spriteName.Contains("_OgreHunter_") || spriteName.Contains("_GrenadierHunter_"))
-                    return new Vector4(1,1,0,0);
-            }
-            return Vector4.zero;
+            if(!Fusion.Matches(spriteName))return Lookup(spriteName,Finishes,Vector4.zero);
+            if(spriteName.EndsWith("_GroundImpact",ordinal) || spriteName.EndsWith("_Bomb",ordinal))return Vector4.zero;
+            return Lookup(spriteName,FusionFinishes,Vector4.zero);
         }
+
+        private static readonly SpriteRule<int>[] FusionProfiles=
+        {
+            new(2,parts:new[]{"_WandererBlastRaider_","_WandererNightFlower_","_WandererOutlaw_"}),
+            new(Leaves,parts:new[]{"_WandererOgreArcher_"}),
+            new(Ochre,parts:new[]{"_WandererOgreShapeshifter_"}),
+            new(0,parts:new[]{"_WandererOgre","_WandererBounty_","_WandererThunderRider_"}),
+            new(DarkCloth,parts:new[]{"_Wanderer"}),
+            new(BrownMarkings,parts:new[]{"_Boar_"}),
+            new(0,parts:new[]{"_Ogre_"}),
+            new(MutedBlue,parts:new[]{"_ExplosiveArcher_","_Outlaw_","_ArmoredOgre_","_BoarSwordsman_","_HalberdCavalry_",
+                "_ExplosiveHammerCavalry_","_RovingCavalry_","_Warrior_","_Samurai_","_BurstSamurai_","_WarfireRanger_","_BoarLancer_"})
+        };
+        private static readonly SpriteRule<int>[] Profiles=
+        {
+            new(0,new[]{"Crown_IdlePreview_Empire_","Crown_IdlePreview_Goblin_Geori_"},
+                new[]{"Crown_IdlePreview_Shared_Priest","Crown_IdlePreview_Goblin_ArmoredBoarRider","Crown_IdlePreview_Goblin_OgreWarrior",
+                    "Crown_IdlePreview_Goblin_GoblinHighPriest","Crown_IdlePreview_Goblin_ArmoredGoblin","Crown_IdlePreview_Goblin_Ogre","Crown_IdlePreview_Goblin_GoblinShaman"}),
+            new(Ochre,new[]{"Crown_GOB_BOY_","Crown_GOB_JAV_","Crown_GOB_MORTAR_","Crown_Goblin_GoblinMortar_","Crown_GOB_BOAR_"},
+                new[]{"Crown_IdlePreview_Goblin_GoblinBoy","Crown_IdlePreview_Goblin_GoblinJavelinThrower","Crown_IdlePreview_Goblin_GoblinMortar","Crown_IdlePreview_Goblin_BoarRider"},
+                except:"Crown_GOB_BOAR_GrizzikFusion_"),
+            new(BrownMarkings,new[]{"Crown_GOB_BOAR_GrizzikFusion_","Crown_GOB_BAT_","Crown_FALCON_"},
+                new[]{"Crown_IdlePreview_Goblin_Bat","Crown_IdlePreview_Shared_Falcon"}),
+            new(Slate,new[]{"Crown_REP_WILL_TOWER_","Crown_Will_Support_"},parts:new[]{"_Will_Watchtower_"}),
+            new(MutedBlue,MusaFrames),
+            new(MutedBlue,new[]{"Crown_REP_WILL_","Crown_Will_L","Crown_WillSturdy_L","Crown_DNM_DAB_","Crown_DNM_TRB_","Crown_DNM_SCO_",
+                "Werewolf_Blake_","Crown_IdlePreview_Werewolf_Blake_","Werewolf_GreyWolf-","nun-wolf-","carpenter-wolf-"},
+                new[]{"Crown_IdlePreview_Republic_PegasusKnight","Crown_IdlePreview_Werewolf_GreyWolf"},
+                new[]{"_Republic_Will_Level","_REP_PEG_","_Werewolf_Nun_Wolf","_Werewolf_Carpenter_Wolf"}),
+            new(0,new[]{"Grizzik_L","Crown_Goblin_Grizzik_L","Crown_Goblin_Geori_L","Crown_Goblin_GoblinHighPriest_Movement_","Crown_Goblin_Ogre_Movement_"}),
+            new(8,new[]{"Crown_Morgan_L"}),
+            new(2,names:new[]{"Crown_NOR_FWY_Portrait"}),
+            new(0,new[]{"Crown_NOR_FWY_"},new[]{"Crown_IdlePreview_Northern_FrostWyvern"}),
+            new(7,names:new[]{"Crown_NOR_HUN_Portrait"}),
+            new(QuiltedCoat,new[]{"Crown_NOR_HUN_","Crown_Northern_Hunter_"},new[]{"Crown_IdlePreview_Northern_Hunter"})
+        };
+        private static readonly SpriteRule<int>[] DefaultProfiles=
+        {
+            new(7,new[]{"Crown_Northern_Streltsy_","Crown_NOR_"}),
+            new(2,new[]{"Crown_HQ_Northern_"}),
+            new(0,new[]{"Empire_OrderKnight_","Crown_Empire_OrderKnight_","Empire_SquireCavalry_","Crown_Empire_SquireCavalry_",
+                "Crown_Empire_RobinHood_Level","Empire_George_Level","Crown_Empire_George_Level","Crown_John_L",
+                "Crown_GOB_ABR_","Crown_GOB_OGW_","Crown_GOB_HPR_","Crown_GOB_ARM_","Crown_GOB_OGR_","Crown_GOB_SHM_"}),
+            new(5,parts:new[]{"Flag_Goblin"}),
+            new(4,new[]{"Crown_HQ_Republic_"}),
+            new(0,new[]{"Crown_HQ_"},parts:new[]{"IMP_","Flag_Empire"}),
+            new(1,new[]{"Crown_REP_MARTIN_","Crown_Republic_Martin_Level","Crown_Martin_Level"}),
+            new(FlagTeal,parts:new[]{"Teal","Flag_Republic"})
+        };
+
         public static int SourceProfile(string spriteName)
         {
             const System.StringComparison ordinal=System.StringComparison.Ordinal;
-            // Previews use the layout's sprite key, which need not contain the animation prefix.
-            if(spriteName.StartsWith("Crown_IdlePreview_Empire_",ordinal) ||
-               spriteName.StartsWith("Crown_IdlePreview_Goblin_Geori_",ordinal) ||
-               spriteName=="Crown_IdlePreview_Shared_Priest" ||
-               spriteName=="Crown_IdlePreview_Goblin_ArmoredBoarRider" ||
-               spriteName=="Crown_IdlePreview_Goblin_OgreWarrior" ||
-               spriteName=="Crown_IdlePreview_Goblin_GoblinHighPriest" ||
-               spriteName=="Crown_IdlePreview_Goblin_ArmoredGoblin" ||
-               spriteName=="Crown_IdlePreview_Goblin_Ogre" ||
-               spriteName=="Crown_IdlePreview_Goblin_GoblinShaman")return 0;
-            if(spriteName.StartsWith("Crown_GOB_GrizzikFusion_",ordinal) ||
-               spriteName.StartsWith("Crown_Goblin_GrizzikFusion_",ordinal) ||
-               spriteName.StartsWith("Goblin_GrizzikFusion_",ordinal))
-                return FusionProfile(spriteName);
-            if(spriteName.StartsWith("Crown_GOB_BOY_",ordinal) || spriteName.StartsWith("Crown_GOB_JAV_",ordinal) ||
-               spriteName.StartsWith("Crown_GOB_MORTAR_",ordinal) || spriteName.StartsWith("Crown_Goblin_GoblinMortar_",ordinal) ||
-               spriteName=="Crown_IdlePreview_Goblin_GoblinBoy" || spriteName=="Crown_IdlePreview_Goblin_GoblinJavelinThrower" ||
-               spriteName=="Crown_IdlePreview_Goblin_GoblinMortar" || spriteName=="Crown_IdlePreview_Goblin_BoarRider" ||
-               spriteName.StartsWith("Crown_GOB_BOAR_",ordinal) && !spriteName.StartsWith("Crown_GOB_BOAR_GrizzikFusion_",ordinal))
-                return Ochre;
-            if(spriteName.StartsWith("Crown_GOB_BOAR_GrizzikFusion_",ordinal) || spriteName.StartsWith("Crown_GOB_BAT_",ordinal) ||
-               spriteName.StartsWith("Crown_FALCON_",ordinal) || spriteName=="Crown_IdlePreview_Goblin_Bat" ||
-               spriteName=="Crown_IdlePreview_Shared_Falcon")return BrownMarkings;
-            if(spriteName.StartsWith("Crown_REP_WILL_TOWER_",ordinal) || spriteName.Contains("_Will_Watchtower_") ||
-               spriteName.StartsWith("Crown_Will_Support_",ordinal))return Slate;
-            if(spriteName.StartsWith("Crown_REP_WILL_",ordinal) || spriteName.StartsWith("Crown_Will_L",ordinal) ||
-               spriteName.StartsWith("Crown_WillSturdy_L",ordinal) || spriteName.Contains("_Republic_Will_Level") ||
-               spriteName.Contains("_REP_PEG_") || spriteName=="Crown_IdlePreview_Republic_PegasusKnight" ||
-               spriteName.StartsWith("Crown_DNM_DAB_",ordinal) || spriteName.StartsWith("Crown_DNM_TRB_",ordinal) ||
-               spriteName.StartsWith("Crown_DNM_SCO_",ordinal) ||
-               spriteName.StartsWith("nun-wolf-",ordinal) || spriteName.StartsWith("carpenter-wolf-",ordinal) ||
-               spriteName.Contains("_Werewolf_Nun_Wolf") || spriteName.Contains("_Werewolf_Carpenter_Wolf"))
-                return MutedBlue;
-            // Some movement frames use full model names instead of the idle sprite prefixes.
-            return spriteName.StartsWith("Grizzik_L",ordinal) ||
-            spriteName.StartsWith("Crown_Goblin_Grizzik_L",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Goblin_Geori_L",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Goblin_GoblinHighPriest_Movement_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Goblin_Ogre_Movement_",System.StringComparison.Ordinal)?0:
-            spriteName.StartsWith("Crown_Morgan_L",System.StringComparison.Ordinal)?8:
-            spriteName=="Crown_NOR_FWY_Portrait"?2:
-            spriteName=="Crown_IdlePreview_Northern_FrostWyvern" ||
-            spriteName.StartsWith("Crown_NOR_FWY_",System.StringComparison.Ordinal)?0:
-            (spriteName.StartsWith("Crown_NOR_HUN_",System.StringComparison.Ordinal) && spriteName!="Crown_NOR_HUN_Portrait") ||
-            spriteName.StartsWith("Crown_Northern_Hunter_",System.StringComparison.Ordinal) ||
-            spriteName=="Crown_IdlePreview_Northern_Hunter"?QuiltedCoat:
-            IsNorthernCloth(spriteName)?NorthernCloth:
-            spriteName.StartsWith("Crown_Northern_",System.StringComparison.Ordinal) &&
-            spriteName.Contains("_Movement_F")?7:
-            spriteName.StartsWith("Crown_Northern_Streltsy_",System.StringComparison.Ordinal)?7:
-            spriteName.StartsWith("Crown_NOR_",System.StringComparison.Ordinal)?7:
-            spriteName.StartsWith("Crown_HQ_Northern_",System.StringComparison.Ordinal)?2:
-            spriteName.StartsWith("Empire_OrderKnight_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Empire_OrderKnight_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Empire_SquireCavalry_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Empire_SquireCavalry_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Empire_RobinHood_Level",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Empire_George_Level",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Empire_George_Level",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_John_L",System.StringComparison.Ordinal)?0:
-            spriteName.StartsWith("Crown_GOB_ABR_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_GOB_OGW_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_GOB_HPR_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_GOB_ARM_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_GOB_OGR_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_GOB_SHM_",System.StringComparison.Ordinal)?0:
-            spriteName.Contains("Goblin") && (spriteName.StartsWith("Crown_HQ_",System.StringComparison.Ordinal) || spriteName.Contains("Flag_Goblin"))?5:
-            spriteName.StartsWith("Crown_HQ_Republic_",System.StringComparison.Ordinal)?4:
-            spriteName.Contains("IMP_") || spriteName.Contains("Flag_Empire") || spriteName.StartsWith("Crown_HQ_",System.StringComparison.Ordinal)?0:
-            spriteName.StartsWith("Crown_REP_MARTIN_",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Republic_Martin_Level",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Martin_Level",ordinal)?1:
-            spriteName.Contains("Teal") || spriteName.Contains("Flag_Republic")?FlagTeal:2;
-        }
-        private static int FusionProfile(string name)
-        {
-            if(name.Contains("_Wanderer"))
-            {
-                if(name.Contains("_WandererBlastRaider_") || name.Contains("_WandererNightFlower_") ||
-                   name.Contains("_WandererOutlaw_"))return 2;
-                if(name.Contains("_WandererOgreArcher_"))return Leaves;
-                if(name.Contains("_WandererOgreShapeshifter_"))return Ochre;
-                if(name.Contains("_WandererOgre") || name.Contains("_WandererBounty_") ||
-                   name.Contains("_WandererThunderRider_"))return 0;
-                return DarkCloth;
-            }
-            if(name.Contains("_Boar_"))return BrownMarkings;
-            if(name.Contains("_Ogre_"))return 0;
-            if(name.Contains("_ExplosiveArcher_") || name.Contains("_Outlaw_") || name.Contains("_ArmoredOgre_") ||
-               name.Contains("_BoarSwordsman_") || name.Contains("_HalberdCavalry_") ||
-               name.Contains("_ExplosiveHammerCavalry_") || name.Contains("_RovingCavalry_") ||
-               name.Contains("_Warrior_") || name.Contains("_Samurai_") || name.Contains("_BurstSamurai_") ||
-               name.Contains("_WarfireRanger_") || name.Contains("_BoarLancer_"))return MutedBlue;
-            return 2;
+            if(Fusion.Matches(spriteName))return Lookup(spriteName,FusionProfiles,2);
+            int profile=Lookup(spriteName,Profiles,-1);
+            if(profile>=0)return profile;
+            if(IsNorthernCloth(spriteName))return NorthernCloth;
+            if(spriteName.StartsWith("Crown_Northern_",ordinal) && spriteName.Contains("_Movement_F"))return 7;
+            if(spriteName.StartsWith("Crown_HQ_",ordinal) && spriteName.Contains("Goblin") && !spriteName.StartsWith("Crown_HQ_Northern_",ordinal))return 5;
+            return Lookup(spriteName,DefaultProfiles,2);
         }
         // Quilted coats, wool and violet robes share a cool undertone, even on the darkest folds.
         private static bool IsNorthernCloth(string name)

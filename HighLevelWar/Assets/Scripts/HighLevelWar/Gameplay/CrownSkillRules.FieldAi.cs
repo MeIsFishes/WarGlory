@@ -11,12 +11,13 @@ namespace HighLevelWar
         {
             var state=planner.State;
             if(!HasActiveSkill(unit) || CrownChannelRules.BlocksActions(unit))return null;
-            var row=(state.PointScenario?.TacticsFor(unit.Owner) ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
+            var row=UnitTactics(state,unit);
             CrownAction? stone=null;
             if(row?.StandoffSkill!=null)
             {
-                var shot=PlanBombardment(state,unit,DataApi.GetData<CrownSkillCsvData>(row.StandoffSkill),row.CoordinateAttacks);
-                if(shot.HasValue && (row.StandoffSkill!="werewolf-stone" || !row.CoordinateAttacks))return shot;
+                var standoff=DataApi.GetData<CrownSkillCsvData>(row.StandoffSkill);
+                var shot=PlanBombardment(state,unit,standoff,row.CoordinateAttacks);
+                if(shot.HasValue && (standoff.AiPolicy!=ECrownSkillAiPolicy.SiegeShot || !row.CoordinateAttacks))return shot;
                 stone=shot;
             }
             if(row?.ChainSkillWeights!=null)
@@ -34,24 +35,24 @@ namespace HighLevelWar
             foreach(var owned in unit.Skills)
             {
                 var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
-                if(stone.HasValue && skill.Id!="werewolf-throw")continue;
-                if(skill.IsPassive || owned.Id==row?.StandoffSkill || row?.ChainSkillWeights?.ContainsKey(owned.Id)==true ||
+                if(stone.HasValue && skill.AiPolicy!=ECrownSkillAiPolicy.ThrowAlly)continue;
+                if(!GeneralCandidate(skill,row) ||
                     AvailableCells(state,unit,skill,out var range)!=null)continue;
                 try
                 {
-                    if(row?.CoordinateAttacks==true && skill.Id=="werewolf-spirits" && !unit.Moved)
+                    if(row?.CoordinateAttacks==true && skill.AiPolicy==ECrownSkillAiPolicy.Spirits && !unit.Moved)
                     {
                         var gather=PlanSpiritsApproach(planner,unit,skill);
                         if(gather.HasValue)return gather;
                     }
-                    if(row?.CoordinateAttacks==true && skill.Id=="werewolf-throw")
+                    if(row?.CoordinateAttacks==true && skill.AiPolicy==ECrownSkillAiPolicy.ThrowAlly)
                     {
                         if(closest>CrownSkillRelocationRules.Range(skill)+1+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit)))continue;
                         var assist=PlanWolfThrow(planner,unit,skill,stone.HasValue);
                         if(assist.HasValue)return assist;
                         continue;
                     }
-                    if(row?.CoordinateAttacks==true && skill.Id=="werewolf-shotgun")
+                    if(row?.CoordinateAttacks==true && skill.AiPolicy==ECrownSkillAiPolicy.ScatterShot)
                     {
                         if(closest<=range.MaximumRange+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit)))
                         {
@@ -60,7 +61,7 @@ namespace HighLevelWar
                         }
                         continue;
                     }
-                    if(row?.CoordinateAttacks==true && (skill.Id is "empire-hunt" or "werewolf-pounce"))
+                    if(row?.CoordinateAttacks==true && (skill.AiPolicy is ECrownSkillAiPolicy.Hunt or ECrownSkillAiPolicy.Pounce))
                     {
                         if(closest<=range.MaximumRange+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit)))
                         {
@@ -69,19 +70,19 @@ namespace HighLevelWar
                         }
                         continue;
                     }
-                    if((skill.Id is "empire-charge" or "northern-crushing-charge") && row?.CoordinateAttacks==true && !unit.Moved &&
+                    if((skill.AiPolicy is ECrownSkillAiPolicy.Charge or ECrownSkillAiPolicy.ContactCharge) && row?.CoordinateAttacks==true && !unit.Moved &&
                         closest<=CrownBoardRules.MovementRemaining(unit)+skill.CastCellBlackboard.GetDouble("Range"))
                     {
                         var approach=PlanChargeApproach(planner,unit,skill);
                         if(approach.HasValue)return approach;
                     }
-                    if(skill.Id=="northern-prayer" && row?.CoordinateAttacks==true)
+                    if(skill.AiPolicy==ECrownSkillAiPolicy.Prayer && row?.CoordinateAttacks==true)
                     {
                         var prayer=PlanPrayer(planner,unit,range,ref high);
                         if(prayer.HasValue)best=prayer;
                         continue;
                     }
-                    if(row?.CoordinateAttacks==true && skill.Id=="northern-power-strike")
+                    if(row?.CoordinateAttacks==true && skill.AiPolicy==ECrownSkillAiPolicy.PowerStrike)
                     {
                         if(closest<=1+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit)))
                         {
@@ -90,7 +91,7 @@ namespace HighLevelWar
                         }
                         continue;
                     }
-                    if(skill.Id is "northern-frost-breath" or "northern-horn-toss")
+                    if(skill.AiPolicy is ECrownSkillAiPolicy.FrostBreath or ECrownSkillAiPolicy.HornToss)
                     {
                         if(closest<=range.MaximumRange+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit)))
                         {
@@ -100,10 +101,10 @@ namespace HighLevelWar
                         continue;
                     }
                     // An orb spends the priest's attack and detonates two turns later.
-                    if(skill.Id=="goblin-chaos-orb" && row?.CoordinateAttacks==true)
+                    if(skill.AiPolicy==ECrownSkillAiPolicy.ChaosOrb && row?.CoordinateAttacks==true)
                     {
                         using var reachable=ObjectPool<CrownReachableSearch>.Alloc();
-                        high=Math.Max(high,GoblinDirectAttackValue(state,unit,reachable));
+                        high=Math.Max(high,FieldDirectAttackValue(state,unit,reachable));
                     }
                     void Consider(CrownCell cell,CrownUnitState target)
                     {
@@ -112,12 +113,12 @@ namespace HighLevelWar
                         {
                             if(TargetError(query,target)!=null)return;
                             var destination=cell;
-                            double score=skill.Id=="werewolf-throw" ? ThrowValue(planner,unit,skill,target,out destination)
-                                :skill.Id=="northern-crushing-charge" && row?.CoordinateAttacks==true ? ContactValue(planner,unit,query)
-                                :skill.Id=="empire-charge" && row?.CoordinateAttacks==true ? ChargeValue(query)
-                                :skill.Id=="werewolf-ward" && row?.CoordinateAttacks==true ? WardValue(planner,unit,target,skill)
-                                :skill.Id=="werewolf-spirits" ? SpiritsValue(planner,unit,skill)
-                                :skill.Id=="werewolf-outpost" && row?.CoordinateAttacks==true ? OutpostValue(planner,cell)
+                            double score=skill.AiPolicy==ECrownSkillAiPolicy.ThrowAlly ? ThrowValue(planner,unit,skill,target,out destination)
+                                :skill.AiPolicy==ECrownSkillAiPolicy.ContactCharge && row?.CoordinateAttacks==true ? ContactValue(planner,unit,query)
+                                :skill.AiPolicy==ECrownSkillAiPolicy.Charge && row?.CoordinateAttacks==true ? ChargeValue(query)
+                                :skill.AiPolicy==ECrownSkillAiPolicy.Ward && row?.CoordinateAttacks==true ? WardValue(planner,unit,target,skill)
+                                :skill.AiPolicy==ECrownSkillAiPolicy.Spirits ? SpiritsValue(planner,unit,skill)
+                                :skill.AiPolicy==ECrownSkillAiPolicy.Outpost && row?.CoordinateAttacks==true ? OutpostValue(planner,cell)
                                 :CastValue(state,unit,skill,query,target,closest,row?.CoordinateAttacks==true);
                             if(score<=high)return;
                             high=score;
@@ -144,7 +145,10 @@ namespace HighLevelWar
         internal static CrownSkillCsvData SergeantSplash(CrownUnitState unit)
         {
             foreach(var passive in unit.PassiveSkills)
-                if((passive.Skill.Id is "mammoth-splash" or "werewolf-pierce" or "werewolf-shotgun-spread") &&
+                if(passive.Skill.PassiveBlackboard.GetString("EffectTask")=="CrownDamageSplash" &&
+                    (passive.Skill.PassiveBlackboard.GetLong("UseAttackArea")!=0 ||
+                     passive.Skill.PassiveBlackboard.GetLong("BehindPrimary")!=0 ||
+                     passive.Skill.PassiveBlackboard.GetLong("FanBehindPrimary")!=0) &&
                     MatchesModel(unit,passive.Skill))return passive.Skill;
             return null;
         }
@@ -159,7 +163,7 @@ namespace HighLevelWar
             foreach(var enemy in planner.Enemies)
             {
                 if(enemy.Id==target.Id || enemy.Hp<=0 || !enemy.Footprint.Overlaps(area))continue;
-                int reduction=enemy.IncomingDamageListeners?.Reduction(attack.EffectiveTags)??0;
+                int reduction=enemy.SourceReduction(attack.EffectiveTags);
                 total+=Math.Min(enemy.Hp+enemy.Shield,(int)CrownCombatRules.MitigatedAmount(amount,enemy.EffectiveArmor,reduction));
             }
             return total;
@@ -201,7 +205,7 @@ namespace HighLevelWar
                                 hit.Bonus,hit.Armor,0,hit.Reduction,hit.RollInfo.Mode);
                             // A kill also shortens the cooldown with blunderbuss. Prefer a covered firing cell.
                             double score=Math.Min(target.Hp+shield,hit.ExpectedDamage)+2*splash+
-                                (unit.Skills.Exists(s=>s.Id=="werewolf-blunderbuss")?26:14)*kill-pair.Value*.5;
+                                (FindPolicy(unit,ECrownSkillAiPolicy.Blunderbuss)!=null?26:14)*kill-pair.Value*.5;
                             score+=2*CrownBoardRules.TerrainArmor(state,unit,pair.Key);
                             foreach(var foe in planner.Enemies)
                                 if(foe.Hp>0 && foe.Id!=target.Id && body.DistanceTo(foe.Footprint)==1)
@@ -318,11 +322,8 @@ namespace HighLevelWar
                     {
                         int shield=target.Shield+CrownTemporaryShieldRules.Available(target,attack.EffectiveTags);
                         double kill=SingleHitKillProbability(hit,target);
-                        // A surviving defender can counter a prepared strike. Retain the
-                        // ranged option when an adjacent exchange is too costly.
                         double value=Math.Min(target.Hp+shield,hit.ExpectedDamage)+30*kill+
-                            2*CrownBoardRules.TerrainArmor(state,unit,pair.Key)-5*(neighbors-1)-pair.Value
-                            -MeleeCounterCost(state,unit,target,pair.Key,kill)-(ranged?8:0);
+                            2*CrownBoardRules.TerrainArmor(state,unit,pair.Key)-5*(neighbors-1)-pair.Value-(ranged?8:0);
                         if(CrownBuffRules.IsFrozen(target) || CrownBuffRules.IsStunned(target))value-=16;
                         if(value<=best)continue;
                         best=value;origin=pair.Key;victim=target;
@@ -407,7 +408,7 @@ namespace HighLevelWar
         {
             foreach(var passive in actor.PassiveSkills)
             {
-                if(passive.Skill.Id!="nomad-poison" || !MatchesModel(actor,passive.Skill))continue;
+                if(passive.Skill.AiPolicy!=ECrownSkillAiPolicy.Poison || !MatchesModel(actor,passive.Skill))continue;
                 var inputs=passive.Skill.PassiveBlackboard;
                 int amount=CrownAttributeRules.ForUnit(actor).Attribute(ECrownAttribute.PoisonDamage)
                     .Value(1,baseValue:checked((int)inputs.GetLong("Amount")));
@@ -615,7 +616,7 @@ namespace HighLevelWar
                 var preview=snapshot.State;
                 var actor=preview.Units.Find(u=>u.Id==unit.Id);
                 var attack=new CrownAttackProfile(CrownBoardRules.UnitData(actor),skill.AttackId);
-                bool hunt=skill.Id=="empire-hunt";
+                bool hunt=skill.AiPolicy==ECrownSkillAiPolicy.Hunt;
                 threats.Read(state,planner.Enemies);
                 CrownCell origin=unit.Cell,aim=default;
                 double best=0;
@@ -768,7 +769,7 @@ namespace HighLevelWar
                 if(hunt)risk*=1-.9*kill;
                 var stats=CrownBoardRules.UnitData(target);
                 return Math.Min(target.Hp+shield,hit.ExpectedDamage)+(hunt?135:55)*kill+
-                    .6*stats.Attack*stats.Strikes-12*risk-12*Math.Max(0,risk-1)-MeleeCounterCost(state,unit,target,landing,kill)+
+                    .6*stats.Attack*stats.Strikes-12*risk-12*Math.Max(0,risk-1)+
                     (hunt?1-kill:1)*(4*Math.Min(2,support)-(support==0?8*Math.Min(2,risk):0))+
                     (hunt && stats.MaxRange>1?35*kill:0)+(hunt && hit.TargetFromBehindFact?9:0);
             }
@@ -781,7 +782,7 @@ namespace HighLevelWar
         {
             var state=planner.State;
             var skill=range.Skill;
-            bool toss=skill.Id=="northern-horn-toss";
+            bool toss=skill.AiPolicy==ECrownSkillAiPolicy.HornToss;
             int width=checked((int)skill.CastCellBlackboard.GetLong("AreaWidth"));
             var stats=CrownBoardRules.UnitData(unit);
             var attack=new CrownAttackProfile(stats,skill.PayloadId);
@@ -1016,7 +1017,7 @@ namespace HighLevelWar
                         if(step.TargetId==unit.Id)break;
                         var recipient=CrownBoardRules.UnitAt(state,step.Footprint.Anchor);
                         value+=spec.Healing?CrownHealingRules.Expected(unit,recipient,skill.AttackId)
-                            :GoblinHitValue(state,unit,recipient,attack);
+                            :FieldHitValue(state,unit,recipient,attack);
                     }
                     value*=weight;
                     if(value<=high)continue;
@@ -1047,7 +1048,7 @@ namespace HighLevelWar
             finally{steps.Clear();steps.CollectToPool();}
         }
 
-        private static double GoblinHitValue(CrownBattleState state,CrownUnitState caster,CrownUnitState target,CrownAttackProfile attack,CrownCell? origin=null)
+        private static double FieldHitValue(CrownBattleState state,CrownUnitState caster,CrownUnitState target,CrownAttackProfile attack,CrownCell? origin=null)
         {
             var hit=CrownAttackData.CreateForTarget(state,caster,target,attack,origin:origin);
             try
@@ -1060,7 +1061,7 @@ namespace HighLevelWar
             finally{hit.Release();}
         }
 
-        private static double GoblinDirectAttackValue(CrownBattleState state,CrownUnitState caster,CrownReachableSearch reachable)
+        private static double FieldDirectAttackValue(CrownBattleState state,CrownUnitState caster,CrownReachableSearch reachable)
         {
             double best=0;
             var stats=CrownBoardRules.UnitData(caster);
@@ -1072,7 +1073,7 @@ namespace HighLevelWar
                 if(distance>move+stats.MaxRange)continue;
                 if(CrownCombatRules.AttackProblem(state,caster,caster.Cell,target,null,out var attack)==null && attack.HasValue)
                 {
-                    best=Math.Max(best,GoblinHitValue(state,caster,target,attack.Value));
+                    best=Math.Max(best,FieldHitValue(state,caster,target,attack.Value));
                     if(attack.Value.MaxRange>1)continue;
                 }
                 // Both mages can retreat from staff range or step forward to cast a
@@ -1088,7 +1089,7 @@ namespace HighLevelWar
                     cost=pair.Value;origin=pair.Key;
                 }
                 if(cost<int.MaxValue && CrownCombatRules.AttackProblem(state,caster,origin,target,null,out attack)==null && attack.HasValue)
-                    best=Math.Max(best,GoblinHitValue(state,caster,target,attack.Value,origin)-.3*cost);
+                    best=Math.Max(best,FieldHitValue(state,caster,target,attack.Value,origin)-.3*cost);
             }
             return best;
         }
@@ -1145,12 +1146,11 @@ namespace HighLevelWar
         {
             var state=planner.State;
             int reach=1+(unit.Moved?0:CrownBoardRules.MovementRemaining(unit));
-            string models=skill.EffectBlackboard.GetString("RelocationTargetModels");
             bool nearby=false;
             foreach(var ally in planner.TeamSupport)
                 if(ally!=unit && !ally.Acted && ally.Hp>0 && ally.Owner==unit.Owner && ally.Channel==null &&
                     CrownBoardRules.Distance(unit,unit.Cell,ally)<=reach &&
-                    models.IndexOf(CrownBoardRules.UnitData(ally).VisualId,StringComparison.Ordinal)>=0)
+                    skill.AllowsRelocationModel(CrownBoardRules.UnitData(ally).VisualId))
                 {nearby=true;break;}
             if(!nearby)return null;
             var snapshot=ObjectPool<CrownCombatRules.PreviewSnapshot>.Alloc();
@@ -1200,7 +1200,7 @@ namespace HighLevelWar
             if(target==null || target.Acted || target.Channel!=null || target.Hp<=damage*2 ||
                 CrownBuffRules.IsFrozen(target) || CrownBuffRules.IsStunned(target) || CrownBuffRules.CannotAttack(state,target))return 0;
             var stats=CrownBoardRules.UnitData(target);
-            if(skill.EffectBlackboard.GetString("RelocationTargetModels").IndexOf(stats.VisualId,StringComparison.Ordinal)<0)return 0;
+            if(!skill.AllowsRelocationModel(stats.VisualId))return 0;
             // Compare the best attack already in reach against the new follow-up.
             double baseline=0;
             foreach(var foe in planner.Enemies)
@@ -1268,7 +1268,7 @@ namespace HighLevelWar
                 var actor=snapshot.State.Units.Find(u=>u.Id==unit.Id);
                 var destination=unit.Cell;
                 double best=0,range=skill.CastCellBlackboard.GetDouble("Range");
-                bool contact=skill.Id=="northern-crushing-charge";
+                bool contact=skill.AiPolicy==ECrownSkillAiPolicy.ContactCharge;
                 using var reachableCells=CrownBoardRules.ReachableCells(state,unit);
                 foreach(var pair in reachableCells)
                 {
@@ -1368,11 +1368,11 @@ namespace HighLevelWar
                 if(skill.ChannelHealing)
                     foreach(var ally in state.Units)
                         if(ally.Channel?.Kind==ECrownChannelKind.Prayer && ally.Channel.TargetUnitId==target.Id)return 0;
-                if(skill.Id is "northern-prayer" or "werewolf-meal")
+                if(skill.AiPolicy is ECrownSkillAiPolicy.Prayer or ECrownSkillAiPolicy.Meal)
                 {
                     double healing=CrownHealingRules.Expected(caster,target,skill.AttackId);
                     double fraction=(double)Wounds(target)/Math.Max(1,CrownBoardRules.UnitData(target).Hp);
-                    if(coordinated && skill.Id=="werewolf-meal")
+                    if(coordinated && skill.AiPolicy==ECrownSkillAiPolicy.Meal)
                     {
                         if(healing<7 && fraction<.3)return 0;
                         foreach(var enemy in state.Units)
@@ -1389,15 +1389,28 @@ namespace HighLevelWar
                 }
                 return Math.Min(20,Wounds(target))*2;
             }
-            switch(skill.Id)
+            switch(skill.AiPolicy)
             {
-                case "nomad-nectar":case "nomad-royal-nectar":
+                case ECrownSkillAiPolicy.SharedRecovery:
+                    int radius = (int)skill.EffectBlackboard.GetLong("AreaRadius");
+                    var nectar = DataApi.GetData<CrownSkillCsvData>(skill.EffectBlackboard.GetString("RecoverySkillId"));
+                    double mean = (nectar.EffectBlackboard.GetLong("Minimum") + nectar.EffectBlackboard.GetLong("Maximum")) * .5;
+                    double healed = 0;
+                    foreach (var ally in state.Units)
+                        if (CrownSharedRecovery.Wounded(state, caster, ally, query.Cell, radius))
+                            healed += Math.Min(mean, Wounds(ally));
+                    return healed / (1 + skill.GoldCost * .005);
+                case ECrownSkillAiPolicy.RefreshAlly:
+                    if (!CrownSharedRecovery.CanRefresh(state, caster, target)) return 0;
+                    var recipient = CrownBoardRules.UnitData(target);
+                    return (target.Acted ? recipient.Attack * recipient.Strikes : 0) + target.MovementSpent;
+                case ECrownSkillAiPolicy.Drink:
                     int missing=Wounds(caster);
                     // Both drinks refresh the same attack buff. Save the second cooldown on a
                     // small remainder unless an immediate threat could make that healing decisive.
                     bool second=false;
                     foreach(var drink in caster.Skills)
-                        if(drink.Id!=skill.Id && (drink.Id is "nomad-nectar" or "nomad-royal-nectar") &&
+                        if(drink.Id!=skill.Id && DataApi.GetData<CrownSkillCsvData>(drink.Id).AiPolicy==ECrownSkillAiPolicy.Drink &&
                             drink.ReadyOwnTurn==state.Armies[caster.Owner].Info.OwnTurn+DataApi.GetData<CrownSkillCsvData>(drink.Id).Cooldown)
                         {second=true;break;}
                     if(missing<5 && closest>CrownBoardRules.MovementRemaining(caster)+CrownBoardRules.UnitData(caster).MaxRange)return 0;
@@ -1412,10 +1425,9 @@ namespace HighLevelWar
                     effective/=maximum-minimum+1;
                     double scarcity=state.Armies[caster.Owner].Economy.Gold<100?.01:.005;
                     return effective/(1+skill.GoldCost*scarcity);
-                case "goblin-chaos-orb":return OrbValue(state,caster,skill,query,coordinated);
-                case "northern-fanaticism":return closest<=CrownBoardRules.MovementRemaining(caster)+1?5:0;
-                case "reload":
-                    if(!caster.UnitId.StartsWith("Republic_",StringComparison.Ordinal))return closest<=7?10:0;
+                case ECrownSkillAiPolicy.ChaosOrb:return OrbValue(state,caster,skill,query,coordinated);
+                case ECrownSkillAiPolicy.Fanaticism:return closest<=CrownBoardRules.MovementRemaining(caster)+1?5:0;
+                case ECrownSkillAiPolicy.Reload:
                     if(caster.Acted || !CrownBuffRules.CannotAttack(state,caster))return 0;
                     var gun=CrownBoardRules.UnitData(caster);
                     if(closest>gun.MaxRange+(caster.Moved?0:CrownBoardRules.MovementRemaining(caster)))return 0;
@@ -1446,12 +1458,12 @@ namespace HighLevelWar
                     }
                     return shotAvailable?10:0;
                 // Assembly takes effect next turn and retains the same movement budget.
-                case "werewolf-assemble":return closest<=7 || coordinated && (closest<=10 || caster.Moved)?10:0;
-                case "werewolf-disassemble":return !coordinated && closest>8?5:0;
-                case "werewolf-stall":return closest<=5 && !caster.AttributeSources.Exists(s=>s.Id=="werewolf.vendor.stall")?5:0;
-                case "werewolf-fine-weapons":
-                    if(target==null || !target.UnitId.EndsWith("Sergeant",StringComparison.Ordinal) ||
-                        target.AttributeSources.Exists(s=>s.Id=="weapon:werewolf-fine-weapons") ||
+                case ECrownSkillAiPolicy.Assemble:return closest<=7 || coordinated && (closest<=10 || caster.Moved)?10:0;
+                case ECrownSkillAiPolicy.Disassemble:return !coordinated && closest>8?5:0;
+                case ECrownSkillAiPolicy.Stall:return closest<=5 && !caster.AttributeSources.Exists(s=>s.Id==skill.EffectBlackboard.GetString("SourceId"))?5:0;
+                case ECrownSkillAiPolicy.Forge:
+                    if(target==null || !skill.SupportsLoadout(target.UnitId) ||
+                        target.AttributeSources.Exists(s=>s.Id=="weapon:"+skill.Id) ||
                         CrownBuffRules.IsFrozen(target) || CrownBuffRules.IsStunned(target))return 0;
                     int reach=(target.Moved || target.Acted?0:CrownBoardRules.MovementRemaining(target))+1;
                     int contacts=0;
@@ -1459,18 +1471,18 @@ namespace HighLevelWar
                         if(foe.Hp>0 && Enemy(foe) && CrownBoardRules.Distance(target,target.Cell,foe)<=reach)contacts++;
                     if(contacts==0)return 0;
                     return .5*target.Hp+(target.Acted?0:24)+6*Math.Min(3,contacts);
-                case "werewolf-outpost":
+                case ECrownSkillAiPolicy.Outpost:
                     if(target!=null)return 0;
                     foreach(var enemy in state.Units)
                         if(enemy.Hp>0 && Enemy(enemy) && CrownBoardRules.Footprint(enemy).DistanceTo(query.Cell)<=3)return 16;
                     return 0;
-                case "werewolf-ward":
+                case ECrownSkillAiPolicy.Ward:
                     if(target==null || target==caster || CrownBuffRules.SkillStatusTurns(state,target,skill.Id)>0)return 0;
                     foreach(var threat in state.Units)
                         if(threat.Hp>0 && Enemy(threat) && CrownBoardRules.Distance(threat,threat.Cell,target)<=5)return 8+Wounds(target);
                     return 0;
-                case "empire-hunt":
-                case "werewolf-pounce":
+                case ECrownSkillAiPolicy.Hunt:
+                case ECrownSkillAiPolicy.Pounce:
                     if(TaskOnceCrownAdjacentLanding.Find(query,target) is not CrownCell end)return 0;
                     int danger=0;
                     foreach(var threat in state.Units)
@@ -1479,14 +1491,14 @@ namespace HighLevelWar
                     var leapHit=CrownAttackData.CreateForTarget(state,caster,target,leap,origin:end);
                     try{return Math.Max(0,19+16*SingleHitKillProbability(leapHit,target)-danger*4);}
                     finally{leapHit.Release();}
-                case "werewolf-barricade":
+                case ECrownSkillAiPolicy.Barricade:
                     if(closest>3 || closest<2 || target!=null)return 0;
                     int blocked=0;
                     foreach(var foe in state.Units)
                         if(foe.Hp>0 && Enemy(foe) && CrownBoardRules.Footprint(foe).DistanceTo(query.Cell)<closest &&
                             CrownBoardRules.UnitData(foe).MaxRange==1)blocked++;
                     return Math.Min(5,blocked*3);
-                case "northern-holy-water":
+                case ECrownSkillAiPolicy.HolyWater:
                     if(target==null || CrownBuffRules.SkillStatusTurns(state,target,skill.Id)>0)return 0;
                     double magic=0;
                     foreach(var foe in state.Units)
@@ -1521,10 +1533,10 @@ namespace HighLevelWar
                 if(!hit)foreach(var c in query.HintCells)if(footprint.Contains(c)){hit=true;break;}
                 if(!hit)continue;
                 bool enemy=Enemy(other);
-                value+=skill.Id switch {
-                    "werewolf-heal-potion"=>(enemy?-1:1)*Math.Min(10,Wounds(other)),
-                    "werewolf-power-potion"=>PotionPower(state,other,enemy),
-                    "werewolf-fatigue-potion"=>PotionFatigue(state,other,enemy),
+                value+=skill.AiPolicy switch {
+                    ECrownSkillAiPolicy.HealPotion=>(enemy?-1:1)*Math.Min(10,Wounds(other)),
+                    ECrownSkillAiPolicy.PowerPotion=>PotionPower(state,other,enemy),
+                    ECrownSkillAiPolicy.FatiguePotion=>PotionFatigue(state,other,enemy),
                     _=>enemy?12:other==caster?0:-14
                 };
             }

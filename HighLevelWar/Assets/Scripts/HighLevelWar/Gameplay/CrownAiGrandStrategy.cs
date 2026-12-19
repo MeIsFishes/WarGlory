@@ -190,7 +190,7 @@ namespace HighLevelWar
                 case ECrownMilitaryPlanning.Squads:
                 case ECrownMilitaryPlanning.FormSquads:
                     if(!c.MilitaryRefreshed || c.MilitarySquadsReady)return EOnceState.Failed;
-                    CrownAiSquads.Update(c,TaskKey,Operation==ECrownMilitaryPlanning.Squads);c.MilitarySquadsReady=true;
+                    CrownAiSquads.Update(c,Operation==ECrownMilitaryPlanning.Squads);c.MilitarySquadsReady=true;
                     c.MilitaryOrdersReady=Operation==ECrownMilitaryPlanning.Squads;break;
                 case ECrownMilitaryPlanning.SquadOrders:
                     if(!c.MilitarySquadsReady || !c.MilitaryFrontsDispatched || c.MilitaryOrdersReady)return EOnceState.Failed;

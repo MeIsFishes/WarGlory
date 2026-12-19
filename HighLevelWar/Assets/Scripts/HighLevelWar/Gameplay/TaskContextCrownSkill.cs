@@ -86,6 +86,7 @@ namespace HighLevelWar
         internal CrownUnitFootprint? AimArea;
         internal CrownSkillCsvData Skill;
         internal bool Resolved;
+        internal CrownHitPresentationOptions HealingPresentation;
         internal readonly List<CrownSkillPoseStep> PoseSteps=new();
         internal CrownPoseRecovery Recovery;
         internal bool FacingLeft,DeclaringPoses;
@@ -99,7 +100,7 @@ namespace HighLevelWar
         internal CrownSkillChainSpec ChainSpec;
         internal readonly List<CrownSkillChainStep> ChainSteps=new();
         internal readonly HashSet<int> ChainVisited=new();
-        internal string Problem;
+        internal string Problem,ProblemKey;
         internal ECrownSkillTarget TargetType;
         internal int MinimumRange,MaximumRange;
         internal Color GridColor;
@@ -118,7 +119,7 @@ namespace HighLevelWar
         public enum EField { }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields() { }
-        protected override void OnContextCollect(){BlockedTargetTags=0;GridSource=null;GridKey=null;GridCells.Clear();ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=SpellTarget=null;FriendlySpellTargetCounts.Clear();Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=SpellCastCount=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
+        protected override void OnContextCollect(){HealingPresentation=default;BlockedTargetTags=0;GridSource=null;GridKey=null;GridCells.Clear();ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=SpellTarget=null;FriendlySpellTargetCounts.Clear();Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();ProblemKey=Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=SpellCastCount=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
     }
     [TaskComment("仅为本次技能真实命中的存活敌人附加冻结；状态生命周期由Buff规则管理")]
     public sealed class TaskOnceCrownSkillFreezeHits : TaskOnceBase
@@ -133,7 +134,7 @@ namespace HighLevelWar
             for(int i=c.EffectEventStart;i<count;i++)
             {
                 var hit=c.State.Events[i];
-                if(hit.Actor!=c.Unit.Id || hit.AttackId!=c.Skill.AttackId || hit.Kind!="攻击" && hit.Kind!="散射" || !hit.HasDamageRoll || !m_Targets.Add(hit.Target))continue;
+                if(hit.Actor!=c.Unit.Id || hit.AttackId!=c.Skill.AttackId || hit.Kind!=CrownEventKind.Attack && hit.Kind!=CrownEventKind.Scatter || !hit.HasDamageRoll || !m_Targets.Add(hit.Target))continue;
                 var target=c.State.Units.Find(x=>x.Id==hit.Target);
                 if(target!=null && target.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))CrownBuffRules.ApplyFrozen(c.State,target,c.Unit,checked((int)c.GetBlackBoardLongValue("FreezeOwnTurns")));
             }
@@ -198,7 +199,7 @@ namespace HighLevelWar
             if(c.Problem!=null)return EOnceState.Failed;
             CrownBattleLog.Add(c.State,new CrownBattleEvent
             {
-                Kind=UnitOverlay?CrownPresentation.UnitOverlayEventKind:"技能动画",
+                Kind=UnitOverlay?CrownPresentation.UnitOverlayEventKind:CrownEventKind.SkillAnimation,
                 Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=AnimationGroup
             });
             return EOnceState.Succeeded;
@@ -270,7 +271,7 @@ namespace HighLevelWar
                 {
                     var e=c.State.Events[i];
                     if(e.Actor!=c.Unit.Id || e.Target!=step.TargetId || e.AttackId!=c.Skill.AttackId || !e.HasDamageRoll ||
-                        e.Kind!="攻击" && e.Kind!="治疗")continue;
+                        e.Kind!=CrownEventKind.Attack && e.Kind!=CrownEventKind.Heal)continue;
                     e.ChainIndex=c.ChainSteps.Count;e.HasEffectOrigin=e.ChainIndex>1;e.EffectOrigin=step.Origin;
                     c.State.Events[i]=e;
                 }
@@ -302,7 +303,7 @@ namespace HighLevelWar
         {
             var c=(TaskContextCrownSkill)TaskContext;
             if(CrownBuffRules.Remove(c.Unit,Kind)==0)return EOnceState.Failed;
-            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
+            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
             c.Resolved=true;return EOnceState.Succeeded;
         }
         protected override void OnTaskCollect(){Kind=default;}
@@ -371,7 +372,7 @@ namespace HighLevelWar
             {
                 var hit=c.State.Events[i];
                 if(hit.Actor==c.Unit.Id && hit.Target==target.Id && hit.AttackId==c.Skill.AttackId &&
-                    hit.HasDamageRoll && (hit.Kind=="攻击" || hit.Kind=="散射"))return true;
+                    hit.HasDamageRoll && (hit.Kind==CrownEventKind.Attack || hit.Kind==CrownEventKind.Scatter))return true;
             }
             return false;
         }
@@ -432,7 +433,7 @@ namespace HighLevelWar
             int index=0;
             foreach(var (contact,ally) in recipients)
             {
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=ally.Id,Cell=ally.Cell,
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=ally.Id,Cell=ally.Cell,
                     SubjectId=c.Skill.AnimationGroup,SpellEffect=ECrownSpellEffect.FrostWard,SpellBeat=++index,FrostWidth=radius,WardContact=contact});
                 CrownTemporaryShieldRules.Add(c.State,ally,amount,c.Skill.Id,barrierType);
                 if(dispel && CrownBuffRules.IsFatigued(ally))
@@ -522,6 +523,21 @@ namespace HighLevelWar
                 for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
                 return EOnceState.Succeeded;
             }
+            if (c.GetBlackBoardLongValue("RequireWoundedAllyInArea") != 0)
+            {
+                for (int i = c.Cells.Count - 1; i >= 0; --i)
+                {
+                    bool found = false;
+                    foreach (var unit in c.State.Units)
+                        if (CrownSharedRecovery.Wounded(c.State, c.Unit, unit, c.Cells[i], AreaRadius))
+                        { found = true; break; }
+                    if (!found) c.Cells.RemoveAt(i);
+                }
+            }
+            if (c.GetBlackBoardLongValue("RequireSpentOrder") != 0)
+                for (int i = c.Cells.Count - 1; i >= 0; --i)
+                    if (!CrownSharedRecovery.CanRefresh(c.State, c.Unit, CrownBoardRules.UnitAt(c.State, c.Cells[i])))
+                        c.Cells.RemoveAt(i);
             if(c.GetBlackBoardLongValue("NearestLanding")!=0)
             {
                 for(int i=c.Cells.Count-1;i>=0;i--)
@@ -566,6 +582,32 @@ namespace HighLevelWar
         }
         private void AddAreaHints(TaskContextCrownSkill c,CrownMapDefinition map,CrownCell center)
         {
+            // Keep the rear row out of Cells and TargetCells. Only the splash listener deals secondary damage.
+            string spreadId=CrownTaskInputs.Text(c,"SpreadPassive");
+            if(spreadId.Length>0)
+            {
+                var spread=DataApi.GetData<CrownSkillCsvData>(spreadId);
+                if(spread==null || !spread.IsPassive || spread.PassiveBlackboard.GetLong("FanBehindPrimary")==0 ||
+                    spread.PassiveBlackboard.GetString("AttackId")!=c.Skill.AttackId)
+                    throw new InvalidOperationException("Invalid spread passive: "+spreadId);
+                var actor=CrownBoardRules.Footprint(c.Unit);
+                if(c.CheckTargetCell)
+                {
+                    // The skill diagram aims at an empty cell on its virtual board.
+                    var target=CrownBoardRules.UnitAt(c.State,center);
+                    var primary=target==null?new CrownUnitFootprint(center):CrownBoardRules.Footprint(target);
+                    if(CrownSkillAreaRules.InCastRange(actor,primary,c.MinimumRange,c.MaximumRange))
+                        AddFan(c,map,actor,primary);
+                    return;
+                }
+                foreach(var cell in c.Cells)
+                {
+                    var target=CrownBoardRules.UnitAt(c.State,cell);
+                    if(target!=null && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))
+                        AddFan(c,map,actor,CrownBoardRules.Footprint(target));
+                }
+                return;
+            }
             string cornerModifier=CrownTaskInputs.Text(c,"CornerAreaModifier");
             if(cornerModifier.Length>0)
             {
@@ -579,6 +621,21 @@ namespace HighLevelWar
                     if(!square && Shape==ECrownSkillAreaShape.ManhattanDistance && Math.Abs((long)x-center.X)+Math.Abs((long)y-center.Y)>AreaRadius)continue;
                     c.HintCells.Add(new CrownCell(x,y));
                 }
+        }
+        private static void AddFan(TaskContextCrownSkill c,CrownMapDefinition map,CrownUnitFootprint actor,CrownUnitFootprint primary)
+        {
+            var contact=CrownSkillAreaRules.NearestCell(actor,primary);
+            var fan=CrownSkillAreaRules.BehindPrimary(actor.Anchor,primary,contact,true);
+            if(c.CheckTargetCell)
+            {
+                c.AimArea=fan;
+                c.HintCells.Add(contact);
+            }
+            for(int i=0;i<fan.Width*fan.Height;i++)
+            {
+                var cell=fan.CellAt(i);
+                if(map.InBounds(cell) && !c.HintCells.Contains(cell))c.HintCells.Add(cell);
+            }
         }
         protected override void OnTaskCollect(){TargetType=default;Shape=default;AreaWidth=AreaDepth=1;MinRange=Range=AreaRadius=0;GridColor=null;OwnerOnly=WoundedOnly=false;}
     }

@@ -108,7 +108,7 @@ namespace HighLevelWar
                 attack.BuildForSettlementDefense(profile,building.Defense,building.MaxDefense);
                 var roll=attack.RollInfo;
                 int damage=CrownCombatRules.RollDamage(state,attack.Minimum,attack.Maximum,roll.Mode);
-                Absorb(state,building,new CrownBattleEvent{Kind="攻击",Actor=attacker.Id,Cell=cell,AttackId=profile.Definition.Id,
+                Absorb(state,building,new CrownBattleEvent{Kind=CrownEventKind.Attack,Actor=attacker.Id,Cell=cell,AttackId=profile.Definition.Id,
                     DamageRoll=StrikeDamage(attack,damage,context.DamageScale,context.Counter),
                     DamageMinimum=StrikeDamage(attack,attack.Minimum,context.DamageScale,context.Counter),
                     DamageMaximum=StrikeDamage(attack,attack.Maximum,context.DamageScale,context.Counter),
@@ -204,7 +204,7 @@ namespace HighLevelWar
                     int roll=CrownCombatRules.RollDamage(state,data.Minimum,data.Maximum,rollInfo.Mode);
                     Absorb(state,building,new CrownBattleEvent
                     {
-                        Kind="攻击",Actor=attacker.Id,
+                        Kind=CrownEventKind.Attack,Actor=attacker.Id,
                         Cell=impact,SubjectId=definition.Id,AttackId=attackId,StrikeIndex=i+1,StrikeCount=count,
                         HasDamageRoll=true,
                         DamageMinimum=StrikeDamage(data,data.Minimum,damageScale),DamageMaximum=StrikeDamage(data,data.Maximum,damageScale),

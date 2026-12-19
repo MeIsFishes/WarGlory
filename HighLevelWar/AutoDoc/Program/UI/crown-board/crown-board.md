@@ -42,7 +42,7 @@
 
 ### 1.2 Csv和ScriptableObject配置项
 
-全局技能条目按 CrownFactionCsvData.GlobalSkillIds 的顺序读取 CrownFactionSkillCsvData 的名称、描述、图标及回合参数。生效和冷却读自玩家的 GlobalSkills 记录。月圆之夜切换时，CrownBoardController 先更新地形传播进度，再按占格中最早的到达时刻启动单位换形。月落时，CrownUnitController.ScheduleForm 先按当前显示模型切换疲劳待机，另行预取还原后的疲劳动画。收缩到达前沿用当前模型的疲劳帧。HoldReturnPose 在回合横幅期间也检查准备状态，等源帧和目标动画就绪后再采集剪影。CrownUnitController 保留当前帧和目标帧的显示引用，按各自的配准、图集区域和朝向在共享矩形上绘制虚影。Crown_UnitDye 在固定的采样位置混合两帧的透明度，过渡中段用较低分辨率的 mip 层平滑轮廓，首尾保留原帧边缘。过渡结束恢复目标帧，隐藏或回池时释放引用。单位操作锁不占用地图导航的阻塞计数。
+全局技能条目按 CrownFactionCsvData.GlobalSkillIds 的顺序读取 CrownFactionSkillCsvData 的名称、描述、图标及回合参数。生效和冷却读自玩家的 GlobalSkills 记录。月圆之夜切换时，CrownBoardController 传入当前战场或表现快照中的单位列表。所有己方存活单位的占格与本方疆域一起决定传播范围，投石机等不换形的单位也计入。地形、据点和单位共用本次传播半径。单位按占格中最早的到达时刻启动换形，操作锁持续到最后一格渐变与单位换形均完成。月落时，CrownUnitController.ScheduleForm 先按当前显示模型切换疲劳待机，另行预取还原后的疲劳动画。收缩到达前沿用当前模型的疲劳帧。HoldReturnPose 在回合横幅期间也检查准备状态，等源帧和目标动画就绪后再采集剪影。CrownUnitController 保留当前帧和目标帧的显示引用，按各自的配准、图集区域和朝向在共享矩形上绘制虚影。Crown_UnitDye 在固定的采样位置混合两帧的透明度，过渡中段用较低分辨率的 mip 层平滑轮廓，首尾保留原帧边缘。过渡结束恢复目标帧，隐藏或回池时释放引用。单位操作锁不占用地图导航的阻塞计数。
 
 月落回缩首次出现时，CrownBoardController 根据 StartedWaves 播放一次 Crown_MoonFall，包含远去的狼嚎、回卷风声、低频余震和呼气。单位首次绑定目标姿态时分别触发 Crown_MoonFur 或 Crown_MoonShed。两条毛发声各约三秒，独立于 1.5 秒的轮廓变化。每个单位的基础音量为 0.42，保持独立，不随同时换形的单位数量变化。UpdateMoonAudio 根据音效偏好和视口位置更新音量、声像及离屏衰减。移除单位时停止对应声音，跳过表现、隐藏战场或切换战斗时清理回卷声和单位声音。
 
@@ -62,7 +62,7 @@ CrownSkillCsvData.IconUv 同样提供可选内容矩形，CrownSkillItemControll
 
 英雄光环的尺寸、偏移、色彩与已行动亮度由 CrownPresentationData 统一配置。FrameAnimationFrame.GroundMotion表示作者显式配置的身体地面运动，默认零；原Importer从motionOffset读取，离线FrameBake源与输出保留该字段，Sequence验证有限坐标。它与包含武器及画布配准的Offset分开，不能由完整图包围框推断足底运动。英雄当级详情读取当前模型的普通Idle首帧预览；身份头像按稳定UnitId读取，不随等级覆盖。
 
-当前单位模型配准以 CrownPresentationData 的 MapSize、MapOffset 与 FacingCenterX 为统一布局源；各帧 Scale/Offset 和 ActionSettings.LaunchOffset 直接配置在 CrownAnimationData。普通单位和英雄共用征召入口及 RecordRecruitment 事件。棋盘首绘使用已配准的模型预览；征召光柱播放时，按当前模型的待机首帧绘制本体。可转向单位按战斗朝向镜像，布局变化后由 CrownUnitPreviewAssets 显式重建需要更新的预览。
+当前单位模型配准以 CrownPresentationData 的 MapSize、MapOffset 与 FacingCenterX 为统一布局源；各帧 Scale/Offset、默认挂点 LaunchOffset 和逐帧挂点 FrameEffectOrigins 配置在 CrownAnimationData。CrownUnitPoses.EffectPoint 对已叠加 Task 微调的单位局部坐标统一做朝向转换。受击中心、脚底和移动特效已随单位定位时，EffectAdjustment 只镜像相对于该位置的偏移。固定地面命中沿用捕获的格坐标。普通单位和英雄共用征召入口及 RecordRecruitment 事件。棋盘首绘使用已配准的模型预览；征召光柱播放时，按当前模型的待机首帧绘制本体。可转向单位按战斗朝向镜像，布局变化后由 CrownUnitPreviewAssets 显式重建需要更新的预览。
 
 飞马、飞龙 Idle 的 Sequence 直接保存完整翼拍帧、时长和声音事件，统一帧画布及骑手位置配准；播放器按正式序列消费，不在导入阶段补写角色动作参数。
 
@@ -117,7 +117,7 @@ CrownBoardView 的 CellInfo 为地图预览的定位锚点，跟随左上资源�
 
 战场升级栏沿既有 CrownBoardUiBuilder 与 CrownHeroUpgradeChoiceUiBuilder 序列化静态层级；UpdateAbilityTrays 只更新既有 Board Prefab 的两个能力栏，保留其他面板配置。View 保存 HeroUpgradeViewport、SkillViewport 与 UiList 引用，不再保存这两栏的 ScrollRect。升级栏没有 Scrollbar，升级图标和加号不转交滚动拖动；动态条目继续沿 UiList 生命周期复用。UiScene 的 Group、默认显隐和整体导出位置保持原配置。
 
-生命汲取时，`CrownBoardController.RenderChannelLinks` 根据可见施法者和目标的绘制位置更新连线，从 `CrownPresentationData.ChannelLinks` 取得 `Crown_ChannelFilaments` 材质并用 `AreaItem.Surface` 绘制。持续施法时，施法者一端由当前等级动画的 `ActionSettings.FrameEffectOrigins` 对准当前帧的杖头，并按单位朝向镜像。角色动作采样与连线端点计算使用同一单位绘制坐标系。摩根普攻、火球术、雷电术和天雷滚滚的投射物起点由各级动画的 `ActionSettings.LaunchOffset` 对准对应杖头。
+生命汲取时，`CrownBoardController.RenderChannelLinks` 根据可见施法者和目标的绘制位置更新连线，从 `CrownPresentationData.ChannelLinks` 取得 `Crown_ChannelFilaments` 材质并用 `AreaItem.Surface` 绘制。持续施法时，施法者一端由当前等级动画的 `ActionSettings.FrameEffectOrigins` 对准当前帧的杖头，叠加 EffectOffsetX 和 EffectOffsetY 后按单位朝向镜像。角色动作采样与连线端点计算使用同一单位绘制坐标系。摩根普攻、火球术、雷电术和天雷滚滚的投射物起点由各级动画的 `ActionSettings.LaunchOffset` 对准对应杖头。
 
 原独立UiBuilder经CrownUiEditor.Save对已有ScrollRect的Scrollbar应用共享CrownScrollbarSkin，静态保存轨道、滑块、两端箭头及引用。组件[UiScrollbarArrows](../../../UIItem/UiScrollbarArrows/UiScrollbarArrows.md)沿View初始化和销毁注册/移除点击，显示期间更新可滚动状态，仅无溢出或滚动条不可用时禁用；端点保持可点击与亮度，值通过Clamp01钳制；保留原ScrollRect方向和自动隐藏策略，不创建运行时静态层级。导入参数由CrownScrollbarSkin.ConfigureSampling接入公共ImportArt。
 
@@ -127,7 +127,7 @@ CrownBoardView 的 CellInfo 为地图预览的定位锚点，跟随左上资源�
 
 据点静态刷新保留WholeModel，不再因观察者知识中的ConstructionStage额外绘制SiteDemolition首帧。建筑菜单和待完成订单不叠加未建地基；实际建设、取消及拆除仍走既有表现事件。安塞列岛复用原模板与模型CSV，东西空置模型使用Crown_Anse_MilitaryEW；中央模板anse-mercenary-cross-20在6×6范围内由两格宽的横纵臂构成20格十字，地图锚点按当前地图中心及模板偏移定位，模型Offset与占地中心一致。
 
-棋盘、科技、单位总览与独立升级页 Controller 共用 `CrownDropdownControllerBase<TView>`。科技、单位总览和升级页沿既有 Show/Hide 生命周期管理下拉；棋盘在同一基类上管理英雄名单和顶栏大本营弹窗。统一布局使用资源栏左下方的同一个锚点，开合期间左沿和上沿固定。科技及单位一览按单位详情可见上沿约束展开底边，保留 12 逻辑像素间隔，内容在各自视口中滚动。单位详情与左侧下拉共用可见左边缘，按面板纹理留边和缩放换算定位。单位详情可见底边距界面底部 12 逻辑像素。各入口判定何时调用 `Dismiss`，共用进度及缓动；战局失效与页面隐藏沿原生命周期立即清理。地图与建筑详情入口按指针位置显示据点操作，预留侧边详情宽度。据点标题随语言刷新解析地图名称，已知归属的大本营按阵营和等级显示名称。建筑卡通过 UiList 复用，按扣除费用列后的可用宽度测量标题和状态的换行高度，再用实际行高排布滚动内容。非零费用来自订单目标，锁定及悬停预览共用建设路线限制。详情可移入滚动，离开条目与详情后收起。右上工具菜单沿用既有定位和共享开合进度。关键入口为 `CrownDropdownControllerBase.LayoutDropdown`、`CrownDropdownControllerBase.Dismiss` 和 `CrownBoardController.ShowVillageActions`。
+棋盘、科技与单位总览 Controller 共用 `CrownDropdownControllerBase<TView>`。科技、单位总览和升级页沿既有 Show/Hide 生命周期管理下拉；棋盘在同一基类上管理英雄名单和顶栏大本营弹窗。统一布局使用资源栏左下方的同一个锚点，开合期间左沿和上沿固定。科技及单位一览按单位详情可见上沿约束展开底边，保留 12 逻辑像素间隔，内容在各自视口中滚动。单位详情与左侧下拉共用可见左边缘，按面板纹理留边和缩放换算定位。单位详情可见底边距界面底部 12 逻辑像素。各入口判定何时调用 `Dismiss`，共用进度及缓动；战局失效与页面隐藏沿原生命周期立即清理。地图与建筑详情入口按指针位置显示据点操作，预留侧边详情宽度。据点标题随语言刷新解析地图名称，已知归属的大本营按阵营和等级显示名称。建筑卡通过 UiList 复用，按扣除费用列后的可用宽度测量标题和状态的换行高度，再用实际行高排布滚动内容。非零费用来自订单目标，锁定及悬停预览共用建设路线限制。详情可移入滚动，离开条目与详情后收起。右上工具菜单沿用既有定位和共享开合进度。关键入口为 `CrownDropdownControllerBase.LayoutDropdown`、`CrownDropdownControllerBase.Dismiss` 和 `CrownBoardController.ShowVillageActions`。
 
 单位一览在战局变更时刷新名单、解锁状态、招募价格及全军加成栏。CrownUnitOverviewController 按当前面板所属玩家筛选已完成建设的加成据点，每座据点向 UiList 提供一个按类别排序的图标。空栏折叠，图标超过行宽时换行，兵种分组随栏高度下移。征召行的名称与费用位置由条目预制体配置，锁定提示在名称下方。名单头像读取兵种的像素头像键，食物和黄金取当前阵营修正后的价格，贡品制阵营显示大本营的基准贡品费用。招募页与单位一览都进入 `CrownBoardController.BeginRecruitPlacement`，前者限制在当前据点，后者在成功提交后继续跨据点点选。地图按单位几何中心换算占地锚点，通过既有地图提示显示白色据点格和落点外框。外框按当前候选落点表决定颜色，无效落点显示红色且不会提交命令。落点命令由 `CrownActionRules.Execute` 统一执行，`CrownEconomyRules.Recruit` 在扣费前重新校验选中的占地和据点。
 
@@ -228,6 +228,8 @@ CrownBoardController.Refresh依据当前战局或演出状态重建单位占格�
 棋盘 MapInput 接收点击，将屏幕点换算为地图单格坐标，再沿 ClickCell 查询该格上的单位、据点并按操作模式分派。地形、单位与提示不拦截射线。静止指针且相机、屏幕尺寸和导航状态未变化时跳过 RaycastAll；Refresh 使指针预览缓存失效。无键盘平移输入时不重复写地图位置；地表采样矩阵只在变化时写入。静止据点成品在 Refresh 后恢复一次，演出期间继续按表现时钟刷新。
 
 技能栏位于单选单位卡右侧，仅有真实技能时显示；悬停回调展示名称、描述、冷却和攻击动作状态。CrownSkillItemController.BindCosts 按实际 SP、黄金和食物消耗绑定非零费用角标。SkillSidebar 随 SkillPanel 显隐，标题沿 UiLocText 本地化。CrownSkillItemView 的图标76、按钮100、框80、间隔12、内边距20保持一致；条目通过 UiApi 与 UiList 复用，在左侧 Pivot 内容区从半按钮宽起按索引排列。LayoutSkillTray 根据条目总宽设置完整视口、内容与面板宽度，不再钳宽或水平滚动。面板高140，按单位卡可见右缘、侧边标题与 PanelVisibleBottomPadding 定位，可见底边和单位卡齐平。关闭清除回调、模型引用及悬浮说明，Board关闭回收预览计划、手势与选择。
+
+霰弹射击的技能图示和棋盘共用 QueryCells 的范围查询。悬停技能时，棋盘以较浅的颜色标出射程内敌军身后的扩散格。瞄准合法目标时，按 HintCells 高亮接触格及后排范围。开火时沿用战斗表现层的 ScatterProjectiles 槽，随当前表现轨道清理。
 
 单选且悬停另一可见单位时，CombatPanel经CanvasGroup与右侧位移快速淡入淡出，双向使用相同过渡时长；UpdateInteraction从当前alpha向目标递进，中途反转接续，不跳变，使用原Board子面板。默认显示伤害区间、无数值生命/护盾条及居中总判定；护盾量包含临时护盾，合计为空则整行隐藏。按住左右Alt展开详细计算、具体状态数值、整数预期伤害及有击杀可能时的概率，松开或失焦收起。来源因素在下方用小字号加减号左对齐，总判定弯箭头与文字整体居中；无优势常态不生成空判定。面板固定315宽、正文279宽且不缩放，预期与概率上下排列，缺少概率时收紧空白；页眉按攻击者和目标各自的 Owner 绑定像素头像及玩家色，并显示大方向箭头，移除名称字段和更新逻辑；BuildCombatPanel离线扫描既有Avatar的Alpha轮廓，随原Prefab保存CombatPortraitKeys/Bounds，SetCombatPortrait仅用其尺寸与中心等比适配、补偿透明留边，运行时不读回纹理、不创建Sprite或新资产。页眉、条形、正文和间距按窄版重新配置，右侧淡入定位读取实际卡宽。展开时视口接收滚动，指针移入卡片保留原目标，长内容沿ScrollRect裁切而不缩小正文字号。一级标签固定单行24号、伤害值与总判定26号，全部二级内容16号。CombatDetails与CombatFactors为UiList，复用独立预加载的CrownCombatLine条目；VerticalLayoutGroup以12间距排列，CrownCombatLineController.Bind更新文字及框架Controller包装层和View的实际高度，换行不改变字号。预期/概率静态纵向列表使用相同间距，跨计算与预期列表的留白也一致；主伤害行按需要增高。攻击/治疗技能按SkillType和AttackId复用，确定性连锁说明仅在展开时查询，不运行随机目标抽样。不可攻击、多选和模态阻挡沿原资格与显隐控制。缓存加入Alt状态、语言、生命、护盾、临时护盾及内容区高度，按键变化不被目标缓存吞掉。
 

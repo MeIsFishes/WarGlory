@@ -4,6 +4,13 @@ namespace HighLevelWar
 {
     public static class CrownSkillRecovery
     {
+        internal static void RefreshAction(CrownUnitState unit)
+        {
+            unit.Acted = unit.Moved = false;
+            unit.MovementSpent = 0;
+            CrownUnitChanges.Detail(unit);
+        }
+
         public static bool ActionSpent(CrownUnitState unit)=>unit.Acted || unit.Moved || unit.MovementSpent>0;
     }
     [TaskComment("将指定攻击实际造成的生命与护盾损失按比例转为攻击者自疗")]
@@ -89,8 +96,8 @@ namespace HighLevelWar
             if(c.GetBlackBoardLongValue("RestoreAction")!=0)
             {
                 if(!CrownSkillRecovery.ActionSpent(c.Unit))return EOnceState.Failed;
-                c.Unit.Acted=c.Unit.Moved=false;c.Unit.MovementSpent=0;
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
+                CrownSkillRecovery.RefreshAction(c.Unit);
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
             }
             else
             {
@@ -112,7 +119,7 @@ namespace HighLevelWar
                     throw new ArgumentException("Invalid dew healing presentation: "+dewStyle);
                 int roll=CrownCombatRules.RollDamage(c.State,min,max);
                 if(CrownHealingRules.ApplySingle(c.State,c.Unit,c.Unit,roll,attackId:attack.Length==0?null:attack,
-                    dewHealing:dewStyle.Length==0?null:(dewStyle,min,max,dewAudio))<=0)return EOnceState.Failed;
+                    dewHealing:dewStyle.Length==0?null:(dewStyle,min,max,dewAudio),presentation:c.HealingPresentation)<=0)return EOnceState.Failed;
             }
             c.Resolved=true;return EOnceState.Succeeded;
         }
@@ -169,27 +176,34 @@ namespace HighLevelWar
             if(UseAttackArea && area.Width==0)return EOnceState.Succeeded;
             bool chainBlast=c.GetBlackBoardLongValue("ChainBlast")!=0;
             bool behind=c.GetBlackBoardLongValue("BehindPrimary")!=0;
+            bool rear=c.GetBlackBoardLongValue("BehindTargetFacing")!=0;
+            bool allies=chainBlast || c.GetBlackBoardLongValue("IncludeAllies")!=0;
             bool fan=c.GetBlackBoardLongValue("FanBehindPrimary")!=0;
             var primary=CrownBoardRules.Footprint(damage.Target);
             var actor=CrownBoardRules.Footprint(c.Unit);
             var center=UseAttackArea && !chainBlast?primary.CellAt(0):CrownSkillAreaRules.NearestCell(actor,primary);
             decimal amount=damage.PreMitigationAmount*(decimal)Multiplier;
             if(behind || fan)area=CrownSkillAreaRules.BehindPrimary(actor.Anchor,primary,center,fan);
+            if(rear)
+            {
+                int x=damage.TargetFacingLeft?primary.Right+1:primary.Anchor.X-1;
+                area=new CrownUnitFootprint(new CrownCell(x,center.Y),1,1);
+            }
             int firstSplash=c.State.Events.Count;
             // Iterate units rather than occupied cells so large secondary targets are hit only once.
             foreach(var target in c.State.Units)
             {
                 if(target==damage.Target || target==c.Unit || target.Hp<=0 ||
-                    !chainBlast && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
+                    !allies && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
                 var footprint=CrownBoardRules.Footprint(target);
-                if((UseAttackArea || behind || fan) ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
+                if((UseAttackArea || behind || fan || rear) ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
                 var payload=CrownAttackData.Acquire(c.State,c.Unit,target,damage.AttackId);
                 try
                 {
                     CrownCombatRules.ApplyEffectDamage(c.State,c.Unit.Id,c.Unit.Owner,target,amount,c.SkillId,
                         payload.Profile.Tags,payload.Armor,prepareDamage:false,hitType:hitType==CrownHitType.Inherit?damage.HitType:hitType,
                         presentation:chainBlast?CrownHitPresentationOptions.MuteSound|CrownHitPresentationOptions.ReplaceImpactEffect:
-                            CrownHitPresentationOptions.None,respectMeleeGuard:UseAttackArea);
+                            rear?CrownHitPresentationOptions.PierceImpact:CrownHitPresentationOptions.None,respectMeleeGuard:UseAttackArea);
                     damage.AttackRound?.ReceivedAttackTargets.Add(target.Id);
                 }
                 finally{payload.Release();}

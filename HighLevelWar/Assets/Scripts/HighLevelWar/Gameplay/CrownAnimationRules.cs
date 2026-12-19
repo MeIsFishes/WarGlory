@@ -64,7 +64,7 @@ namespace HighLevelWar
             if(!presentationStyles.TryGetValue(key,out var style))
             {
                 int previous=-1;float hold=-1,span=0;
-                bool ordinary=!e.Pose.Enabled && animation.Kind==CrownAnimationKind.Action && actor?.Id==e.Actor && (e.Kind=="攻击" || e.Kind=="反击");
+                bool ordinary=!e.Pose.Enabled && animation.Kind==CrownAnimationKind.Action && actor?.Id==e.Actor && (CrownEventKind.IsDirectAttack(e.Kind));
                 if(ordinary)
                 {
                     hold=CrownPresentation.LastStrike(battle,e)?0:e.VolleyInterval>0?e.VolleyInterval:.6f;
@@ -87,18 +87,21 @@ namespace HighLevelWar
                     else if(attack.AttackEffectTask!=null && attack.AttackEffectTask!="Inherit")
                     {
                         var effect=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,
-                            attack.AttackEffectTask,attack.AttackEffectBlackboard,overlayOnly:true).Overlay;
-                        var frameOrigin=animation.ActionSettings.FrameEffectOrigin(style.Frame);
-                        effect.UseFrameOrigin=frameOrigin.HasValue;
-                        effect.OriginOffset=frameOrigin??(effect.OriginOffset+animation.ActionSettings.LaunchOffset);
+                            attack.AttackEffectTask,attack.AttackEffectBlackboard,overlayOnly:true,overlayFrame:style.Frame).Overlay;
                         effect.Shader=animation.OverlayShader;
                         effect.Validate();
                         style.Overlay=effect;
                     }
+                    else if(attack.AttackEffectBlackboard.Count>0 && style.Overlay.Animation!=null)
+                    {
+                        style.Overlay.EffectOffset=animation.EffectOffset(attack.AttackEffectBlackboard);
+                        style.Overlay.BindOrigin(animation.ActionSettings,e.Pose.Enabled?e.Pose.Frame:style.Frame);
+                    }
                 }
                 if(e.Kind==CrownPresentation.UnitOverlayEventKind && animation.Kind==CrownAnimationKind.Impact)
                 {
-                    style.Overlay=new CrownAnimationOverlay { Animation=animation, PlaybackRate=1, Opacity=1 };
+                    style.Overlay=new CrownAnimationOverlay { Animation=animation, PlaybackRate=1, Opacity=1, EffectOffset=animation.EffectOffset() };
+                    style.Overlay.BindOrigin(animation.ActionSettings,style.Frame);
                     style.Overlay.Validate();
                 }
                 if(e.Kind==CrownPresentation.UnitOverlayEventKind && e.Spawn!=null && actor!=null && style.Overlay.Animation!=null)
@@ -135,7 +138,7 @@ namespace HighLevelWar
                 else
                 {
                     var actor=battle.VisualUnits.Find(u=>u.Id==e.Actor)??battle.State.Units.Find(u=>u.Id==e.Actor);
-                    animation=CrownAnimationRules.Select(group,visual,e.HeavyAttack,heavyHit,e.Kind=="移动",random,
+                    animation=CrownAnimationRules.Select(group,visual,e.HeavyAttack,heavyHit,e.Kind==CrownEventKind.Move,random,
                         useMovementModel:group!="Move" || CrownMovementPresentation.UsesMovementModel(actor));
                 }
                 choices.Add(key,animation);
@@ -148,11 +151,11 @@ namespace HighLevelWar
         public bool PrepareCurrent(CrownBattleComponent battle,CrownBattleEvent e)
         {
             using var profile=prepareCurrentMarker.Auto();
-            if(e.Kind=="死亡")return true;
+            if(e.Kind==CrownEventKind.Death)return true;
             if(!ResourcesEnabled)return true;
             if(revision!=battle.PresentationRevision || eventIndex!=battle.PresentationIndex)
             {Clear();revision=battle.PresentationRevision;eventIndex=battle.PresentationIndex;}
-            if(e.Kind=="疆域伤害")
+            if(e.Kind==CrownEventKind.TerritoryDamage)
                 for(int i=battle.PresentationIndex,end=CrownPresentation.TerritoryBatchEnd(battle);i<end;i++)
                 {
                     var entry=battle.PresentationEvents[i];var victim=battle.VisualUnits.Find(u=>u.Id==entry.Target);
@@ -167,7 +170,7 @@ namespace HighLevelWar
             if(CrownProjectileSystem.IsAttack(e))
                 CrownProjectileSystem.Prepare(battle,e,CrownProjectileSystem.Animation(battle,e));
             _=CrownPresentation.Duration(battle,e);
-            if(e.Kind=="区域爆炸" && e.Area!=null)
+            if(e.Kind==CrownEventKind.AreaBurst && e.Area!=null)
             {
                 var burst=AreaBurst(battle,e);
                 Prepare(burst.UsesChaosOrb?CrownDelayedAreaPresentation.Loop(e.Area):burst.Overlay.Animation);
@@ -175,7 +178,7 @@ namespace HighLevelWar
             for(int i=battle.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(battle,e);i<end;i++)
             {
                 var result=battle.PresentationEvents[i];
-                if(result.Kind!="区域伤害" && result.Kind!="区域治疗" && result.Kind!="治疗" &&
+                if(result.Kind!=CrownEventKind.AreaDamage && result.Kind!=CrownEventKind.AreaHeal && result.Kind!=CrownEventKind.Heal &&
                     !(e.Kind==CrownPresentation.ChargeContactKind && CrownPresentation.IsDamage(result)))continue;
                 var victim=battle.VisualUnits.Find(u=>u.Id==result.Target);
                 if(victim==null)continue;
@@ -191,7 +194,7 @@ namespace HighLevelWar
                 }
             }
             var injection=CrownDelayedAreaPresentation.ConcurrentInjection(battle,e);
-            var injectionArea=injection?.Area??(e.Kind=="区域注入"?e.Area:null);
+            var injectionArea=injection?.Area??(e.Kind==CrownEventKind.AreaInjected?e.Area:null);
             if(injectionArea!=null)
             {
                 Prepare(CrownDelayedAreaPresentation.Loop(injectionArea));
@@ -200,6 +203,12 @@ namespace HighLevelWar
             }
             var actor=battle.VisualUnits.Find(u=>u.Id==e.Actor);
             var target=battle.VisualUnits.Find(u=>u.Id==e.Target);
+            if(e.Kind==CrownEventKind.Summon && e.Spawn?.IsCompanionRelease==true)
+            {
+                Prepare(DataApi.GetData<CrownAnimationData>("Werewolf_GreyWolf_Move"));
+                Prepare(DataApi.GetData<CrownAnimationData>("Werewolf_GreyWolf_Idle"));
+                _=Event(battle,"Idle",e.Spawn.SeparatedOwner.VisualId,e);
+            }
             var entrance=CrownAnimationRules.SummonEntrance(battle,e,actor);
             if(entrance!=null)
             {
@@ -208,7 +217,7 @@ namespace HighLevelWar
                 var stats=CrownBoardRules.UnitData(actor);
                 _=Event(battle,CrownAnimationRules.IdleGroup(actor),stats.VisualId,e);
             }
-            if(actor!=null && e.Kind=="技能动画" && !string.IsNullOrEmpty(e.SubjectId))
+            if(actor!=null && e.Kind==CrownEventKind.SkillAnimation && !string.IsNullOrEmpty(e.SubjectId))
             {
                 var action=Event(battle,e.SubjectId,CrownBoardRules.UnitData(actor).VisualId,e);
                 var style=CrownPresentation.Style(battle,action,e,actor,target);
@@ -226,11 +235,11 @@ namespace HighLevelWar
                 Prepare(overlay);
                 Prepare(CrownPresentation.Style(battle,overlay,e,actor,actor).Overlay.Animation);
             }
-            if(actor!=null && e.Kind=="移动")
+            if(actor!=null && e.Kind==CrownEventKind.Move)
                 _=Event(battle,e.SubjectId==CrownPresentation.ChargeRunGroup?e.SubjectId:"Move",CrownBoardRules.UnitData(actor).VisualId,e);
             if(actor!=null && e.Kind==CrownPresentation.ChargeContactKind)
                 _=Event(battle,CrownPresentation.ChargeRunGroup,CrownBoardRules.UnitData(actor).VisualId,e);
-            if(actor!=null && e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))
+            if(actor!=null && e.Kind==CrownEventKind.AreaDamage && !string.IsNullOrEmpty(e.AttackId))
             {
                 string impact=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)).ImpactAnimationGroupId;
                 if(!string.IsNullOrEmpty(impact))_=Event(battle,impact,CrownBoardRules.UnitData(actor).VisualId,e);
@@ -267,14 +276,14 @@ namespace HighLevelWar
             }
             if(actor!=null && (CrownProjectileSystem.IsAttack(e) || CrownDeliveryEffects.IsPotion(e.Delivery)))
                 _=Event(battle,CrownAnimationRules.IdleGroup(actor),CrownBoardRules.UnitData(actor).VisualId,e);
-            bool wholeHeadquarters=e.Kind=="主城升级"&&CrownPresentation.HasWholeHeadquarters(battle.State,e);
+            bool wholeHeadquarters=e.Kind==CrownEventKind.CapitalUpgrade&&CrownPresentation.HasWholeHeadquarters(battle.State,e);
             if(wholeHeadquarters)
             {
                 var clip=CrownWholeSettlementRules.HeadquartersClip(battle.State,e);Prepare(clip);
                 if(clip!=null){Prepare(CrownAnimationRules.Presentation("Upgrade-Smoke"));Prepare(CrownAnimationRules.Presentation("Upgrade-Mallet"));Prepare(CrownAnimationRules.Presentation("Upgrade-Fireworks"));}
             }
-            if(e.Kind=="村庄庆典" || e.Kind=="主城升级"&&!wholeHeadquarters)Prepare(CrownAnimationRules.Presentation("Upgrade-Fireworks"));
-            if(e.Kind=="主城升级"&&!wholeHeadquarters)
+            if(e.Kind==CrownEventKind.Festival || e.Kind==CrownEventKind.CapitalUpgrade&&!wholeHeadquarters)Prepare(CrownAnimationRules.Presentation("Upgrade-Fireworks"));
+            if(e.Kind==CrownEventKind.CapitalUpgrade&&!wholeHeadquarters)
             {
                 var building=battle.State.Buildings.Find(b=>b.Id==CrownBoardRules.BuildingAt(battle.State,e.Cell)?.Id);
                 if(building!=null && building.Owner>=0)
@@ -421,7 +430,7 @@ namespace HighLevelWar
         }
         public static CrownAnimationData SummonEntrance(CrownBattleComponent battle,CrownBattleEvent e,CrownUnitState actor)
         {
-            if(e.Kind!="召唤")return null;
+            if(e.Kind!=CrownEventKind.Summon)return null;
             var clip=OptionalEvent(battle,"Spawn",actor,e);
             return clip!=null && (clip.Kind==CrownAnimationKind.SkillAction ||
                 clip.Kind==CrownAnimationKind.Presentation && clip.ActionSettings.SpawnReveal!=UnityEngine.Vector2.zero)?clip:null;

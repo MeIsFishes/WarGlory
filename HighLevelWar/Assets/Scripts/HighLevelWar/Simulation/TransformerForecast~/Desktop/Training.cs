@@ -201,7 +201,9 @@ namespace Crown.Transformer
                 if (string.IsNullOrEmpty(first)) return false;
                 var row = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(first);
                 object schema;
-                return row != null && row.TryGetValue("schema", out schema) && Equals(schema, 10);
+                // Match TRAINING_REPLAY_SCHEMAS in replay.py.
+                return row != null && row.TryGetValue("schema", out schema) &&
+                    (Equals(schema, 10) || Equals(schema, 11) || Equals(schema, 12));
             }
             catch (IOException) { return false; }
             catch (ArgumentException) { return false; }

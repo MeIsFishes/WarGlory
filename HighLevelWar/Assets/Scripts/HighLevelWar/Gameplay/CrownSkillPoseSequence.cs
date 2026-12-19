@@ -56,7 +56,7 @@ namespace HighLevelWar
         // Preserve the visual sample before advancing releases the current event's animation leases.
         private static void ContinueCastPose(CrownBattleComponent battle,CrownBattleEvent entry,float eventDuration)
         {
-            bool skill=entry.Kind=="技能动画" && !string.IsNullOrEmpty(entry.SubjectId);
+            bool skill=entry.Kind==CrownEventKind.SkillAnimation && !string.IsNullOrEmpty(entry.SubjectId);
             if(!skill && !CrownProjectileSystem.IsAttack(entry) || entry.Pose.Enabled || entry.ChainIndex>1)return;
             var actor=battle.VisualUnits.Find(u=>u.Id==entry.Actor);
             if(actor==null)return;
@@ -117,6 +117,7 @@ namespace HighLevelWar
             var style=Style(battle,action,entry,actor,target);
             bool sequence=action.ActionSettings.PlaySkillFrameSequence;
             int frame=sequence?action.FrameAt(seconds):style.HasFrame?style.Frame:0;
+            if(sequence)style.Overlay.BindOrigin(action.ActionSettings,frame);
             float hold=sequence?Math.Max(action.Duration,style.Duration):
                 style.HoldSeconds>0?style.HoldSeconds:Math.Max(action.PoseSeconds(frame),style.Duration);
             if(action.ActionSettings.ConcurrentPoseSeconds>0)hold=action.ActionSettings.ConcurrentPoseSeconds;

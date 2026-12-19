@@ -98,7 +98,7 @@ namespace HighLevelWar
             var area=At(state,cell);bool created=area==null;
             // Capture the casting pose before the area changes, so its battle frame retains
             // the previous orb (or no orb when creating). The following area event owns the change.
-            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
+            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             if(created)
             {
                 int id=Math.Max(1,state.NextAreaId),next=checked(id+1),ready=checked(state.Armies[caster.Owner].Info.OwnTurn+skill.DelayedArea.Delay);
@@ -115,7 +115,7 @@ namespace HighLevelWar
             }
             else area.Injections++;
             CrownResourceRules.RepairsChanged(state);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=created?"区域创建":"区域注入",Actor=caster.Id,Target=-1,Player=caster.Owner,Cell=cell,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=created?CrownEventKind.AreaCreated:CrownEventKind.AreaInjected,Actor=caster.Id,Target=-1,Player=caster.Owner,Cell=cell,
                 Area=area.Copy(),HasEffectOrigin=true,EffectOrigin=CrownBoardRules.Footprint(caster).Center});
             return true;
         }
@@ -167,7 +167,7 @@ namespace HighLevelWar
             {
                 Cells(CrownBoardRules.Map(state),area.Cell,area.Spec,area.Injections,cells);
                 int first=state.Events.Count,pendingFirst=state.PendingLog?.Entries.Count??0;
-                CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域爆炸",Actor=area.CreatorId,Target=-1,Player=area.Owner,Cell=area.Cell,Area=area.Copy()});
+                CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.AreaBurst,Actor=area.CreatorId,Target=-1,Player=area.Owner,Cell=area.Cell,Area=area.Copy()});
                 foreach(var unit in state.Units)
                 {
                     if(!Eligible(unit) || unit.Owner!=area.Owner && !CrownTeamRules.IsEnemy(state,area.Owner,unit.Owner))continue;

@@ -59,13 +59,13 @@
           "Source": "Blackboard",
           "Value": "Overlay.FadeOutSeconds"
         },
-        "OriginOffsetX": {
+        "EffectOffsetX": {
           "Source": "Blackboard",
-          "Value": "Overlay.OriginOffsetX"
+          "Value": "EffectOffsetX"
         },
-        "OriginOffsetY": {
+        "EffectOffsetY": {
           "Source": "Blackboard",
-          "Value": "Overlay.OriginOffsetY"
+          "Value": "EffectOffsetY"
         },
         "Placement": {
           "Source": "Value",
@@ -103,13 +103,13 @@
           "Source": "Blackboard",
           "Value": "TargetOverlay.FadeOutSeconds"
         },
-        "OriginOffsetX": {
+        "EffectOffsetX": {
           "Source": "Blackboard",
-          "Value": "TargetOverlay.OriginOffsetX"
+          "Value": "TargetOverlay.EffectOffsetX"
         },
-        "OriginOffsetY": {
+        "EffectOffsetY": {
           "Source": "Blackboard",
-          "Value": "TargetOverlay.OriginOffsetY"
+          "Value": "TargetOverlay.EffectOffsetY"
         },
         "Placement": {
           "Source": "Value",
@@ -147,13 +147,13 @@
           "Source": "Blackboard",
           "Value": "TargetBackdrop.FadeOutSeconds"
         },
-        "OriginOffsetX": {
+        "EffectOffsetX": {
           "Source": "Blackboard",
-          "Value": "TargetBackdrop.OriginOffsetX"
+          "Value": "TargetBackdrop.EffectOffsetX"
         },
-        "OriginOffsetY": {
+        "EffectOffsetY": {
           "Source": "Blackboard",
-          "Value": "TargetBackdrop.OriginOffsetY"
+          "Value": "TargetBackdrop.EffectOffsetY"
         },
         "Placement": {
           "Source": "Value",

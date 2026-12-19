@@ -19,4 +19,4 @@
 
 ## 3. 清理与复用
 
-CrownChannelRules 验证目标、距离及存活。CrownLifeDrainRules 使用永久单位 Buff 保存施法者击杀敌军的进度，断链撤回连接唯一属性来源。四项精通由 CrownTechnologyApply 的载荷标签筛选实现。魔法屏障图沿原被动生命周期运行，触发技能身份与被动自身身份在回调中分别保留。
+CrownChannelRules 验证目标、距离及存活。死亡结算时 CrownKillGrowth 按技能效果黑板中的 GrowthKey 保存持有者的击杀进度。CrownLifeDrainRules 在每次汲取时读取成长加成，断链撤回对应的属性来源。四项精通由 CrownTechnologyApply 的载荷标签筛选实现。魔法屏障图沿原被动生命周期运行，触发技能身份与被动自身身份在回调中分别保留。

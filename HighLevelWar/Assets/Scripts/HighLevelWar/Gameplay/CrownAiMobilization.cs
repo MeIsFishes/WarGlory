@@ -16,11 +16,11 @@ namespace HighLevelWar
             return false;
         }
         internal static bool Busy(CrownBattleState s,CrownBuildingState b)
-            =>b==null || b.Order==CrownOrderKind.Recruit || CrownEconomyRules.RecruitmentLimitReached(s,b) ||
+            =>b==null || b.HasPendingRecruitment || CrownEconomyRules.RecruitmentLimitReached(s,b) ||
                 s.Armies[s.CurrentPlayer].Ai.Squads.Exists(q=>q.ProductionBuilding==b.Id && NeedsProduction(s,q));
         internal static int Pending(CrownBattleState s,CrownSquadState q,string id)
         {
-            int count=0;foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId && b.Order==CrownOrderKind.Recruit && b.UnitId==id)count+=b.ProductionRemaining;
+            int count=0;foreach(var b in s.Buildings)if(b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId && b.HasPendingRecruitment && b.UnitId==id)count+=b.ProductionRemaining;
             return count;
         }
         internal static int Missing(CrownBattleState s,CrownSquadState q,int slot,bool pending=true)
@@ -121,28 +121,11 @@ namespace HighLevelWar
                 }
                 if(q.Members.Count>0 && (full && allArrived || hasMissing && !affordable && !hasPending && allStopped))Launch(q,a.Info.OwnTurn);
             }
-            a.Ai.Squads.RemoveAll(q=>q.Members.Count==0 && (!Assembling(q) || a.Info.OwnTurn>q.CreatedTurn && q.BudgetFood==0 && q.BudgetGold==0 && !s.Buildings.Exists(b=>b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId && b.Order==CrownOrderKind.Recruit)));
+            a.Ai.Squads.RemoveAll(q=>q.Members.Count==0 && (!Assembling(q) || a.Info.OwnTurn>q.CreatedTurn && q.BudgetFood==0 && q.BudgetGold==0 && !s.Buildings.Exists(b=>b.Owner==s.CurrentPlayer && b.AiMobilizationId==q.MobilizationId && b.HasPendingRecruitment)));
             AllocateBudget(c);
         }
         internal static void Launch(CrownSquadState q,int turn)
         {q.Phase=ECrownSquadPhase.Active;q.Replenishing=false;q.ReplenishmentClosed=true;q.LaunchedCount=q.Members.Count;q.LastChangedTurn=turn;q.BudgetFood=q.BudgetGold=q.NeutralBudgetFood=q.NeutralBudgetGold=0;q.AssemblyObjective=null;}
-        internal static void AttachProduced(CrownBattleState s,CrownBuildingState b,CrownUnitState u)
-        {
-            if(b.AiMobilizationId<=0)return;
-            var q=s.Armies[b.Owner].Ai.Squads.Find(x=>x.MobilizationId==b.AiMobilizationId && Assembling(x));if(q==null)return;
-            int slot=Array.IndexOf(q.CompositionUnits,u.UnitId);if(slot<0)return;
-            int have=0;foreach(int id in q.Members)if(s.Units.Exists(x=>x.Id==id && x.UnitId==u.UnitId && x.Hp>0))have++;
-            if(have>=q.Desired[slot])return;q.Members.Add(u.Id);u.SquadRole=q.CompositionRoles[slot];
-            LaunchWhenFull(s,q);
-        }
-        internal static void Paid(CrownBattleState s,CrownBuildingState b,ICrownUnitStats d)
-        {
-            var q=s.Armies[b.Owner].Ai.Squads.Find(x=>x.MobilizationId==b.AiMobilizationId && Assembling(x));
-            long nf=q==null?0:Math.Min(d.Food,q.NeutralBudgetFood),ng=q==null?0:Math.Min(d.Gold,q.NeutralBudgetGold);
-            var army=s.Armies[b.Owner];if(army.Ai.AiCampaign!=null){army.Ai.AiCampaign.NeutralSpentFood+=nf;army.Ai.AiCampaign.NeutralSpentGold+=ng;}
-            CrownAiGrandStrategy.RecordRecruitment(army,d.Food-(int)nf,d.Gold-(int)ng);
-            if(q!=null){q.NeutralBudgetFood-=nf;q.NeutralBudgetGold-=ng;q.BudgetFood=Math.Max(0,q.BudgetFood-d.Food);q.BudgetGold=Math.Max(0,q.BudgetGold-d.Gold);}
-        }
         internal static int TravelTurns(CrownBattleState s,ICrownUnitStats d,CrownBuildingDefinition source,CrownCell rally)
         {
             var goals=SimplePool<List<CrownCell>>.Alloc();goals.Clear();goals.Add(rally);
@@ -161,17 +144,17 @@ namespace HighLevelWar
             var b=s.Buildings.Find(x=>x.Id==q.ProductionBuilding && x.Owner==s.CurrentPlayer);
             if(b==null)return 0;
             var source=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
-            int queue=b.Order==CrownOrderKind.Recruit?Math.Max(1,b.Remaining):CrownEconomyRules.RecruitmentLimitReached(s,b)?1:0,finish=0;
+            int queue=b.HasPendingRecruitment?Math.Max(1,b.Remaining):CrownEconomyRules.RecruitmentLimitReached(s,b)?1:0,finish=0;
             for(int i=0;i<q.Desired.Length;i++)
             {
                 int missing=Missing(s,q,i);if(missing==0)continue;
                 var d=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,q.CompositionUnits[i]);
                 int travel=TravelTurns(s,d,source,q.Rally);if(travel==int.MaxValue)continue;
                 int batches=(missing+d.ProductionCount-1)/d.ProductionCount;
-                queue+=batches*(CrownEconomyRules.RecruitTurns(d)+1);
+                queue+=batches*(CrownEconomyRules.InstantRecruitTurns+1);
                 finish=Math.Max(finish,queue+travel);
             }
-            foreach(var pending in s.Buildings)if(pending.Owner==s.CurrentPlayer && pending.AiMobilizationId==q.MobilizationId && pending.Order==CrownOrderKind.Recruit)
+            foreach(var pending in s.Buildings)if(pending.Owner==s.CurrentPlayer && pending.AiMobilizationId==q.MobilizationId && pending.HasPendingRecruitment)
             {
                 var d=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,pending.UnitId);
                 int travel=TravelTurns(s,d,CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==pending.Id),q.Rally);
@@ -186,7 +169,7 @@ namespace HighLevelWar
             int bestArrival=int.MaxValue;bool bestPrimary=false;
             foreach(var b in s.Buildings)
             {
-                if(b.Owner!=s.CurrentPlayer || b.Order==CrownOrderKind.Recruit || CrownEconomyRules.RecruitmentLimitReached(s,b))continue;
+                if(b.Owner!=s.CurrentPlayer || b.HasPendingRecruitment || CrownEconomyRules.RecruitmentLimitReached(s,b))continue;
                 var source=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
                 if(c.Enemies.Exists(e=>e.Footprint.Intersects(source)))continue;
                 var dedicated=a.Ai.Squads.Find(q=>q.ProductionBuilding==b.Id && NeedsProduction(s,q));
@@ -202,9 +185,9 @@ namespace HighLevelWar
                         if(d.Food>q.BudgetFood || d.Gold>q.BudgetGold || !CrownAiGrandStrategy.WithinQuota(a,(int)Math.Max(0,d.Food-q.NeutralBudgetFood),(int)Math.Max(0,d.Gold-q.NeutralBudgetGold)) || CrownEconomyRules.RecruitProblems(s,b,d).Count>0)continue;
                         if(!CrownAiRecruitment.CommittedSupplyAllowed(c,d))continue;
                         int travel=TravelTurns(s,d,source,q.Rally);if(travel==int.MaxValue)continue;
-                        int arrival=CrownEconomyRules.RecruitTurns(d)+1+travel;
+                        int arrival=CrownEconomyRules.InstantRecruitTurns+1+travel;
                         if(!primary && a.Info.OwnTurn+arrival>q.AssemblyDeadline)continue;
-                        if(!CrownAiPlanner.CompletionSupported(c,source,CrownEconomyRules.RecruitTurns(d)).supported)continue;
+                        if(!CrownAiPlanner.CompletionSupported(c,source,CrownEconomyRules.InstantRecruitTurns).supported)continue;
                         if(best.HasValue && (!primary && bestPrimary || primary==bestPrimary && arrival>=bestArrival))continue;
                         best=new CrownAction{Kind=CrownActionKind.Recruit,Player=s.CurrentPlayer,Revision=s.Revision,Building=b.Id,RecruitId=id};bestSquad=q;bestBuilding=b;bestArrival=arrival;bestPrimary=primary;
                     }

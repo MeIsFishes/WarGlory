@@ -7,6 +7,14 @@ namespace HighLevelWar
     [TaskComment("从最高重数开始判定，只返回本次施法重数")]
     public sealed class TaskOnceCrownRollSpellCount : TaskOnceBase
     {
+        internal static bool ValidRepeat(CrownSkillCsvData skill)
+        {
+            var effect=skill.EffectBlackboard;
+            return effect.GetLong("MaxCasts") is >=1 and <=4 && effect.GetLong("RepeatRadius",-1)>=0 &&
+                effect.GetLong("RepeatTargetMode",-1) is >=0 and <=2;
+        }
+        internal static bool ValidBloodlust(CrownSkillCsvData skill)=>ValidRepeat(skill) &&
+            skill.EffectBlackboard.GetLong("DurationOwnTurns")>=1 && skill.EffectBlackboard.GetLong("Advantage",-1)>=0;
         public enum EField { }
         protected override void RegisterFields() { }
 
@@ -112,7 +120,7 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c = (TaskContextCrownSkill)TaskContext;
-            var beat = new CrownBattleEvent { Kind="技能动画", Actor=c.Unit.Id, Target=c.Target?.Id??-1,
+            var beat = new CrownBattleEvent { Kind=CrownEventKind.SkillAnimation, Actor=c.Unit.Id, Target=c.Target?.Id??-1,
                 Cell=c.Cell, SubjectId="Primary", AttackId=c.Skill.AttackId, SpellBeat=1, SpellEffect=ECrownSpellEffect.FrostNova,
                 FrostWidth=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"SquareAreaModifier"))>0 ? 3 : 1 };
             CrownBattleLog.Add(c.State,beat);
@@ -147,7 +155,7 @@ namespace HighLevelWar
                 int pick=(int)CrownCombatRules.NextRandom(c.State,(uint)(left+right));
                 int angle=pick<left ? -48+pick : previous+18+pick-left;
                 previous=angle;
-                CrownBattleLog.Add(c.State,new CrownBattleEvent { Kind="技能动画", Actor=c.Unit.Id,Target=target.Id,
+                CrownBattleLog.Add(c.State,new CrownBattleEvent { Kind=CrownEventKind.SkillAnimation, Actor=c.Unit.Id,Target=target.Id,
                     Cell=footprint.Anchor,SubjectId="Melee",AttackId=c.Skill.AttackId,SpellBeat=i+1,SpellEffect=ECrownSpellEffect.Frostfall,
                     FrostWidth=footprint.Width,FrostHeight=footprint.Height,FrostAngle=angle,
                     FrostVariation=(int)CrownCombatRules.NextRandom(c.State,65536) });

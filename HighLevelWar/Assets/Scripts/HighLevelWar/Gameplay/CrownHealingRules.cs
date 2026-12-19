@@ -110,7 +110,7 @@ namespace HighLevelWar
         }
         // Secondary effects call this leaf; it never dispatches another HealCompleted event.
         internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null,bool splash=false,
-            (string StyleId,int Minimum,int Maximum,string AudioKey)? dewHealing=null)
+            (string StyleId,int Minimum,int Maximum,string AudioKey)? dewHealing=null,bool fetch=false,CrownHitPresentationOptions presentation=default)
         {
             if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return 0;
             bool dispelsFire=!regeneration && amount>0 && CrownBuffRules.IsBurning(target);
@@ -124,10 +124,11 @@ namespace HighLevelWar
             var stats=CrownBoardRules.UnitData(healer);
             var attack=regeneration || dewHealing.HasValue?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
             if(!regeneration && !attack.HasValue && attackId!=null)attack=new CrownAttackProfile(stats,attackId);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Heal,AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,
                 DewHealingStyleId=dewHealing?.StyleId,DewHealingAudioKey=dewHealing?.AudioKey,
                 HpLoss=-(dewHealing.HasValue?applied:amount),HpAfter=target.Hp,ShieldAfter=target.Shield,
-                HitPresentation=(splash?CrownHitPresentationOptions.Simultaneous|CrownHitPresentationOptions.MuteSound:CrownHitPresentationOptions.None)|
+                HitPresentation=presentation|(fetch && applied>0?CrownHitPresentationOptions.Fetch:CrownHitPresentationOptions.None)|
+                    (splash?CrownHitPresentationOptions.Simultaneous|CrownHitPresentationOptions.MuteSound:CrownHitPresentationOptions.None)|
                     (dispelsFire?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None),
                 HasDamageRoll=!regeneration,DamageRoll=amount,
                 DamageMinimum=regeneration?amount:ReceivedHealing(target,dewHealing?.Minimum??payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),

@@ -18,5 +18,5 @@ TaskOnceCrownAnimationOverlay；HighLevelWar.TaskOnceCrownAnimationOverlay。
 - FadeOutSeconds，float，原序列结束后保持最终视觉帧并线性降至透明的额外秒数；可空，默认0保持原结束与末帧淡出行为，必须非负有限；独立于PlaybackRate，非零时不提前淡出原序列末帧。
 - Placement，ECrownOverlayPlacement，叠层布局；可空，默认ActorOrigin沿原主体偏移；ActorToCapturedArea以主体喷口为固定起点，朝已捕获的区域矩形展开，要求事件有有效AimArea；不在表现期间查询技能范围。原图GroundAnchor标识喷口，正式帧Offset用于喷口配准，Scale控制范围留边。InteractionOrigin 使用独立的 InteractionOverlay 输出，技能事件有不同于主体的互动方时，特效跟随该单位。InteractionBackdrop 把精灵序列对齐互动方脚底，绘制在 InteractionOrigin 下方，使用固定朝向。
 - UniformScale，float，仅用于 InteractionBackdrop，可空，默认 1，必须是正有限数。保持精灵宽高比，以同一倍率缩放两个方向。
-- OriginOffsetX，float，特效原点横向地图像素偏移；可空，默认0，必须有限，正向右、负向左，随主体Facing围绕正式镜像中心翻转；也可用于固定位置的叠层。
-- OriginOffsetY，float，特效原点纵向地图像素偏移；可空，默认0，必须有限，正向上、负向下；固定和定向叠层均可使用，原点偏移不随特效方向旋转。
+- EffectOffsetX，float，动画挂点上的横向微调，单位为地图像素；可空，默认0，必须有限，正向右、负向左，随主体Facing围绕正式镜像中心翻转；也可用于固定位置的叠层。
+- EffectOffsetY，float，动画挂点上的纵向微调，单位为地图像素；可空，默认0，必须有限，正向上、负向下；固定和定向叠层均可使用，微调不随特效方向旋转。主体先选 FrameEffectOrigins 或 LaunchOffset，再叠加微调。互动方前景和底层分别使用自身原点和脚底。

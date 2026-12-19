@@ -18,6 +18,8 @@ namespace HighLevelWar
             public readonly CrownCell Origin,Landing;
             public Toss(CrownUnitState unit,CrownCell landing){Unit=unit;Origin=unit.Cell;Landing=landing;}
         }
+        internal static bool ValidArea(CrownSkillCsvData skill)
+            =>skill.CastCellBlackboard.GetLong("AreaWidth")>=1 && skill.CastCellBlackboard.GetLong("AreaDepth")>=1;
         public static bool Enabled(CrownSkillCsvData skill)
         {
             if(skill==null)return false;
@@ -40,12 +42,12 @@ namespace HighLevelWar
             return side%2==0?new CrownCell(target.Anchor.X,checked(2*caster.Anchor.Y-caster.Height-target.Anchor.Y+target.Height)):
                 new CrownCell(checked(2*caster.Anchor.X+caster.Width-target.Anchor.X-target.Width),target.Anchor.Y);
         }
-        public static string Plan(CrownBattleState state,CrownUnitState caster,CrownCell selected,List<Toss> targets,CrownSkillCsvData skill)
+        public static string PlanProblemKey(CrownBattleState state,CrownUnitState caster,CrownCell selected,List<Toss> targets,CrownSkillCsvData skill)
         {
             targets.Clear();
-            if(caster==null || caster.Hp<=0)return LocApi.GetLocText("CROWN_SKILL_INVALID");
+            if(caster==null || caster.Hp<=0)return "CROWN_SKILL_INVALID";
             int side=Side(caster,selected,skill);
-            if(side<0)return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
+            if(side<0)return "CROWN_SKILL_OUT_OF_RANGE";
             return PlanFrom(state,caster,CrownBoardRules.Footprint(caster),side,targets,skill);
         }
         // A projected approach vacates the caster's old cells. Never move a live unit to preview it.
@@ -63,19 +65,19 @@ namespace HighLevelWar
                     (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0)continue;
                 targets.Add(new Toss(candidate,Reflect(origin,CrownBoardRules.Footprint(candidate),side)));
             }
-            if(targets.Count==0)return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
+            if(targets.Count==0)return "CROWN_TOSS_NO_TARGET";
             var map=CrownBoardRules.Map(state);
             foreach(var toss in targets)
             {
                 var footprint=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
                 string entryProblem=CrownBoardRules.SettlementEntryProblem(state,toss.Unit.Owner,footprint);
-                if(entryProblem!=null)return LocApi.GetLocText(entryProblem);
+                if(entryProblem!=null)return entryProblem;
                 if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(toss.Unit),toss.Landing)<0)
-                    return LocApi.GetLocText(NoLandingLocKey);
-                if(footprint.Overlaps(origin))return LocApi.GetLocText(LandingOccupiedLocKey);
+                    return NoLandingLocKey;
+                if(footprint.Overlaps(origin))return LandingOccupiedLocKey;
                 foreach(var other in state.Units)
                     if(other!=caster && other!=toss.Unit && other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)))
-                        return LocApi.GetLocText(LandingOccupiedLocKey);
+                        return LandingOccupiedLocKey;
             }
             return null;
         }
@@ -98,8 +100,8 @@ namespace HighLevelWar
             var targets=SimplePool<List<Toss>>.Alloc();
             try
             {
-                c.Problem=Plan(c.State,c.Unit,c.Cell,targets,c.Skill);
-                if(c.Problem!=null)return;
+                c.ProblemKey=PlanProblemKey(c.State,c.Unit,c.Cell,targets,c.Skill);
+                if(c.ProblemKey!=null){c.Problem=LocApi.GetLocText(c.ProblemKey);return;}
                 foreach(var toss in targets)
                 {
                     var footprint=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
@@ -136,9 +138,9 @@ namespace HighLevelWar
             var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
             try
             {
-                if(CrownSkillTossRules.Plan(c.State,c.Unit,c.Cell,targets,c.Skill)!=null)return EOnceState.Failed;
+                if(CrownSkillTossRules.PlanProblemKey(c.State,c.Unit,c.Cell,targets,c.Skill)!=null)return EOnceState.Failed;
                 int first=c.State.Events.Count,pendingFirst=c.State.PendingLog?.Entries.Count??-1;
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=c.Unit.Id,Target=c.Unit.Id,
                     Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,AreaFlightSeconds=CrownSkillTossRules.FlightSeconds});
                 foreach(var toss in targets)
                     CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownSkillTossRules.FlightKind,Actor=c.Unit.Id,

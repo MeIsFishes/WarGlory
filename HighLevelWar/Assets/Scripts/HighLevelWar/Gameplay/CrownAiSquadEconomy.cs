@@ -4,7 +4,8 @@ namespace HighLevelWar
 {
     public enum ECrownSquadSelection { Invalid,BeginBudget,TryExisting,BeginCandidates,ConsiderTemplate,CommitBest,Finish }
     public enum ECrownSquadExistingFilter { Any,Replenishing,HasMembers }
-    [TaskComment("小队预算选择：配置补员顺序、候选模板、权重和名额，完成时统一提交")]
+    [TaskComment("已停用，仅用于读取旧图。")]
+    [Obsolete("Use current squad planning")]
     public sealed class TaskOnceCrownSquadSelection : TaskOnceBase
     {
         public ECrownSquadSelection Operation;
@@ -20,7 +21,7 @@ namespace HighLevelWar
             RegisterField(EField.Weight,Weight,(f,c)=>Weight=ReadInt(f,c));
             RegisterField(EField.MaxCopies,MaxCopies,(f,c)=>MaxCopies=ReadInt(f,c));
         }
-        protected override EOnceState OnExecute()=>throw new InvalidOperationException("Squad replenishment selection was removed; use the mobilization planner");
+        protected override EOnceState OnExecute()=>EOnceState.Failed;
         protected override void OnTaskCollect(){Operation=default;Filter=default;TemplateId=null;Weight=MaxCopies=0;}
     }
 }

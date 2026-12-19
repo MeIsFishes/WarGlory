@@ -46,9 +46,9 @@ CrownProductionController 配对 CrownProductionView，左侧 UiList 复用 Crow
 
 征兵卡片 `Bind` 显式接收玩家颜色，生产列表与详情读取招募据点 Owner 的颜色，列表缺少据点时回退到当前玩家。共享兵种不携带默认所属阵营来决定染色。牧师在两个阵营页面共享模型与预览，显示颜色与属性仍按各页面上下文确定。
 
-CrownUiText.BaseName按所属阵营显示各等级基地名称；帝国为营垒/城堡/要塞，共和国为议事厅/城镇中心/参议院。建筑详情同样使用该名称投影。当前升级入口转战场一体式分栏菜单，建筑详情按钮为“建造与升级”；主城行显示升级目标和悬停费用，沿用原扣费、订单和取消规则。CrownUpgradeController与Prefab保留，但当前入口不打开该独立页。
+CrownUiText.BaseName按所属阵营显示各等级基地名称；帝国为营垒/城堡/要塞，共和国为议事厅/城镇中心/参议院。建筑详情同样使用该名称投影。当前升级入口转战场一体式分栏菜单，建筑详情按钮为“建造与升级”；主城行显示升级目标和悬停费用，沿用原扣费、订单和取消规则。主城升级与建筑详情共用棋盘入口，战斗场景不加载独立升级页。
 
-升级页面由 CrownUpgradeUiBuilder 保存 SlideClip 与 RectMask2D，取消全屏 Shade。OpenBuilding 使用 Board 主城图标与资源栏定位菜单，保留原有正文及升级、取消确认操作，隐藏返回按钮。HeadquartersHover 通过 UiEventListener 打开页面。菜单在入口与可见面板内保持，移出后滑回；Escape、模态页面或切换科技入口通过 Dismiss 收回。收回完成才 Hide，重新移入可反向展开。显示和隐藏成对管理 UiBlockers 与 NonPausingUiBlockers。建筑菜单及村庄升级按钮复用同一入口。
+招募列表与提交共用 CrownEconomyRules 的征召条件和费用计算。神话仪式走 CrownMythicRitualRules 的独立校验。普通征召立即部署，旧订单仍可显示和部署。
 
 ### 2.2 每个Controller监听的Component变量
 

@@ -7,9 +7,39 @@ namespace HighLevelWar
     public enum ECrownSkillType { Attack, Heal, Other }
     public enum ECrownSkillActivation { Active, Passive }
     public enum ECrownSkillCastMode { Default, Self, SelfCell }
+    public enum ECrownSkillAiPolicy
+    {
+        Default, SiegeShot, ThrowAlly, Spirits, ScatterShot, Hunt, Pounce, Charge, ContactCharge, Prayer,
+        PowerStrike, FrostBreath, HornToss, ChaosOrb, Ward, Outpost, Blunderbuss, Poison, Meal,
+        SharedRecovery, RefreshAlly, Drink, Fanaticism, Reload, Assemble, Disassemble, Stall, Forge,
+        Barricade, HolyWater, HealPotion, PowerPotion, FatiguePotion, GuardedVolley, ThreatVolley, MobileChain
+    }
+    public enum ECrownStatusValue { None, Primary, Move, MoveText, Damage, Armor, Promotion }
+
     public sealed class CrownSkillCsvData : CsvDataBase<CrownSkillCsvData>
     {
         public CrownDelayedAreaSpec DelayedArea;
+        private System.Collections.Generic.Dictionary<string,string> loadoutModels;
+        internal bool SupportsLoadout(string unitId)=>loadoutModels?.ContainsKey(unitId)==true;
+        internal string LoadoutModel(string unitId,string models)
+        {
+            var lookup=models==EffectBlackboard.GetString("Models") && loadoutModels!=null?loadoutModels:ParseLoadouts(models);
+            return lookup.TryGetValue(unitId,out string visual)?visual:null;
+        }
+        private static System.Collections.Generic.Dictionary<string,string> ParseLoadouts(string models)
+        {
+            var result=new System.Collections.Generic.Dictionary<string,string>(StringComparer.Ordinal);
+            foreach(string pair in models.Split('|',StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] parts=pair.Split('=');
+                if(parts.Length!=2 || !result.TryAdd(parts[0],parts[1]))throw new ArgumentException("Invalid loadout: "+pair);
+            }
+            return result;
+        }
+        private string[] relocationModels=Array.Empty<string>();
+        internal bool AllowsRelocationModel(string visualId)
+            =>relocationModels.Length==0 || Array.IndexOf(relocationModels,visualId)>=0;
+
         public string Id,NameKey,DescriptionKey,IconKey,CastCellTask,TargetTask,EffectTask,AttackId,AnimationGroup;
         public string RequiredBuff,SummonId,SpCostModifier;
         public string[] ModelIds=Array.Empty<string>();
@@ -47,6 +77,10 @@ namespace HighLevelWar
                 return null;
             }
         }
+        public ECrownSkillAiPolicy AiPolicy;
+        public string StatusDisplay;
+        public ECrownStatusValue StatusValue;
+        public bool StatusNegative;
         public string DisplayName=>LocApi.GetLocText(NameKey);
         public string Description=>CrownTechnologyText.Get(DescriptionKey,IsPassive?PassiveBlackboard:EffectBlackboard,this);
         public override string GetDataGroup()=>"Crown";
@@ -56,6 +90,10 @@ namespace HighLevelWar
         {
             Id=GetStringFromKey(nameof(Id));NameKey=GetStringFromKey(nameof(NameKey));DescriptionKey=GetStringFromKey(nameof(DescriptionKey));
             ModelIds=GetStringFromKey(nameof(ModelIds),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
+            AiPolicy=ParseEnumFromKey<ECrownSkillAiPolicy>(nameof(AiPolicy),ECrownSkillAiPolicy.Default);
+            StatusDisplay=GetStringFromKey(nameof(StatusDisplay),"");
+            StatusValue=ParseEnumFromKey<ECrownStatusValue>(nameof(StatusValue),ECrownStatusValue.None);
+            StatusNegative=ParseIntFromKey(nameof(StatusNegative),0)!=0;
             Activation=ParseEnumFromKey<ECrownSkillActivation>(nameof(Activation),ECrownSkillActivation.Active);
             PassiveTask=GetStringFromKey(nameof(PassiveTask),"");
             LevelChangedTask=GetStringFromKey(nameof(LevelChangedTask),"");
@@ -89,6 +127,9 @@ namespace HighLevelWar
             EffectBlackboard=StageInputs(nameof(EffectBlackboard),CastEffectBlackboard);
             if(!string.IsNullOrEmpty(PreviewTargetTask) && PreviewTargetTask==TargetTask && PreviewTargetBlackboard.Count==0)
                 PreviewTargetBlackboard=TargetBlackboard;
+            if(EffectTask=="CrownSkillWeaponLoadout")loadoutModels=ParseLoadouts(EffectBlackboard.GetString("Models"));
+            string models=EffectBlackboard.GetString("RelocationTargetModels");
+            relocationModels=string.IsNullOrEmpty(models)?Array.Empty<string>():models.Split('|');
             Validate();DelayedArea=CrownDelayedAreaSpec.Parse(EffectBlackboard);DataApi.SetData(Id,this);
         }
         // Combine immutable inputs once at load. Execution contexts never share mutable entries.
@@ -100,34 +141,6 @@ namespace HighLevelWar
             if(!TaskBlackboardInjection.TryParse(text,out var result,out var error))
                 throw new ArgumentException($"{Id} {column}: {error}");
             return result;
-        }
-        private void ValidateParameters()
-        {
-            long Value(string key)=>EffectBlackboard.GetLong(key,-1);
-            long Cast(string key)=>CastCellBlackboard.GetLong(key,-1);
-            if(CastCellTask=="CrownSkillCrossCells" && Cast("Shape") is not (0 or 2) ||
-                CastCellTask=="CrownSkillDirectionalCells" && (Cast("Shape")!=1 || Cast("AreaWidth")<1 ||
-                    Cast("MinRange")<1 || Cast("Range")<Cast("MinRange")))
-                throw new ArgumentException("Invalid skill geometry: "+Id);
-            foreach(var input in EffectBlackboard.Entries)
-                if(input.Key is "SummonId" or "RequiredBuff")
-                    throw new ArgumentException($"Use the {input.Key} column for {Id}");
-            bool invalid=EffectTask switch
-            {
-                "CrownSkillFrostBreath" or "CrownSkillFrostfall"=>Value("FreezeOwnTurns") is <1 or >int.MaxValue,
-                "CrownSkillPrayer"=>Value("DelayOwnTurns") is <1 or >int.MaxValue,
-                "CrownSkillBaptism"=>Value("CriticalAllyHpPercent") is <0 or >100 || Value("AreaRadius")<1,
-                "CrownSkillHornToss"=>CastCellBlackboard.GetLong("AreaWidth")<1 || CastCellBlackboard.GetLong("AreaDepth")<1,
-                "CrownSkillFireblast" or "CrownSkillIgnite" or "CrownSkillBloodlust"=>
-                    Value("MaxCasts") is <1 or >4 || Value("RepeatRadius")<0 || Value("RepeatTargetMode") is <0 or >2 ||
-                    EffectTask=="CrownSkillBloodlust" && (Value("DurationOwnTurns")<1 || Value("Advantage")<0),
-                "CrownSkillReload"=>string.IsNullOrEmpty(RequiredBuff),
-                "CrownSkillBuildWatchtower"=>string.IsNullOrEmpty(SummonId),
-                "CrownSkillLocalAreaEffects" or "CrownSkillAreaBarrier"=>Value("Shape") is not (0 or 2) ||
-                    Value("AreaRadius")<0 || Cast("AreaRadius")!=Value("AreaRadius") || Cast("Shape")!=Value("Shape"),
-                _=>false
-            };
-            if(invalid)throw new ArgumentException("Invalid skill parameters: "+Id);
         }
         public void Validate()
         {
@@ -166,7 +179,10 @@ namespace HighLevelWar
                 SkillType!=ECrownSkillType.Other && string.IsNullOrWhiteSpace(AttackId) ||
                 SkillType==ECrownSkillType.Other && (!string.IsNullOrEmpty(AttackId) || !string.IsNullOrEmpty(TargetTask)))
                 throw new ArgumentException("Invalid skill: "+Id);
-            ValidateParameters();
+            foreach(var input in EffectBlackboard.Entries)
+                if(input.Key is "SummonId" or "RequiredBuff")
+                    throw new ArgumentException($"Use the {input.Key} column for {Id}");
+            CrownSkillRules.ValidateInputs(this);
             if(!string.IsNullOrEmpty(RequiredBuff) && (!Enum.TryParse<CrownBuffKind>(RequiredBuff,out var kind) || !Enum.IsDefined(typeof(CrownBuffKind),kind)))
                 throw new ArgumentException("Invalid skill buff: "+Id);
             if(string.IsNullOrEmpty(PreviewTargetTask) && PreviewTargetBlackboard.Entries.Count>0 ||

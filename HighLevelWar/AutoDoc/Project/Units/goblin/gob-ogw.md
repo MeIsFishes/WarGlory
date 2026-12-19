@@ -45,6 +45,8 @@ ID：`Goblin_OgreWarrior`；阵营：哥布林；三本普通兵种。黄色巨�
 
 ## 8. 动画剧本
 
+[`Goblin_OgreWarrior_Movement`](../../../../Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_Movement.asset) 由 `CrownAnimationMoving` 选用，四帧各 0.3 秒，跨格连续循环。食人魔战士双手斜持铁箍刺棒，红布和肩甲随躯干移动，皮靴低抬换步。同一镜头下的待机与移动见[朝右](../../../media/art/movement-ground-1219/units-1-right.png)和[朝左](../../../media/art/movement-ground-1219/units-1-left.png)对照。
+
 移动落脚时，从草地脚步声中随机取样。
 
 上挑时，带刺肩甲一侧的近臂屈肘握住银色棒尾上方，远臂抬高握住棒头下方的木柄。棒头由下向上挑起，蓝白风痕沿外弧收至棒头。

@@ -202,7 +202,7 @@ MonoBehaviour:
     PlaySkillFrameSequence: 1
     SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Werewolf_Cook_MealFlip;Overlay.Delay,float,0.6875;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,28;Overlay.OriginOffsetY,float,39.8
+  PresentationTaskParameters: Overlay.AnimationKey,string,Werewolf_Cook_MealFlip;Overlay.Delay,float,0.6875;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;EffectOffsetY,float,-2
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}

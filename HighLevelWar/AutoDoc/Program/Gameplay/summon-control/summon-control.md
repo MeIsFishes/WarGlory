@@ -8,7 +8,7 @@ CrownBattleComponent.State中CrownUnitState保存技能槽身份、各技能冷�
 
 ### 1.2 Csv和ScriptableObject配置项
 
-CrownHeroUpgradeCsvData的GroupId/GroupCapacity限定升级组，ComponentId声明组合类型；Row用于布局。CrownSummonRecipeCsvData通过Components无序集合选择SkillId，两槽复用同一目录。技能的SummonId关联CrownSummonCsvData，ControlMode 区分自动行动和受控召唤。CanActOnSpawn 默认关闭，仅允许零施工的受控单位开启。铁冠王的所有配方均开启。两种召唤均从 CrownUnitCsvData 读取占地，以技能施放格图和召唤定义的可选 AllowedTerrains 复验完整落点。描述占位符Summon.Hp/Armor/Move/FootprintWidth/FootprintHeight由召唤定义关联的单位读取，升级文案可使用Skill.<技能ID>.Summon.<字段>跨表展示当前值。单位属性、攻击和模型仍由原CSV维护。融合单位与攻击表保存基底及各组件固定增量。召唤生命描述读取单位天生属性投影。食人魔配方通过天生属性被动登记生命倍率及近战和已有远程的伤害倍率，武器伤害按攻击标签筛选，和其他属性修正一起结算并取整。成品技能的 SpCost 决定实际消耗，CastCellBlackboard 的 Range 决定施法距离。技能说明读取 {SpCost}，升级说明通过关联技能读取单独召唤的费用。
+CrownHeroUpgradeCsvData的GroupId/GroupCapacity限定升级组，ComponentId声明组合类型；Row用于布局。CrownSummonRecipeCsvData通过Components无序集合选择SkillId，两槽复用同一目录。技能的SummonId关联CrownSummonCsvData，ControlMode 区分自动行动和受控召唤。InheritLevel 控制等级继承，OwnerState 限定存续形态，SeparationSource 和 SeparatedAttacks 配对声明分离期间主人的武器来源。CrownCompanionRules 负责分离、关联击杀治疗与召回。CanActOnSpawn 默认关闭，仅允许零施工的受控单位开启。铁冠王的所有配方均开启。两种召唤均从 CrownUnitCsvData 读取占地，以技能施放格图和召唤定义的可选 AllowedTerrains 复验完整落点。描述占位符Summon.Hp/Armor/Move/FootprintWidth/FootprintHeight由召唤定义关联的单位读取，升级文案可使用Skill.<技能ID>.Summon.<字段>跨表展示当前值。单位属性、攻击和模型仍由原CSV维护。融合单位与攻击表保存基底及各组件固定增量。召唤生命描述读取单位天生属性投影。食人魔配方通过天生属性被动登记生命倍率及近战和已有远程的伤害倍率，武器伤害按攻击标签筛选，和其他属性修正一起结算并取整。成品技能的 SpCost 决定实际消耗，CastCellBlackboard 的 Range 决定施法距离。技能说明读取 {SpCost}，升级说明通过关联技能读取单独召唤的费用。
 
 ## 2. 逻辑驱动
 

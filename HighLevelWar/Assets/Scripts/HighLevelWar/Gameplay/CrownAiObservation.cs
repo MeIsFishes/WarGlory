@@ -93,7 +93,8 @@ namespace HighLevelWar
         {
             return new CrownAiUnitInfo
             {
-                Tags=d.Tags,IncomingDamageListeners=d.IncomingDamageListeners,IncomingRollRules=CrownAttackRollRules.IncomingSnapshot(d),
+                Tags=d.Tags,MagicalReduction=CrownIncomingDamageListeners.MagicalReduction(d),
+                IncomingDamageListeners=d.IncomingDamageListeners,IncomingRollRules=CrownAttackRollRules.IncomingSnapshot(d),
                 CombatPower=CrownCombatPowerRules.Evaluate(d,unit.Hp,shield,armor),
                 Id=unit.Id,Owner=unit.Owner,Hp=unit.Hp,MaxHp=d.Hp,Shield=shield,Attack=d.Attack,Strikes=d.Strikes,
                 BaseArmor=CrownUnitStats.BaseArmorOf(d),Armor=d.Armor,ScatterCount=d.ScatterCount,Move=d.Move,MinRange=d.MinRange,MaxRange=d.MaxRange,
@@ -160,7 +161,8 @@ namespace HighLevelWar
     public struct CrownAiUnitInfo
     {
         public int Id, Owner, Hp, MaxHp, Shield, Attack, Strikes, Armor, ScatterCount, Move, MinRange, MaxRange;
-        public int BaseArmor, EffectiveArmor, Reduction;
+        public int BaseArmor, EffectiveArmor, Reduction, MagicalReduction;
+        internal int SourceReduction(ECrownAttackTag tags)=>CrownIncomingDamageListeners.Reduction(tags,IncomingDamageListeners,MagicalReduction);
         public bool Healer, Indirect, Reload, Scatter;
         public CrownUnitFootprint Footprint;
         public uint TerrainMask;
@@ -261,6 +263,17 @@ namespace HighLevelWar
             }
         }
 
+        private static long ObservedDamage(CrownAiAttackInfo attack,ECrownUnitTag tags,ICrownUnitStats target,int armor,int reduction,int targetHp)
+        {
+            long bonus=0;
+            for(int i=0;i<attack.BonusValues.Count;i++)
+                if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags))bonus+=attack.BonusValues[i];
+            var mode=ObservedRoll(attack,tags,target,targetHp).Mode;
+            bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
+            return (long)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),reduction,
+                CrownIncomingDamageListeners.Reduction(attack.Tags,target),mode)*attack.Strikes;
+        }
+
         public static int ExpectedGroupDamage(CrownAiUnitInfo attacker,ICrownUnitStats target,int armor,int reduction,int targetHp=-1)
             =>ExpectedGroupDamage(attacker,target,armor,reduction,targetHp,out _);
         internal static int ExpectedGroupDamage(CrownAiUnitInfo attacker,ICrownUnitStats target,int armor,int reduction,int targetHp,out ECrownAttackTag tags)
@@ -268,13 +281,7 @@ namespace HighLevelWar
             long best=0;tags=ECrownAttackTag.None;
             if(attacker.Attacks.Count>0)foreach(var attack in attacker.Attacks)
             {
-                long bonus=0;
-                for(int i=0;i<attack.BonusValues.Count;i++)
-                    if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags))bonus+=attack.BonusValues[i];
-                var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
-                bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
-                long damage=(long)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),reduction,
-                    CrownIncomingDamageListeners.Reduction(attack.Tags,target),mode)*attack.Strikes;
+                long damage=ObservedDamage(attack,attacker.Tags,target,armor,reduction,targetHp);
                 if(damage>best){best=damage;tags=attack.EffectiveTags!=0?attack.EffectiveTags:attack.Tags;}
             }
             return (int)Math.Min(int.MaxValue,best);
@@ -292,13 +299,7 @@ namespace HighLevelWar
                 foreach(var attack in attacker.Attacks)
                 {
                     remaining=Math.Max(remaining,attack.ReloadRemaining);
-                    long bonus=0;
-                    for(int i=0;i<attack.BonusValues.Count;i++)
-                        if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags))bonus+=attack.BonusValues[i];
-                    var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
-                    bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
-                    double damage=(double)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),0,
-                        CrownIncomingDamageListeners.Reduction(attack.Tags,target),mode)*attack.Strikes;
+                    double damage=ObservedDamage(attack,attacker.Tags,target,armor,0,targetHp);
                     if(attack.Scatter)damage*=Math.Min(9,attacker.ScatterCount)/9d;
                     damages.Add(damage);
                 }
@@ -341,7 +342,7 @@ namespace HighLevelWar
                         (mode==CrownAttackRollMode.Advantage?stats.CombatAttribute(ECrownAttribute.AdvantageDamage,attack.EffectiveTags):0);
                     int bonus=(int)Math.Min(int.MaxValue,dynamicBonus);
                     best=Math.Max(best,(long)CrownCombatRules.ExpectedDamage(payload.Minimum,payload.Maximum,bonus,payload.ArmorAgainst(target.EffectiveArmor),
-                        target.Reduction,target.IncomingDamageListeners?.Reduction(attack.Tags)??0,
+                        target.Reduction,target.SourceReduction(attack.Tags),
                         mode)*payload.Strikes);
                 }
                 finally{payload.CollectToPool();}
@@ -355,33 +356,5 @@ namespace HighLevelWar
                 CrownAttackRollRules.Incoming(attack.Tags,attackerTags,target,targetHp));
 
         // Explicit inspection only. Decision trees use observed statistics and never request a battle snapshot.
-        public static CrownCombatPreview AttackPreview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,int targetId,int vacatingBlockerId=-1,string attackId=null)
-        {
-            // Instance lookup is confined to the rules adapter. No definition key is returned to the planner.
-            var target=s.UnitById(targetId);
-            if(target==null || !CrownTeamRules.IsEnemy(s,target.Owner,s.CurrentPlayer))return null;
-            if(CrownCombatRules.AttackError(s,attacker,origin,target,attackId)!=null)return null;
-            if(vacatingBlockerId>=0)return CrownCombatRules.PreviewAfterVacating(s,attacker,origin,target,vacatingBlockerId,attackId);
-            return CrownCombatRules.Preview(s,attacker,origin,target,attackId:attackId);
-        }
-        public static CrownCombatPreview FollowUpPreview(CrownBattleState s,CrownUnitState attacker,int targetId,int hp,int shield)
-        {
-            var target=s.UnitById(targetId);
-            if(target==null || !CrownTeamRules.IsEnemy(s,target.Owner,s.CurrentPlayer))return null;
-            if(hp<=0 || attacker.Acted || attacker.Hp<=0)return null;
-            var proxy=ObjectPool<CrownUnitState>.Alloc();
-            try
-            {
-                proxy.Id=target.Id;proxy.UnitId=target.UnitId;proxy.Owner=target.Owner;proxy.Cell=target.Cell;
-                proxy.Hp=hp;proxy.Shield=shield;proxy.TemporaryShield=target.TemporaryShield;proxy.PhysicalBarrier=target.PhysicalBarrier;proxy.MagicalBarrier=target.MagicalBarrier;proxy.TemporaryArmor=target.TemporaryArmor;
-                proxy.Buffs.AddRange(target.Buffs);
-                CrownAttributeRules.CopySnapshot(target,proxy);
-                // Only the observed target's projected HP/shield differ. The normal preview
-                // still checks range, reload, armor, terrain and counterattacks.
-                var result=CrownCombatRules.Preview(s,attacker,attacker.Cell,proxy);
-                return result.Error==null?result:null;
-            }
-            finally {proxy.CollectToPool();}
-        }
     }
 }

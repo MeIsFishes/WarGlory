@@ -25,18 +25,6 @@ MonoBehaviour:
     Position: {x: 0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     Pivot: {x: 0.5, y: 0.5}
-  - PrefabPath: Crown/UI/CrownUpgrade
-    UiGroup: 1
-    DefaultShow: 0
-    Position: {x: 0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    Pivot: {x: 0.5, y: 0.5}
-  - PrefabPath: Crown/UI/CrownBuilding
-    UiGroup: 1
-    DefaultShow: 0
-    Position: {x: 0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    Pivot: {x: 0.5, y: 0.5}
   - PrefabPath: Crown/UI/CrownPause
     UiGroup: 1
     DefaultShow: 0

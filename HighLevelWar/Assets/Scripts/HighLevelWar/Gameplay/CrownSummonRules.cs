@@ -11,7 +11,11 @@ namespace HighLevelWar
         public string UnitId;
         public CrownCell Cell;
         public CrownSummonState Summon;
-        [NonSerialized] public CrownUnitStats Stats;
+        [NonSerialized] public CrownUnitStats Stats,SeparatedOwner;
+        public CrownCell Departure;
+        public int OwnerShield;
+        public bool IsCompanionRelease=>SeparatedOwner!=null && Summon!=null;
+        public bool IsWolfRelease=>IsCompanionRelease;
 
         public static CrownSummonEventSnapshot Capture(CrownUnitState unit)
         {
@@ -85,8 +89,9 @@ namespace HighLevelWar
             var unit=Create(state,caster,skill,definition,cell);
             if(unit==null)return false;
             unit.Moved=!definition.CanActOnSpawn;
-            RecordSpawn(state,unit);
-            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
+            bool separated=CrownCompanionRules.Release(caster,unit,definition,skill);
+            RecordSpawn(state,unit,separated:separated?caster:null);
+            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             return true;
         }
         public static void ValidateCatalog()
@@ -96,6 +101,10 @@ namespace HighLevelWar
             foreach(var attack in DataApi.GetEnumerator<CrownAttackCsvData>())
             {
                 attack.Validate();
+                if(!string.IsNullOrEmpty(attack.CloseOpeningId) && CrownAttackCsvData.Find(attack.CloseOpeningId)==null ||
+                   !string.IsNullOrEmpty(attack.MarkSkillId) && DataApi.GetData<CrownSkillCsvData>(attack.MarkSkillId)?.AttackId!=attack.Id ||
+                   !string.IsNullOrEmpty(attack.ConsumeMarkId) && DataApi.GetData<CrownSkillCsvData>(attack.ConsumeMarkId)==null)
+                    throw new InvalidOperationException("Invalid linked attack or mark: "+attack.Id);
                 _=attack.DamageBasis;
                 if(!attack.InheritsProjectile && !string.IsNullOrEmpty(attack.ProjectileId))
                     _=CrownProjectileCsvData.Require(attack.ProjectileId);
@@ -123,6 +132,8 @@ namespace HighLevelWar
                 foreach(string id in new[]{definition.AttackId})
                     if(!string.IsNullOrEmpty(id) && DataApi.GetData<CrownAttackCsvData>(id)==null)
                         throw new InvalidOperationException("Missing summon attack: "+definition.Id+" / "+id);
+                foreach(string id in definition.SeparatedAttacks)
+                    if(CrownAttackCsvData.Find(id)==null)throw new InvalidOperationException("Missing separated attack: "+id);
                 foreach(string id in definition.AlternateAttackIds)
                     if(DataApi.GetData<CrownAttackCsvData>(id)==null)throw new InvalidOperationException("Missing alternate summon attack: "+definition.Id+" / "+id);
                 foreach(string id in definition.AlternateUpgradeIds)
@@ -206,12 +217,20 @@ namespace HighLevelWar
             runtime.Completed=true;
             unit.AttributesReady=false;
         }
-        public static void RecordSpawn(CrownBattleState state,CrownUnitState unit,string sourceId=null)
+        public static void RecordSpawn(CrownBattleState state,CrownUnitState unit,string sourceId=null,CrownUnitState separated=null)
         {
+            var snapshot=CrownSummonEventSnapshot.Capture(unit);
+            if(separated!=null)
+            {
+                snapshot.Departure=separated.Cell;
+                snapshot.OwnerShield=separated.Shield;
+                snapshot.SeparatedOwner=new CrownUnitStats();
+                snapshot.SeparatedOwner.CopyFrom(CrownBoardRules.UnitData(separated));
+            }
             CrownBattleLog.Add(state,new CrownBattleEvent
             {
-                Kind="召唤",SubjectId=sourceId,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
-                Spawn=CrownSummonEventSnapshot.Capture(unit)
+                Kind=CrownEventKind.Summon,SubjectId=sourceId,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
+                Spawn=snapshot
             });
         }
         public static void Remove(CrownBattleState state,CrownUnitState unit,string reason)
@@ -219,7 +238,7 @@ namespace HighLevelWar
             using var resources=CrownResourceRules.Batch(state);
             if(!state.Units.Contains(unit))return;
             // Departure is not a combat death: no kill rewards or experience.
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="撤离",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner});
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.Depart,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner});
             if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] summon-leave unit="+unit.Id+" reason="+reason);
             CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.RemoveUnitAt(state.Units.IndexOf(unit));unit.CollectToPool();CrownResourceRules.Changed(state);
         }
@@ -262,9 +281,8 @@ namespace HighLevelWar
                         if(caster?.Channel is not { Kind: ECrownChannelKind.Construction } channel || channel.TargetUnitId!=unit.Id)
                         {Remove(state,unit,"interrupted");continue;}
                         Complete(unit,definition,turn);
-                        caster.Channel=null;
-                        CrownChannelRules.Capture(state,caster);
-                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="召唤完成",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,
+                        CrownChannelRules.Complete(state,caster);
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SummonCompleted,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,
                             Spawn=CrownSummonEventSnapshot.Capture(unit)});
                         if(CrownBattleLog.FlowEnabled)UnityEngine.Debug.Log("[CrownFlow] summon-complete unit="+unit.Id+" ownTurn="+turn+" expires="+runtime.ExpiresOwnTurn+" hp="+unit.Hp);
                     }

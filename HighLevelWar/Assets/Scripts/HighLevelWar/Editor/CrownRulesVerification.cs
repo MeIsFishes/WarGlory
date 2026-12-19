@@ -1479,7 +1479,7 @@ namespace HighLevelWar.Editor
                 Check(!CrownAttackRules.Select(unit,2,healing:attack.Definition.IsHealing,requestedId:id,counter:true,allowSkill:true).HasValue,
                     "no counter at distance two: "+id);
             }
-            void Scenario(string defenderId,int distance,string counterId, bool reduceMinRange=false)
+            void Scenario(string defenderId,int distance,string counterId, bool reduceMinRange=false,string skillId=null)
             {
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="counter-verification",Width=12,Height=12};
@@ -1488,12 +1488,33 @@ namespace HighLevelWar.Editor
                 try
                 {
                     var state=battle.State;
-                    var actor=CrownEconomyRules.AddUnit(state,distance==1?"Empire_Spearman":"Empire_Mage",0,new CrownCell(3,3),false);
+                    var actorId=skillId switch
+                    {
+                        "will-hammer"=>"Republic_Will",
+                        "goblin-chain-lightning"=>"Goblin_GoblinShaman",
+                        _=>distance==1?"Empire_Spearman":"Empire_Mage"
+                    };
+                    var actor=CrownEconomyRules.AddUnit(state,actorId,0,new CrownCell(3,3),false);
                     var defender=CrownEconomyRules.AddUnit(state,defenderId,1,new CrownCell(3+distance,3),false);
                     if(reduceMinRange)
                         CrownAttributeRules.SetTemporary(defender,new CrownAttributeSource{Id="verification:range",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.MinRange,Flat=-1,Multiplier=1}}});
                     CrownAttributeRules.SetTemporary(defender,new CrownAttributeSource{Id="verification:survive",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Hp,Flat=1000,Multiplier=1}}});
                     defender.Hp=CrownBoardRules.UnitData(defender).Hp;
+                    if(skillId!=null)
+                    {
+                        if(skillId=="will-hammer")CrownSkillRules.Grant(actor,skillId);
+                        var bounce=skillId=="goblin-chain-lightning"
+                            ?CrownEconomyRules.AddUnit(state,defenderId,1,new CrownCell(3,4),false):null;
+                        actor.Sp=CrownBoardRules.UnitData(actor).SpMax;
+                        var action=new CrownAction{Kind=CrownActionKind.Skill,Unit=actor.Id,SkillId=skillId,
+                            Target=defender.Id,Destination=defender.Cell,Revision=state.Revision};
+                        Check(CrownSkillRules.Execute(state,action)==null && actor.Acted,skillId+" consumes attack action");
+                        Check(state.Events.Any(e=>e.Kind=="攻击" && e.Target==defender.Id) && defender.Hp>0 &&
+                            (bounce==null || bounce.Hp>0 && state.Events.Any(e=>e.ChainIndex==2 && e.Target==bounce.Id)),
+                            skillId+" hits surviving adjacent defenders");
+                        Check(!state.Events.Any(e=>e.Kind=="反击"),skillId+" cannot trigger counterattacks");
+                        return;
+                    }
                     uint rng=state.RandomState;int hp=defender.Hp,actorHp=actor.Hp,events=state.Events.Count;
                     var preview=CrownCombatRules.Preview(state,actor,actor.Cell,defender,new List<CrownCell>());
                     Check(preview.Error==null,"valid preview for "+defenderId+" at distance "+distance);
@@ -1522,6 +1543,8 @@ namespace HighLevelWar.Editor
             Scenario("Goblin_GoblinShaman",1,"Shared_Staff_MeleeAttack");
             Scenario("Empire_Catapult",1,null);
             Scenario("Empire_Spearman",1,"Empire_Spearman_PrimaryAttack");
+            Scenario("Empire_Spearman",1,null,skillId:"will-hammer");
+            Scenario("Empire_Spearman",1,null,skillId:"goblin-chain-lightning");
             return records.Count+" counterattack checks passed\n"+string.Join("\n",records);
         }
 
@@ -1655,6 +1678,81 @@ namespace HighLevelWar.Editor
             CrownSummonRules.ValidateCatalog();
             Scenario(state=>
             {
+                var unit=CrownEconomyRules.AddUnit(state,"Werewolf_MarketVendor",0,new CrownCell(3,3),false);
+                var visible=new List<CrownUnitBuff>();
+                var stall=DataApi.GetData<CrownSkillCsvData>("werewolf-stall");
+                var forge=DataApi.GetData<CrownSkillCsvData>("werewolf-fine-weapons");
+                var sourceId=stall.EffectBlackboard.GetString("SourceId");
+                CrownAttributeRules.SetTemporary(unit,new CrownAttributeSource{Id=sourceId,Description=stall.DisplayName,
+                    Changes={new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=6,Multiplier=1}}});
+                unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId="weapon:"+forge.Id,ExpiresOnOwnTurn=3});
+                int count=unit.Buffs.Count;
+                for(int pass=0;pass<2;pass++)
+                {
+                    CrownBuffRules.CollectVisible(unit,visible,state);
+                    Check(visible.Count(b=>b.IconKey=="Crown_Buff_Stall")==1 && visible.Count(b=>b.IconKey=="Crown_Buff_Forged")==1 &&
+                        unit.Buffs.Count==count,"linked and timed status displays are independent and read-only");
+                }
+            });
+            Check(CrownEventKind.IsDamage("攻击") && CrownEventKind.IsCombatDamage("区域伤害") &&
+                CrownEventKind.IsDamage("疆域伤害") && !CrownEventKind.IsCombatDamage("疆域伤害") &&
+                !CrownEventKind.IsDamage("散射落空") && CrownProjectileSystem.IsAttack(new CrownBattleEvent{Kind="散射落空"}),
+                "stored journal values retain distinct projectile and damage semantics");
+            Scenario(state=>
+            {
+                state.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                var actor=CrownEconomyRules.AddUnit(state,"Werewolf_Blake",0,new CrownCell(2,2),false);
+                var target=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(4,2),false);
+                var mark=DataApi.GetData<CrownSkillCsvData>("blake-whistle");
+                var problem=CrownSkillRules.Execute(state,new CrownAction{Unit=actor.Id,SkillId=mark.Id,Target=target.Id,Destination=target.Cell});
+                Check(problem==null && target.Buffs.Exists(b=>b.MarkSkillId==mark.Id && b.SourceActorId==actor.Id && b.EffectAmount==5),
+                    "attack applies the configured mark: "+problem);
+                actor.Acted=false;
+                actor.HeroUpgrades.Add("BLAKE-POUNCE");
+                var forecast=CrownCombatRules.Preview(state,actor,actor.Cell,target,new List<CrownCell>());
+                Check(forecast.Error==null && forecast.Hits.Exists(e=>e.AttackId=="Blake_Hound") &&
+                    target.Buffs.Exists(b=>b.MarkSkillId==mark.Id && b.EffectAmount==5),"follow-up preview leaves live mark intact");
+                CrownCombatRules.Resolve(state,actor,target,target.Cell,false,"Blake_Bow");
+                Check(state.Events.Exists(e=>e.AttackId=="Blake_Hound" && (e.HitPresentation&CrownHitPresentationOptions.Pounce)!=0) &&
+                    target.Buffs.Exists(b=>b.MarkSkillId==mark.Id && b.EffectAmount==0),"follow-up consumes the matching mark");
+            });
+            Scenario(state=>
+            {
+                var mage=CrownEconomyRules.AddUnit(state,"Empire_Mage",0,new CrownCell(2,2),false);
+                var target=CrownEconomyRules.AddUnit(state,"Shared_Priest",1,new CrownCell(4,2),false);
+                var enemies=new List<CrownAiUnitInfo>();
+                CrownAiObservation.ReadEnemies(state,enemies);
+                var attacker=CrownBoardRules.UnitData(mage);
+                int normal=CrownAiObservation.ExpectedGroupDamage(attacker,enemies.Single(),"Empire_Mage_PrimaryAttack");
+                int physical=CrownAiObservation.ExpectedGroupDamage(attacker,enemies.Single(),"Shared_Staff_MeleeAttack");
+                Check(normal>0,"observed unprotected target takes magical damage");
+                foreach(int percent in new[]{50,100})
+                {
+                    CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="test:magic",Layer=ECrownAttributeLayer.Growth,
+                        Changes={new CrownAttributeChange{Attribute=ECrownAttribute.MagicalDamageReduction,Flat=percent,Multiplier=1}}});
+                    CrownAiObservation.ReadEnemies(state,enemies);
+                    var info=enemies.Single();
+                    Check(info.MagicalReduction==percent && info.MagicalReduction==CrownIncomingDamageListeners.Reduction(ECrownAttackTag.Magical,CrownBoardRules.UnitData(target)),
+                        "observed magic reduction agrees with combat");
+                    int predicted=CrownAiObservation.ExpectedGroupDamage(attacker,info,"Empire_Mage_PrimaryAttack");
+                    Check(physical>0 && CrownAiObservation.ExpectedGroupDamage(attacker,info,"Shared_Staff_MeleeAttack")==physical,
+                        "magic resistance leaves the physical staff attack unchanged");
+                    Check(percent==100?predicted==0:predicted>0 && predicted<normal,"observed magic damage applies resistance");
+                    CrownAttributeRules.RemoveTemporary(target,"test:magic");
+                }
+            });
+            Scenario(state=>
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>("werewolf-throw");
+                var accepts=typeof(CrownSkillCsvData).GetMethod("AllowsRelocationModel",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                string[] allowed=skill.EffectBlackboard.GetString("RelocationTargetModels").Split('|');
+                Check(allowed.Length>1 && allowed.All(id=>(bool)accepts.Invoke(skill,new object[]{id})),"all configured throw models match");
+                Check(!(bool)accepts.Invoke(skill,new object[]{allowed[0].Substring(0,allowed[0].Length-1)}),"partial throw model rejected");
+                var vendor=CrownEconomyRules.AddUnit(state,"Werewolf_MarketVendor",0,new CrownCell(2,2),false);
+                Check(CrownDeliveryEffects.Stock(vendor,1)==CrownPotionStock.All,"potion stock follows delivery inputs");
+            });
+            Scenario(state=>
+            {
                 var tech=DataApi.GetData<CrownTechnologyCsvData>("republic-smith-guild");
                 state.ActiveMap.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Anchor=new CrownCell(10,10)});
                 state.Armies[0].Info.Faction=tech.Factions[0];
@@ -1733,6 +1831,8 @@ namespace HighLevelWar.Editor
                     // Project the payload without granting it. Derived attacks require the matching weapon.
                     var basis=DataApi.GetData<CrownAttackCsvData>(skill.PayloadId).DamageSourceAttackId;
                     var owner=string.IsNullOrEmpty(basis) || basis==CrownAttackCsvData.OwnMeleeDamageSource?actor.UnitId:
+                        basis==CrownAttackCsvData.OwnRangedDamageSource?
+                        DataApi.GetEnumerator<CrownUnitCsvData>().First(u=>Array.IndexOf(u.SkillIds,skill.Id)>=0).Id:
                         DataApi.GetEnumerator<CrownUnitCsvData>().FirstOrDefault(u=>Array.IndexOf(u.AttackIds,basis)>=0)?.Id;
                     if(owner!=null)VerifyPayload(CrownAttributeRules.ForPlayer(state,0,owner),skill.PayloadId,true);
                     else Scenario(formState=>

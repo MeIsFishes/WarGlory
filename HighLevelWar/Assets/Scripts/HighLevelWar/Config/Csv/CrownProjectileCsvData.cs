@@ -4,18 +4,19 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownProjectileVisualMode { Auto, Frames, Shader }
+    public enum CrownProjectileVisualMode { Auto, Frames, Shader, Fan }
 
     public sealed class CrownProjectileCsvData : CsvDataBase<CrownProjectileCsvData>
     {
         public string Id,SpriteKey,AnimationId,StrongProjectileId;
         public string TetherKey,MaterialPath,ShaderTask,ShaderConfig;
         public CrownProjectileVisualMode VisualMode;
+        public float LaunchClearance,TrailOffset,MistTail;
         public float SurfaceHeight,GroundOffset,DescentSeconds,HoldSeconds,AfterglowSeconds,ChargeSeconds;
         private UnityEngine.Material surface;
         private CrownShaderPresentation shader;
         private bool HasShaderConfig=>!string.IsNullOrWhiteSpace(ShaderTask) || !string.IsNullOrWhiteSpace(ShaderConfig);
-        public bool HasSurface=>VisualMode==CrownProjectileVisualMode.Shader ||
+        public bool HasSurface=>VisualMode==CrownProjectileVisualMode.Shader || VisualMode==CrownProjectileVisualMode.Fan ||
             VisualMode==CrownProjectileVisualMode.Auto && (HasShaderConfig || !string.IsNullOrWhiteSpace(MaterialPath));
         public CrownShaderPresentation Shader=>shader??=CrownShaderPresentation.Resolve(ShaderTask,ShaderConfig);
         public float SurfaceCharge=>Shader?.ChargeSeconds??ChargeSeconds;
@@ -50,6 +51,9 @@ namespace HighLevelWar
             ShaderConfig=GetStringFromKey(nameof(ShaderConfig),"");
             string visualMode=GetStringFromKey(nameof(VisualMode),"");
             VisualMode=visualMode.Length==0?CrownProjectileVisualMode.Auto:Enum.Parse<CrownProjectileVisualMode>(visualMode);
+            LaunchClearance=OptionalFloat(nameof(LaunchClearance));
+            TrailOffset=OptionalFloat(nameof(TrailOffset));
+            MistTail=OptionalFloat(nameof(MistTail));
             SurfaceHeight=OptionalFloat(nameof(SurfaceHeight));GroundOffset=OptionalFloat(nameof(GroundOffset));
             DescentSeconds=OptionalFloat(nameof(DescentSeconds));HoldSeconds=OptionalFloat(nameof(HoldSeconds));
             DescendAtTarget=GetStringFromKey(nameof(DescendAtTarget),"") switch
@@ -78,6 +82,7 @@ namespace HighLevelWar
             bool hasMaterial=!string.IsNullOrWhiteSpace(MaterialPath);
             if(string.IsNullOrWhiteSpace(Id) || !Enum.IsDefined(typeof(CrownProjectileVisualMode),VisualMode) ||
                 !HasSurface && string.IsNullOrWhiteSpace(SpriteKey) && string.IsNullOrWhiteSpace(AnimationId) ||
+                VisualMode==CrownProjectileVisualMode.Fan && (!Beam || BeamHoldSeconds<=0 || HasDescent || !string.IsNullOrEmpty(TetherKey)) ||
                 VisualMode==CrownProjectileVisualMode.Frames && (HasShaderConfig || hasMaterial) ||
                 HasSurface && (HasShaderConfig==hasMaterial || !string.IsNullOrWhiteSpace(AnimationId)) ||
                 !Valid(Speed) || Speed<=0 || !Valid(Size) || Size<=0 ||

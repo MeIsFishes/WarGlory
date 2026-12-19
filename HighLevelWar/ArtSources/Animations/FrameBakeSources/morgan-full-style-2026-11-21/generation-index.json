@@ -26,7 +26,7 @@
       "tool": "image_gen",
       "prompt": "Draw one full-body isolated right-facing strategy-game sprite, a whole-frame independent illustration of the very same female rider and Imperial wyvern shown in the first reference. The first image establishes the exact original project house style, adult proportions, dragon anatomy, attack-free hovering gesture and palette. Re-draw each shape on its own, using the same angular two- or three-tone shadow blocks, crisply tapered dark-brown linework and matte values. The second image is a drawing style reference, nothing is borrowed from its costume. The wyvern must keep the same large wedge olive-green side-on head, amber eye, two backward ivory horns, muscular shoulder with long lightly down-curved neck, two front limbs are the large articulated bat wings, exactly two rear clawed legs, curled tail, two red pennants with ivory trim at the front of its brown leather harness. Match first same moss green skin and tan-russet membrane. Brow and ligament angular, no chains, no armor, no extra ornament. Keep the same build of the slender elderly rider, same seat, same height in saddle and same calm readable position in the composition. Her right hand wraps around the wooden staff upright on the left of rider, and her left hand supports an open book on the right. Scout out facing right, seated hips and near boot remain in the brown saddle and stirrup. Use layer boundaries to show leather, fabric and membrane construction. No screenprint grain, no vignette, no glowing spells, no rim light or tiny scales. Single square transparent RGBA cutout, no ground, no background, no text. Leave clear transparent margin around all wing tips, tail, staff head and claws.\n\nLevel 1. Bare head, same elderly face and silver low bun with simple swept hair. Short crimson shoulder capelet edged with a neat narrow cream border, ending at shoulder blades with absolutely NO long tails. Plain full CHARCOAL GRAY/black skirt over the knees and legs all the way to the brown boots. The only red clothing is the short capelet. No patching, rags, embroidery, ragged edge or red fabric on the legs. Tiny dull silver square belt buckle. Plain smooth dark oak staff ends in a simple Y-shaped fork, no crystal and no iron bands. Open plain brown leather book.\n\nIdle A: The wing shutters share the same phase as the first image (raised broad upstroke, both curved wing struts ascend on either side), chest, tail, staff and shoulder positions stay in the same place as first image. Use a complete large single sprite approximately the same canvas footprint as the first image. Keep dragon landmarks as faithful to the first image as possible.",
       "inputs": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Style-Redraw/Morgan-Level5-Full-Redraw.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01.png"
       ],
       "output": "Frames/Morgan-L1-Idle-A.png"
@@ -61,7 +61,7 @@
       "inputs": [
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-bb45a8e5-05d9-4406-b723-bbfcba360e5c.png",
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-d21a9327-359a-4d97-b9e0-2094ce8de6de.png",
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/L1-Costume-Reference.png"
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/References/L1-Costume-Reference.png"
       ],
       "output": "Frames/Morgan-L1-Idle-B.png"
     }
@@ -94,7 +94,7 @@
       "action": "Move_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Move_A.png"
       ],
       "model": "Crown_Morgan_L1_Move_A",
@@ -130,7 +130,7 @@
       "action": "Move_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Move_B.png"
       ],
       "model": "Crown_Morgan_L1_Move_B",
@@ -166,7 +166,7 @@
       "action": "Fatigue_A",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Fatigue_A.png"
       ],
       "model": "Crown_Morgan_L1_Fatigue_A",
@@ -202,7 +202,7 @@
       "action": "Fatigue_B",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Fatigue_B.png"
       ],
       "model": "Crown_Morgan_L1_Fatigue_B",
@@ -238,7 +238,7 @@
       "action": "Primary",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Primary.png"
       ],
       "model": "Crown_Morgan_L1_Primary",
@@ -274,7 +274,7 @@
       "action": "Cast",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Cast.png"
       ],
       "model": "Crown_Morgan_L1_Cast",
@@ -310,7 +310,7 @@
       "action": "Hit_Light",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Hit_Light.png"
       ],
       "model": "Crown_Morgan_L1_Hit_Light",
@@ -346,7 +346,7 @@
       "action": "Hit_Heavy",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Hit_Heavy.png"
       ],
       "model": "Crown_Morgan_L1_Hit_Heavy",
@@ -382,7 +382,7 @@
       "action": "Drain_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Drain_A.png"
       ],
       "model": "Crown_Morgan_L1_Drain_A",
@@ -418,7 +418,7 @@
       "action": "Drain_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L1-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L1_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Crown_Morgan_L1_Drain_B.png"
       ],
       "model": "Crown_Morgan_L1_Drain_B",
@@ -454,7 +454,7 @@
       "prompt": "Draw an entire full-length transparent tactical sprite with all body parts visible, using first reference as geometry, skin and palette template. Redraw Morgan, the slender elderly female archmage on the same green Imperial wyvern, in the raised-wing idle upstroke exactly matching FIRST image. The second reference just shows the correct Level 2 character design at a closer scale. MOST IMPORTANT: In her right hand to the left of her torso, the TOP of the wooden staff is an OPEN U/Y-shaped BARE FORK made of two short thick ends which are not joined, with EMPTY TRANSPARENT NEGATIVE SPACE between them. Short simple split fork silhouette in second reference. Delete the entire oval enclosing frame, closed loop, pointed amethyst gem, magic aura/circle, and their attachments. The sole metal detail on the staff is one short silver-black collar just below its fork (exactly one). Her left hand holds the open simple brown spellbook to her right. Bare grey hair with low bun, no hat or hood; same face. Burgundry long riding coat and half cape, one tiny chest fastener, ivory thin coat edging, charcoal underskirt, at the hips a silver squared belt buckle, matte brown boots, no long cape tails. Paint the entire image cleanly in the angular matte graphics of the FIRST reference, same green wedge-head dragon of two legs and two tan-russet membrane wings, cream horns, brown saddle and harness with two red swallowtail pennants, same level flight, seated silhouette. Crisp outlines, broad shadow planes, no grain, added objects, floor, shadow on ground or text. All silhouette visible in an RGBA square with transparent margin all around.",
       "inputs": [
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-0e90a2a1-3a10-444d-8f09-49080cbea537.png",
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/L2-Costume-Reference.png"
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/References/L2-Costume-Reference.png"
       ],
       "output": "Frames/Morgan-L2-Idle-A.png"
     }
@@ -520,7 +520,7 @@
       "action": "Move_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Move_A.png"
       ],
       "model": "Crown_Morgan_L2_Move_A",
@@ -556,7 +556,7 @@
       "action": "Move_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Move_B.png"
       ],
       "model": "Crown_Morgan_L2_Move_B",
@@ -592,7 +592,7 @@
       "action": "Fatigue_A",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Fatigue_A.png"
       ],
       "model": "Crown_Morgan_L2_Fatigue_A",
@@ -628,7 +628,7 @@
       "action": "Fatigue_B",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Fatigue_B.png"
       ],
       "model": "Crown_Morgan_L2_Fatigue_B",
@@ -664,7 +664,7 @@
       "action": "Primary",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Primary.png"
       ],
       "model": "Crown_Morgan_L2_Primary",
@@ -700,7 +700,7 @@
       "action": "Cast",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Cast.png"
       ],
       "model": "Crown_Morgan_L2_Cast",
@@ -736,7 +736,7 @@
       "action": "Hit_Light",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Hit_Light.png"
       ],
       "model": "Crown_Morgan_L2_Hit_Light",
@@ -772,7 +772,7 @@
       "action": "Hit_Heavy",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Hit_Heavy.png"
       ],
       "model": "Crown_Morgan_L2_Hit_Heavy",
@@ -808,7 +808,7 @@
       "action": "Drain_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Drain_A.png"
       ],
       "model": "Crown_Morgan_L2_Drain_A",
@@ -844,7 +844,7 @@
       "action": "Drain_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L2-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L2_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Crown_Morgan_L2_Drain_B.png"
       ],
       "model": "Crown_Morgan_L2_Drain_B",
@@ -880,7 +880,7 @@
       "prompt": "Re-draw one full clean isolated complete silhouette of this older imperial female archmage and the identical olive dragon in the matte angular strategy sprite style of these actual frames. Use the FIRST image's upstroke pose with both wings lifted. LEVEL 3 design requirements. Top priority: redraw the red cloth hanging behind her as ONLY ONE wide, continuous heavy cloak sheet, a single draped asymmetric cape swept to the left with ONE continuous pale-edged lower hem. Eliminate all level 5 twin streamers, no fork or split standard on the cape, no V notch, no second strip or second tail. Show the trailing single solid panel as clear one broad cloth, somewhat shorter than the double-tail cape in templates, as the design ref's silhouette. Short dark charcoal rounded hood with a thin off-white rim around face, natural silver hair and elderly face (no wide hat). Dark coal riding skirt with muted purple hem, ash-silver small squared waist buckle, small buff parchment scroll at hip. Right hand grips an open-tipped oak fork Y staff, NO closed ring or crystal, exactly two dark steel rings themselves on shaft, one under fork and one lower below grip. Left supports an ordinary open brown book. Match same olive scaled skin, horns, brow, flap, two hind limbs, brown harness and red/ivory twin dragon CHEST pennants (those are separate from her single cape and should stay twin), same dragon proportions and face on the right. Keep same eye, saddle center, and rider position and pose as the first full image, held book angle unchanged, attentive head slightly tilted. Clean straight-shadow bands, dark rim and only a little flat material highlights. Full original tips, claws and weapon visible on transparent square RGBA, good side margins. No other gear, text, stage, magic or shadows outside silhouette.",
       "inputs": [
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-0303f928-2f57-48b2-9321-2482d51987e3.png",
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/L3-Costume-Reference.png"
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/References/L3-Costume-Reference.png"
       ],
       "output": "Frames/Morgan-L3-Idle-A.png"
     }
@@ -914,7 +914,7 @@
       "inputs": [
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-bb45a8e5-05d9-4406-b723-bbfcba360e5c.png",
         "C:/Users/Administrator/.codex/generated_images/01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24/exec-0303f928-2f57-48b2-9321-2482d51987e3.png",
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/L3-Costume-Reference.png"
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/References/L3-Costume-Reference.png"
       ],
       "output": "Frames/Morgan-L3-Idle-B.png"
     }
@@ -947,7 +947,7 @@
       "action": "Move_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Move_A.png"
       ],
       "model": "Crown_Morgan_L3_Move_A",
@@ -983,7 +983,7 @@
       "action": "Move_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Move_B.png"
       ],
       "model": "Crown_Morgan_L3_Move_B",
@@ -1019,7 +1019,7 @@
       "action": "Fatigue_A",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Fatigue_A.png"
       ],
       "model": "Crown_Morgan_L3_Fatigue_A",
@@ -1055,7 +1055,7 @@
       "action": "Fatigue_B",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Fatigue_B.png"
       ],
       "model": "Crown_Morgan_L3_Fatigue_B",
@@ -1091,7 +1091,7 @@
       "action": "Primary",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Primary.png"
       ],
       "model": "Crown_Morgan_L3_Primary",
@@ -1127,7 +1127,7 @@
       "action": "Cast",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Cast.png"
       ],
       "model": "Crown_Morgan_L3_Cast",
@@ -1163,7 +1163,7 @@
       "action": "Hit_Light",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Hit_Light.png"
       ],
       "model": "Crown_Morgan_L3_Hit_Light",
@@ -1199,7 +1199,7 @@
       "action": "Hit_Heavy",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Hit_Heavy.png"
       ],
       "model": "Crown_Morgan_L3_Hit_Heavy",
@@ -1235,7 +1235,7 @@
       "action": "Drain_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Drain_A.png"
       ],
       "model": "Crown_Morgan_L3_Drain_A",
@@ -1271,7 +1271,7 @@
       "action": "Drain_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L3-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L3_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Crown_Morgan_L3_Drain_B.png"
       ],
       "model": "Crown_Morgan_L3_Drain_B",
@@ -1306,7 +1306,7 @@
       "tool": "image_gen",
       "prompt": "Draw one full-body isolated right-facing strategy-game sprite, a whole-frame independent illustration of the very same female rider and Imperial wyvern shown in the first reference. The first image establishes the exact original project house style, adult proportions, dragon anatomy, attack-free hovering gesture and palette. Re-draw each shape on its own, using the same angular two- or three-tone shadow blocks, crisply tapered dark-brown linework and matte values. The second image is a drawing style reference, nothing is borrowed from its costume. The wyvern must keep the same large wedge olive-green side-on head, amber eye, two backward ivory horns, muscular shoulder with long lightly down-curved neck, two front limbs are the large articulated bat wings, exactly two rear clawed legs, curled tail, two red pennants with ivory trim at the front of its brown leather harness. Match first same moss green skin and tan-russet membrane. Brow and ligament angular, no chains, no armor, no extra ornament. Keep the same build of the slender elderly rider, same seat, same height in saddle and same calm readable position in the composition. Her right hand wraps around the wooden staff upright on the left of rider, and her left hand supports an open book on the right. Scout out facing right, seated hips and near boot remain in the brown saddle and stirrup. Use layer boundaries to show leather, fabric and membrane construction. No screenprint grain, no vignette, no glowing spells, no rim light or tiny scales. Single square transparent RGBA cutout, no ground, no background, no text. Leave clear transparent margin around all wing tips, tail, staff head and claws.\n\nLevel 4. Same folded broad-brim pointed plum hat as the fifth-level sample, thin ivory edge and deep red hat band. Narrow charcoal-plum robe with long sleeves, ivory color only at collar, a ONE narrow cardinal-red vertical piping below neck to skirt, no scarlet mantle, no two trailing cloth tails. Restrained clean outline. Ash-grey hair under brim. Oak Y-fork staff cradles a single small pointed purple crystal in the open fork and has NO full oval wooden ring. Open dark leather book with simple pale pages.\n\nIdle A: The wing shutters share the same phase as the first image (raised broad upstroke, both curved wing struts ascend on either side), chest, tail, staff and shoulder positions stay in the same place as first image. Use a complete large single sprite approximately the same canvas footprint as the first image. Keep dragon landmarks as faithful to the first image as possible.",
       "inputs": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Style-Redraw/Morgan-Level5-Full-Redraw.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01.png"
       ],
       "output": "Frames/Morgan-L4-Idle-A.png"
@@ -1373,7 +1373,7 @@
       "action": "Move_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Move_A.png"
       ],
       "model": "Crown_Morgan_L4_Move_A",
@@ -1409,7 +1409,7 @@
       "action": "Move_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Move_B.png"
       ],
       "model": "Crown_Morgan_L4_Move_B",
@@ -1445,7 +1445,7 @@
       "action": "Fatigue_A",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Fatigue_A.png"
       ],
       "model": "Crown_Morgan_L4_Fatigue_A",
@@ -1481,7 +1481,7 @@
       "action": "Fatigue_B",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Fatigue_B.png"
       ],
       "model": "Crown_Morgan_L4_Fatigue_B",
@@ -1517,7 +1517,7 @@
       "action": "Primary",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Primary.png"
       ],
       "model": "Crown_Morgan_L4_Primary",
@@ -1553,7 +1553,7 @@
       "action": "Cast",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Cast.png"
       ],
       "model": "Crown_Morgan_L4_Cast",
@@ -1589,7 +1589,7 @@
       "action": "Hit_Light",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Hit_Light.png"
       ],
       "model": "Crown_Morgan_L4_Hit_Light",
@@ -1625,7 +1625,7 @@
       "action": "Hit_Heavy",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Hit_Heavy.png"
       ],
       "model": "Crown_Morgan_L4_Hit_Heavy",
@@ -1661,7 +1661,7 @@
       "action": "Drain_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Drain_A.png"
       ],
       "model": "Crown_Morgan_L4_Drain_A",
@@ -1697,7 +1697,7 @@
       "action": "Drain_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L4-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L4_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Crown_Morgan_L4_Drain_B.png"
       ],
       "model": "Crown_Morgan_L4_Drain_B",
@@ -1730,7 +1730,7 @@
     "provenance": {
       "frame": "5A",
       "inherited": true,
-      "approved": "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Style-Redraw/Morgan-Level5-Full-Redraw.png",
+      "approved": "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
       "output": "Frames/Morgan-L5-Idle-A.png",
       "promptSource": "../Morgan-Style-Redraw/Prompt.json"
     }
@@ -1762,7 +1762,7 @@
       "tool": "image_gen",
       "prompt": "Draw one full-body isolated right-facing strategy-game sprite, a whole-frame independent illustration of the very same female rider and Imperial wyvern shown in the first reference. The first image establishes the exact original project house style, adult proportions, dragon anatomy, attack-free hovering gesture and palette. Re-draw each shape on its own, using the same angular two- or three-tone shadow blocks, crisply tapered dark-brown linework and matte values. The second image is a drawing style reference, nothing is borrowed from its costume. The wyvern must keep the same large wedge olive-green side-on head, amber eye, two backward ivory horns, muscular shoulder with long lightly down-curved neck, two front limbs are the large articulated bat wings, exactly two rear clawed legs, curled tail, two red pennants with ivory trim at the front of its brown leather harness. Match first same moss green skin and tan-russet membrane. Brow and ligament angular, no chains, no armor, no extra ornament. Keep the same build of the slender elderly rider, same seat, same height in saddle and same calm readable position in the composition. Her right hand wraps around the wooden staff upright on the left of rider, and her left hand supports an open book on the right. Scout out facing right, seated hips and near boot remain in the brown saddle and stirrup. Use layer boundaries to show leather, fabric and membrane construction. No screenprint grain, no vignette, no glowing spells, no rim light or tiny scales. Single square transparent RGBA cutout, no ground, no background, no text. Leave clear transparent margin around all wing tips, tail, staff head and claws.\n\nLevel 5. Exact same known fifth-grade costume as the first reference. Same elderly face with ash-white hair, angular nose, plum broad-brim pointed hat with slim cream rim and dark red hatband. Burgundy shoulder mantle with cream edging, exactly two medium length red fabric tails trailing to left. Charcoal-plum gown with muted plum hem and steel-gray square belt buckle. Existing wooden staff with a full natural oval loop embracing one hanging purple crystal. Left hand supports same fully open dark leather book with clasp.\n\nIdle B: A true opposing DOWNFLAP, near and far wings obviously point DOWNWARD below the midline. Both outer wing spars rotate at the shoulder/elbow with entire tips now BELOW the chest / belly line, not folded or wingless. Preserve same full membrane area and shape, goose the angle of the left near wing to sweep rearward and down; far wing extends down in front of near wing, stays behind neck. Dragon head/chest/saddle remain at same point and scale, keep wing roots connected to the same shoulders. Retain same length and relative head size. Keep near thigh and foot/stirrup, staff and book articulated like first ref. Both wings must clearly read as being in a downstroke. Rider leans forward only a tiny amount while looking over the open book. Full wing tips visible.",
       "inputs": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Style-Redraw/Morgan-Level5-Full-Redraw.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01.png"
       ],
       "output": "Frames/Morgan-L5-Idle-B.png"
@@ -1796,7 +1796,7 @@
       "action": "Move_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Move_A.png"
       ],
       "model": "Crown_Morgan_L5_Move_A",
@@ -1832,7 +1832,7 @@
       "action": "Move_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Move_B.png"
       ],
       "model": "Crown_Morgan_L5_Move_B",
@@ -1868,7 +1868,7 @@
       "action": "Fatigue_A",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Fatigue_A.png"
       ],
       "model": "Crown_Morgan_L5_Fatigue_A",
@@ -1904,7 +1904,7 @@
       "action": "Fatigue_B",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Fatigue_B.png"
       ],
       "model": "Crown_Morgan_L5_Fatigue_B",
@@ -1940,7 +1940,7 @@
       "action": "Primary",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Primary.png"
       ],
       "model": "Crown_Morgan_L5_Primary",
@@ -1976,7 +1976,7 @@
       "action": "Cast",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Cast.png"
       ],
       "model": "Crown_Morgan_L5_Cast",
@@ -2012,7 +2012,7 @@
       "action": "Hit_Light",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Hit_Light.png"
       ],
       "model": "Crown_Morgan_L5_Hit_Light",
@@ -2048,7 +2048,7 @@
       "action": "Hit_Heavy",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Hit_Heavy.png"
       ],
       "model": "Crown_Morgan_L5_Hit_Heavy",
@@ -2084,7 +2084,7 @@
       "action": "Drain_A",
       "phase": "A",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-A.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_A.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Drain_A.png"
       ],
       "model": "Crown_Morgan_L5_Drain_A",
@@ -2120,7 +2120,7 @@
       "action": "Drain_B",
       "phase": "B",
       "paths": [
-        "D:/Git/WarGlory/HighLevelWar/AutoDoc/Temp/Morgan-Idle-Style-Redraw/Frames/Morgan-L5-Idle-B.png",
+        "ArtSources/Animations/FrameBakeSources/morgan-full-style-2026-11-21/Approved/L5_Idle_B.png",
         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Crown_Morgan_L5_Drain_B.png"
       ],
       "model": "Crown_Morgan_L5_Drain_B",

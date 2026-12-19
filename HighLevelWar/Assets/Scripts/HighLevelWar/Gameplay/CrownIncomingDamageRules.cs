@@ -26,10 +26,16 @@ namespace HighLevelWar
         public static int Reduction(ECrownAttackTag sourceTags,ICrownUnitStats target)
         {
             if(target is not CrownUnitStats stats)return 0;
-            int existing=stats.IncomingDamageListeners?.Reduction(sourceTags)??0;
+            return Reduction(sourceTags,stats.IncomingDamageListeners,(sourceTags&ECrownAttackTag.Magical)!=0?MagicalReduction(stats):0);
+        }
+        internal static int MagicalReduction(CrownUnitStats stats)
+            =>Math.Clamp(stats.Attribute(ECrownAttribute.MagicalDamageReduction).Value(),0,100);
+
+        internal static int Reduction(ECrownAttackTag sourceTags,CrownIncomingDamageListeners listeners,int magicalReduction)
+        {
+            int existing=listeners?.Reduction(sourceTags)??0;
             if((sourceTags&ECrownAttackTag.Magical)==0)return existing;
-            int temporary=Math.Clamp(stats.Attribute(ECrownAttribute.MagicalDamageReduction).Value(),0,100);
-            return 100-(100-existing)*(100-temporary)/100;
+            return 100-(100-existing)*(100-magicalReduction)/100;
         }
         public int Reduction(ECrownAttackTag sourceTags)
         {

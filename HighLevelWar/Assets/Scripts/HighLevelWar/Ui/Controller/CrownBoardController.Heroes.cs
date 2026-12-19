@@ -19,7 +19,7 @@ namespace HighLevelWar
             int player=CrownObserver.PanelPlayer(state);
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
-            UiApi.GetUiController<CrownUpgradeController>().Dismiss();UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
+            UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
             bool opening=!m_View.HeroMenu.gameObject.activeSelf;Dropdown.Open(opening);m_HeroMenuPlayer=player;m_View.HeroMenu.gameObject.SetActive(true);
             m_View.HeroMenu.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
         }

@@ -110,7 +110,7 @@ namespace HighLevelWar
             bool heal=max>0 && ally.Hp<CrownBoardRules.UnitData(ally).Hp;
             var delivery=CrownDeliveryEffects.Read(context,InputPrefix+"Delivery");
             if(delivery!=CrownDelivery.None && (heal || duration>0))
-                CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=source.Id,Target=ally.Id,
+                CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownEventKind.SkillAnimation,Actor=source.Id,Target=ally.Id,
                     Cell=ally.Cell,Delivery=delivery});
             if(heal)
                 CrownHealingRules.ApplyArea(state,source.Id,ally,CrownCombatRules.RollDamage(state,min,max));

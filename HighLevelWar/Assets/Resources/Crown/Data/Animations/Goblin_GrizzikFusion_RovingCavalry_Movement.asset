@@ -15,14 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_RovingCavalry_Movement
-  Script: "\u6E38\u9A91\u5175\u7F8E\u672F\u9884\u5907\uFF1A\u5149\u5934\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8F7B\u7532\u6BDB\u8FB9\u9A91\u8863/\u84DD\u5E03/\u4F4E\u77EE\u68D5\u6BDB\u666E\u901A\u91CE\u732A\uFF1B\u771F\u5B9E\u8DE8\u5750\u53CC\u8179\u5E26\uFF0C\u5E38\u6001\u6301\u5F13\u63E1\u7F30\u3001\u666E\u901A\u7BAD\u888B\u80CC\u8D1F\uFF0C\u5F27\u5200\u6536\u978D\u540E\u53CC\u6302\u9798\u3002\u8FD1\u6218\u53D6\u5F27\u5200\u3001\u5F13\u6536\u80CC\uFF0C\u5206\u522B\u4E0A\u6311/\u4E0B\u5288\uFF0C\u98CE\u6536\u5F53\u524D\u5C16\uFF1B\u5C04\u666E\u901A\u7EC6\u7BAD\u3001\u7F30\u642D\u978D\u524D\u3002\u56DB\u76F8\u4F4E\u6B65\u771F\u5B9E\u6362\u76F8\u54040.3\u79D2\uFF0C\u8F7B\u91CD\u540E\u4EF0\u4E0D\u540C\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u6309\u5934\u80F8\u9ACB/\u732A\u8EAF\u5E72\u4E0E\u5B9E\u9645\u652F\u6491\u8E44\u914D\u51C6\uFF0C\u6B66\u5668\u4E0D\u8BA1\u4E3B\u4F53\uFF1B\u5C1A\u65E0\u878D\u5408\u73A9\u6CD5\u7ED1\u5B9A\u3002
-    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
+  Script: "\u6E38\u9A91\u5175\u7A7F\u6BDB\u8FB9\u9A91\u8863\uFF0C\u63E1\u5F13\u6301\u7F30\uFF0C\u7BAD\u888B\u5728\u80CC\uFF0C\u978D\u540E\u4F69\u5200\u5165\u9798\uFF0C\u91CE\u732A\u4F38\u8E44\u540E\u5C48\u819D\u6536\u6B65\u3002\u56DB\u5E27\u6309\u8868\u73B0\u65F6\u95F4\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\uFF0C\u8FDE\u7EED\u8DE8\u683C\u4FDD\u6301\u76F8\u4F4D\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_A
-      Offset: {x: -0.5770135, y: -0.3456775}
+      Offset: {x: 0.0391125, y: -0.9878595}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9630873
+      Scale: 1.0083904
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -31,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5519675, y: 0.825784, z: 0.0763041}
-      Foot: {x: 0.46547619, y: 0.01084013, z: 0.023809502, w: 0.97242856}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4599709, y: 0.8524017, z: 0.0786026}
+      Foot: {x: 0.4588792, y: 0.0323144, z: 0.0298399, w: 0.8879185}
+      FootEdgeYOffsets: {x: 0.0034934, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_PassingB
-      Offset: {x: 0.0024935, y: -0.3303716}
+      Offset: {x: 0.205997, y: -0.262933}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.02
+      Scale: 1.0074373
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -46,13 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4972897, y: 0.8411353, z: 0.0728295}
-      Foot: {x: 0.46180555, y: 0.013888876, z: 0.03935187, w: 0.98161376}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.4563319, y: 0.8541485, z: 0.0778748}
+      Foot: {x: 0.3784571, y: 0.0131004, z: 0.1229985, w: 0.6339156}
+      FootEdgeYOffsets: {x: 0.0052402, y: 0}
     - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_B
-      Offset: {x: -0.5529379, y: -0.8052581}
+      Offset: {x: -0.0484526, y: -0.5561458}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9737991
+      Scale: 0.9970932
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -61,13 +60,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5508584, y: 0.8221859, z: 0.074778}
-      Foot: {x: 0.6480798, y: 0.0352349, z: 0.3589365, w: 0.937223}
-      FootEdgeYOffsets: {x: 0.0025168, y: 0.0100671}
+      Head: {x: 0.4614265, y: 0.8515284, z: 0.0800582}
+      Foot: {x: 0.4919942, y: 0.0157205, z: 0.0473071, w: 0.9366812}
+      FootEdgeYOffsets: {x: 0.0008734, y: 0.0008734}
     - SpriteKey: Crown_Goblin_GrizzikFusion_RovingCavalry_Movement_F4
-      Offset: {x: -0.3040782, y: -0.3420974}
+      Offset: {x: 0.0359386, y: -0.715444}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9737991
+      Scale: 1.0066667
       RasterPadding: 0
       Seconds: 0.3
       SourceUv:
@@ -76,9 +75,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.5453028, y: 0.8221859, z: 0.074778}
-      Foot: {x: 0.4014032, y: 0.0234899, z: 0.1802068, w: 0.6225997}
-      FootEdgeYOffsets: {x: 0.0033557, y: 0.0025168}
+      Head: {x: 0.4599709, y: 0.8480349, z: 0.077147}
+      Foot: {x: 0.5778748, y: 0.0244541, z: 0.5094614, w: 0.6462882}
+      FootEdgeYOffsets: {x: 0, y: 0}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0

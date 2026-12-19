@@ -11,12 +11,7 @@ namespace HighLevelWar
     {
         public CrownAiPointPlan Points = new();
         public int BudgetTurn = -1, DecisionTurn = -1, GoalTier;
-        public string Technology, PendingUnit, PendingObjective;
-        public int PendingSquadId;
-        public string PendingFormationPosition;
-        public uint PendingFormationRandom;
-        public int PendingTurn = -1;
-        public ECrownStrategicTask PendingKind;
+        public string Technology;
         public long ReserveFood, ReserveGold, SavedFood, SavedGold;
         public bool HasGoal, HomeEmergency, Emergency;
         public double Pressure;
@@ -27,6 +22,9 @@ namespace HighLevelWar
     public sealed class CrownAiStrategicPoint
     {
         public string Id, Target, Route;
+        public enum PointKind { Legacy, Base, Neutral, Objective, Support, Side, Link }
+        public PointKind Kind;
+        internal bool IsNeutral => Kind==PointKind.Neutral || Kind==PointKind.Legacy && Id?.StartsWith("N:",StringComparison.Ordinal)==true;
         public CrownCell Cell;
         public bool Front, Temporary;
         public double Friendly, Enemy, Score, Committed, Desired;
@@ -248,7 +246,7 @@ namespace HighLevelWar
 
         static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
         {
-            if (!pt.Id.StartsWith("N:", StringComparison.Ordinal))
+            if (!pt.IsNeutral)
                 return false;
             var site = s.ActiveMap.Buildings.Find(x => x.Id == pt.Target);
             if (site == null || Owner(s, site.Id) != -1)
@@ -260,9 +258,9 @@ namespace HighLevelWar
 
         static void EnsureNeutralPoint(CrownBattleState s, CrownAiPointPlan br, CrownBuildingDefinition site)
         {
-            if (br.Points.Any(pt => pt.Id == "N:" + site.Id))
+            if (br.Points.Any(pt => pt.IsNeutral && pt.Target == site.Id))
                 return;
-            var point = NewPoint(br, "N:" + site.Id, site.Anchor, false, true, site.Id);
+            var point = NewPoint(br, CrownAiStrategicPoint.PointKind.Neutral, "N:" + site.Id, site.Anchor, false, true, site.Id);
             point.Field = CrownAiPlanner.InfantryGField(s, site.Anchor);
             RefreshNeutralPoint(s, point);
             br.Points.Add(point);
@@ -306,11 +304,12 @@ namespace HighLevelWar
             br.Points.Clear();
         }
 
-        static CrownAiStrategicPoint NewPoint(CrownAiPointPlan br, string id, CrownCell cell, bool front, bool temporary = false, string target = null, string route = null)
+        static CrownAiStrategicPoint NewPoint(CrownAiPointPlan br, CrownAiStrategicPoint.PointKind kind, string id, CrownCell cell, bool front, bool temporary = false, string target = null, string route = null)
         {
             var pt = br.Spare.Count > 0 ? br.Spare[br.Spare.Count - 1] : new CrownAiStrategicPoint();
             if (br.Spare.Count > 0)
                 br.Spare.RemoveAt(br.Spare.Count - 1);
+            pt.Kind = kind;
             pt.Id = id;
             pt.Cell = cell;
             pt.Front = front;
@@ -436,12 +435,9 @@ namespace HighLevelWar
                 if (b.Owner == p)
                 {
                     b.AiMobilizationId = 0;
-                    b.AiObjective = null;
-                    b.AiObjectiveKind = ECrownStrategicTask.None;
                 }
 
             ai.AiPlan.ReserveFood = ai.AiPlan.ReserveGold = 0;
-            ai.AiPlan.PendingUnit = ai.AiPlan.PendingObjective = null;
             ai.AiPlan.HasGoal = false;
             ai.AiPlan.GoalTier = 0;
             ai.AiPlan.DecisionTurn = -1;
@@ -556,7 +552,7 @@ namespace HighLevelWar
                         {
                             foreach (var pt in br.Points)
                             {
-                                if (pt.Id.StartsWith("N:", StringComparison.Ordinal))
+                                if (pt.IsNeutral)
                                     continue;
                                 if (RearNeutralCovered(s, pt, u.Id))continue;
                                 if (current != null && arrived && pt.Id != current.Id && !current.Neighbors.Contains(pt.Id))
@@ -590,7 +586,7 @@ namespace HighLevelWar
                         Assign(s, br, u, current);
                 }
                 foreach (var point in br.Points)
-                    if (point.Id.StartsWith("N:", StringComparison.Ordinal))RefreshNeutralPoint(s, point);
+                    if (point.IsNeutral)RefreshNeutralPoint(s, point);
             }
             finally
             {
@@ -663,9 +659,10 @@ namespace HighLevelWar
                 if (development.HasValue) return development;
 
                 CrownMythicRitualCsvData mythic=null;
-                if(!s.Armies[p].Ai.AiPlan.HasGoal && home!=null && s.Armies[p].Info.Faction==CrownFaction.Northern)
-                    foreach(var candidate in DataApi.GetEnumerator<CrownMythicRitualCsvData>())
+                if(!s.Armies[p].Ai.AiPlan.HasGoal && home!=null)
+                    foreach(var ritualId in CrownFactionCsvData.Get(s.Armies[p].Info.Faction).RitualIds)
                     {
+                        var candidate=CrownMythicRitualRules.Definition(ritualId);
                         if(CrownMythicRitualRules.Problem(s,home,candidate.UnitId)!=null)continue;
                         var data=DataApi.GetData<CrownUnitCsvData>(candidate.UnitId);
                         var prior=mythic==null?null:DataApi.GetData<CrownUnitCsvData>(mythic.UnitId);
@@ -686,7 +683,7 @@ namespace HighLevelWar
                 bool neutralBids = false;
                 foreach (var site in s.Buildings)
                 {
-                    if (site.Owner != p || site.Order == CrownOrderKind.Recruit || CrownEconomyRules.RecruitmentLimitReached(s,site) || !CrownEconomyRules.RecruitmentEnabled(s.ActiveMap.Buildings.Find(v => v.Id == site.Id)))
+                    if (site.Owner != p || site.HasPendingRecruitment || CrownEconomyRules.RecruitmentLimitReached(s,site) || !CrownEconomyRules.RecruitmentEnabled(s.ActiveMap.Buildings.Find(v => v.Id == site.Id)))
                         continue;
                     CrownAiStrategicPoint best = null;
                     double bestScore = double.NegativeInfinity;
@@ -702,7 +699,7 @@ namespace HighLevelWar
                         if (g == int.MaxValue)
                             continue;
                         bool needsNeutral = NeutralNeedsReinforcement(s, pt);
-                        if (pt.Id.StartsWith("N:", StringComparison.Ordinal) && !needsNeutral)
+                        if (pt.IsNeutral && !needsNeutral)
                             continue;
                         if (neutralPriority && !needsNeutral)
                             continue;
@@ -981,12 +978,6 @@ namespace HighLevelWar
             RefreshUpgradeReserve(s, player);
         }
 
-        internal static void Paid(CrownBattleState s, CrownBuildingState b, ICrownUnitStats d)
-        {
-            b.AiMobilizationId = 0;
-            b.AiObjective = null;
-            b.AiObjectiveKind = ECrownStrategicTask.None;
-        }
 
         internal static void AttachProduced(CrownBattleState s, CrownBuildingState b, CrownUnitState u)
         {
@@ -1103,7 +1094,7 @@ namespace HighLevelWar
                     if (points.Any(x => x.Cell.Distance(cell) < 3))
                         continue;
                     bool front = frontCells.Contains(cell) || frontCells.Any(x => x.Distance(cell) <= 1);
-                    points.Add(NewPoint(br, "B:" + cell.X + ":" + cell.Y, cell, front));
+                    points.Add(NewPoint(br, CrownAiStrategicPoint.PointKind.Base, "B:" + cell.X + ":" + cell.Y, cell, front));
                 }
 
                 if (!points.Any(x => x.Front))
@@ -1177,7 +1168,7 @@ namespace HighLevelWar
                         }
                     }
 
-                    if (pt.Id.StartsWith("N:", StringComparison.Ordinal))
+                    if (pt.IsNeutral)
                         RefreshNeutralPoint(s, pt);
                 }
 
@@ -1248,6 +1239,7 @@ namespace HighLevelWar
                 var before = root.Cell;
                 root.Target = target.Id;
                 root.Cell = Legal(s, target.Anchor);
+                root.Kind = CrownAiStrategicPoint.PointKind.Objective;
                 root.Id = "A:" + target.Id;
                 root.Front = true;
                 foreach (var point in br.Points)
@@ -1261,6 +1253,7 @@ namespace HighLevelWar
                         neighbor.Cell = route[Math.Min(route.Count - 1, (route.Count - 1) / 2)];
                     neighbor.Temporary = true;
                     neighbor.Front = true;
+                    neighbor.Kind = CrownAiStrategicPoint.PointKind.Support;
                     neighbor.Id = "S:" + old.X + ":" + old.Y;
                     AddSide(s, br, neighbor.Cell, root.Cell, target.Id);
                     AddSide(s, br, old, neighbor.Cell, null);
@@ -1290,7 +1283,7 @@ namespace HighLevelWar
                 var c = cells[i];
                 if (br.Points.Any(x => x.Cell.Distance(c) < 2))
                     continue;
-                br.Points.Add(NewPoint(br, "T:" + c.X + ":" + c.Y, c, true, true));
+                br.Points.Add(NewPoint(br, CrownAiStrategicPoint.PointKind.Side, "T:" + c.X + ":" + c.Y, c, true, true));
             }
         }
 
@@ -1433,7 +1426,7 @@ namespace HighLevelWar
                         }).FirstOrDefault();
                         if (target == null)
                             continue;
-                        var pt = NewPoint(br, "L:" + route.Id + ":" + to, Legal(s, target.Anchor), true, true, target.Id, route.Id);
+                        var pt = NewPoint(br, CrownAiStrategicPoint.PointKind.Link, "L:" + route.Id + ":" + to, Legal(s, target.Anchor), true, true, target.Id, route.Id);
                         br.Points.Add(pt);
                         int start = br.Points.Count;
                         AddSide(s, br, shore, pt.Cell, null);

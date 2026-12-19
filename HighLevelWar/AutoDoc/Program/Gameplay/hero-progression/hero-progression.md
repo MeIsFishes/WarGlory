@@ -52,7 +52,7 @@ CollectDead 在攻击与反击完成后结算击杀奖励和死亡经验，再�
 
 马丁的治疗波通过链式目标规格登记弹射次数、射程、衰减与优先规则。最低当前生命策略只在后续跳选择施法者所属玩家的单位，命中预览与结算共用选取规则和倍率。传送在技能命令的 Target 保存单位 ID，在 Destination 保存独立落点，依照召唤占地规则检查完整足迹。曳光弹的状态节点在攻击后读取已结算命中记录，目标状态在其后续本人回合结束时移除。辩经按实际扣除的 SP 计算返还。近战护佑按战局轮次记录消耗，伤害预览读取同一记录。指引之光、信仰的苦修和信心拷问使用既有 PrerequisiteIds。见[马丁配置索引](../../../Project/Units/republic/rep-martin.md)。
 
-摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合结束且连接仍然有效时消耗行动，按目标实际生命损失恢复生命。移动、攻击或成功改施其他技能会中断连接。CrownHeroRules.SettleKillRewards 在死亡结算时调用 CrownLifeDrainRules.SettleKills，按 CrownAttackDeath.IsEnemyKillBy 筛选持有者亲手击杀的敌军，同批按目标去重。永久 Buff LifeDrainProgress 记录计入成长的击杀数，汲取结算和状态说明共用同一加成计算。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
+摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合结束且连接仍然有效时消耗行动，按目标实际生命损失恢复生命。移动、攻击或成功改施其他技能会中断连接。死亡结算事件 DeathsSettled 由 CrownSkillRules 分发，CrownKillGrowth.Settle 读取持有技能的 GrowthKey、GrowthInterval 和 GrowthCap 并累计击杀，按 CrownAttackDeath.IsEnemyKillBy 筛选持有者亲手击杀的敌军，同批按目标去重。永久 Buff LifeDrainProgress 记录计入成长的击杀数，汲取结算和状态说明共用同一加成计算。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
 
 格奥里的主动法术、射程和多重施法概率由英雄升级表授予。`CrownSkillRules` 统一完成首次目标校验、SP 与行动结算。各法术的即时 Task 图以 `TaskContextCrownSkill` 记录本次重数和当前效果目标，逐重选择目标并结算效果和吉运。`CrownBuffRules` 在回合边界处理眩晕、引燃和嗜血状态，治疗入口处理引燃解除。见[格奥里图集](../../../Task/TaskGraph/CrownGeoriSpells.md)。
 
@@ -79,6 +79,10 @@ hero-road、hero-tenacity与morgan-proficiency的IconKey分别绑定Crown_Skill_
 
 图标职责按显示对象区分：全部升级项与被动技能使用浅蓝，只有实际主动技能使用深蓝。共享主体的升级与主动技能使用独立IconKey。召唤技能图标沿SummonId关联召唤定义的UnitId，复用对应AvatarKey主体制作独立深蓝版本；不覆盖单位透明头像。
 
+穆萨的技能使用 CrownSkillCsvData 的 CastCellTask 与 EffectTask，均绑定 TaskContextCrownSkill。CrownSkillCrossCells 和 CrownSkillCastCells 按实例距离修正及施放资格筛选，CrownSkillShareRecovery 在伤员名单确定后写入涌泉属性来源，按受益者分别运行 CrownSkillRestore 并派发技能完成事件。CrownSkillRefreshAlly 复核指令资格后调用 RefreshAction，保留装填和技能资源。
+
+甘露赐福按每个目标的实际结果传递涌泉、分甘与前定论标志。TaskContextCrownSkill 回收时清空 HealingPresentation。前定论的致命伤保护由 CrownTemporaryShieldRules.ResolveHpLoss 返回是否生效，避免表现阶段再次查询状态。预知在施法事件中记录避祸，圣战在实际附加疲劳的攻击中记录。封印的先知在魔法攻击免伤事件中记录。表现层只读取战斗事件快照。
+
 ### 2.4 调用链路梳理
 
 ReviveHero 命令按阵亡单位 ID 重新核对归属、据点、占地及黄金。CrownHeroRules.Revive 根据本人回合差计算费用，重新绑定属性及期间完成的科技，恢复原单位的生命和常规护盾，在选定落点按已行动状态通知战场。已有消耗型护盾保留剩余额度。再次阵亡会重新记录计费回合。
@@ -104,6 +108,8 @@ BuyHeroUpgrade经单位命令队列重新校验玩家、控制权、阶段、阻
 战场Controller在技能列表为空前刷新英雄栏；升级项沿UiList池与原预加载映射复用，独立加号提交购买，图标悬浮显示说明并预览将锁定项。未学习图标灰度，已学习恢复彩色。描述与属性投影读取同一配置，UI不改权威状态。表现阶段读取旧成长快照，回到可操作阶段后切换当前外观和肖像。
 
 HeroFeedbackMessage只反映观察者所属英雄成长，不暴露隐藏死者；Controller按Revision捕获消息，模态或非可操作阶段取消旧可见消息，尚未展示的结算消息延后显示。隐藏、关闭和重置时清理提示、悬停、回调及目标。
+
+CrownTemporaryShieldRules.Absorb 在护盾消耗后限制前定论的致命生命损失。CrownBuffRules 在来源玩家回合开始时移除保护并复用普通甘露。圣战由 CrownAttackData 在主动命中时消耗。飞沙从实例修正生成相邻弹射，封印的先知使用 MagicalDamageReduction，来源全免时预计与实际伤害均归零。
 
 ## 3. 所属GameStage
 

@@ -92,28 +92,22 @@ namespace HighLevelWar
                     int move=u.Moved?0:CrownBoardRules.MovementRemaining(u);
                     int rank=data.Armor+Math.Min(10,u.Hp/5);
                     if(data.AttackIds.Length==0 || (data.Tags&ECrownUnitTag.Mage)!=0)rank+=100;
-                    // Use fatigue potions before allied attacks and give thrown allies a chance to follow up.
-                    if(u.UnitId=="Werewolf_MarketVendor" && gap<=5 &&
-                        (data.VisualId is "Werewolf_MarketVendor_Wolf" or "Werewolf_MarketVendor_Stall"))rank+=850;
-                    if(data.VisualId=="Werewolf_Trebuchet_Assembled" && gap<=7)rank+=670;
-                    // Give a smith a chance to equip an uncommitted sergeant before it moves away.
-                    if(u.UnitId=="Werewolf_Blacksmith")
-                    {
-                        var forge=DataApi.GetData<CrownSkillCsvData>("werewolf-fine-weapons");
-                        if(CrownSkillRules.MatchesModel(u,forge) && u.Sp>=CrownSkillRules.Cost(u,forge))
-                            foreach(var ally in c.Friendly)
-                                if(!ally.Acted && ally.Hp>0 && ally.UnitId.EndsWith("Sergeant",StringComparison.Ordinal) &&
-                                    !ally.AttributeSources.Exists(x=>x.Id=="weapon:werewolf-fine-weapons") &&
-                                    body.DistanceTo(CrownBoardRules.Footprint(ally))<=forge.CastCellBlackboard.GetLong("Range"))
-                                {rank+=650;break;}
-                    }
+                    var coordination=c.State.PointScenario.TacticsFor(u.Owner).Unit(u.UnitId)?.Coordination;
+                    rank+=coordination?.Priority(data.VisualId,gap,u.Moved)??0;
+                    var forge=CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.Forge);
+                    if(forge!=null && CrownSkillRules.MatchesModel(u,forge) && u.Sp>=CrownSkillRules.Cost(u,forge))
+                        foreach(var ally in c.Friendly)
+                            if(!ally.Acted && ally.Hp>0 && forge.SupportsLoadout(ally.UnitId) &&
+                                !ally.AttributeSources.Exists(x=>x.Id=="weapon:"+forge.Id) &&
+                                body.DistanceTo(CrownBoardRules.Footprint(ally))<=forge.CastCellBlackboard.GetLong("Range"))
+                            {rank+=650;break;}
                     if(gap<=move+range)
                     {
-                        if(u.Skills.Exists(skill=>skill.Id=="northern-frost-breath") && u.Sp>=CrownSkillRules.Cost(u,DataApi.GetData<CrownSkillCsvData>("northern-frost-breath")))rank+=450;
+                        if(CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.FrostBreath) is {} frostbreath && u.Sp>=CrownSkillRules.Cost(u,frostbreath))rank+=450;
                         // Use temporary weapon forms before other melee units occupy the flanking cells.
                         if(CrownSkillRules.SergeantSplash(u)!=null)rank+=240;
                         // Displace enemies before allies spend their attacks.
-                        if(u.Skills.Exists(skill=>skill.Id=="northern-horn-toss") && u.Sp>=CrownSkillRules.Cost(u,DataApi.GetData<CrownSkillCsvData>("northern-horn-toss")))rank+=380;
+                        if(CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.HornToss) is {} horntoss && u.Sp>=CrownSkillRules.Cost(u,horntoss))rank+=380;
                         rank+=150;
                         int best=0,choices=0;
                         foreach(var enemy in c.Enemies)
@@ -132,9 +126,8 @@ namespace HighLevelWar
                     }
                     // Let less mobile allies soften targets first, but take a probable
                     // refresh before another unit spends its attack on that target.
-                    if(u.Skills.Exists(skill=>skill.Id=="empire-hunt"))
+                    if(CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.Hunt) is {} hunt)
                     {
-                        var hunt=DataApi.GetData<CrownSkillCsvData>("empire-hunt");
                         if(u.Sp>=CrownSkillRules.Cost(u,hunt))
                         {
                             double reach=move+hunt.CastCellBlackboard.GetLong("Range");
@@ -146,9 +139,7 @@ namespace HighLevelWar
                             rank+=finishable?420:-120;
                         }
                     }
-                    // Let the recipient take its final position before a priest starts channeling.
-                    if(u.UnitId=="Northern_OrthodoxPriest" && !u.Moved)rank-=300;
-                    if(u.UnitId=="Goblin_Bat")
+                    if(coordination?.Ambush==true)
                     {
                         bool ambush=false;
                         foreach(var enemy in c.Enemies)
@@ -235,12 +226,12 @@ namespace HighLevelWar
             // Keep landing lanes open around a large aerial attacker instead of forming a tight screen.
             bool openFormation=row.CoordinateAttacks && source.Friendly.Exists(ally=>ally.Hp>0 &&
                 CrownBoardRules.Footprint(ally).IsMultiCell && (CrownBoardRules.UnitData(ally).Tags&ECrownUnitTag.Flying)!=0);
-            bool wyvern=row.CoordinateAttacks && u.UnitId=="Empire_WyvernKnight";
-            bool followHunt=wyvern && s.PointScenario?.RefreshedHunters?.Contains(u.Id)==true;
+            bool huntFlanker=row.CoordinateAttacks && row.Coordination?.FollowHunt==true;
+            bool followHunt=huntFlanker && s.PointScenario?.RefreshedHunters?.Contains(u.Id)==true;
             var squad=CrownAiSquads.Find(s,u);var duty=u.Strategy;
             // Leave space for a friendly area caster to line up its breath before committing.
             var front=openFormation && !u.Moved && !source.Friendly.Exists(ally=>ally.Hp>0 &&
-                ally.Skills.Exists(skill=>skill.Id=="northern-frost-breath"))?FindFront(source,u):null;
+                CrownSkillRules.FindPolicy(ally,ECrownSkillAiPolicy.FrostBreath)!=null)?FindFront(source,u):null;
             var order=squad?.Order??(duty.Kind==ECrownStrategicTask.Retreat?ECrownSquadOrder.Retreat:duty.Kind==ECrownStrategicTask.Guard?ECrownSquadOrder.Guard:ECrownSquadOrder.Advance);
             var tactics=squad!=null?squad.Tactics:order==ECrownSquadOrder.Retreat?ECrownSquadTactics.PassiveAvoid:ECrownSquadTactics.Engage;
             var c=TaskApi.CreateContext<TaskContextCrownAi>();
@@ -360,7 +351,7 @@ namespace HighLevelWar
                     var healSplash=row.CoordinateAttacks && healing
                         ?CrownTechnologyRules.Capability(s,u.Owner,data,"HealingSplash"):null;
                     CrownDirectionalAttack sweep=default;
-                    if(splash?.Id=="mammoth-splash")
+                    if(splash!=null && splash.PassiveBlackboard.GetLong("UseAttackArea")!=0)
                     {
                         var payload=CrownAttackData.Create(attack);
                         try{sweep=payload.Directional;}
@@ -394,7 +385,7 @@ namespace HighLevelWar
                                     option.Healing+=Math.Min(CrownBoardRules.UnitData(ally).Hp-ally.Hp,CrownHealingRules.ReceivedHealing(ally,amount));
                                 }
                             }
-                            if(splash?.Id=="werewolf-pierce")
+                            if(splash?.PassiveBlackboard.GetLong("BehindPrimary")==1)
                             {
                                 var body=CrownBoardRules.Footprint(u,cell);
                                 var primaryBody=CrownBoardRules.Footprint(target);
@@ -439,15 +430,15 @@ namespace HighLevelWar
                             if(!healing)
                             {
                                 value+=FocusFire(source,u,target,best,openFormation)-leastRisk;
-                                if(best.Survives && u.UnitId=="Goblin_Bat" && target.Hp*2<CrownBoardRules.UnitData(target).Hp)
+                                if(best.Survives && row.Coordination?.Ambush==true && target.Hp*2<CrownBoardRules.UnitData(target).Hp)
                                     value+=100+120*best.KillProbability;
-                                if(best.KillProbability<1 && u.Skills.Exists(skill=>skill.Id=="nomad-poison"))
+                                if(best.KillProbability<1 && CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.Poison)!=null)
                                 {
                                     double remaining=Math.Max(0,target.Hp-best.TargetDamage+best.TargetShield);
                                     value+=10*(1-best.KillProbability)*Math.Min(remaining,CrownSkillRules.PoisonValue(u,target));
                                 }
                                 if(splash!=null && best.Survives)value+=best.Splash*18;
-                                if(wyvern && best.Survives)
+                                if(huntFlanker && best.Survives)
                                 {
                                     var victim=CrownBoardRules.UnitData(target);
                                     if(victim.MaxRange>1)value+=160+120*best.KillProbability;
@@ -551,9 +542,9 @@ namespace HighLevelWar
                         {
                             positionScore+=option.Splash*18-Exposure(source,footprint,u,chosenTarget,option,allies,openFormation,actorFatigued);
                             positionScore+=formationShield*12-option.LandingRisk;
-                            if(wyvern && chosenTarget!=null && option.Survives && CrownAttackRollRules.FromBehind(footprint,chosenTarget))
+                            if(huntFlanker && chosenTarget!=null && option.Survives && CrownAttackRollRules.FromBehind(footprint,chosenTarget))
                                 positionScore+=55+35*option.KillProbability;
-                            if(chosenTarget!=null && option.Survives && u.UnitId=="Republic_Assassin" &&
+                            if(chosenTarget!=null && option.Survives && row.Coordination?.Flank==true &&
                                 CrownAttackRollRules.FromBehind(footprint,chosenTarget))
                                 positionScore+=70+6*option.Damage;
                             if(chosenTarget==null && front.HasValue)
@@ -626,7 +617,7 @@ namespace HighLevelWar
                     // A move preserves the attack. Let the tree recheck newly reachable spells on arrival.
                     if(row.CoordinateAttacks && action.Kind==CrownActionKind.Attack && action.Path.Count>0 &&
                         !u.Moved && ((data.Tags&ECrownUnitTag.Mage)!=0 || row.ChainSkillWeights!=null ||
-                            s.Armies[u.Owner].Info.Faction==CrownFaction.Werewolf) && CrownSkillRules.HasActiveSkill(u))
+                            CrownFactionCsvData.Get(s.Armies[u.Owner].Info.Faction).RecheckSkillsAfterMove) && CrownSkillRules.HasActiveSkill(u))
                         action=new CrownAction{Kind=CrownActionKind.Wait,Player=u.Owner,Revision=s.Revision,
                             Unit=u.Id,Destination=destination,Path=action.Path};
                     return new CrownUnitActionCandidate{Action=action,Priority=duty.Priority,Score=(float)(targetScore+chosenPositionScore),
@@ -723,7 +714,7 @@ namespace HighLevelWar
             double contact=0;
             var data=CrownBoardRules.UnitData(u);
             int maxRange=data.MaxRange,move=data.Move;
-            bool breath=u.Skills.Exists(skill=>skill.Id=="northern-frost-breath");
+            bool breath=CrownSkillRules.FindPolicy(u,ECrownSkillAiPolicy.FrostBreath)!=null;
             bool simplePressure=openFormation && !breath && !actorFatigued && u.PhysicalBarrier==0 && u.MagicalBarrier==0;
             int armor=CrownCombatRules.Armor(c.State,u,body.Anchor);
             foreach(var enemy in c.Enemies)

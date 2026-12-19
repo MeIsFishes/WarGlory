@@ -48,6 +48,11 @@
 | [苦修士](northern/northern-ascetic.md) | Northern_Ascetic | 普通单位 | 北境之民 |
 | [维京人战士](northern/northern-viking-warrior.md) | Northern_VikingWarrior | 普通单位 | 北境之民 |
 | [维京人斧战士](northern/northern-viking-axeman.md) | Northern_VikingAxeman | 普通单位 | 北境之民 |
+| [响尾蛇](desert-nomads/dnm-rts.md) | DesertNomads_Rattlesnake | 普通单位 | 沙漠游牧民 |
+| [部落民](desert-nomads/dnm-trb.md) | DesertNomads_Tribesman | 普通单位 | 沙漠游牧民 |
+| [古拉姆](desert-nomads/dnm-ghl.md) | DesertNomads_Ghulam | 普通单位 | 沙漠游牧民 |
+| [下马马穆鲁克](desert-nomads/dnm-dmm.md) | DesertNomads_DismountedMamluk | 普通单位 | 沙漠游牧民 |
+| [眼镜王蛇](desert-nomads/dnm-kcb.md) | DesertNomads_KingCobra | 普通单位 | 沙漠游牧民 |
 
 ## 北境二本
 

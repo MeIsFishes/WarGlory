@@ -49,7 +49,7 @@ namespace HighLevelWar
             {
                 if(slot.MemberId>0 && !s.Units.Exists(u=>u.Id==slot.MemberId && u.Owner==player && u.Hp>0))
                 {q.Members.Remove(slot.MemberId);slot.MemberId=0;slot.UnitId=null;changed=true;}
-                if(slot.ProducerId!=null && !s.Buildings.Exists(b=>b.Id==slot.ProducerId && b.Owner==player && b.Order==CrownOrderKind.Recruit && b.AiMobilizationId==q.MobilizationId && b.UnitId==slot.UnitId))
+                if(slot.ProducerId!=null && !s.Buildings.Exists(b=>b.Id==slot.ProducerId && b.Owner==player && b.HasPendingRecruitment && b.AiMobilizationId==q.MobilizationId && b.UnitId==slot.UnitId))
                 {slot.ProducerId=null;slot.UnitId=null;changed=true;}
             }
             if(changed)SyncComposition(s,player,q);
@@ -94,21 +94,6 @@ namespace HighLevelWar
             if(options.Count==0 || Uniform(ref q.FormationRandom)>=Roster(s,player).ContinueProbability){q.ExpansionClosed=true;return;}
             string position=options[Math.Min(options.Count-1,(int)(Uniform(ref q.FormationRandom)*options.Count))];
             q.FormationSlots.Add(new CrownFormationSlot{Position=position,Optional=true});
-        }
-        internal static void PaidFormation(CrownBattleState s,CrownBuildingState producer,ICrownUnitStats unit)
-        {
-            var p=s.Armies[producer.Owner].Ai.AiPlan;var q=Squad(s,producer.Owner,producer.AiMobilizationId);
-            if(q?.FormationSlots==null)return;
-            int remaining=unit.ProductionCount;
-            foreach(var slot in q.FormationSlots)
-            {
-                if(remaining==0)break;
-                if(slot.MemberId>0 || slot.ProducerId!=null || slot.Position!=p.PendingFormationPosition || !Roster(s,producer.Owner).Fits(unit.Id,slot.Position))continue;
-                slot.UnitId=unit.Id;slot.ProducerId=producer.Id;remaining--;
-            }
-            if(remaining!=0)throw new InvalidOperationException("Paid formation order has no confirmed positions");
-            q.FormationRandom=p.PendingFormationRandom;p.PendingFormationPosition=null;
-            SyncComposition(s,producer.Owner,q);
         }
     }
 }

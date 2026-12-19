@@ -13,6 +13,8 @@ namespace HighLevelWar
         public string[] DisabledUpgradeIds = Array.Empty<string>();
         public int PointCost = 1, MaxPurchases = 1;
         public int Row, GroupCapacity;
+        public string HitAttackId;
+        public CrownHitPresentationOptions HitVisual,BlockedMagicVisual;
         public string GroupId,ComponentId;
         public CrownTaskResponseBinding Responses;
         public string DisplayName => LocApi.GetLocText(NameKey);
@@ -47,6 +49,9 @@ namespace HighLevelWar
             PointCost = ParseIntFromKey(nameof(PointCost)); MaxPurchases = ParseIntFromKey(nameof(MaxPurchases));
             Row=ParseIntFromKey(nameof(Row),0);
             GroupId=GetStringFromKey(nameof(GroupId),"");GroupCapacity=ParseIntFromKey(nameof(GroupCapacity),0);
+            HitAttackId=GetStringFromKey(nameof(HitAttackId),"");
+            HitVisual=ParseEnumFromKey<CrownHitPresentationOptions>(nameof(HitVisual),CrownHitPresentationOptions.None);
+            BlockedMagicVisual=ParseEnumFromKey<CrownHitPresentationOptions>(nameof(BlockedMagicVisual),CrownHitPresentationOptions.None);
             ComponentId=GetStringFromKey(nameof(ComponentId),"");
             Responses = CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),
                 GetStringFromKey("TaskKeys"), GetStringFromKey("TaskBlackboard"));
