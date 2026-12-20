@@ -33,6 +33,7 @@ namespace HighLevelWar
             Consider(UiApi.GetUiController<CrownResultController>(),ref top,ref order);
             Consider(UiApi.GetUiController<CrownLogController>(),ref top,ref order);
             Consider(settings,ref top,ref order);Consider(UiApi.GetUiController<CrownConfirmationController>(),ref top,ref order);
+            if(top is CrownPauseController tools){front.UiInputConsumedFrame=UnityEngine.Time.frameCount;tools.Dismiss();return;}
             if(top!=null){front.UiInputConsumedFrame=UnityEngine.Time.frameCount;if(top==settings && settings.CancelDisplayPreview())return;top.Hide();}
         }
         private static void Consider<TView>(UiControllerBase<TView> candidate,ref UiControllerBase top,ref int order) where TView : UiViewBase

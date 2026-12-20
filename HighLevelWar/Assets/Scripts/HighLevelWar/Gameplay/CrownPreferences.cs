@@ -10,7 +10,7 @@ namespace HighLevelWar
         public string PlayerName,PlayerPortraitKey;
         public float Master=1,Music=.65f,Effects=.85f,PanSpeed=650,ZoomSpeed=1;
         public int Resolution=1;
-        public bool Fullscreen=true,Shake=true;
+        public bool Fullscreen=true,Shake=true,ReduceUiMotion;
         public float Flash=1;
         public CrownBattleDisplayMode BattleDisplayMode;
         public KeyCode[] Keys={KeyCode.Escape,KeyCode.W,KeyCode.S,KeyCode.A,KeyCode.D,KeyCode.Q,KeyCode.F,KeyCode.Space};

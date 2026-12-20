@@ -14,6 +14,7 @@ namespace HighLevelWar
         public Button Select;
         public Outline Selection;
         public UiEventListener Hover;
+        public UiPreviewFocus Focus;
         public override Type GetControllerType()=>typeof(CrownTechnologyCardController);
     }
 }

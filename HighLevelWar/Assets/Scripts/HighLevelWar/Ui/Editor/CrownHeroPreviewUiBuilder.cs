@@ -15,6 +15,7 @@ namespace HighLevelWar
             frame.pixelsPerUnitMultiplier=12;
             frame.raycastTarget=true;
             view.Panel=frame.rectTransform;
+            view.Fade=frame.gameObject.AddComponent<CanvasGroup>();
             var paper=CrownUiEditor.Image("DetailPaper",view.Panel,0,0,840,860,Color.white,true);
             paper.rectTransform.anchorMin=Vector2.zero;
             paper.rectTransform.anchorMax=Vector2.one;

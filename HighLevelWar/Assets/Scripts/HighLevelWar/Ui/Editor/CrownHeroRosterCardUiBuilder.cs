@@ -59,7 +59,8 @@ namespace HighLevelWar
             view.SlotLock.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_Icon_Lock.png");view.SlotLock.raycastTarget=false;
             foreach(var text in new[]{view.Name,view.Title,view.Status,view.RecruitmentCondition,view.RecruitmentCostPrefix,view.RecruitmentCostSuffix})text.color=CrownUiColors.Ink;
             view.RecruitmentPrompt.SetActive(false);view.SlotLock.gameObject.SetActive(false);
-            view.Hover=root.gameObject.AddComponent<UiEventListener>();CrownUiEditor.Save(view,"CrownHeroRosterCard",true);
+            view.Hover=root.gameObject.AddComponent<UiEventListener>();view.Focus=view.Select.gameObject.AddComponent<UiPreviewFocus>();
+            CrownUiEditor.Save(view,"CrownHeroRosterCard",true);
         }
     }
 }

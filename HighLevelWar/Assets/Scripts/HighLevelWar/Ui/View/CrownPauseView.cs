@@ -1,12 +1,14 @@
 using System;
 using BbxCommon.Ui;
-using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
+
 namespace HighLevelWar
 {
     public sealed class CrownPauseView : UiViewBase
     {
-        public TextMeshProUGUI Objective;public Button Resume,Settings,Menu,Surrender;
+        public RectTransform Clip, Panel;
+        public Button Outside, Log, Settings, Surrender, Menu;
         public override Type GetControllerType()=>typeof(CrownPauseController);
     }
 }

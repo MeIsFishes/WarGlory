@@ -61,7 +61,7 @@ CrownUnitCsvData.csv 的 Supply 严格按整数读取，拒绝小数配置；ICr
 
 CrownAttackCsvData的DamageSourceAttackId可引用所属单位拥有的普通攻击，DamageMultiplier配置最终投影倍率，空值维持原伤害。DamageBasis集中校验引用存在、非治疗、非技能专属且不再引用其他伤害来源，拒绝链式或循环来源。CrownAttackProfile先读取普通攻击的当前成长、属性及分类加成，再缩放伤害区间和标签伤害加成；按既有四舍五入规则处理并钳制整数上界。飞锤使用该来源，攻击分类、范围、优势规则及演出仍读取飞锤本身配置。建筑来源和组合校验同样按DamageBasis的基础值与攻击标签检查伤害区间。技能及解锁描述以Attack.DamageMultiplier或跨技能路径读取同一CSV倍率，不维护独立描述数值。
 
-主动技能从 `CrownSkillCsvData` 读取基础 SP、黄金与食物费用。食物费用列可选，空值或旧表缺少该列时费用为零。`CrownSkillRules` 在施放前检查实际 SP 和所属玩家的粮金库存，技能生效后统一扣费并结算冷却。中毒与流血共用回合开始的生命损失入口，各层独立计时。食腐由死亡结算触发，按单位占地之间的距离筛选死亡者。穿行通过标签派生地面通行标志，移动入口仍检查终点是否空闲。
+主动技能从 `CrownSkillCsvData` 读取基础 SP、黄金与食物费用。食物费用列可选，空值或旧表缺少该列时费用为零。`CrownSkillRules` 在施放前检查实际 SP 和所属玩家的粮金库存，技能生效后统一扣费并结算冷却。中毒与流血共用回合开始的生命损失入口，同种状态合并结算。食腐由死亡结算触发，按单位占地之间的距离筛选死亡者。穿行通过标签派生地面通行标志，移动入口仍检查终点是否空闲。
 
 CrownSkillCsvData.Description与CrownHeroUpgradeCsvData.Description共用CrownTechnologyText。中英文描述保存命名占位符，直接读取CSV原效果黑板的Changes、SummonChanges、RollRules、IncomingRollRules及Amount等字段；描述还可用 Upgrade.<升级Id>.<字段> 引用升级黑板。主动技能可引用SpCost、Cooldown、Cast/Target/Effect黑板与Summon配置，跨技能的Skill.<id>引用用于读取原回调奖励参数。嵌套CallbackBlackboard经统一TaskBlackboardInjection解析，不维护展示数值副本。模板仅描述战斗属性与触发机制，视觉时序仍由原演出配置负责。
 
@@ -484,7 +484,7 @@ CrownStatusCatalog 按战局索引科技的 StatusSource 和技能效果黑板�
 
 `CrownBuffRules.CollectVisible` 将单位效果写入调用方复用的列表，只补全展示副本。计数未达阈值的疲劳、首次反击、消耗标记与成长计数不占图标。组装、拆卸、战场楷模保留等待生效阶段。技能来源取 `skill-status:` 后的技能 ID，瞄准的移动与武器修正合成一项。枪阵、强行军与青春永驻读取科技配置。授勋、换装、摆摊、生命汲取、临时护盾、引导与召唤从已有属性来源或单位字段派生显示，不另建计时器。
 
-`SameStatus` 按图标和正负类型归并，通用 `buff:` 记录还要求来源键相同。`DescribeStatus` 提供本地化效果、在场来源与解除条件。`RemainingTurns` 区分持有者回合末、施法者回合初和待激活的时点。引燃、流血和中毒的 `Stacks` 保存剩余结算次数，`DisplayStacks` 将单条记录按一层展示。通用限时效果直接读取实际叠层。
+`SameStatus` 按图标和正负类型归并，通用 `buff:` 记录还要求来源键相同。`DescribeStatus` 对单层状态显示本地化效果、在场来源与适用的解除条件。多层状态只显示增减益类型、总层数和一份效果说明，中毒与流血各自汇总有效记录的 `EffectAmount`。`RemainingTurns` 区分持有者回合末、施法者回合初和待激活的时点。引燃、流血和中毒的 `Stacks` 保存剩余结算次数，`DisplayStacks` 将单条记录按一层展示。通用限时效果直接读取实际叠层。
 
 精良武器的 FineWeapons 动画开启 PlaySkillFrameSequence。技能事件按帧时长选姿势，表现跨度取动作与三层特效时长的最大值。CrownAnimationPairedOverlayPresentation 从 Overlay、TargetOverlay 和 TargetBackdrop 读取砧面火星、金锤和光柱。CrownAnimationRules 预载三项 Impact 与换装后的待机动画。CrownBoardController 在目标反馈更新后分别采样光柱与金锤，独立记录帧事件进度。CrownShaderFromConfig 读取下落高度、角度、击打时刻及火花参数。第二帧通过 CrownAnimationSound 播放 Crown_ForgeAnvil。换装节点把目标快照写入技能动画事件。CrownPresentation 在 InteractionBackdrop.Delay 到达时应用快照。Forge_WhiteColumn 复用出生光柱的第 3 至 12 帧，首帧播放光柱声。UniformScale 同时缩放宽高，普通征募沿用原配置。
 
@@ -494,7 +494,7 @@ CrownStatusCatalog 按战局索引科技的 StatusSource 和技能效果黑板�
 
 青春永驻在技能完成事件中为两种甘露共用一个临时攻击来源，重复施放只刷新来源，并在单位所属回合结束时移除。沙漠之舟由骆驼被动监听己方回合结束事件，以单位占地距离筛选友军。原事件上下文按技能来源和目标收集已处理目标，重叠范围只恢复一次。关键入口为 CrownBuffRules.Dispatch、TaskCrownPassiveListener 和 CrownTechnologyEffects。
 
-毒素从 `CrownSkillCsvData.PassiveBlackboard` 读取每层伤害、剩余回合与叠层上限，并共用 `CrownHitPoison`。新施加的每层毒素在命中或近战反施时记录施毒者受剧毒科技修正后的伤害。持有者在 `DamageCompleted` 保留原有命中施毒，在 `DamagePreparing` 对攻击自己的敌方近战攻击者反施一层。攻击组以已处理目标去重，反施先于本击的护盾、护甲和死亡结果。中毒在目标所属回合开始时扣除生命。满层时刷新最早到期的一层，旧快照的超额层在下一次施毒时收敛。关键入口为 `TaskCrownPassiveListener`、`TaskOnceCrownHitStatus` 和 `CrownBuffRules.AddLifeLossLayer`。
+毒素从 `CrownSkillCsvData.PassiveBlackboard` 读取每层伤害、剩余回合与叠层上限，并共用 `CrownHitPoison`。新施加的每层毒素在命中或近战反施时记录施毒者受剧毒科技修正后的伤害。持有者在 `DamageCompleted` 保留原有命中施毒，在 `DamagePreparing` 对攻击自己的敌方近战攻击者反施一层。攻击组以已处理目标去重，反施先于本击的护盾、护甲和死亡结果。目标所属回合开始时，`CrownBuffRules.TickLifeLossLayers` 按中毒和流血在列表中首次出现的顺序处理，每种状态汇总当前损失并调用一次 `CrownCombatRules.ApplyEffectLifeLoss`。各层独立计时，到期层参与本次合计后移除。合并事件取最后一个贡献者，累计损失达到当前生命时则保留达到该值的来源。满层时刷新最早到期的一层，旧快照的超额层在下一次施毒时收敛。关键入口为 `TaskCrownPassiveListener`、`TaskOnceCrownHitStatus` 和 `CrownBuffRules.AddLifeLossLayer`。
 
 疲劳待机复用模型表`ActionGroups`的`Fatigue=实际动画组`请求映射，不新增模型字段。`CrownAnimationRules.IdleGroup`依据单位存活、疲劳和实际映射选择请求组；未配置映射时保留普通待机；当前构装体不配置Fatigue组，沿普通Idle播放且免疫疲劳。已配置组必须为Idle类型且含两张不同帧。控制器组切换复用原准备与释放流程，受击恢复和表现资源准备沿同一选择。既有表现快照使第三轮演出完成前仍显示原状态，结束后使用已提交疲劳，所属回合清除后恢复。关键入口：`CrownAnimationRules.IdleGroup`、`CrownUnitController.UnitStatus`、`CrownUnitModelRules.ValidateCatalog`。当前模型映射覆盖帝国长矛兵、弓箭手、侦察骑兵、征召农兵、剑士、法师、骑士、飞龙骑士、长弓卫队，共享牧师及共和国持矛民兵、持剑民兵、普通及塔盾持弩民兵、长戟兵、战锤兵、公民骑兵、手枪骑兵、飞马骑士、刺客及共享猎鹰，以及北境猎人、边防军、射击军、维京人战士、维京人持斧战士、苦修士、冰女巫、半猛犸、北极熊、僧侣战士、正教牧师、冰霜巨龙、冰霜双足飞龙、熊骑兵与波耶铁骑，以及哥布林小子、掷矛兵、重装哥布林、萨满、大祭司、食人魔、蝙蝠、重装野猪骑士、食人魔战士和野猪骑士，以及艾略特、罗宾汉、威尔、卡尔全部等级，共六十六套外观、七十一条模型规则；威尔五级大篷车规则与本级普通规则共用人物疲劳组，移动仍使用原车队外观。
 
@@ -579,9 +579,9 @@ TMP反馈材质绑定CrownChineseSerifFont原图集，使用TextMeshPro/Distance
 正式占领结算在据点易主后派发 SettlementCaptured，游牧扩张以本地部署格规则逐个检查候选单位，从可部署候选中抽取并调用普通单位出生入口。无合法格时无出生、无随机消耗。关键入口为 CrownActionRules.Capture、CrownEconomyRules.LocalDeploymentCell 和 CrownTechnologyEffects。
 
 ## 4. 所属GameStage
-棋盘镜头由 `CrownBoardController` 管理，`CrownBoardView.Mapnnput` 引用Builder保存的视口EventTrigger；手势与边缘平移见本章选择、群体指令与地图导航。滚轮以指针位置缩放，倍率及边界按地图尺寸、视口和底部HUD计算；WASD沿同一边界平移。默认局部倍率并朝观察方大本营定位，全图按钮显式适配地图，聚焦选中位位恢复局部倍率下限。单位攻击、反击、散射和技能表现不修改镜头位置或缩放；键盘导航在不能下达指令的演出阶段仍独立处理，中键拖动、滚轮和边缘平移继续使用 CanNavigate。模态、确认、文本输入及原有据点特殊演出继续限制导航；镜头不写入规则 State。
+棋盘镜头由 `CrownBoardController` 管理，`CrownBoardView.MapInput` 引用Builder保存的视口EventTrigger；手势与边缘平移见本章选择、群体指令与地图导航。滚轮以指针位置缩放，倍率及边界按地图尺寸、视口和底部HUD计算；WASD沿同一边界平移。默认局部倍率并朝观察方大本营定位，聚焦选中单位恢复局部倍率下限。单位攻击、反击、散射和技能表现不修改镜头位置或缩放；键盘导航在不能下达指令的演出阶段仍独立处理，中键拖动、滚轮和边缘平移继续使用 CanNavigate。模态、确认、文本输入及原有据点特殊演出继续限制导航；镜头不写入规则 State。
 
-HUD 的地图视口为顶部资源栏保留空间，资源栏、左下属性卡、右下羊皮纸指令区与独立结束回合按钮由静态Prefab提供；辅助命令收进战场工具。`CrownUiSceneAssets.BuildBoardScene` 在导出前要求主场景恰有一个GameEngine。正式主场景使用CrownBootstrap。
+HUD 的地图视口为顶部资源栏保留空间，资源栏、左下属性卡与右下独立结束回合按钮由静态Prefab提供；战场工具通过 CrownPauseController 提供战斗日志、设置、投降与返回主菜单。`CrownUiSceneAssets.BuildBoardScene` 在导出前要求主场景恰有一个GameEngine。正式主场景使用CrownBootstrap。
 
 CrownBaseStage 承担配置、前端设置与音频，CrownBattleStage 承担状态、规则和棋盘 Un。Editor 战斗入口包括 Assets/Resources/Editor/UnitAnimationTest.asset 和 Assets/Resources/Editor/DesertVsWerewolf.asset。沙漠对狼人使用 CrownBattleStageEntryAsset，在林岭争途中部的南北两路部署双方部队。满级穆萨和布莱克在北路相对，保留全部升级点供开局选择。该入口启用全科技和本地轮流控制，关闭地图默认驻军。Editor 正向规则烟测通过菜位 Tools/HighLevelWar/Verify Current Rules 或 CrownRulesVerification.Run(entryPath) 执行，默认读取 Assets/Resources/Editor/UnitAnimationTest.asset。统一入口按当前配置初始化独立战局，检查合法移动、招募产生或预留批次、研发记录、攻击伤害、治疗恢复、技能效果执行、建设记录、An 指令提交和回合推进；研发场景使用未预先完成科技的独立状态；An 场景从入口中选择具有可选角色配置的玩家。夹具只使用入口显式位位，不加载地图守军，不进入 Play Mode。候选由公开规则查询；没有适用候选的场景返回 SKnP，不记为通过。检查采用操作成功和配置推导结果，不固定平衡数值、界面尺寸、策略选择或时间基线，也不检查排除性预期。配置加载与恢复集中在 CrownVerificationDataScope，战斗 Component、位位和表现对象沿现有对象池生命周期回收。
 

@@ -35,10 +35,11 @@ namespace HighLevelWar
         private Material headquartersRoadMaterial;
         public float ResourceBarHeight=>m_View.ResourcePanel.rect.height;
         internal RectTransform ResourceBar=>m_View.ResourcePanel;
-        internal Vector3 UnitInfoVisibleTop
+        internal Vector3? UnitInfoVisibleTop
         {
             get
             {
+                if(!m_View.UnitPanel.activeInHierarchy)return null;
                 var panel=(RectTransform)m_View.UnitPanel.transform;
                 return panel.TransformPoint(new Vector2(panel.rect.center.x,panel.rect.yMax-PanelFrameInset(panel)));
             }
@@ -113,8 +114,6 @@ namespace HighLevelWar
         private CrownCell destination,inspected;
         private CrownAction? pending;
         private bool resultShown;
-        private int threatMode;
-        private readonly HashSet<CrownCell> threats=new();
         private int animatedActor=-1,animatedTarget=-1;
         private readonly HashSet<int> animatedTargets=new();
         private CrownSpriteVisual CombatProjectile=>activeCombatEffects!=null?activeCombatEffects.Effects.Projectile:m_View.Projectile;
@@ -241,9 +240,7 @@ namespace HighLevelWar
             scroll.callback.AddListener(data=>ScrollMap((PointerEventData)data));m_View.MapInput.triggers.Add(scroll);
             m_View.Tools.onClick.AddListener(()=>
             {
-                if(!CanNavigate())return;
-                ToggleToolDropdown();
-                if(m_View.ToolPanel.activeSelf)m_View.ToolPanel.transform.SetSiblingIndex(m_View.ConfirmPanel.transform.GetSiblingIndex()-1);
+                if(CanNavigate())UiApi.GetUiController<CrownPauseController>().Show();
             });
             m_View.Cancel.onClick.AddListener(Cancel);
             m_View.Confirm.onClick.AddListener(Confirm);
@@ -267,32 +264,10 @@ namespace HighLevelWar
             m_View.UnitTagHover.AddCallback(EUiEvent.Hover,_=>ShowUnitAttribute(7,(RectTransform)m_View.UnitTagHover.transform));
             m_View.UnitTagHover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform));
             m_View.HeroExperienceHover.AddCallback(EUiEvent.Hover,_=>ShowHeroExperienceTooltip());
-            m_View.ToggleInfo.onClick.AddListener(()=>
-            {
-                if(selected<0)return;
-                bool show=!m_View.UnitPanel.activeSelf;SetUnitPanelVisible(show);
-                if(show)RefreshUnitIconSurface();
-            });
-            m_View.Threat.onClick.AddListener(()=>{if(component?.State==null || component.State.Phase==CrownPhase.Presenting)return;threatMode=(threatMode+1)%3;Refresh();});
-            m_View.FullMap.onClick.AddListener(()=>
-            {
-                if(!CanNavigate())return;
-                var map=CrownBoardRules.Map(component.State);var viewport=m_View.MapViewport;
-                float availableHeight=viewport.rect.height;
-                float scale=Mathf.Min(viewport.rect.width/(map.Width*48+48),availableHeight/(map.Height*48+48));
-                spriteViewport.Zoom=CrownMapZoom.Clamp(scale);spriteViewport.Pan=Vector2.zero;SetUnitPanelVisible(false);CloseToolDropdown();
-            });
-            m_View.Objective.onClick.AddListener(()=>UiApi.GetUiController<CrownPauseController>().Show());
             m_View.VillageProduction.onClick.AddListener(OpenVillageProduction);
             m_View.Technology.onClick.AddListener(()=>OpenHeadquarters(false));
-            m_View.MythicRitual.onClick.AddListener(OpenMythicRitual);
-            m_View.MythicRitualHover.AddCallback(EUiEvent.Hover,_=>UiApi.GetUiController<CrownAttributeTooltipController>().Open(
-                (RectTransform)m_View.MythicRitual.transform,LocApi.GetLocText("CROWN_RITUAL_TITLE"),RitualDescription));
             m_View.UnitOverview.onClick.AddListener(OpenUnitOverview);
-            m_View.UnitOverviewHover.AddCallback(EUiEvent.Hover,_=>OpenUnitOverview());
-            m_View.TechnologyHover.AddCallback(EUiEvent.Hover,_=>OpenHeadquarters(false));
             m_View.Headquarters.onClick.AddListener(()=>OpenHeadquarters(true));
-            m_View.HeadquartersHover.AddCallback(EUiEvent.Hover,_=>OpenHeadquarters(true));
             m_View.HeadquartersUpgradeAction.onClick.AddListener(SubmitHeadquartersUpgrade);
             var headquartersAction=(RectTransform)m_View.HeadquartersUpgradeAction.transform;
             m_View.HeadquartersUpgradeHover.AddCallback(EUiEvent.Hover,_=>
@@ -301,8 +276,7 @@ namespace HighLevelWar
                     UiApi.GetUiController<CrownAttributeTooltipController>()?.Open(headquartersAction,null,()=>headquartersUpgradeProblem);
             });
             m_View.HeadquartersUpgradeHover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(headquartersAction));
-            m_View.Pause.onClick.AddListener(()=>{pending=null;m_View.ConfirmPanel.SetActive(false);reachable.Clear();UiApi.GetUiController<CrownPauseController>().Show();});
-            m_View.Log.onClick.AddListener(()=>{if(component?.State!=null && component.UiBlockers==0 && !m_View.ConfirmPanel.activeSelf)UiApi.GetUiController<CrownLogController>().Show();});
+
         }
         protected override void OnTypographyChanged()
         {
@@ -318,10 +292,10 @@ namespace HighLevelWar
             }
             hudScale=-1;
         }
-        protected override void OnCrownShow(){SetSkillHotkeys(true);ResetInteraction();BindProjectileEvents(EcsApi.GetSingletonRawComponent<CrownBattleComponent>());infoCell=null;CloseCellTooltip();CloseVillageActions();RestoreFinalMap();hovered=null;hoverTarget=-1;attackCells.Clear();hudScale=-1;reframeSelection=false;component=null;selectionPlayer=selectionTurn=-1;selected=-1;revision=-1;cameraObserver=-1;inspected=default;destination=default;SelectedBuilding=null;threatMode=0;threats.Clear();pending=null;resultShown=false;m_View.ConfirmPanel.SetActive(false);SetUnitPanelVisible(false);
+        protected override void OnCrownShow(){SetSkillHotkeys(true);ResetInteraction();BindProjectileEvents(EcsApi.GetSingletonRawComponent<CrownBattleComponent>());infoCell=null;CloseCellTooltip();CloseVillageActions();RestoreFinalMap();hovered=null;hoverTarget=-1;attackCells.Clear();hudScale=-1;reframeSelection=false;component=null;selectionPlayer=selectionTurn=-1;selected=-1;revision=-1;cameraObserver=-1;inspected=default;destination=default;SelectedBuilding=null;pending=null;resultShown=false;m_View.ConfirmPanel.SetActive(false);SetUnitPanelVisible(false);
             ConfigureBattleMessageSorting();
             m_View.UnitAttributes.ModifyCount<CrownUnitAttributeController>(UnitAttributeGroups.Length);
-            CloseToolDropdown();if(HighLevelWarGameEngine.Instance!=null && HighLevelWarGameEngine.Instance.StageGroupReady)BindBattle();}
+            if(HighLevelWarGameEngine.Instance!=null && HighLevelWarGameEngine.Instance.StageGroupReady)BindBattle();}
         // Called by the battle Stage LoadItem, before the loading overlay is released.
         public void PrepareForStageLoad()
         {
@@ -371,7 +345,7 @@ namespace HighLevelWar
             UpdateBattleMessages(Time.unscaledDeltaTime);
             UpdatePlayerNotices(Time.unscaledDeltaTime);
             impactAudio.Prune(false);
-            UpdateHeroMenu(deltaTime);UpdateToolDropdown(deltaTime);
+            UpdateHeroMenu(deltaTime);
             UpdateBattleMessagePosition(Time.unscaledDeltaTime);
             if(component?.Terrain==null)return;
             if(component.State!=null && m_View.GlobalSkills.ItemWrapper.Count>0 && globalReady!=CanCastGlobal())RefreshGlobalSkills(component.State);
@@ -401,7 +375,7 @@ namespace HighLevelWar
                 if(!villageFromToolbar && !CanAct())CloseVillageActions();
                 else if(villageFromToolbar && villagePopup.gameObject.activeSelf)
                 {
-                    if(outsideClick)Dismiss();
+                    if(outsideClick && !RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m_View.Headquarters.transform,Input.mousePosition,camera))Dismiss();
                     if(headquartersDropdown.Update(deltaTime))CloseVillageActions();
                     else PositionHeadquartersDropdown();
                 }
@@ -448,28 +422,6 @@ namespace HighLevelWar
                 UnitDrawing(unit.Id)?.ShowShieldPulse(false);
             }
         }
-        private void LayoutTools()
-        {
-            bool explain=threatMode!=0;
-            m_View.ThreatLegend.gameObject.SetActive(explain);
-            float textHeight=explain?m_View.ThreatLegend.GetPreferredValues(m_View.ThreatLegend.text,300,0).y:0;
-            float extra=explain?textHeight+24:0;
-            var panel=(RectTransform)m_View.ToolPanel.transform;
-            float height=512+extra;
-            if(!Mathf.Approximately(panel.rect.height,height)){panel.sizeDelta=new Vector2(380,height);hudScale=-1;}
-            float top=height*.5f;
-            SetToolPosition(m_View.FullMap,top-62);
-            SetToolPosition(m_View.Objective,top-126);
-            SetToolPosition(m_View.Threat,top-190);
-            SetToolPosition(m_View.Log,top-254-extra);
-            SetToolPosition(m_View.ToggleInfo,top-318-extra);
-            SetToolPosition(m_View.Pause,top-382-extra);
-            SetToolPosition(m_View.MythicRitual,top-446-extra);
-            m_View.ThreatLegend.rectTransform.sizeDelta=new Vector2(300,textHeight);
-            m_View.ThreatLegend.rectTransform.anchoredPosition=new Vector2(0,top-230-textHeight*.5f);
-        }
-        private static void SetToolPosition(UnityEngine.UI.Button button,float y)
-        {((RectTransform)button.transform).anchoredPosition=new Vector2(0,y);}
         private int m_HudResourceCount=-1;
         private void LayoutHud()
         {
@@ -488,12 +440,6 @@ namespace HighLevelWar
             ScaleHudPart(infoRect,scale,UnitInfoPosition(m_View,scale));
             var endRect=(RectTransform)m_View.EndTurn.transform;
             ScaleHudPart(endRect,scale,new Vector2(-24-80*scale,24+endRect.rect.height*.5f*scale));
-            // Keep the dropdown below the header and within the viewport.
-            var toolRect=(RectTransform)m_View.ToolPanel.transform;
-            float toolHalf=toolRect.rect.height*.5f*scale;
-            float toolCenter=resourceHeight+12+toolHalf;
-            toolCenter=Mathf.Clamp(toolCenter,toolHalf+24,Mathf.Max(toolHalf+24,height-toolHalf-24));
-            ScaleHudPart(toolRect,scale,new Vector2(-24-toolRect.rect.width*.5f,-toolCenter));
             m_View.ResourcePanel.sizeDelta=new Vector2(0,resourceHeight);
             m_View.ResourcePanel.anchoredPosition=new Vector2(0,-resourceHeight*.5f);
             m_View.MapViewport.offsetMax=new Vector2(0,-resourceHeight);
@@ -535,6 +481,10 @@ namespace HighLevelWar
             int player=CrownObserver.PanelPlayer(state);
             if(!upgrade && !CrownTechnologyRules.HasCatalog(state.Armies[player].Info.Faction))return;
             var home=CrownTechnologyRules.Headquarters(state,player);
+            var tech=UiApi.GetUiController<CrownTechnologyController>();
+            if(upgrade && villageFromToolbar){headquartersDropdown.Dismiss();return;}
+            if(!upgrade && tech.IsShown()){tech.Dismiss();return;}
+            if(upgrade)tech.Hide();else CloseVillageActions();
             if(upgrade){if(home!=null)ShowVillageActions(home.Id,true);}
             else {UiApi.GetUiController<CrownTechnologyController>().Open((RectTransform)m_View.Technology.transform,component);}
         }
@@ -1706,7 +1656,6 @@ namespace HighLevelWar
             if(s.Phase==CrownPhase.Presenting && !CanAct()){if(cancel && CrownPresentation.Skip(component))StopConstructionAudio();NavigateMapFromKeyboard(deltaTime);return;}
             if(cancel)
             {
-                if(m_View.ToolPanel.activeSelf){toolDropdown.Dismiss();return;}
                 if(CancelHeroMenu())return;
                 if((villageFromToolbar?m_View.HeadquartersMenu:m_View.VillageActions).gameObject.activeSelf)
                 {
@@ -1786,7 +1735,6 @@ namespace HighLevelWar
             // Prefer one contiguous area; each cut keeps the largest remaining rectangle.
             ExcludeHud(ref safe,(RectTransform)m_View.GlobalSkills.transform);
             ExcludeHud(ref safe,(RectTransform)m_View.UnitPanel.transform);
-            ExcludeHud(ref safe,(RectTransform)m_View.ToolPanel.transform);
             ExcludeHud(ref safe,(RectTransform)m_View.Tools.transform);
             ExcludeHud(ref safe,(RectTransform)m_View.EndTurn.transform);
             ExcludeHud(ref safe,m_View.ConfirmationCard);
@@ -1866,7 +1814,7 @@ namespace HighLevelWar
             bool obscured=!viewport.Contains(bounds.min) || !viewport.Contains(bounds.max) ||
                 OverlapsHud(bounds,(RectTransform)m_View.GlobalSkills.transform) ||
                 OverlapsHud(bounds,(RectTransform)m_View.UnitPanel.transform) ||
-                OverlapsHud(bounds,(RectTransform)m_View.ToolPanel.transform) || OverlapsHud(bounds,(RectTransform)m_View.Tools.transform) ||
+                OverlapsHud(bounds,(RectTransform)m_View.Tools.transform) ||
                 OverlapsHud(bounds,(RectTransform)m_View.EndTurn.transform);
             if(!zoomIn && !obscured)return;
             spriteViewport.Pan+=zoomIn?NavigationRect().center-bounds.center:SelectionShift(bounds,map);
@@ -1879,7 +1827,6 @@ namespace HighLevelWar
             framingRegions.Add(Rect.MinMaxRect(viewport.xMin+24,viewport.yMin+24,viewport.xMax-24,viewport.yMax-24));
             CutFramingRegion((RectTransform)m_View.GlobalSkills.transform);
             CutFramingRegion((RectTransform)m_View.UnitPanel.transform);
-            CutFramingRegion((RectTransform)m_View.ToolPanel.transform);
             CutFramingRegion((RectTransform)m_View.Tools.transform);
             CutFramingRegion((RectTransform)m_View.EndTurn.transform);
             CutFramingRegion(m_View.ConfirmationCard);
@@ -1960,7 +1907,7 @@ namespace HighLevelWar
             if(m_Destroying)return;
             spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
         }
-        protected override void OnUiHide(){ClearUnitStatuses();detailPortrait.Clear(m_View.Portrait);CloseCellTooltip();displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();changed.RebindTarget(null);resourcePreviewChanged.RebindTarget(null);unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
+        protected override void OnUiHide(){ClearUnitStatuses();detailPortrait.Clear(m_View.Portrait);CloseCellTooltip();displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);ResetTerritoryPresentation();changed.RebindTarget(null);resourcePreviewChanged.RebindTarget(null);unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
         private void BuildBoard()
         {
             ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
@@ -2046,12 +1993,12 @@ namespace HighLevelWar
             if(index<0 || (!fromToolbar && !CanAct()))return;
             if(villageFromToolbar!=fromToolbar)CloseVillageActions();
             var popup=fromToolbar?m_View.HeadquartersMenu:m_View.VillageActions;
-            if(fromToolbar)headquartersDropdown.Open(!popup.gameObject.activeSelf);
+            if(fromToolbar){CloseCellTooltip();headquartersDropdown.Open(!popup.gameObject.activeSelf);}
             villageFromToolbar=fromToolbar;
             HideConstructionInfo();villageActionId=id;villageActionFrame=Time.frameCount;
             RefreshVillageOptions(index);
             if(villageActionId==null)return;
-            popup.SetAsLastSibling();popup.gameObject.SetActive(true);
+            (fromToolbar?m_View.HeadquartersClip:popup).SetAsLastSibling();popup.gameObject.SetActive(true);
             if(fromToolbar){PositionHeadquartersDropdown();return;}
             m_View.ConstructionScroll.StopMovement();m_View.ConstructionScroll.verticalNormalizedPosition=1;
             var root=(RectTransform)transform;
@@ -2195,7 +2142,7 @@ namespace HighLevelWar
         {
             using var profile=cellInfoMarker.Auto();
             var state=component?.State;
-            if(infoCell is not CrownCell cell || state==null || component.UiBlockers>0 ||
+            if(villageFromToolbar || m_View.HeroMenu.gameObject.activeSelf || infoCell is not CrownCell cell || state==null || component.UiBlockers>0 ||
                 state.Phase is not (CrownPhase.Ready or CrownPhase.Finished))
             {
                 CloseCellTooltip();
@@ -2478,13 +2425,7 @@ namespace HighLevelWar
             bool canViewHeadquarters=CrownObserver.IsLocal(s,player) && s.Phase==CrownPhase.Ready;
             m_View.Technology.interactable=canViewHeadquarters && CrownTechnologyRules.HasCatalog(s.Armies[player].Info.Faction);
             m_View.Headquarters.interactable=canViewHeadquarters && CrownTechnologyRules.Headquarters(s,player)!=null;
-            m_View.MythicRitual.interactable=s.Phase==CrownPhase.Ready && CrownObserver.CanOrderFromPanel(s) &&
-                CrownMythicRitualRules.Enabled(s.Armies[player].Info.Faction) && CrownTechnologyRules.Headquarters(s,player)!=null;
             RefreshHeroRecruitment();
-            if(threatMode>0 && s.Phase!=CrownPhase.Presenting)CrownThreatRules.Fill(s,observer,threatMode==2,threats);else threats.Clear();
-            m_View.Threat.GetComponentInChildren<TMPro.TextMeshProUGUI>().text=threatMode==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0602"):threatMode==1?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0603"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0604");
-            m_View.ThreatLegend.text=threatMode==0?"":BbxCommon.LocApi.GetLocText("CROWN_TEXT_0605");
-            LayoutTools();
             m_View.EndLabel.text=s.Phase==CrownPhase.Finished?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0617"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0618");
             m_View.EndTurn.interactable=s.Phase==CrownPhase.Finished || (!component.UnitOrdersLocked && CrownObserver.CanControl(s) && s.Phase==CrownPhase.Ready);
             m_View.EndTurn.gameObject.SetActive(component.State.Phase!=CrownPhase.Presenting);
@@ -2520,7 +2461,6 @@ namespace HighLevelWar
             foreach(var cell in movePreviewCells)AddCell(cell);
             foreach(var cell in groupMoveCells)AddCell(cell);
             foreach(var cell in attackHints.Keys)AddCell(cell);
-            foreach(var cell in threats)AddCell(cell);
             // A legal target colours its entire footprint, even its tiles outside the attack grid.
             if(unit!=null)foreach(int index in occupiedIndices)AddIndex(index);
             if(building!=null){AddCell(building.Anchor);foreach(var member in building.Members)AddCell(member);}
@@ -2540,12 +2480,6 @@ namespace HighLevelWar
             }
         }
 
-        internal void RefreshRitualFootprint()
-        {
-            var state=component?.State;
-            if(state!=null && state.Phase==CrownPhase.Ready && cellOccupants!=null)
-                RefreshSelectionHints(CrownBoardRules.Map(state),state,false,CrownObserver.Player(state));
-        }
         private CrownUnitState RefreshSelectionHints(CrownMapDefinition map,CrownBattleState shown,bool presenting,int observer)
         {
             var s=component.State;
@@ -2597,7 +2531,7 @@ namespace HighLevelWar
                     if(!b.Contains(new CrownCell(cell.X,cell.Y-1)))edges|=4;if(!b.Contains(new CrownCell(cell.X,cell.Y+1)))edges|=8;
                 }
                 bool blue=groupMoveCells.Contains(cell) || movePreviewCells.Contains(cell);
-                int targetPreview=healCells.Contains(cell)?7:attackCells.Contains(cell)?1:threats.Contains(cell)?threatMode+2:0;
+                int targetPreview=healCells.Contains(cell)?7:attackCells.Contains(cell)?1:0;
                 var occupant=cellOccupants[i];
                 if(!blue && previewActive && occupant!=null)
                 {

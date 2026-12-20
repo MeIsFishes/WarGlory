@@ -71,15 +71,15 @@ namespace HighLevelWar
         internal void Preview(string unitId,CrownUnitBonusRowController row)
         {
             if(!IsShown() || Dropdown.IsClosing || unitId==null)return;
-            UiApi.GetUiController<CrownHeroPreviewController>().Open(m_Battle,m_View.Panel,unitId,m_Player,row);
+            UiApi.GetUiController<CrownHeroPreviewController>().Open(m_Battle,m_View.Panel,unitId,m_Player,(RectTransform)row.transform,row);
         }
         private void Layout()
         {
             var board=UiApi.GetUiController<CrownBoardController>();
-            var parent=(RectTransform)m_View.Panel.parent;
+            var parent=(RectTransform)m_View.SlideClip.parent;
             float scale=Mathf.Clamp((parent.rect.width-48)/(m_View.Panel.rect.width+CrownHeroPreviewController.Width),.1f,1);
-            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,scale:scale,
-                above:board?.UnitInfoVisibleTop,bottomInset:board?.PanelFrameInset(m_View.Panel)??0);
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,m_View.SlideClip,scale:scale,
+                above:board?.UnitInfoVisibleTop,bottomInset:board?.PanelFrameInset(m_View.Panel)??0,maxHeight:872);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
@@ -97,7 +97,6 @@ namespace HighLevelWar
                 Dismiss();
             }
             if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
-            Dropdown.TrackHover(deltaTime,inside);
             if(Dropdown.Update(deltaTime))Hide();
             else Layout();
         }

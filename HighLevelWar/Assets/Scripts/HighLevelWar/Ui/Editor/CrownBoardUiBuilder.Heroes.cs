@@ -8,9 +8,9 @@ namespace HighLevelWar
         private static void AddHeroRecruitment(CrownBoardView view,RectTransform root)
         {
             view.Hero=CrownUiEditor.Button("Hero",view.ResourcePanel,"",0,0,64);((RectTransform)view.Hero.transform).sizeDelta=new Vector2(64,56);
-            view.HeroHover=view.Hero.gameObject.AddComponent<UiEventListener>();
             DrawHeroToolbarIcon(view.Hero.transform);
-            view.HeroMenu=CrownUiEditor.Image("HeroMenu",root,0,0,464,392,Color.white,true).rectTransform;view.HeroMenu.GetComponent<Image>().raycastTarget=true;
+            view.HeroClip=CrownUiEditor.DropClip(root,"HeroClip",464,392);
+            view.HeroMenu=CrownUiEditor.Image("HeroMenu",view.HeroClip,0,0,464,392,Color.white,true).rectTransform;view.HeroMenu.GetComponent<Image>().raycastTarget=true;
             view.HeroMenu.GetComponent<Image>().pixelsPerUnitMultiplier=12;
             var paper=CrownUiEditor.Image("Paper",view.HeroMenu,0,0,452,380,Color.white,true);
             paper.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");paper.pixelsPerUnitMultiplier=12;paper.raycastTarget=false;

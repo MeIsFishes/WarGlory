@@ -26,6 +26,7 @@ namespace HighLevelWar
             view.Recruit.navigation=new Navigation { mode=Navigation.Mode.None };
             view.Recruit.interactable=false;
             AddPrices(view,root);
+            view.Focus=view.Recruit.gameObject.AddComponent<UiPreviewFocus>();
             CrownUiEditor.Save(view,"CrownUnitBonusRow",true);
         }
 

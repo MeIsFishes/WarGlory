@@ -227,7 +227,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5072501809590945535}
+  - {fileID: 6956261564293385715}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -254,13 +254,67 @@ MonoBehaviour:
   - {fileID: 5029758598188201203}
   - {fileID: 3481269573792682795}
   - {fileID: 635636600143795635}
+  - {fileID: 445066837492998733}
   Panel: {fileID: 5072501809590945535}
   Paper: {fileID: 764424394685984141}
+  SlideClip: {fileID: 6956261564293385715}
   Title: {fileID: 7433141384780452021}
   Groups: {fileID: 5309271348948740203}
   BonusIcons: {fileID: 7744189526476649726}
   BonusBar: {fileID: 6523209989963127109}
   Scroll: {fileID: 3357896528105581384}
+--- !u!1 &2237240981165441315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 7
+  m_Component:
+  - component: {fileID: 6956261564293385715}
+  - component: {fileID: 985997917046220398}
+  m_Layer: 0
+  m_HasEditorInfo: 1
+  m_Name: OverviewClip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6956261564293385715
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2237240981165441315}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5072501809590945535}
+  m_Father: {fileID: 8455050268933303839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1000, y: 872}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &985997917046220398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2237240981165441315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &2694864603136587148
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,6 +800,7 @@ GameObject:
   - component: {fileID: 5072501809590945535}
   - component: {fileID: 6126405706213981605}
   - component: {fileID: 3740559124113525768}
+  - component: {fileID: 445066837492998733}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Panel
@@ -769,7 +824,7 @@ RectTransform:
   - {fileID: 764424394685984141}
   - {fileID: 7300117508797307790}
   - {fileID: 9029363275647587499}
-  m_Father: {fileID: 8455050268933303839}
+  m_Father: {fileID: 6956261564293385715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -814,6 +869,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 12
+--- !u!114 &445066837492998733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5542604233842893179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19edb3b871eba1240a2b4ad9517d7880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Control: {fileID: 0}
+  Label: {fileID: 0}
+  Primary: 0
 --- !u!1 &6447551824823908843
 GameObject:
   m_ObjectHideFlags: 0

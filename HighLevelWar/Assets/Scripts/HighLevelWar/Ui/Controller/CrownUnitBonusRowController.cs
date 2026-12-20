@@ -8,7 +8,8 @@ namespace HighLevelWar
         private string m_Id;
         protected override void OnCrownInit()
         {
-            m_View.Hover.AddCallback(EUiEvent.Hover,_=>Preview());
+            m_View.Focus.Changed=active=>{if(active)Preview();};
+            m_View.Hover.AddCallback(EUiEvent.PointerEnter,_=>Preview());
             m_View.Hover.AddCallback(EUiEvent.PointerClick,e=>
             {
                 if(!e.dragging && e.button==UnityEngine.EventSystems.PointerEventData.InputButton.Left)

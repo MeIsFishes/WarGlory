@@ -19,14 +19,14 @@ namespace HighLevelWar
                 flag.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Flag_"+(i==0?"Empire":"Republic")+".png");flag.preserveAspect=true;
                 v.FactionEmblems[i]=flag;
             }
-            v.Options=new Button[10];v.Keys=new Button[8];v.Values=new Slider[10];v.ValueLabels=new TextMeshProUGUI[10];
+            v.Options=new Button[11];v.Keys=new Button[8];v.Values=new Slider[10];v.ValueLabels=new TextMeshProUGUI[10];
             v.Tabs=new Button[4];v.Pages=new GameObject[4];
             string[] tabs={"CROWN_TEXT_0918","CROWN_TEXT_0919","CROWN_TEXT_0920","CROWN_TEXT_0921"};
             for(int i=0;i<4;i++)
             {
                 v.Tabs[i]=CrownUiEditor.Button("Tab"+i,panel,tabs[i],-650+i*245,325,225);
-                var colors=v.Tabs[i].colors;colors.disabledColor=new Color(.3f,.66f,.76f);v.Tabs[i].colors=colors;
                 v.Pages[i]=CrownUiEditor.Rect("Page"+i,panel,0,-10,1560,600).gameObject;
+                CrownUiEditor.Image("CurrentTab",v.Pages[i].transform,-650+i*245,313,145,3,new Color32(250,213,138,255));
                 var paper=CrownUiEditor.Image("Paper",v.Pages[i].transform,i==2?0:-270,-10,i==2?1540:1000,600,Color.white,true);
                 paper.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");paper.pixelsPerUnitMultiplier=12;paper.raycastTarget=true;
             }
@@ -34,6 +34,7 @@ namespace HighLevelWar
             AddValue(v,4,2,190,"CROWN_TEXT_0925",350,1100,true);AddValue(v,5,2,85,"CROWN_TEXT_0926",.5f,2,false);
             AddValue(v,9,3,95,"CROWN_TEXT_0927",0,1,false);
             AddOption(v,6,0,210,"CROWN_TEXT_0928");AddOption(v,7,0,105,"CROWN_TEXT_0929");AddOption(v,8,3,200,"CROWN_TEXT_0931");
+            AddOption(v,10,3,-10,"CROWN_UI_REDUCE_MOTION");
             var hint=CrownUiEditor.Text("DisplayHint",v.Pages[0].transform,"CROWN_TEXT_0932",-270,-95,870,90,22);hint.color=CrownUiEditor.Ink;
             for(int i=0;i<8;i++)v.Keys[i]=CrownUiEditor.Button("Key"+i,v.Pages[2].transform,"",415,240-i*59,650);
             var statusPaper=CrownUiEditor.Image("StatusPaper",panel,-265,-358,1030,86,Color.white,true);

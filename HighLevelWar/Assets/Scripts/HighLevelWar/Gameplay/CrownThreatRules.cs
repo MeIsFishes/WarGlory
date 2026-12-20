@@ -6,12 +6,6 @@ namespace HighLevelWar
     /// <summary>Only known enemies and known obstacles influence this range illustration. No attack or RNG is executed.</summary>
     public static class CrownThreatRules
     {
-        public static void Fill(CrownBattleState state,int observer,bool afterMove,HashSet<CrownCell> result)
-        {
-            result.Clear();
-            foreach(var unit in state.Units)
-                AppendUnit(state,observer,unit,afterMove,false,result);
-        }
         /// <summary>Known reach for one unit. Next-own-turn mode excludes expired movement buffs,
         /// reloading units and passive guards, and includes possible scatter landing cells.
         /// It ignores unit occupancy conservatively: units may vacate their cells before then.</summary>

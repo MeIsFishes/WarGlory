@@ -576,7 +576,7 @@ namespace HighLevelWar
             var type=CrownFactionAbilityRules.QueryCells(s,s.CurrentPlayer,skill,globalCells);
             if((type==ECrownSkillTarget.Enemy || type==ECrownSkillTarget.Friendly) && globalCells.Count==0)
             {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET"));return;}
-            CloseHeroMenu();CloseToolDropdown();ClearRecruitPlacement();ClearSelection();
+            CloseHeroMenu();ClearRecruitPlacement();ClearSelection();
             globalSkill=skill;
             if(type==ECrownSkillTarget.Instant)CastGlobalSkill(default);
             else
@@ -805,10 +805,6 @@ namespace HighLevelWar
                 return;
             }
             DrawInspectedArea(map);
-            var production=UiApi.GetUiController<CrownProductionController>();
-            if(production.TryRitualFootprint(out var birth))
-                for(int i=0;i<birth.Width*birth.Height;i++)
-                    PaintTarget(map,birth.CellAt(i),1,new Color(.4f,.85f,1f,.5f));
             if(hovered.HasValue && orderPlans.Exists(plan=>plan.Kind==CrownActionKind.AttackSettlementDefense))
                 PaintTarget(map,hovered.Value,6);
             if(selectedUnits.Count==1)

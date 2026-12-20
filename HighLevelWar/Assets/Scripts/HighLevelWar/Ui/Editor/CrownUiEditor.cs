@@ -17,6 +17,12 @@ namespace HighLevelWar
             rect.SetParent(parent,false);rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,.5f);
             rect.sizeDelta=new Vector2(width,height);rect.anchoredPosition=new Vector2(x,y);return rect;
         }
+        internal static RectTransform DropClip(Transform parent,string name,float width,float height)
+        {
+            var clip=Rect(name,parent,0,0,width,height);
+            clip.gameObject.AddComponent<RectMask2D>();
+            return clip;
+        }
         public static Image Image(string name,Transform parent,float x,float y,float width,float height,Color color,bool panel=false)
         {
             var image=Rect(name,parent,x,y,width,height).gameObject.AddComponent<Image>();image.color=color;image.raycastTarget=false;
@@ -108,13 +114,21 @@ namespace HighLevelWar
         }
         public static void Save(UiViewBase view,string name,bool preload=false,float buttonPixelsPerUnit=0)
         {
+            bool styled=view is CrownMenuView or CrownSettingsView or CrownSetupView or CrownSetupPlayerRowView
+                or CrownSetupMapRowView or CrownLoadingView or CrownBoardView or CrownPauseView or CrownLogView
+                or CrownConfirmationView or CrownResultView or CrownProductionView or CrownUnitOverviewView
+                or CrownHeroPreviewView or CrownTechnologyView or CrownUnitBonusRowView or CrownUnitCardView;
             // Preserve the paper grain while reducing glare on information surfaces.
             foreach(var image in view.GetComponentsInChildren<Image>(true))
             {
                 if(image.sprite!=null && image.sprite.name=="Crown_UI_Parchment" && image.rectTransform.rect.width>64)
                     image.color=CrownUiColors.Parchment;
                 if(image.sprite!=null && image.sprite.name=="Crown_UI_Panel" && image.rectTransform.rect.width>100 && image.rectTransform.rect.height>60)
+                {
                     image.color*=CrownUiColors.Panel;
+                    if(styled && image.GetComponent<Button>()==null && image.color==CrownUiColors.Panel)
+                        image.gameObject.AddComponent<UiCrownSurface>();
+                }
             }
             // Normalize after the page builder has chosen its final button dimensions.
             // Stretch insets remain valid when a Controller later resizes the button.
@@ -133,7 +147,25 @@ namespace HighLevelWar
                 label.enableAutoSizing=true;label.fontSizeMax=label.fontSize;label.fontSizeMin=Mathf.Min(label.fontSize,20);
                 var graphic=button.targetGraphic as Image;
                 if(graphic!=null && graphic.sprite!=null && (graphic.sprite.name=="Crown_UI_Panel" || graphic.sprite.name=="Crown_UI_Parchment" || graphic.sprite.name=="Crown_UI_PrimaryButton"))
-                {graphic.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_PrimaryButton.png");graphic.color=Color.white;graphic.pixelsPerUnitMultiplier=buttonPixelsPerUnit>0?buttonPixelsPerUnit:box.rect.height>=100?12:24;label.color=Paper;}
+                {
+                    graphic.color=Color.white;
+                    label.color=Paper;
+                    if(styled)
+                    {
+                        graphic.sprite=null;
+                        graphic.type=UnityEngine.UI.Image.Type.Simple;
+                        button.transition=Selectable.Transition.None;
+                        var skin=graphic.gameObject.AddComponent<UiCrownSurface>();
+                        skin.Control=button;
+                        skin.Label=label;
+                        skin.Primary=button.name is "Start" or "Skirmish" or "Retry" or "EndTurn" or "Confirm" or "KeepDisplay";
+                    }
+                    else
+                    {
+                        graphic.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_PrimaryButton.png");
+                        graphic.pixelsPerUnitMultiplier=buttonPixelsPerUnit>0?buttonPixelsPerUnit:box.rect.height>=100?12:24;
+                    }
+                }
             }
             var root=(RectTransform)view.transform;
             if(root.sizeDelta.x>=1920 && root.sizeDelta.y>=1080)

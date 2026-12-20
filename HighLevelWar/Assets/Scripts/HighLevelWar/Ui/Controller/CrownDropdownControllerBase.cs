@@ -25,13 +25,12 @@ namespace HighLevelWar
         protected virtual void OnDropdownHide(){}
 
         protected void LayoutDropdown(CrownDropdownController dropdown,RectTransform panel,RectTransform toolbar,
-            RectTransform clip=null,float scale=1,Vector3? above=null,float bottomInset=0,float maxHeight=float.PositiveInfinity)
+            RectTransform clip,float scale=1,Vector3? above=null,float bottomInset=0,float maxHeight=float.PositiveInfinity)
         {
-            const float gap=8;
-            var frame=clip!=null?clip:panel;
-            dropdown.Frame=frame;
+            const float gap=12;
+            dropdown.Frame=clip;
             dropdown.Panel=panel;
-            var parent=(RectTransform)frame.parent;
+            var parent=(RectTransform)clip.parent;
             var anchorRect=toolbar;
             if(anchorRect==null)
             {
@@ -39,32 +38,27 @@ namespace HighLevelWar
                 anchorRect=UiCanvasViewport.GetContentRoot(canvas.gameObject);
             }
             float leftMargin=DropdownLeftMargin;
-            if(toolbar!=null && UiApi.GetUiController<CrownBoardController>() is CrownBoardController board)
+            var board=toolbar!=null?UiApi.GetUiController<CrownBoardController>():null;
+            if(board!=null)
                 leftMargin=board.DropdownPanelLeft(panel,scale);
             float anchorY=toolbar!=null?toolbar.rect.yMin-gap:anchorRect.rect.yMax-DropdownLeftMargin;
             var anchor=parent.InverseTransformPoint(anchorRect.TransformPoint(new Vector2(anchorRect.rect.xMin+leftMargin,anchorY)));
             float left=anchor.x;
             float top=anchor.y;
+            if(board!=null)top-=board.PanelTopLeftInset(panel).y*scale;
 
-            if(above.HasValue)
+            if(!float.IsPositiveInfinity(maxHeight))
             {
-                const float panelGap=12;
-                float floor=parent.InverseTransformPoint(above.Value).y+panelGap;
+                float floor=above.HasValue?parent.InverseTransformPoint(above.Value).y+gap:parent.rect.yMin+gap;
                 float height=Mathf.Clamp((top-floor)/scale+bottomInset,120,maxHeight);
                 if(!Mathf.Approximately(panel.rect.height,height))panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
-                if(clip!=null && !Mathf.Approximately(clip.rect.height,height))
-                    clip.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
             }
 
-            if(clip!=null)
-            {
-                clip.localScale=Vector3.one*scale;
-                SetTopLeft(clip,left,top,scale,scale);
-                left=clip.rect.xMin;top=clip.rect.yMax;scale=1;
-            }
-            float verticalScale=scale*Mathf.Max(.001f,dropdown.Reveal);
-            panel.localScale=new Vector3(scale,verticalScale,scale);
-            SetTopLeft(panel,left,top,scale,verticalScale);
+            clip.localScale=Vector3.one*scale;
+            if(clip.rect.size!=panel.rect.size)clip.sizeDelta=panel.rect.size;
+            SetTopLeft(clip,left,top,scale,scale);
+            // Reveal the full-size paper through the stationary mask. Never scale its corners.
+            SetTopLeft(panel,clip.rect.xMin,clip.rect.yMax+panel.rect.height*(1-dropdown.Reveal),1,1);
         }
 
         private static void SetTopLeft(RectTransform panel,float left,float top,float scaleX,float scaleY)

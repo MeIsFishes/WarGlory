@@ -12,8 +12,13 @@ namespace HighLevelWar
         protected override void OnCrownInit()
         {
             m_View.Select.onClick.AddListener(()=>select?.Invoke(id));
-            m_View.Hover.AddCallback(EUiEvent.PointerClick,data=>m_View.Select.OnPointerClick(data));
-            m_View.Hover.AddCallback(EUiEvent.Hover,_=>
+            m_View.Focus.Changed=active=>
+            {
+                if(id==null)return;
+                hover?.Invoke(id,active);
+                if(active)OpenTooltip();
+            };
+            m_View.Hover.AddCallback(EUiEvent.PointerEnter,_=>
             {
                 hover?.Invoke(id,true);
                 OpenTooltip();
@@ -40,7 +45,7 @@ namespace HighLevelWar
             if(!technology.SupportsFaction(faction))return;
             string category=technology.Building(faction)+" · "+CrownTechnologyController.TierName(faction,technology.Tier);
             string title=technology.DisplayName+"\n<size=-6>"+category+"</size>";
-            UiApi.GetUiController<CrownAttributeTooltipController>()?.Open(m_View.Icon.rectTransform,title,()=>
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.Open((RectTransform)m_View.Hover.transform,title,()=>
             {
                 var state=panel.BattleData?.State;
                 if(id!=technology.Id || state==null || !panel.IsShown())return null;
@@ -49,7 +54,7 @@ namespace HighLevelWar
                 string gold=Cost("CROWN_TEXT_0703",technology.Gold,economy.Gold);
                 return "<b>"+LocApi.GetLocText("CROWN_TEXT_0955")+"</b>\n"+technology.Description+
                     CrownAttributeTooltipController.SectionBreak+"<b>"+LocApi.GetLocText("CROWN_TEXT_0956")+"</b>\n"+food+"\n"+gold;
-            },m_View.Icon.sprite);
+            },m_View.Icon.sprite,frame:CrownTooltipFrame.Dropdown,preview:true);
         }
 
         private static string Cost(string label,int amount,int available)
@@ -59,7 +64,7 @@ namespace HighLevelWar
         }
 
         private void CloseTooltip() =>
-            UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.Icon.rectTransform);
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.Hover.transform);
 
         public void Refresh(CrownBattleState state,string previewId)
         {

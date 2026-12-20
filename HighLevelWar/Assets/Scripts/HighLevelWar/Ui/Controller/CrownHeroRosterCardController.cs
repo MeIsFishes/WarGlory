@@ -9,13 +9,19 @@ namespace HighLevelWar
         private string m_UnitId;
         private int m_OwnedId;
         private Action<int> m_SelectSlot;
-        private Action<string> m_Select,m_Hover;
+        private Action<string> m_Select;
+        private Action<string,RectTransform> m_Hover;
         protected override void OnCrownInit()
         {
             m_View.Select.onClick.AddListener(()=>{if(m_SelectSlot!=null)m_SelectSlot(m_OwnedId);else m_Select?.Invoke(m_UnitId);});
-            m_View.Hover.AddCallback(EUiEvent.Hover,_=>{if(m_UnitId!=null)m_Hover?.Invoke(m_UnitId);});
+            m_View.Focus.Changed=active=>{if(active)Preview();};
+            m_View.Hover.AddCallback(EUiEvent.PointerEnter,_=>Preview());
         }
-        public void BindSlot(CrownBattleState state,int player,int index,Action<int> select,Action<string> hover)
+        private void Preview()
+        {
+            if(m_UnitId!=null)m_Hover?.Invoke(m_UnitId,(RectTransform)m_View.Hover.transform);
+        }
+        public void BindSlot(CrownBattleState state,int player,int index,Action<int> select,Action<string,RectTransform> hover)
         {
             var owned=CrownHeroRules.HeroInSlot(state,player,index,out var unitId);
             m_UnitId=unitId;m_OwnedId=owned?.Id??0;m_Select=null;m_SelectSlot=owned!=null?select:null;m_Hover=hover;Configure(false);
@@ -58,7 +64,7 @@ namespace HighLevelWar
             var content=(RectTransform)transform.parent;
             transform.position=content.TransformPoint(new Vector3(0,content.rect.yMax-40-index*88,0));
         }
-        public void BindPortrait(CrownBattleState state,int player,CrownHeroCsvData hero,int index,Action<string> select,Action<string> hover)
+        public void BindPortrait(CrownBattleState state,int player,CrownHeroCsvData hero,int index,Action<string> select,Action<string,RectTransform> hover)
         {
             if(player!=CrownObserver.PanelPlayer(state) || !CrownObserver.IsLocal(state,player))return;
             m_UnitId=hero.UnitId;m_OwnedId=0;m_SelectSlot=null;m_Select=select;m_Hover=hover;Configure(true);
@@ -90,7 +96,7 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
-            m_UnitId=null;m_OwnedId=0;m_SelectSlot=null;m_Select=m_Hover=null;m_View.Portrait.sprite=null;m_View.RecruitedCheck.SetActive(false);
+            m_UnitId=null;m_OwnedId=0;m_SelectSlot=null;m_Select=null;m_Hover=null;m_View.Portrait.sprite=null;m_View.RecruitedCheck.SetActive(false);
             m_View.DeathOverlay.gameObject.SetActive(false);m_View.RevivalCost.gameObject.SetActive(false);
             m_View.RecruitmentPrompt.SetActive(false);m_View.SlotLock.gameObject.SetActive(false);
         }

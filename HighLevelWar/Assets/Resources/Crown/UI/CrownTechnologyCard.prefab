@@ -145,7 +145,8 @@ MonoBehaviour:
   Name: {fileID: 7075157206900026902}
   Select: {fileID: 8770843387259897592}
   Selection: {fileID: 5124851880597916352}
-  Hover: {fileID: 1481748708258952121}
+  Hover: {fileID: 7710235158303062883}
+  Focus: {fileID: 2135396476031619988}
 --- !u!1 &1352159306260976813
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,7 +472,6 @@ GameObject:
   - component: {fileID: 2984925740473653260}
   - component: {fileID: 4595166676957633570}
   - component: {fileID: 6509387295873209471}
-  - component: {fileID: 1481748708258952121}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Icon
@@ -521,7 +521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -537,19 +537,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1481748708258952121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6670195106366628873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ecf60e366a2681429ea8dde277a537d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ForwardScrollDrag: 0
 --- !u!1 &7463341947143154306
 GameObject:
   m_ObjectHideFlags: 0
@@ -562,6 +549,8 @@ GameObject:
   - component: {fileID: 490975521519097984}
   - component: {fileID: 1759202938509693656}
   - component: {fileID: 8770843387259897592}
+  - component: {fileID: 7710235158303062883}
+  - component: {fileID: 2135396476031619988}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: HitArea
@@ -671,6 +660,31 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7710235158303062883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463341947143154306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecf60e366a2681429ea8dde277a537d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ForwardScrollDrag: 1
+--- !u!114 &2135396476031619988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463341947143154306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a68278652ec794a8dad6dd860f5906, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8195880154002188569
 GameObject:
   m_ObjectHideFlags: 0

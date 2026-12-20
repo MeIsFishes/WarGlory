@@ -9,19 +9,21 @@ namespace HighLevelWar
         private void InitHeroRecruitment()
         {
             m_View.Hero.onClick.AddListener(OpenHeroMenu);
-            m_View.HeroHover.AddCallback(EUiEvent.Hover,_=>OpenHeroMenu());
+
             m_View.VillageHeroRecruit.onClick.AddListener(()=>OpenHeroRecruitment(villageActionId,null));
         }
         private void OpenHeroMenu()
         {
+            if(m_View.HeroMenu.gameObject.activeSelf){Dropdown.Dismiss();return;}
             var state=component?.State;
             if(state==null || state.Phase==CrownPhase.Finished || component.UiBlockers>component.NonPausingUiBlockers)return;
             int player=CrownObserver.PanelPlayer(state);
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
-            UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
-            bool opening=!m_View.HeroMenu.gameObject.activeSelf;Dropdown.Open(opening);m_HeroMenuPlayer=player;m_View.HeroMenu.gameObject.SetActive(true);
-            m_View.HeroMenu.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
+            UiApi.GetUiController<CrownTechnologyController>().Hide();CloseVillageActions();
+            CloseCellTooltip();
+            Dropdown.Open(true);m_HeroMenuPlayer=player;m_View.HeroMenu.gameObject.SetActive(true);
+            m_View.HeroClip.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
         }
         private void RefreshHeroRecruitment()
         {
@@ -49,7 +51,7 @@ namespace HighLevelWar
                 var headquarters=CrownTechnologyRules.Headquarters(state,m_HeroMenuPlayer);
                 if(headquarters!=null && CrownObserver.CanOrderFromPanel(state))BeginRecruitPlacement(id,headquarters.Id);
             };
-            System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(component,m_View.HeroMenu,id,m_HeroMenuPlayer);
+            System.Action<string,RectTransform> hover=(id,source)=>UiApi.GetUiController<CrownHeroPreviewController>().Open(component,m_View.HeroMenu,id,m_HeroMenuPlayer,source);
             for(int index=0;index<CrownHeroRules.RecruitmentLimit;index++)
                 m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(index).BindSlot(state,m_HeroMenuPlayer,index,SelectRosterHero,hover);
             foreach(var hero in heroes)
@@ -85,7 +87,7 @@ namespace HighLevelWar
         }
         private void PositionHeroMenu()
         {
-            LayoutDropdown(Dropdown,m_View.HeroMenu,ResourceBar);
+            LayoutDropdown(Dropdown,m_View.HeroMenu,ResourceBar,m_View.HeroClip);
         }
         private void UpdateHeroMenu(float deltaTime)
         {
@@ -97,21 +99,7 @@ namespace HighLevelWar
             var screenPoint=UiApi.PointerScreenPosition;
             bool inside=RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m_View.Hero.transform,screenPoint,camera) ||
                 RectTransformUtility.RectangleContainsScreenPoint(m_View.HeroMenu,screenPoint,camera) || preview.ContainsPointerFor(m_View.HeroMenu,camera);
-            // Keep the connecting gaps inside the same hover group, without a fullscreen raycast cover.
-            if(!inside)
-            {
-                var groupBounds=new Bounds(m_View.HeroMenu.position,Vector3.zero);
-                Encapsulate(m_View.HeroMenu);Encapsulate((RectTransform)m_View.Hero.transform);
-                if(preview.VisiblePanelFor(m_View.HeroMenu) is RectTransform detail)
-                {
-                    Encapsulate(detail);
-                    if(preview.ActiveTooltip is RectTransform tip)Encapsulate(tip);
-                }
-                RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)transform,screenPoint,camera,out var pointer);
-                inside=groupBounds.Contains(pointer);
-                void Encapsulate(RectTransform rect){rect.GetWorldCorners(framingCorners);for(int i=0;i<4;i++)groupBounds.Encapsulate(framingCorners[i]);}
-            }
-            Dropdown.TrackHover(deltaTime,inside);
+            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
             if(Dropdown.Update(deltaTime))CloseHeroMenu();else PositionHeroMenu();
         }
         private void CloseHeroMenu()

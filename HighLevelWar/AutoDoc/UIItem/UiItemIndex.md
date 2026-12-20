@@ -48,4 +48,6 @@
 
 | `UiCanvasViewport` | 为Canvas提供固定比例内容根、区域外背景、可选的 Windows 内容区鼠标约束及实际最外沿方向查询。 |
 | [UiCombatRollIcon](UiCombatRollIcon/UiCombatRollIcon.md) | 在Image上绘制可着色、可垂直镜像的实心弯箭头，用于攻击预览总判定与攻击悬浮窗的优劣势。 |
-
+| [UiCrownSurface](UiCrownSurface/UiCrownSurface.md) | 为深蓝黄铜按钮和面板提供渐变、细边与交互反馈。 |
+| [UiCrownLaurel](UiCrownLaurel/UiCrownLaurel.md) | 在结算标题两侧绘制可着色的桂冠。 |
+| [UiPreviewFocus](UiPreviewFocus/UiPreviewFocus.md) | 让键盘聚焦触发条目详情，鼠标点击不会锁住详情。 |

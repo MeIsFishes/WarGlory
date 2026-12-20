@@ -10,7 +10,8 @@ namespace HighLevelWar
         public const float Width=840;
         private CrownBattleComponent m_Battle;
         private ListenableItemListener m_Changed;
-        private RectTransform m_Menu;
+        private RectTransform m_Menu,m_Source;
+        private CrownDetailFade fade;
         private string m_UnitId;
         private int m_Player;
         private CrownUnitBonusRowController m_Row;
@@ -18,19 +19,19 @@ namespace HighLevelWar
         protected override void InitListeners()=>
             m_Changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
 
-        internal void Open(CrownBattleComponent battle,RectTransform menu,string unitId,int player,CrownUnitBonusRowController row=null)
+        internal void Open(CrownBattleComponent battle,RectTransform menu,string unitId,int player,RectTransform source,CrownUnitBonusRowController row=null)
         {
             if(battle?.State==null || player!=CrownObserver.PanelPlayer(battle.State) ||
                 !CrownObserver.IsLocal(battle.State,player) || menu==null || !menu.gameObject.activeInHierarchy)return;
             if(IsShown() && (m_Battle!=battle || m_Player!=player || m_Menu!=menu))Hide();
             if(IsShown())
             {
-                if(m_UnitId==unitId && m_Row==row)return;
+                if(m_UnitId==unitId && m_Row==row && m_Source==source)return;
                 CloseDetailHover();
                 m_Row?.SetPreviewed(false);
             }
             m_Battle=battle;
-            m_Menu=menu;
+            m_Menu=menu;m_Source=source;
             m_UnitId=unitId;
             m_Player=player;
             m_Row=row;
@@ -46,6 +47,7 @@ namespace HighLevelWar
 
         private void BindTarget()
         {
+            fade.Begin(m_View.Fade);
             m_Row?.SetPreviewed(true);
             m_View.DetailScroll.StopMovement();
             Refresh();
@@ -138,7 +140,14 @@ namespace HighLevelWar
             if(m_Menu==null || !m_Menu.gameObject.activeInHierarchy || m_Battle?.State==null ||
                 CrownObserver.PanelPlayer(m_Battle.State)!=m_Player || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers)
             {Hide();return;}
+            if(m_Source==null || !m_Source.gameObject.activeInHierarchy){Hide();return;}
             Position();
+            var canvas=m_View.GetComponentInParent<Canvas>();
+            var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
+            bool inside=CrownDetailFade.Focused(m_Source) || ContainsPointerFor(m_Menu,camera) ||
+                (RectTransformUtility.RectangleContainsScreenPoint(m_Source,UiApi.PointerScreenPosition,camera) &&
+                 RectTransformUtility.RectangleContainsScreenPoint(m_Menu,UiApi.PointerScreenPosition,camera));
+            if(fade.Finished(m_View.Fade,inside,deltaTime))Hide();
         }
 
         protected override void OnUiHide()
@@ -148,7 +157,7 @@ namespace HighLevelWar
             m_Row?.SetPreviewed(false);
             m_Row=null;
             m_Battle=null;
-            m_Menu=null;
+            m_Menu=null;m_Source=null;
             m_UnitId=null;
         }
     }

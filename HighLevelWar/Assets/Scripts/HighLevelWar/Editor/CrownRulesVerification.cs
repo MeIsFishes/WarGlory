@@ -1716,6 +1716,37 @@ namespace HighLevelWar.Editor
                         unit.Buffs.Count==count,"linked and timed status displays are independent and read-only");
                 }
             });
+            Scenario(state=>
+            {
+                var target=CrownEconomyRules.AddUnit(state,"Goblin_OgreWarrior",0,new CrownCell(3,3),false);
+                var actor=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(6,3),false);
+                int hp=target.Hp;
+                void Add(CrownBuffKind kind,int amount,int turns)=>target.Buffs.Add(new CrownUnitBuff
+                {
+                    Kind=kind,EffectAmount=amount,Stacks=turns,SourceActorId=actor.Id,SourcePlayer=actor.Owner,
+                    SourceId=kind==CrownBuffKind.Poisoned?"nomad-poison":"technology-goblin-barbed-javelin"
+                });
+                Add(CrownBuffKind.Poisoned,2,1);
+                Add(CrownBuffKind.Bleeding,1,1);
+                Add(CrownBuffKind.Poisoned,4,2);
+                Add(CrownBuffKind.Bleeding,2,1);
+                var rows=new List<CrownUnitBuff>();
+                CrownBuffRules.CollectVisible(target,rows,state);
+                var poison=rows.First(b=>b.Kind==CrownBuffKind.Poisoned);
+                Check(CrownBuffRules.DescribeStatus(state,target,poison,rows)==
+                    LocApi.GetLocText("CROWN_BUFF_BAD")+"  "+LocApi.GetLocText("CROWN_BUFF_LAYERS",2)+"\n"+
+                    LocApi.GetLocText("CROWN_BUFF_Poison_DESC",6),"stacked poison shows one total without layer details");
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.OwnTurnStarted,player:0);
+                int[] Losses()=>state.Events.Where(e=>e.Target==target.Id && e.Kind==CrownEventKind.AreaDamage).Select(e=>e.HpLoss).ToArray();
+                Check(target.Hp==hp-9 && Losses().SequenceEqual(new[]{6,3}),"interleaved poison and bleeding resolve once each");
+                CrownBuffRules.CollectVisible(target,rows,state);
+                Check(rows.Single(b=>b.Kind==CrownBuffKind.Poisoned).EffectAmount==4 && !rows.Any(b=>b.Kind==CrownBuffKind.Bleeding),
+                    "only unexpired effects contribute to the next turn");
+                state.Armies[0].Info.OwnTurn++;
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.OwnTurnStarted,player:0);
+                Check(target.Hp==hp-13 && Losses().SequenceEqual(new[]{6,3,4}) && !target.Buffs.Exists(b=>b.Kind==CrownBuffKind.Poisoned),
+                    "last poison tick expires the status");
+            });
             Check(CrownEventKind.IsDamage("攻击") && CrownEventKind.IsCombatDamage("区域伤害") &&
                 CrownEventKind.IsDamage("疆域伤害") && !CrownEventKind.IsCombatDamage("疆域伤害") &&
                 !CrownEventKind.IsDamage("散射落空") && CrownProjectileSystem.IsAttack(new CrownBattleEvent{Kind="散射落空"}),

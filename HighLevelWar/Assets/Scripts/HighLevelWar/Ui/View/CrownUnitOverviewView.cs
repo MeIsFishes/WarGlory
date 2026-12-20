@@ -7,7 +7,7 @@ namespace HighLevelWar
 {
     public sealed class CrownUnitOverviewView : UiViewBase
     {
-        public RectTransform Panel,Paper;
+        public RectTransform Panel,Paper,SlideClip;
         public TextMeshProUGUI Title;
         public UiList Groups,BonusIcons;
         public RectTransform BonusBar;

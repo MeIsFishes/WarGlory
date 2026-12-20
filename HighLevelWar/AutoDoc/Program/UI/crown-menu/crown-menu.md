@@ -16,7 +16,7 @@ Assets/Resources/Crown/Localization/LocLanguageList.csv 登记 zh_CN 和 en_US�
 
 ### 2.1 关联界面Controller列表
 
-CrownMenuView 保存菜单按钮、Language 按钮及旗帜引用；CrownMenuController 处理点击。CrownMenuUiBuilder 维护主菜单 prefab，语言按钮锚定右上角。紧凑文字框支持自动字号适配。底部遭遇战提示与Status引用已移除，保留按钮列位置，语言按钮保持右侧与上侧安全边距。
+CrownMenuView 保存菜单按钮、Language 按钮引用；CrownMenuController 处理点击。CrownMenuUiBuilder 维护主菜单 prefab，封面保留桌面原画，语言按钮锚定右上角。CrownUiEditor.Save 将 UiCrownSurface 绑定到标准按钮，处理渐变、键盘焦点、悬停、按压及禁用反馈。紧凑文字框支持自动字号适配。底部遭遇战提示与Status引用已移除，保留按钮列位置，语言按钮保持右侧与上侧安全边距。
 
 CrownCanvas.prefab 使用 Expand 缩放模式及居中的 Viewport16x9；AspectRatioFitter 保持16:9，RectMask2D裁切区域外的UI。UiCanvasViewport通过四个不接收射线的RawImage填充16:9区域外边缘，使用无纹理的纯黑颜色；区域内保持透明，尺寸不变时跳过布局写入。UiCanvasViewport提供可选ContentRoot，UiSceneBase创建页面与移动分组、GameEngineBase创建加载页、UiApi创建HUD均使用该内容根；未配置该组件的Canvas沿用原有根节点。HUD位置通过世界坐标投影到屏幕，再转换到内容区本地坐标，避免使用AspectRatioFitter的sizeDelta作为实际宽高。CrownUiSceneAssets.BuildCanvasViewport更新Canvas和UI编辑场景分组，并通过UiSceneExporter重新导出，保留现有页面坐标与分组。
 

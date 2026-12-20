@@ -15,7 +15,7 @@ namespace HighLevelWar
             var rect=(RectTransform)m_View.transform;
             if(rect.anchoredPosition!=position)rect.anchoredPosition=position;
         }
-        public static bool HasTargetMark(int target)=>target==2 || target==3 || target==4 || target==6;
+        public static bool HasTargetMark(int target)=>target==2 || target==6;
         public void Preview(Sprite ghost,int target,int ghostColor=0,string ghostUnitId=null,string ghostVisualId=null,Color? hintColor=null,bool ghostLeft=false)
         {
             if(m_View.TargetMark.enabled)m_View.TargetMark.enabled=false;
@@ -71,7 +71,7 @@ namespace HighLevelWar
         private void SetTargetIcon(int target,Color? hintColor)
         {
             var icon=m_View.TargetIcon;
-            int shape=target switch {2=>4,3=>5,4=>6,6=>7,_=>0};
+            int shape=target switch {2=>4,6=>7,_=>0};
             if(icon.enabled!=(shape!=0))icon.enabled=shape!=0;
             if(shape==0)return;
             icon.color=CrownRangePaint.TargetColor(target,hintColor);
@@ -128,8 +128,6 @@ namespace HighLevelWar
             switch(target)
             {
                 case 2:case 7:return new Color(.25f,1,.55f);
-                case 3:return new Color(1,.65f,.2f);
-                case 4:return new Color(.8f,.45f,1);
                 case 6:return new Color(1,.6f,.45f);
                 default:return new Color(1,.3f,.3f);
             }

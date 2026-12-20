@@ -13,6 +13,7 @@ namespace HighLevelWar
         public RectTransform PriceRow,Divider;
         public Button Recruit;
         public UiEventListener Hover;
+        public UiPreviewFocus Focus;
         public override Type GetControllerType()=>typeof(CrownUnitBonusRowController);
     }
 }

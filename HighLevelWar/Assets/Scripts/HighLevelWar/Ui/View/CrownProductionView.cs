@@ -11,7 +11,7 @@ namespace HighLevelWar
         public Image Portrait,PortraitBackdrop,FactionFlag;
         public RectTransform DetailContent,Panel,DetailPaper,CostFrame,Summary,IntroductionRule;
         public ScrollRect DetailScroll;
-        public TextMeshProUGUI UnitName,Metadata,Description,RitualRules;
+        public TextMeshProUGUI UnitName,Metadata,Description;
         public TextMeshProUGUI[] ResourceAmounts,AttributeValues,AttributeLabels,SectionTitles;
         public RawImage[] AttributeIcons,CostIcons;
         public UiEventListener[] AttributeHover;

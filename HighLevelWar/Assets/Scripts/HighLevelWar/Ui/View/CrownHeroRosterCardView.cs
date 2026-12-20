@@ -16,6 +16,7 @@ namespace HighLevelWar
         public UnityEngine.GameObject RecruitedCheck;
         public TextMeshProUGUI Name,Title,Status;
         public UiEventListener Hover;
+        public UiPreviewFocus Focus;
         public UnityEngine.GameObject RecruitmentPrompt;
         public UnityEngine.RectTransform RecruitmentCost;
         public TextMeshProUGUI RecruitmentCondition,RecruitmentCostPrefix,RecruitmentCostSuffix;

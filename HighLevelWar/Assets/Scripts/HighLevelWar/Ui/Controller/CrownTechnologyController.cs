@@ -157,7 +157,7 @@ namespace HighLevelWar
             {
                 bool locked=home==null || home.Tier<i+1;
                 m_View.TierLabels[i].text=TierName(faction,i+1);
-                m_View.TierPanels[i].color=locked?new Color(0,0,0,.78f):Color.clear;
+                m_View.TierPanels[i].color=locked?new Color(0,0,0,.32f):Color.clear;
                 m_View.TierHeaders[i].color=new Color(.035f,.105f,.19f);
                 m_View.TierLabels[i].color=CrownUiColors.Text;
             }
@@ -187,7 +187,7 @@ namespace HighLevelWar
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             bool inside=ContainsPointer() || trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera);
             if(component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel))Dismiss();
-            Dropdown.TrackHover(deltaTime,inside);
+            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
             if(Dropdown.Update(deltaTime))Hide();else Layout();
         }
         protected override void OnDropdownHide()

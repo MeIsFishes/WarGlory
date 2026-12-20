@@ -22,7 +22,7 @@ CrownLoadingController继承UiLoadingControllerBase。Init只应用初始字号�
 
 预览复用CrownTerrainAdapter、整体建筑模型及初始单位；只在Open准备，进度变化或语言切换均不重建。页面打开期间持有预览，Close或Destroy时释放Texture2D、Sprite与实例材质。Hide只结束可见期的通知订阅与战斗阻挡；正常加载结束由引擎Close，因此不会在菜单切图时保留活跃加载页。
 
-OnLoading仅钳制进度值、设置Fill.fillAmount和百分比文字，没有地图查询、标题更新、预览生成或布局测量。加载页基类及项目Controller均没有进度轮询或OnLoadingUpdate扩展。
+OnLoading仅钳制进度值、设置Fill.fillAmount和百分比文字，填充宽度由 Image 的横向填充比例决定，[UiCrownSurface](../../../UIItem/UiCrownSurface/UiCrownSurface.md) 为填充区着色并取精灵中心的不透明像素。进度更新不触发地图查询、标题更新、预览生成或布局测量。加载页基类及项目Controller均没有进度轮询或OnLoadingUpdate扩展。
 
 ### 2.2 每个Controller监听的Component变量
 

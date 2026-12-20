@@ -218,10 +218,10 @@ namespace HighLevelWar
             try
             {
                 var view=root.GetComponent<CrownBoardView>();
-                int sibling=view.HeadquartersMenu!=null?view.HeadquartersMenu.GetSiblingIndex():root.transform.childCount;
-                if(view.HeadquartersMenu!=null)UnityEngine.Object.DestroyImmediate(view.HeadquartersMenu.gameObject);
+                int sibling=view.HeadquartersMenu!=null?view.HeadquartersClip.GetSiblingIndex():root.transform.childCount;
+                if(view.HeadquartersMenu!=null)UnityEngine.Object.DestroyImmediate(view.HeadquartersClip.gameObject);
                 AddHeadquartersMenu(view,(RectTransform)root.transform);
-                view.HeadquartersMenu.SetSiblingIndex(sibling);
+                view.HeadquartersClip.SetSiblingIndex(sibling);
                 UiApi.EditorOperation.PreInitializeView(view);
                 UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
             }
@@ -233,7 +233,8 @@ namespace HighLevelWar
             const string art="Assets/Resources/Crown/Art/UI/";
             const int tierCount=3;
             var topCenter=new Vector2(.5f,1);
-            var frame=CrownUiEditor.Image("HeadquartersMenu",root,0,0,464,360,CrownUiColors.Panel,true);
+            view.HeadquartersClip=CrownUiEditor.DropClip(root,"HeadquartersClip",464,360);
+            var frame=CrownUiEditor.Image("HeadquartersMenu",view.HeadquartersClip,0,0,464,360,CrownUiColors.Panel,true);
             frame.pixelsPerUnitMultiplier=12;frame.raycastTarget=true;
             view.HeadquartersMenu=frame.rectTransform;
             var paper=CrownUiEditor.Image("Paper",frame.transform,0,0,452,348,CrownUiColors.Parchment,true);
@@ -431,45 +432,18 @@ namespace HighLevelWar
             unitInfo.rectTransform.localScale=Vector3.one*.78f;
             unitInfo.gameObject.AddComponent<UiUnitInfoIcon>();
             ((RectTransform)v.Technology.transform).sizeDelta=((RectTransform)v.Headquarters.transform).sizeDelta=new Vector2(64,56);
-            v.TechnologyHover=v.Technology.gameObject.AddComponent<UiEventListener>();
-            v.HeadquartersHover=v.Headquarters.gameObject.AddComponent<UiEventListener>();
-            v.UnitOverviewHover=v.UnitOverview.gameObject.AddComponent<UiEventListener>();
             DrawToolbarIcon(v.Headquarters.transform,false);DrawToolbarIcon(v.Technology.transform,true);
             AddGlobalSkills(v);
             AddUnitInfo(v,root);
             v.EndTurn=CrownUiEditor.Button("EndTurn",root,"CROWN_TEXT_0618",0,0,160);Pin(v.EndTurn.transform,new Vector2(1,0),new Vector2(-104,96));((RectTransform)v.EndTurn.transform).sizeDelta=new Vector2(160,144);
             v.EndLabel=v.EndTurn.GetComponentInChildren<TMPro.TextMeshProUGUI>();v.EndLabel.fontSize=32;v.EndLabel.rectTransform.sizeDelta=new Vector2(136,144);
-            var endImage=v.EndTurn.GetComponent<Image>();
-            endImage.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_PrimaryButton.png");
-            if(endImage.sprite==null)throw new System.InvalidOperationException("缺少战场主要按钮底图");
-            endImage.pixelsPerUnitMultiplier=12;
-            // Keep the navy primary action opaque over terrain in every state.
-            var endColors=v.EndTurn.colors;
-            endColors.disabledColor=new Color(.48f,.52f,.58f,1);
-            v.EndTurn.colors=endColors;
             v.EndLabel.fontStyle=TMPro.FontStyles.Bold;
             v.Tools=CrownUiEditor.Button("Tools",resourcePanel.transform,"",0,0,56);
             ((RectTransform)v.Tools.transform).sizeDelta=new Vector2(56,56);
             var gear=CrownUiEditor.Image("Gear",v.Tools.transform,0,0,30,30,new Color(.82f,.74f,.53f));
             gear.gameObject.AddComponent<UiGearIcon>();
-            var toolImage=CrownUiEditor.Image("ToolPanel",root,0,0,380,512,Color.white,true);Pin(toolImage.transform,new Vector2(1,1),new Vector2(-214,-524));toolImage.raycastTarget=true;v.ToolPanel=toolImage.gameObject;
-            v.FullMap=CrownUiEditor.Button("FullMap",toolImage.transform,"CROWN_TEXT_0863",0,194,280);
-            v.Objective=CrownUiEditor.Button("Objective",toolImage.transform,"CROWN_TEXT_0864",0,130,280);
-            v.Threat=CrownUiEditor.Button("Threat",toolImage.transform,"CROWN_TEXT_0865",0,66,280);
-            v.ThreatLegend=CrownUiEditor.Text("ThreatLegend",toolImage.transform,"",0,12,280,110,18);
-            v.Log=CrownUiEditor.Button("Log",toolImage.transform,"CROWN_TEXT_0866",0,2,280);
-            v.ToggleInfo=CrownUiEditor.Button("ToggleInfo",toolImage.transform,"CROWN_TEXT_0867",0,-62,280);
-            v.Pause=CrownUiEditor.Button("Pause",toolImage.transform,"CROWN_TEXT_0398",0,-126,280);v.ToolPanel.SetActive(false);
-            v.MythicRitual=CrownUiEditor.Button("MythicRitual",toolImage.transform,"CROWN_RITUAL_TITLE",0,-190,280);
-            v.MythicRitualHover=v.MythicRitual.gameObject.AddComponent<UiEventListener>();
-            foreach(var tool in new[]{v.FullMap,v.Objective,v.Threat,v.Log,v.ToggleInfo,v.Pause,v.MythicRitual})
-            {
-                ((RectTransform)tool.transform).sizeDelta=new Vector2(300,56);
-                var label=tool.GetComponentInChildren<TMPro.TextMeshProUGUI>();label.fontSize=24;label.rectTransform.sizeDelta=new Vector2(276,50);
-            }
             v.Tools.GetComponentInChildren<TMPro.TextMeshProUGUI>().fontSize=38;
             v.Tools.GetComponentInChildren<TMPro.TextMeshProUGUI>().color=new Color(.82f,.74f,.53f);
-            v.ThreatLegend.fontSize=20;
             v.ConfirmPanel=CrownUiEditor.Image("ConfirmShade",root,0,0,1920,1080,Color.clear).gameObject;v.ConfirmPanel.GetComponent<Image>().raycastTarget=true;
             var confirm=CrownUiEditor.Image("ConfirmPanel",v.ConfirmPanel.transform,0,0,860,790,Color.white,true).transform;v.ConfirmationCard=(RectTransform)confirm;
             var previewPaper=CrownUiEditor.Image("PreviewPaper",confirm,0,0,820,662,Color.white,true);
@@ -641,4 +615,3 @@ namespace HighLevelWar
         }
     }
 }
-

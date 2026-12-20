@@ -17,7 +17,8 @@ namespace HighLevelWar
             v.Selection=frame.gameObject.AddComponent<Outline>();v.Selection.effectColor=new Color(1,.76f,.32f);v.Selection.effectDistance=new Vector2(2,-2);v.Selection.enabled=false;
             CrownUiEditor.Image("IconBackground",root,0,12,76,76,new Color(.043f,.129f,.251f));
             v.Icon=CrownUiEditor.Image("Icon",root,0,12,76,76,Color.white);v.Icon.preserveAspect=true;
-            v.Icon.raycastTarget=true;v.Hover=v.Icon.gameObject.AddComponent<UiEventListener>();
+            v.Hover=background.gameObject.AddComponent<UiEventListener>();
+            v.Hover.ForwardScrollDrag=true;
             v.LockMask=CrownUiEditor.Image("LockMask",root,0,12,80,80,new Color(.18f,.18f,.18f,.7f));
             v.Lock=CrownUiEditor.Rect("Lock",root,0,12,30,36).gameObject.AddComponent<RawImage>();
             v.Lock.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_Icon_Lock.png");v.Lock.raycastTarget=false;
@@ -32,6 +33,7 @@ namespace HighLevelWar
             v.Grayscale=AssetDatabase.LoadAssetAtPath<Material>(materialPath);
             if(v.Grayscale==null){v.Grayscale=new Material(Shader.Find("Crown/UI Grayscale"));AssetDatabase.CreateAsset(v.Grayscale,materialPath);}
             v.Select.transition=Selectable.Transition.None;
+            v.Focus=v.Select.gameObject.AddComponent<UiPreviewFocus>();
             CrownUiEditor.Save(v,"CrownTechnologyCard",true);
         }
     }

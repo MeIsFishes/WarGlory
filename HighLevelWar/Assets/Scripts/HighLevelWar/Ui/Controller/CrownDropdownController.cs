@@ -6,10 +6,8 @@ namespace HighLevelWar
     // The owning UiController remains responsible for framework Show/Hide and gameplay data.
     public sealed class CrownDropdownController
     {
-        public const float TransitionSeconds=.18f;
-        public const float HoverExitSeconds=.3f;
-        private float progress,outsideSeconds;
-        private bool closing,dismissing;
+        private float progress;
+        private bool closing;
         private int openFrame;
         public float Reveal=>Mathf.SmoothStep(0,1,progress);
         public bool IsClosing=>closing;
@@ -18,33 +16,46 @@ namespace HighLevelWar
         internal RectTransform Panel { get; set; }
         public void Open(bool restart=false)
         {
-            if(restart)progress=0;
-            closing=dismissing=false;outsideSeconds=0;openFrame=Time.frameCount;
+            if(restart)progress=CrownPreferences.Current.ReduceUiMotion?1:0;
+            closing=false;openFrame=Time.frameCount;
         }
-        public void Dismiss(){dismissing=closing=true;}
-        public void Reset(){progress=outsideSeconds=0;closing=dismissing=false;openFrame=-1;Frame=Panel=null;}
-        public void TrackHover(float deltaTime,bool inside)
-        {
-            outsideSeconds=inside?0:outsideSeconds+Mathf.Max(0,deltaTime);
-            if(!dismissing)closing=!inside && outsideSeconds>HoverExitSeconds;
-        }
+        public void Dismiss(){closing=true;}
+        public void Reset(){progress=0;closing=false;openFrame=-1;Frame=Panel=null;}
         // Returns true when the close transition has reached its end; the owner then hides/resets it.
         public bool Update(float deltaTime)
         {
-            progress=Mathf.MoveTowards(progress,closing?0:1,Mathf.Max(0,deltaTime)/TransitionSeconds);
+            float target=closing?0:1;
+            progress=CrownPreferences.Current.ReduceUiMotion?target:Mathf.MoveTowards(progress,target,Mathf.Max(0,deltaTime)/(closing?.15f:.23f));
             return closing && progress<=0;
         }
-        // Keep the upper edge fixed while unfolding embedded/unclipped panels.
-        // Layout must supply the fully open position each frame; offsets never accumulate.
-        public void Apply(RectTransform panel,Vector2 openPosition)
+        public static void Restore(RectTransform panel)=>panel.localScale=Vector3.one;
+    }
+
+    // A new target always starts at zero. Only leaving both rectangles runs the exit.
+    internal struct CrownDetailFade
+    {
+        private float outside;
+        public void Begin(CanvasGroup group)
         {
-            float reveal=Mathf.Max(.001f,Reveal);
-            panel.localScale=new Vector3(1,reveal,1);
-            panel.anchoredPosition=openPosition+Vector2.up*(panel.rect.height*(1-panel.pivot.y)*(1-reveal));
+            outside=0;
+            group.alpha=CrownPreferences.Current.ReduceUiMotion?1:0;
+            group.blocksRaycasts=true;
         }
-        public static void Restore(RectTransform panel)
+        public static bool Focused(RectTransform source)
         {
-            panel.localScale=Vector3.one;
+            var events=UnityEngine.EventSystems.EventSystem.current;
+            var selected=events!=null?events.currentSelectedGameObject:null;
+            return selected!=null && selected.transform.IsChildOf(source)
+                && selected.TryGetComponent<UiPreviewFocus>(out var focus) && focus.Active;
+        }
+        public bool Finished(CanvasGroup group,bool inside,float dt)
+        {
+            outside=inside?0:outside+dt;
+            bool leaving=outside>.13f;
+            float target=leaving?0:1;
+            group.alpha=CrownPreferences.Current.ReduceUiMotion?target:
+                Mathf.MoveTowards(group.alpha,target,dt/(leaving?.12f:.10f));
+            return leaving && group.alpha<=0;
         }
     }
 }

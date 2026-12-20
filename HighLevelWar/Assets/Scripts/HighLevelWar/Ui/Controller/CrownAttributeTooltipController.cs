@@ -52,7 +52,8 @@ namespace HighLevelWar
 
         private const float MapCardGap = 4;
         private CrownTooltipFrame frame;
-        private bool closeOnExit, mapAltHeld;
+        private bool closeOnExit, mapAltHeld, previewFade;
+        private CrownDetailFade fade;
         private RectTransform source, besidePanel;
         private Func<string> readBody;
         private readonly CrownSkillDiagram diagram = new();
@@ -77,6 +78,8 @@ namespace HighLevelWar
         public void OpenMapPreview(RectTransform anchor, Action<List<CrownMapHoverCard>, bool> readCards,
             CrownTooltipFrame frame = CrownTooltipFrame.Standard)
         {
+            previewFade=false;
+            m_View.InputGroup.alpha=1;
             bool opening = !IsShown() || source != anchor || readMapCards == null;
             this.frame = frame;
             source = anchor;
@@ -102,8 +105,10 @@ namespace HighLevelWar
         public void Open(RectTransform anchor, string title, Func<string> body, Sprite icon = null,
             float rowSpacing = 8, float columnGap = 20, bool closeOnPointerExit = true,
             CrownTooltipFrame frame = CrownTooltipFrame.Standard, RectTransform beside = null,
-            CrownSkillCsvData skill = null, CrownUnitStats stats = null, CrownUnitState caster = null)
+            CrownSkillCsvData skill = null, CrownUnitStats stats = null, CrownUnitState caster = null, bool preview = false)
         {
+            previewFade=preview;
+            if(preview)fade.Begin(m_View.InputGroup);else m_View.InputGroup.alpha=1;
             ClearRange();
             if (skill != null && !skill.IsPassive)
             {
@@ -500,9 +505,9 @@ namespace HighLevelWar
 
             if (closeOnExit)
             {
-                bool inside = ContainsPointer(source) || ContainsPointer(m_View.Panel);
+                bool inside = ContainsPointer(source) || ContainsPointer(m_View.Panel) || (previewFade && CrownDetailFade.Focused(source));
                 outsideTime = inside ? 0 : outsideTime + deltaTime;
-                if (outsideTime > .25f)
+                if (previewFade ? fade.Finished(m_View.InputGroup,inside,deltaTime) : outsideTime > .25f)
                 {
                     Hide();
                     return;

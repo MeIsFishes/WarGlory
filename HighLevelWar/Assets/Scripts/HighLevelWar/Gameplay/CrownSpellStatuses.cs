@@ -96,14 +96,31 @@ namespace HighLevelWar
             foreach(var unit in state.Units)
             {
                 if(unit.Owner!=player || unit.Hp<=0)continue;
-                for(int i=0;i<unit.Buffs.Count && unit.Hp>0;)
+                // Resolve each kind once, in order of first appearance, even with interleaved stacks.
+                CrownBuffKind? settled=null;
+                for(int i=0;i<unit.Buffs.Count && unit.Hp>0;i++)
                 {
-                    var layer=unit.Buffs[i];
-                    if(layer.Kind is not (CrownBuffKind.Bleeding or CrownBuffKind.Poisoned)){i++;continue;}
-                    if(--layer.Stacks<=0)unit.Buffs.RemoveAt(i);
-                    else unit.Buffs[i++]=layer;
-                    CrownCombatRules.ApplyEffectLifeLoss(state,layer.SourceActorId,layer.SourcePlayer,unit,layer.EffectAmount,layer.SourceId);
+                    var kind=unit.Buffs[i].Kind;
+                    if(kind==settled || kind is not (CrownBuffKind.Bleeding or CrownBuffKind.Poisoned))continue;
+                    long total=0;
+                    var source=unit.Buffs[i];
+                    for(int j=i;j<unit.Buffs.Count;)
+                    {
+                        var layer=unit.Buffs[j];
+                        if(layer.Kind!=kind){j++;continue;}
+                        // Credit the last contributor, stopping at the lethal threshold.
+                        if(total<unit.Hp)source=layer;
+                        total+=layer.EffectAmount;
+                        if(--layer.Stacks<=0)unit.Buffs.RemoveAt(j);
+                        else unit.Buffs[j++]=layer;
+                    }
+                    CrownUnitChanges.Detail(unit);
+                    CrownCombatRules.ApplyEffectLifeLoss(state,source.SourceActorId,source.SourcePlayer,unit,
+                        (int)System.Math.Min(int.MaxValue,total),source.SourceId);
                     resolved=true;
+                    if(settled.HasValue)break;
+                    settled=kind;
+                    i--; // The next kind may have shifted into this slot.
                 }
             }
             if(resolved)CrownCombatRules.CollectDead(state);

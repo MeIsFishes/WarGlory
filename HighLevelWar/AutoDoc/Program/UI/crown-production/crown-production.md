@@ -8,11 +8,11 @@
 
 CrownProductionController读取CrownBattleComponent.State，向Commands提交招募指令，并在显示和隐藏时管理UiBlockers。
 
-普通和英雄卡片悬停时通过 `ViewedResourceChange` 更新顶栏费用，移出后恢复当前选择的费用。仪式卡片还通过 `RefreshRitualFootprint` 更新大本营自身四格的出生占地提示，与实际部署共用落点规则。三种卡片的悬停都可以保留已有的棋盘单位、聚落和地形。面板关闭时先清空目标，卡片回收的移出事件只处理仍在悬停的卡片，解除棋盘阻挡后统一刷新一次。
+普通和英雄卡片悬停时通过 `ViewedResourceChange` 更新顶栏费用，移出后恢复当前选择的费用。两种卡片的悬停都可以保留已有的棋盘单位、聚落和地形。面板关闭时先清空目标，卡片回收的移出事件只处理仍在悬停的卡片，解除棋盘阻挡后统一刷新一次。
 
 ### 1.2 Csv和ScriptableObject配置项
 
-通过DataApi读取CrownUnitCsvData及CrownMapCatalogData，显示兵种属性（DamageMin~DamageMax伤害范围）、费用、肖像和建筑信息。攻击范围使用 ASCII `~`，与单位信息卡一致。生命与护盾只显示科技修正后的上限。简介通过 DescriptionKey 读取中英本地化文案，英雄与对应单位共用同一个键。简介先写背景，再写战术定位。两个部分在本地化表中以单个 `\n` 分隔，读取时转为换行符，各段在面板内自然折行。英雄的战术说明可包含可选的培养方向。正文高度随译文换行调整，详细攻击和技能另列在简介下方。招募可用性复用RecruitProblems，仅有问题时显示提示。本回合征召次数已使用时，Reasons只显示CROWN_RECRUIT_TURN_LIMIT（本回合已征召），不叠加资源不足或其他原因。普通及英雄招募的确认入口可在资源不足或当回合招募次数耗尽时显示屏幕上方的玩家提示。招募选址沿用 RecruitProblems，失败时不提交订单。生产入口仅检查RecruitmentEnabled；兵种解锁统一读取大本营等级。页头不设据点等级限制副标题。详情不显示大本营等级；普通兵种的耗时读取 CrownEconomyRules.RecruitTurns，即时生产显示 CROWN_RECRUIT_INSTANT。英雄显示初始等级、经验和升级点，仪式读取候选项的 Turns，强征兵役的批量数量仍保留。静态界面由CrownProductionUiBuilder维护CrownProduction.prefab，归属CrownBattleUI。
+通过DataApi读取CrownUnitCsvData及CrownMapCatalogData，显示兵种属性（DamageMin~DamageMax伤害范围）、费用、肖像和建筑信息。攻击范围使用 ASCII `~`，与单位信息卡一致。生命与护盾只显示科技修正后的上限。简介通过 DescriptionKey 读取中英本地化文案，英雄与对应单位共用同一个键。简介先写背景，再写战术定位。两个部分在本地化表中以单个 `\n` 分隔，读取时转为换行符，各段在面板内自然折行。英雄的战术说明可包含可选的培养方向。正文高度随译文换行调整，详细攻击和技能另列在简介下方。招募可用性复用RecruitProblems，仅有问题时显示提示。本回合征召次数已使用时，Reasons只显示CROWN_RECRUIT_TURN_LIMIT（本回合已征召），不叠加资源不足或其他原因。普通及英雄招募的确认入口可在资源不足或当回合招募次数耗尽时显示屏幕上方的玩家提示。招募选址沿用 RecruitProblems，失败时不提交订单。生产入口仅检查RecruitmentEnabled；兵种解锁统一读取大本营等级。页头不设据点等级限制副标题。详情不显示大本营等级；普通兵种的耗时读取 CrownEconomyRules.RecruitTurns，即时生产显示 CROWN_RECRUIT_INSTANT。英雄显示初始等级、经验和升级点，强征兵役的批量数量仍保留。静态界面由CrownProductionUiBuilder维护CrownProduction.prefab，归属CrownBattleUI。
 
 普通单位的基础食物和黄金费用读取CrownUnitCsvData.Food/Gold，经CrownUnitStats应用有效属性修正；强征兵役通过CrownTechnologyCsvData的TaskBlackboard同时增加征召农兵每单食物费用和生产人数。英雄黄金费用由CrownHeroRules.RecruitmentCost根据招募方当前在场、阵亡及待部署名额统一报价，CrownAttributeRules.ForPlayer刷新投影；单位表保留首名基础费用并通过ValidateCatalog校验。英雄名额上限及逐名额大本营阶段要求沿RecruitProblem检查；生产确认、资源不足检查与扣费共用有效属性，不在界面复制价格。
 
@@ -20,7 +20,7 @@ CrownProductionController读取CrownBattleComponent.State，向Commands提交招
 
 纸面及蓝色面板使用 CrownUiColors 共用配色，操作按钮复用结束回合蓝金图片。详情与升级基地页的滚动视口顶部留白，Builder与Controller动态排版保持一致。按钮标签通过共享Builder按最终尺寸保存拉伸内边距，避免运行时调整按钮高度后文字贴边。
 
-RosterScroll 与 DetailScroll 沿用 CrownScrollbarSkin 和 UiScrollbarArrows。详情纸面上下边距各 124，滚动视口下方留出 78 给固定费用区。食物、黄金、适用的贡品和整批补给横排。生产或取消订单、返回、Reasons 固定在面板底部。两列属性和标签位于肖像右侧，标签、简介、技能、升级和仪式规则按实际文本高度布局。切换单位回到页首。
+RosterScroll 与 DetailScroll 沿用 CrownScrollbarSkin 和 UiScrollbarArrows。详情纸面上下边距各 124，滚动视口下方留出 78 给固定费用区。食物、黄金、适用的贡品和整批补给横排。生产或取消订单、返回、Reasons 固定在面板底部。两列属性和标签位于肖像右侧，标签、简介、技能和升级按实际文本高度布局。切换单位回到页首。
 
 属性整格接收悬停。攻击力通过 CrownAttackTooltipContent.Format 横向展示当前有效 AttackIds，空列表使用 CROWN_ATTACK_TOOLTIP_NONE。简介下的每项通过 FormatSingle 单独展示，同用攻击表 IconKey 和共享标题图集。技能攻击只经 SkillDetails 出现在相应技能的悬浮窗。
 
@@ -48,7 +48,7 @@ CrownProductionController 配对 CrownProductionView，左侧 UiList 复用 Crow
 
 CrownUiText.BaseName按所属阵营显示各等级基地名称；帝国为营垒/城堡/要塞，共和国为议事厅/城镇中心/参议院。建筑详情同样使用该名称投影。当前升级入口转战场一体式分栏菜单，建筑详情按钮为“建造与升级”；主城行显示升级目标和悬停费用，沿用原扣费、订单和取消规则。主城升级与建筑详情共用棋盘入口，战斗场景不加载独立升级页。
 
-招募列表与提交共用 CrownEconomyRules 的征召条件和费用计算。神话仪式走 CrownMythicRitualRules 的独立校验。普通征召立即部署，旧订单仍可显示和部署。
+招募列表与提交共用 CrownEconomyRules 的征召条件和费用计算。普通征召立即部署，旧订单仍可显示和部署。
 
 ### 2.2 每个Controller监听的Component变量
 
@@ -58,7 +58,7 @@ CrownUiText.BaseName按所属阵营显示各等级基地名称；帝国为营垒
 
 CrownUnitOverviewController 和 CrownBoardController 的英雄名单按 CrownObserver.PanelPlayer 打开右侧详情。窗口按菜单顶边定位，给下方战场消息留出空间。更换目标时停止滚动、收起旧提示并将正文置顶。取消键先关闭当前提示，再关闭预览，最后收起所属菜单。
 
-OpenBuilding 设置建筑 ID 并显示页面。普通兵种和英雄的招募按钮、普通兵种卡双击操作转入棋盘的单据点点选，关闭生产页。棋盘提交带落点的招募命令，经济规则在扣费前校验整批所需占地，成功后立即部署并保留已有总部升级进度。旧订单仍会重试可用空位，重开生产页优先显示当前订单的兵种。开始神话仪式时，如果大本营有单位占格，点击开始会弹出清空四格的玩家提示。通过检查后使用 CrownConfirmationController 确认。
+OpenBuilding 设置建筑 ID 并显示页面。普通兵种和英雄的招募按钮、普通兵种卡双击操作转入棋盘的单据点点选，关闭生产页。棋盘提交带落点的招募命令，经济规则在扣费前校验整批所需占地，成功后立即部署并保留已有总部升级进度。旧订单仍会重试可用空位，重开生产页优先显示当前订单的兵种。
 
 ## 3. 所属GameStage
 

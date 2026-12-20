@@ -35,7 +35,7 @@ namespace HighLevelWar
             }
         }
 
-        protected void BindDetails(CrownBattleState s,int player,CrownBuildingState b,CrownUnitStats d,CrownHeroCsvData hero,bool mythicMode=false)
+        protected void BindDetails(CrownBattleState s,int player,CrownBuildingState b,CrownUnitStats d,CrownHeroCsvData hero)
         {
             detailStats=d;
             var unitId=d.Id;
@@ -47,7 +47,6 @@ namespace HighLevelWar
 
             m_View.UnitName.text=hero==null?d.DisplayName:hero.Name+" <size=20><color=#704E2A>"+hero.Title+"</color></size>";
             int turns=CrownEconomyRules.InstantRecruitTurns;
-            if(mythicMode)turns=CrownMythicRitualRules.Candidate(unitId).Turns;
             m_View.Metadata.text=hero!=null?LocApi.GetLocText("CROWN_HERO_INITIAL"):
                 turns==0?LocApi.GetLocText("CROWN_RECRUIT_INSTANT"):LocApi.GetLocText("CROWN_RECRUIT_DURATION",turns);
             int count=d.ProductionCount;
@@ -67,7 +66,7 @@ namespace HighLevelWar
                 tribute,CrownFactionCsvData.Get(s.Armies[player].Info.Faction).UsesTribute);
             if(tribute>unit.Tribute)m_View.Metadata.text+=" · "+LocApi.GetLocText("CROWN_TRIBUTE_OUTSIDE");
             m_View.Description.text=hero?.Description??unit.Description;
-            LayoutDetails(d,unit,hero,mythicMode);
+            LayoutDetails(d,unit,hero);
         }
 
         protected void ClearDetails()
@@ -128,7 +127,7 @@ namespace HighLevelWar
             return 368+height-62;
         }
 
-        protected void LayoutDetails(CrownUnitStats stats,CrownUnitCsvData unit,CrownHeroCsvData hero,bool mythicMode=false)
+        protected void LayoutDetails(CrownUnitStats stats,CrownUnitCsvData unit,CrownHeroCsvData hero)
         {
             float top=stats==null?368:LayoutSummary();
             m_View.IntroductionRule.anchoredPosition=new Vector2(0,-top);
@@ -194,12 +193,6 @@ namespace HighLevelWar
             }
             rect.sizeDelta=new Vector2(BodyWidth,y);
             top+=y;
-            m_View.RitualRules.gameObject.SetActive(mythicMode && unit!=null);
-            if(m_View.RitualRules.gameObject.activeSelf)
-            {
-                m_View.RitualRules.text=LocApi.GetLocText("CROWN_RITUAL_RULES");
-                top=Paragraph(m_View.RitualRules,top+10);
-            }
             m_View.DetailContent.sizeDelta=new Vector2(820,top+12);
         }
     }

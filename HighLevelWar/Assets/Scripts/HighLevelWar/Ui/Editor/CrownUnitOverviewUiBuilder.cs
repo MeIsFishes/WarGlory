@@ -10,7 +10,8 @@ namespace HighLevelWar
         {
             CrownUiEditor.EnsureFolders();var root=CrownUiEditor.Rect("CrownUnitOverview",null,0,0,1920,1080);
             var view=root.gameObject.AddComponent<CrownUnitOverviewView>();view.DefaultShow=false;
-            var panel=CrownUiEditor.Image("Panel",root,-440,-24,1000,872,Color.white,true);panel.raycastTarget=true;view.Panel=panel.rectTransform;
+            view.SlideClip=CrownUiEditor.DropClip(root,"OverviewClip",1000,872);
+            var panel=CrownUiEditor.Image("Panel",view.SlideClip,-440,-24,1000,872,Color.white,true);panel.raycastTarget=true;view.Panel=panel.rectTransform;
             panel.pixelsPerUnitMultiplier=12;
             var paper=CrownUiEditor.Image("Paper",panel.transform,0,0,988,860,Color.white,true);
             paper.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");

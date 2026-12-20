@@ -23,7 +23,6 @@ namespace HighLevelWar
         {
             if(ready || !HighLevelWarGameEngine.Instance.StageGroupReady || DataApi.GetData<CrownMapCatalogData>()==null || EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()==null)return;
             ready=true;m_View.Skirmish.interactable=true;m_View.MapEditor.interactable=true;
-            for(int i=0;i<m_View.FactionEmblems.Length;i++)m_View.FactionEmblems[i].sprite=ResourceApi.LoadSprite(CrownFactionCsvData.Get((CrownFaction)i).EmblemKey);
             var front=EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>();if(front.OpenSetup){front.OpenSetup=false;UiApi.GetUiController<CrownSetupController>().Show();}
         }
 

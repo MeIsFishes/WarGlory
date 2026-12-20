@@ -148,7 +148,6 @@ namespace HighLevelWar
             v.IntroductionRule=CrownUiEditor.Image("IntroductionRule",v.DetailContent,0,-368,780,1,ruleColor).rectTransform;
             v.IntroductionRule.anchorMin=v.IntroductionRule.anchorMax=new Vector2(.5f,1);
             v.Description=Paragraph("Description",v.DetailContent,384);
-            v.RitualRules=Paragraph("RitualRules",v.DetailContent,580);
             var entries=CrownUiEditor.Rect("Entries",v.DetailContent,0,-440,780,180);
             entries.anchorMin=entries.anchorMax=entries.pivot=new Vector2(.5f,1);
             v.Entries=entries.gameObject.AddComponent<UiList>();

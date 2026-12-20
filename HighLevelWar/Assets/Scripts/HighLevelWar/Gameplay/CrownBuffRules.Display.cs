@@ -221,35 +221,42 @@ namespace HighLevelWar
         {
             var text=new StringBuilder(LocApi.GetLocText(row.Negative?"CROWN_BUFF_BAD":"CROWN_BUFF_GOOD"));
             int layers=0;
-            foreach(var b in rows)if(SameStatus(row,b))layers+=DisplayStacks(b);
-            if(layers>1)text.Append("  ").Append(LocApi.GetLocText("CROWN_BUFF_LAYERS",layers));
-            bool separateTicks=layers>1 && row.Kind is CrownBuffKind.Bleeding or CrownBuffKind.Poisoned;
-            int layer=0;
+            long total=0;
             foreach(var b in rows)
             {
                 if(!SameStatus(row,b))continue;
-                if(separateTicks)
-                    text.Append('\n').Append(LocApi.GetLocText("CROWN_BUFF_LAYER_TICK",++layer,b.EffectAmount,b.Stacks));
-                else text.Append('\n').Append(b.EffectDescription);
-                if(b.SourceActorId>0)
-                {
-                    var actor=state.Units.Find(x=>x.Id==b.SourceActorId);
-                    if(actor!=null)text.Append('\n').Append(LocApi.GetLocText("CROWN_BUFF_SOURCE",CrownBoardRules.UnitData(actor).DisplayName));
-                }
-                if(separateTicks)continue;
-                int? left=RemainingTurns(state,target,b);
-                if(!left.HasValue)continue;
-                string key=b.Kind switch
-                {
-                    CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.Burning=>"CROWN_BUFF_TICKS",
-                    CrownBuffKind.PendingAttributeSource=>"CROWN_BUFF_READY",
-                    CrownBuffKind.Bloodlust=>"CROWN_BLOODLUST_REMAINING",
-                    CrownBuffKind.TimedAttributes when b.ExpiresAtSourceTurnStart=>left.Value>1?"CROWN_SKILL_CASTER_TURNS":"CROWN_SKILL_UNTIL_CASTER_TURN",
-                    CrownBuffKind.TimedAttributes or CrownBuffKind.ArmorShred or CrownBuffKind.Frozen or CrownBuffKind.Stunned=>"CROWN_BUFF_OWN_END",
-                    _=>null
-                };
-                if(key!=null)text.Append('\n').Append(LocApi.GetLocText(key,left.Value));
+                layers+=DisplayStacks(b);
+                total+=b.EffectAmount;
             }
+            if(layers>1)
+            {
+                text.Append("  ").Append(LocApi.GetLocText("CROWN_BUFF_LAYERS",layers));
+                string effect=row.Kind switch
+                {
+                    CrownBuffKind.Bleeding=>LocApi.GetLocText("CROWN_BUFF_Bleed_DESC",Math.Min(int.MaxValue,total)),
+                    CrownBuffKind.Poisoned=>LocApi.GetLocText("CROWN_BUFF_Poison_DESC",Math.Min(int.MaxValue,total)),
+                    _=>row.EffectDescription
+                };
+                return text.Append('\n').Append(effect).ToString();
+            }
+            text.Append('\n').Append(row.EffectDescription);
+            if(row.SourceActorId>0)
+            {
+                var actor=state.Units.Find(x=>x.Id==row.SourceActorId);
+                if(actor!=null)text.Append('\n').Append(LocApi.GetLocText("CROWN_BUFF_SOURCE",CrownBoardRules.UnitData(actor).DisplayName));
+            }
+            int? left=RemainingTurns(state,target,row);
+            if(!left.HasValue)return text.ToString();
+            string key=row.Kind switch
+            {
+                CrownBuffKind.Bleeding or CrownBuffKind.Poisoned or CrownBuffKind.Burning=>"CROWN_BUFF_TICKS",
+                CrownBuffKind.PendingAttributeSource=>"CROWN_BUFF_READY",
+                CrownBuffKind.Bloodlust=>"CROWN_BLOODLUST_REMAINING",
+                CrownBuffKind.TimedAttributes when row.ExpiresAtSourceTurnStart=>left.Value>1?"CROWN_SKILL_CASTER_TURNS":"CROWN_SKILL_UNTIL_CASTER_TURN",
+                CrownBuffKind.TimedAttributes or CrownBuffKind.ArmorShred or CrownBuffKind.Frozen or CrownBuffKind.Stunned=>"CROWN_BUFF_OWN_END",
+                _=>null
+            };
+            if(key!=null)text.Append('\n').Append(LocApi.GetLocText(key,left.Value));
             return text.ToString();
         }
     }

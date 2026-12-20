@@ -15,14 +15,8 @@ namespace HighLevelWar
             v.MapEditor=CrownUiEditor.Button("MapEditor",root,"CROWN_EDITOR_Title",-540,0,410);
             v.Settings=CrownUiEditor.Button("Settings",root,"CROWN_TEXT_0897",-540,-75,410);
             v.Quit=CrownUiEditor.Button("Quit",root,"CROWN_TEXT_0898",-540,-150,410);
-            v.FactionEmblems=new UnityEngine.UI.Image[4];
-            for(int i=0;i<4;i++)
-            {
-                var faction=(CrownFaction)i;
-                var flag=CrownUiEditor.Image(faction+"Flag",root,260+(i%2)*370,205-(i/2)*335,270,300,Color.white);
-                flag.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Flag_"+faction+".png");
-                flag.preserveAspect=true;v.FactionEmblems[i]=flag;
-            }
+            foreach(var button in new[]{v.Skirmish,v.MapEditor,v.Settings,v.Quit})
+                button.GetComponentInChildren<TMPro.TextMeshProUGUI>().fontSize=24;
             v.Language=CrownUiEditor.Button("Language",root,"CROWN_LANGUAGE",0,0,280);
             var languageRect=(RectTransform)v.Language.transform;
             languageRect.anchorMin=languageRect.anchorMax=new Vector2(1,1);

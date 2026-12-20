@@ -350,10 +350,6 @@ CROWN_TEXT_0588,Round {0}\n<size=20>Player {1} · Team {2} · {3}</size>
 CROWN_TEXT_0589,Food {0}
 CROWN_TEXT_0590,Gold {0}
 CROWN_TEXT_0596, · Team 
-CROWN_TEXT_0602,Threat: Off
-CROWN_TEXT_0603,Threat: ◇ Stationary range
-CROWN_TEXT_0604,Threat: ↗ After moving
-CROWN_TEXT_0605,Threat range reflects position and weapons. Attacks still depend on actions and reload status.
 CROWN_TEXT_0607, awaiting deployment
 CROWN_TEXT_0608,t
 CROWN_TEXT_0617,Battle\nresults
@@ -494,11 +490,7 @@ CROWN_TEXT_0855,Shield
 CROWN_TEXT_0856,Strikes
 CROWN_TEXT_0857,Range
 CROWN_TEXT_0858,Tags
-CROWN_TEXT_0863,View full map
-CROWN_TEXT_0864,Objectives
-CROWN_TEXT_0865,Known threats: Off
 CROWN_TEXT_0866,Battle log
-CROWN_TEXT_0867,Collapse / Expand attributes
 CROWN_TEXT_0873,Confirm action
 CROWN_TEXT_0874,Back
 CROWN_TEXT_0876,Village
@@ -2654,7 +2646,6 @@ CROWN_RECRUIT_UNIQUE,This unique unit is already fielded or in production.
 CROWN_WEREWOLF_HQ_1,Werewolf Camp
 CROWN_WEREWOLF_HQ_2,Werewolf Hold
 CROWN_WEREWOLF_HQ_3,Werewolf Stronghold
-CROWN_BUFF_LAYER_TICK,"Stack {0} · Lose {1} HP at turn start. Ticks left: {2}."
 CROWN_BUFF_SP,"SP"
 CROWN_BUFF_GOOD,"Buff"
 CROWN_BUFF_BAD,"Debuff"
@@ -2878,3 +2869,17 @@ CROWN_MUSA_SAND,Flying Sand
 CROWN_MUSA_SAND_DESC,Sand gains {Changes.MaxRange.Flat} tile of range and bounces to the adjacent enemy with the lowest current HP.
 CROWN_MUSA_SEAL,Seal of the Prophets
 CROWN_MUSA_SEAL_DESC,Take no damage from magical attacks.
+CROWN_UI_REDUCE_MOTION,Reduce UI motion
+CROWN_REPORT_TEAM,{0} · Team {1}
+CROWN_REPORT_MAP,Final map
+CROWN_REPORT_TITLE,Battle report
+CROWN_REPORT_PLAYER,Player
+CROWN_REPORT_RECRUITED,Recruited
+CROWN_REPORT_LOST,Lost
+CROWN_REPORT_CAPTURED,Captured
+CROWN_REPORT_STATUS,Status
+CROWN_REPORT_META,{0} · Round {1}
+CROWN_REPORT_WIN,Victory
+CROWN_REPORT_LOSS,Defeat
+CROWN_REPORT_REASON,Team {0} wins · {1}
+CROWN_REPORT_COUNT,Players {0} / Teams {1}
