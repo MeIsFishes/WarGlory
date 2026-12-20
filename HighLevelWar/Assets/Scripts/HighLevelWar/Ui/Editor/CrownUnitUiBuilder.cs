@@ -3,6 +3,13 @@ namespace HighLevelWar
 {
     public static class CrownUnitUiBuilder
     {
+        public static void ConfigureModules(CrownUnitView view)
+        {
+            if(view.Modules!=null)return;
+            var root=CrownUiEditor.Rect("Modules",view.UnitLayer,0,0,48,48);
+            view.Modules=root.gameObject.AddComponent<BbxCommon.Ui.UiList>();
+            view.Modules.ArragementType=BbxCommon.Ui.UiList.EArrangement.Manual;
+        }
         public static void ConfigureGroundShadow(CrownUnitView view)
         {
             if(view.GroundShadow==null)
@@ -88,6 +95,7 @@ namespace HighLevelWar
             view.HeroHalo.material=haloMaterial;view.HeroHalo.color=new Color(1,.96f,.78f,.85f);view.HeroHalo.enabled=false;
             haloMaterial.SetFloat("_Layer",0);UnityEditor.EditorUtility.SetDirty(haloMaterial);
             view.UnitLayer=CrownUiEditor.Rect("UnitLayer",root,0,0,48,48);
+            ConfigureModules(view);
             view.HeroRing=CrownUiEditor.Rect("HeroRing",view.UnitLayer,0,0,52,52).gameObject.AddComponent<CrownSpriteVisual>();
             const string ringPath="Assets/Resources/Crown/Art/UI/Crown_HeroRing.mat";
             var ringMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(ringPath);

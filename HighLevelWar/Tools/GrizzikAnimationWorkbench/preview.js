@@ -327,7 +327,7 @@ const Preview = (() => {
     const pose = clip.frames[candidate]?.seconds ?? clip.frames[0].seconds;
     const moveDuration = route.length / Board.moveSpeed;
     let frameTime = clip.frames.map(frame => clip.kind === 3 ? frame.holdOverride ?? (clip.interval.x + clip.interval.y) / 2 : frame.seconds);
-    if (strike) frameTime = [pose];
+    if (strike && !clip.playSequence) frameTime = [pose];
     const starts = frameTime.map((_, i) => frameTime.slice(0, i).reduce((sum, n) => sum + n, 0));
     const cycle = starts.at(-1) + frameTime.at(-1);
     const span = (c, seconds = c.frames[0].seconds) => Math.max(seconds, ...['Motion', 'Echo'].map(key =>
@@ -347,7 +347,7 @@ const Preview = (() => {
     const muzzle = action.attack?.muzzle;
     const muzzleEnd = muzzle ? releases.at(-1) + muzzle.delay + muzzle.duration : 0;
     const lastStrikeStart = strikeStarts.at(-1);
-    const poseEnd = Math.max(lastStrikeStart + span(clip, clip.frames[strikeFrames.at(-1)].seconds), recoilEnd, smokeEnd, muzzleEnd,
+    const poseEnd = Math.max(lastStrikeStart + span(clip, clip.playSequence ? cycle : clip.frames[strikeFrames.at(-1)].seconds), recoilEnd, smokeEnd, muzzleEnd,
       ...flights.map(flight => flight?.returnAt ?? 0));
     // Like the game, the combo shares one body movement while each pose and echo has its own clock.
     const motionSettings = lastStrikeStart && clip.settings['Motion.Enabled'] ? {
@@ -380,7 +380,10 @@ const Preview = (() => {
   }
 
   function frameAt(scene, t) {
-    if (scene.action.attack) return scene.strikeFrames[strikeAt(scene, t - scene.preparation)];
+    if (scene.action.attack) {
+      t -= scene.preparation;
+      if (!scene.clip.playSequence) return scene.strikeFrames[strikeAt(scene, t)];
+    }
     const local = scene.action.key === 'move' && !scene.still && t < scene.moveDuration ? t % scene.cycle : Math.min(t, scene.cycle - 0.000001);
     return Math.max(0, scene.starts.findLastIndex(start => start <= local));
   }
@@ -539,7 +542,7 @@ const Preview = (() => {
     const activeStrike = strikeAt(scene, actionTime);
     const canMove = action.key !== 'move' || scene.still || board.route.length > 0;
     const idle = clips[unit.idle].frames[0];
-    const frameIndex = options.frame ?? (action.attack ? scene.strikeFrames[activeStrike] : frameAt(scene, time));
+    const frameIndex = options.frame ?? frameAt(scene, time);
     const frame = clip.frames[frameIndex];
     const showingIdle = (action.attack && (!legalAttack || actionTime >= scene.poseEnd) || !canMove ||
       action.spawn === 'light' && time >= scene.spawnPoseEnd ||
@@ -547,7 +550,7 @@ const Preview = (() => {
     const walkFrame = approaching ? timedFrame(scene.moveClip.frames, time, true) : null;
     const pose = walkFrame ?? (showingIdle ? idle : frame);
     const activeMotion = !approaching && (action.attack || clip.kind === 1);
-    const allowMotion = !action.attack?.Tags.includes('Ranged');
+    const allowMotion = !action.attack?.ranged && !action.attack?.projectile;
     const [mx, my] = cannon && legalAttack && !approaching
       ? motionAt(clip.settings, actionTime - releases[activeStrike], sign, false, interaction)
       : activeMotion && allowMotion && !showingIdle

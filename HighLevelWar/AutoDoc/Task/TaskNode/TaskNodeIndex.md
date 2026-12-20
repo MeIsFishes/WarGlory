@@ -7,7 +7,7 @@
 | 节点文档 | 节点类全名 | 节点类型 | 用途分类 | 说明 |
 | --- | --- | --- | --- | --- |
 | TaskOnceCrownRecruitmentPriceSource.md | HighLevelWar.TaskOnceCrownRecruitmentPriceSource | TaskOnceBase | 招募 | 入伍时按兵种登记具名招募价格来源，离队时注销该单位登记的来源。 |
-| TaskOnceCrownSkillAreaEffects.md | HighLevelWar.TaskOnceCrownSkillAreaEffects | TaskOnceBase | 主动技能 | 按配置形状或移动落点查询单位，可提交伤害、治疗、疲劳和限时属性。每个单位只提交一次。施法格可作为药瓶落点。 |
+| TaskOnceCrownSkillAreaEffects.md | HighLevelWar.TaskOnceCrownSkillAreaEffects | TaskOnceBase | 主动技能 | 按施法区域或移动落点筛选单位，可排除中心，对每个单位结算一次物理或真实伤害、治疗、疲劳和限时属性。 |
 | TaskOnceCrownPassiveRandomAlly.md | HighLevelWar.TaskOnceCrownPassiveRandomAlly | TaskOnceBase | 战斗被动 | 从周围存活友军中随机选择一个单位，可优先伤员，随后给予治疗或限时属性。按实际选中的友军播放可选的投送表现。 |
 | TaskOnceCrownFixedRetaliation.md | HighLevelWar.TaskOnceCrownFixedRetaliation | TaskOnceBase | 战斗响应 | 符合攻击过滤的直接受击可以触发固定反伤，反伤按护甲计算。 |
 | TaskOnceCrownSkillUnitSource.md | HighLevelWar.TaskOnceCrownSkillUnitSource | TaskOnceBase | 主动技能 | 添加、替换或撤销施法者的属性来源，支持延至后续己方回合执行。可随技能动作播放摆摊表现。 |
@@ -173,5 +173,5 @@
 | TaskOnceCrownSkillAreaBarrier.md | HighLevelWar.TaskOnceCrownSkillAreaBarrier | TaskOnce | 单位技能 | 为范围友军施加护盾及疆域治疗。 |
 | TaskOnceCrownAdjacentLanding.md | HighLevelWar.TaskOnceCrownAdjacentLanding | TaskOnceBase | 技能结算 | 为飞行单位选择距出发点最近的合法敌军相邻空位，按行列顺序打破平局。 |
 | TaskOnceCrownSkillKillCooldown.md | HighLevelWar.TaskOnceCrownSkillKillCooldown | TaskOnceBase | 技能结算 | 指定技能完成并写入冷却后，检查本次死亡记录。 |
-| TaskOnceCrownSkillShareRecovery.md | HighLevelWar.TaskOnceCrownSkillShareRecovery | TaskOnceBase | 单位技能 | 按范围筛选受伤友军，每名受益者独立结算免费恢复。 |
+| TaskOnceCrownSkillShareRecovery.md | HighLevelWar.TaskOnceCrownSkillShareRecovery | TaskOnceBase | 单位技能 | 区域内受伤友军逐人结算免费恢复并同步播放甘露，区域内无伤员也能施放。 |
 | TaskOnceCrownSkillRefreshAlly.md | HighLevelWar.TaskOnceCrownSkillRefreshAlly | TaskOnceBase | 单位技能 | 恢复己方非英雄单位已用的移动和攻击机会，保留装填、SP 与冷却。 |

@@ -14,6 +14,7 @@ namespace HighLevelWar
                     throw new InvalidOperationException("Invalid model unit: "+row.Id);
                 var layout=DataApi.GetData<CrownPresentationData>()?.Find(row.VisualId);
                 if(layout==null)throw new InvalidOperationException("Missing unit model layout: "+row.Id);
+                if(row.Modules.Length>0)ValidateModules(row,unit);
                 foreach(string key in row.DeathSoundKeys)
                     if(ResourceApi.GetAllFile(key)?.Count is not >0)
                         throw new InvalidOperationException("Missing model death audio: "+row.Id+" / "+key);
@@ -48,6 +49,56 @@ namespace HighLevelWar
                 if(defaults!=1)throw new InvalidOperationException("Exactly one default unit model required: "+unit.Id);
             }
         }
+        private static void ValidateModules(CrownUnitModelCsvData model,CrownUnitCsvData unit)
+        {
+            if(model.Id!=model.VisualId || !string.IsNullOrEmpty(model.MoveVisualId))
+                throw new InvalidOperationException("Module clips require a dedicated model visual: "+model.Id);
+            var members=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            var weapons=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach(var module in model.Modules)
+            {
+                if(!members.Add(module.Id))throw new InvalidOperationException("Duplicate module: "+model.Id+"/"+module.Id);
+                foreach(string id in module.AttackIds)
+                {
+                    var attack=CrownAttackCsvData.Find(id);
+                    if(!weapons.Add(id) || attack==null)
+                        throw new InvalidOperationException("Duplicate or unknown module attack: "+model.Id+"/"+id);
+                    model.Group(attack.AnimationGroupId);
+                }
+            }
+            foreach(var module in model.Modules)
+                if(module.RespondTo!=null && (module.RespondTo==module.Id || !members.Contains(module.RespondTo)))
+                    throw new InvalidOperationException("Invalid responding module: "+model.Id+"/"+module.Id);
+            foreach(string id in model.AttackIdsOverride??unit.AttackIds)
+            {
+                string opening=CrownAttackCsvData.Find(id)?.CloseOpeningId;
+                if(!weapons.Contains(id) || !string.IsNullOrEmpty(opening) && !weapons.Contains(opening))
+                    throw new InvalidOperationException("Missing module attack or opening: "+model.Id+"/"+id);
+            }
+            foreach(string id in unit.SkillIds)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(id);
+                if(!string.IsNullOrEmpty(skill?.AttackId) && (skill.ModelIds.Length==0 || Array.IndexOf(skill.ModelIds,model.Id)>=0)
+                    && !weapons.Contains(skill.AttackId))
+                    throw new InvalidOperationException("Missing module for skill: "+model.Id+"/"+id);
+            }
+            foreach(var clip in DataApi.GetEnumerator<CrownAnimationData>())
+                if(clip.VisualId==model.Id)
+                    foreach(var part in clip.ModuleSprites())
+                        if(ResourceApi.GetAllFile(part.Key)?.Count is not >0)
+                            throw new InvalidOperationException("Missing module frame: "+model.Id+"/"+part.Key);
+        }
+
+        internal static void CaptureModule(ref CrownBattleEvent hit,ICrownUnitStats stats)
+        {
+            var model=DataApi.GetData<CrownUnitModelCsvData>(stats.VisualId);
+            if(model==null || model.Modules.Length==0)return;
+            int index=model.ModuleIndex(hit.AttackId);
+            if(index<0)throw new InvalidOperationException("Unassigned module attack: "+model.Id+"/"+hit.AttackId);
+            hit.ActorModelId=model.Id;
+            hit.ActorModuleId=model.Modules[index].Id;
+        }
+
         private static void RequireGroup(CrownUnitModelCsvData model,string group,bool moving=false,bool fatigue=false,bool death=false)
         {
             string visual=moving && !string.IsNullOrEmpty(model.MoveVisualId)?model.MoveVisualId:model.VisualId;

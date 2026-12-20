@@ -45,14 +45,70 @@ namespace HighLevelWar
             }
             finally{targets.Clear();targets.CollectToPool();}
         }
+        // Keep the replacement sprite on the same arc and presentation clock as a displaced unit.
+        private static Vector2 DisplacementPosition(CrownBattleEvent movement,float progress)
+        {
+            var start=new Vector2(movement.DisplacementOrigin.X,-movement.DisplacementOrigin.Y);
+            var end=new Vector2(movement.Cell.X,-movement.Cell.Y);
+            return Vector2.Lerp(start,end,progress)*48+Vector2.up*(Mathf.Sin(progress*Mathf.PI)*80);
+        }
+
+        private CrownAnimationData TossAction(CrownBattleEvent header,CrownUnitState actor)
+            =>component.Animations.Event(component,header.SubjectId,CrownBoardRules.UnitData(actor).VisualId,header);
+
+        private CrownAnimationData LandingDuringHit(CrownBattleEvent header,CrownUnitState target)
+        {
+            for(int i=component.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(component,header);i<end;i++)
+            {
+                var flight=component.PresentationEvents[i];
+                if(flight.Target!=target.Id || !flight.HasDisplacement || flight.Kind!=CrownSkillTossRules.FlightKind)continue;
+                var actor=component.VisualUnits.Find(u=>u.Id==header.Actor);
+                if(actor==null)return null;
+                var action=TossAction(header,actor);
+                return string.IsNullOrEmpty(action.ActionSettings.ProjectileId)?null:component.Animations.TossLanding(component,flight,target);
+            }
+            return null;
+        }
+
+        private void RenderTossLandingDust(CrownBattleEvent header,ref int count)
+        {
+            float age=component.PresentationTime-header.AreaFlightSeconds;
+            if(age<0 || component.PresentationWasSkipped)return;
+            var actor=component.VisualUnits.Find(u=>u.Id==header.Actor);
+            if(actor==null || string.IsNullOrEmpty(TossAction(header,actor).ActionSettings.ProjectileId))return;
+            for(int i=component.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(component,header);i<end;i++)
+            {
+                var flight=component.PresentationEvents[i];
+                if(!flight.HasDisplacement || flight.Kind!=CrownSkillTossRules.FlightKind)continue;
+                var drawing=UnitDrawing(flight.Target);
+                if(drawing==null || !drawing.HasDrawnUnit)continue;
+                var passenger=component.VisualUnits.Find(u=>u.Id==flight.Target);
+                if(passenger==null)continue;
+                var landing=component.Animations.TossLanding(component,flight,passenger);
+                if(landing==null || age>=landing.Duration)continue;
+                Hunt(ref count,HuntLayer.Dust,drawing.SpellFootPoint()+Vector2.up*5,
+                    new Vector2(86,28),age/landing.Duration,variant:1);
+            }
+        }
+
+        private void DrawLandingPose(int unitId,CrownAnimationData landing,float elapsed)
+        {
+            if(elapsed<0 || elapsed>=landing.Duration)return;
+            var frame=landing.Frames[0];
+            UnitDrawing(unitId)?.Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,unitId));
+        }
+
         private void DrawTossBatch(CrownBattleEvent header,CrownMapDefinition map,int observer)
         {
             var actor=component.VisualUnits.Find(u=>u.Id==header.Actor);
             float seconds=component.PresentationTime;
-            if(actor!=null && UnitDrawing(actor.Id) is { } drawing)
+            CrownProjectileCsvData projectile=null;
+            if(actor!=null)
             {
-                var clip=component.Animations.Event(component,header.SubjectId,CrownBoardRules.UnitData(actor).VisualId,header);
-                if(seconds<clip.Duration)
+                var clip=TossAction(header,actor);
+                if(!string.IsNullOrEmpty(clip.ActionSettings.ProjectileId))
+                    projectile=CrownProjectileCsvData.Require(clip.ActionSettings.ProjectileId);
+                if(seconds<clip.Duration && UnitDrawing(actor.Id) is { } drawing)
                 {
                     animatedActor=actor.Id;
                     int index=CrownPresentation.SkillAnimationFrame(clip,seconds);
@@ -63,18 +119,47 @@ namespace HighLevelWar
                 }
             }
             int start=component.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(component,header);
-            if(seconds>=header.AreaFlightSeconds)
+            float landed=seconds-header.AreaFlightSeconds;
+            if(landed>=0)
             {
                 DrawSharedDamageBatch(start,end,header.AreaFlightSeconds,observer,map,includeSource:true);
-                return;
+                if(projectile==null)return;
             }
             var art=DataApi.GetData<CrownPresentationData>();
+            int spriteIndex=0;
             for(int i=start;i<end;i++)
             {
                 var flight=component.PresentationEvents[i];
                 if(!flight.HasDisplacement || flight.Kind!=CrownSkillTossRules.FlightKind)continue;
                 var victim=component.VisualUnits.Find(u=>u.Id==flight.Target);
-                if(victim==null || !animatedTargets.Add(victim.Id))continue;
+                if(victim==null)continue;
+                if(landed>=0)
+                {
+                    var landing=component.Animations.TossLanding(component,flight,victim);
+                    if(landing==null || landed>=landing.Duration)continue;
+                    // Contact belongs to the passenger even when damage already owns its pose.
+                    if(!component.PresentationBlocked && !component.PresentationWasSkipped &&
+                        CombatCursor.ImpactTaskTargets.Add((victim.Id,flight.StrikeIndex,landing.Id)))
+                        RunAnimationEvents(landing,-1,0,false,victim,actor,flight);
+                    if(animatedTargets.Add(victim.Id))
+                        DrawLandingPose(victim.Id,landing,landed);
+                    continue;
+                }
+                if(!animatedTargets.Add(victim.Id))continue;
+                if(projectile!=null && UnitDrawing(victim.Id) is { } body)
+                {
+                    // The normal per-sample reset restores the body before impact, skip or interruption.
+                    body.Animate(Vector2.zero,0,"",0);
+                    var image=spriteIndex==0?CombatProjectile:CombatScatterProjectiles[spriteIndex-1];
+                    spriteIndex++;
+                    bool left=flight.Cell.X<flight.DisplacementOrigin.X;
+                    var position=DisplacementPosition(flight,Mathf.Clamp01(seconds/header.AreaFlightSeconds));
+                    var tint=CrownBoardRules.UnitData(victim).Model?.TossTint??Color.white;
+                    BindProjectileSprite(image,projectile.SpriteKey);
+                    PlaceFlyingSprite(image,projectile.Size,MapPoint(default,map)+position,
+                        left,seconds*projectile.SpinSpeed*(left?1:-1),tint);
+                    continue;
+                }
                 int cursor=-1;
                 DrawEventTarget(flight,actor,victim,seconds,header.AreaFlightSeconds,0,art,map,ref cursor);
             }

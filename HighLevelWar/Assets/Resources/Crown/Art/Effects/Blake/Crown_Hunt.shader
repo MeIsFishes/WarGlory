@@ -89,6 +89,36 @@ Shader "Crown/Effects/Hunt"
                     float cut=edge(abs(abs(p.y-.3*p.x)-.1)-.025)*smoothstep(.56,.72,abs(p.x))*(1-smoothstep(.74,.93,abs(p.x)))*close;
                     return paint(lerp(ink,lerp(honey,bone,close),saturate(edge(d)+cut)),(edge(d-.043)+cut)*(1-smoothstep(.39,1,t)));
                 }
+                // A heavy landing drives two low banks of dust out from the feet.
+                if(mode==4 && v>.5)
+                {
+                    float spread=1-pow(1-t,4);
+                    float2 q=float2(abs(p.x),p.y+.30);
+                    float cloud=0,light=0,grit=0;
+                    [unroll] for(int n=0;n<7;n++)
+                    {
+                        float f=n/6.0;
+                        float seed=frac(n*.618+.13*sign(p.x)+.25);
+                        float2 center=float2(.15+f*.36+spread*(.17+.11*f),
+                            (.42*seed+.14*f)*spread+.24*t);
+                        float2 d=q-center;
+                        d.x=(d.x-.14*d.y)*2.3;
+                        d.y/=1-.56*(1-spread);
+                        float radius=.17+.21*seed+.13*spread;
+                        float body=1-smoothstep(.14,1,length(d)/radius);
+                        cloud+=body*.64;
+                        light=max(light,body*saturate(.5+d.y/radius+.18*seed));
+                        float lift=frac(n*n*.143+n*.45+.31*sign(p.x));
+                        float2 speck=q-float2(.22+seed*.25+spread*(.22+.24*f),
+                            (.11+.83*lift)*4*t*(1-t));
+                        grit+=edge(length(float2(speck.x*2.7,speck.y))-(.035+.034*seed)*(1-t));
+                    }
+                    float skirt=(1-smoothstep(.02,.23,abs(q.y)))*(1-smoothstep(.32,.72+.23*spread,q.x))*(1-spread);
+                    grit=saturate(grit)*smoothstep(0,.1,t);
+                    float3 color=lerp(float3(.59,.40,.25),float3(1,.87,.65),saturate(light+.25*skirt+.14*grit));
+                    float opacity=max(.64*skirt,min(.76,cloud)*smoothstep(.12,.51,q.x));
+                    return paint(color,(opacity+.85*grit)*(1-smoothstep(.17,1,t)));
+                }
                 if(mode==4 || mode==6)
                 {
                     float dust=0,glint=0;

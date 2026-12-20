@@ -38,7 +38,9 @@ h1{font-size:1.22rem;letter-spacing:.03em}
 .unit-row strong,.unit-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unit-row small{font-size:.75rem;color:var(--muted);margin-top:2px}
 .empty{padding:14px;color:var(--muted);font-size:.875rem}
-.unit-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 15px 8px}
+.unit-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 15px 8px;flex-wrap:wrap}
+#form-control{font-size:.86rem;color:var(--muted)}
+#unit-form{max-width:185px;margin-left:4px}
 .unit-head h2{font-size:1.43rem}
 #footprint{color:var(--muted);font-size:.84rem;white-space:nowrap}
 .actions{display:flex;flex-wrap:wrap;gap:5px;padding:5px 11px 10px;scrollbar-width:thin}

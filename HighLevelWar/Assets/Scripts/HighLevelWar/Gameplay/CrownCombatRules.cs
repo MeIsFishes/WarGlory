@@ -629,6 +629,7 @@ namespace HighLevelWar
                     CrownBoardRules.FaceToward(target,attacker);
                     hit.Actor=attacker.Id;hit.Target=target.Id;hit.Cell=target.Cell;hit.Kind=counter?CrownEventKind.Counter:CrownEventKind.Attack;
                     hit.AttackId=attack.Definition.Id;
+                    CrownUnitModelRules.CaptureModule(ref hit,attack.Unit);
                     hit.RollMode=rollInfo.Mode;hit.AdvantageLayers=rollInfo.Advantage;hit.DisadvantageLayers=rollInfo.Disadvantage;
                     hit.StrikeIndex=i+1;hit.StrikeCount=count;
                     hit.ChainIndex=chainIndex;hit.HasEffectOrigin=chainIndex>1;hit.EffectOrigin=chainStep.Origin;

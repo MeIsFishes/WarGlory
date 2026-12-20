@@ -196,13 +196,19 @@ function readClip(entry) {
       const values = params(injection);
       return { frame: +frame, task, values, sound: sound(values['Audio.Key']) };
     });
+  const settings = params(scalar(body, 'PresentationTaskParameters'));
+  const launch = point(scalar(body, 'LaunchOffset'));
+  // The runtime resolves the projectile from the action anchor plus its presentation offset.
+  launch.x += settings.EffectOffsetX ?? 0;
+  launch.y += settings.EffectOffsetY ?? 0;
   clips[id] = {
     id, path: 'Assets/Resources/Crown/' + path, frames, condition, events, group: scalar(body, 'GroupId'),
     easeMovementEndpoints: scalar(body, 'EaseMovementEndpoints') === '1',
     kind: +scalar(body, 'Kind'), interval: point(scalar(body, 'IdleFrameInterval')),
-    task: scalar(body, 'PresentationTaskKey'), settings: params(scalar(body, 'PresentationTaskParameters')),
-    contact: +scalar(body, 'ContactSeconds'), launch: point(scalar(body, 'LaunchOffset')),
+    task: scalar(body, 'PresentationTaskKey'), settings,
+    contact: +scalar(body, 'ContactSeconds'), launch,
     tetherOrigin: scalar(body, 'OverrideTetherOrigin') === '1' ? point(scalar(body, 'TetherOriginOffset')) : null,
+    playSequence: scalar(body, 'PlaySkillFrameSequence') === '1',
     concurrentPose: +scalar(body, 'ConcurrentPoseSeconds'), projectileId: scalar(body, 'ProjectileId'),
   };
   return id;
@@ -242,12 +248,38 @@ function muzzleOverlay(entry, attack, unitSize) {
   };
 }
 
-function buildUnit(id, includeActions = true) {
+function formLabel(model) {
+  const rule = Object.fromEntries(parts(model.Blackboard).map(item => {
+    const [key, , value] = item.split(',');
+    return [key, value];
+  }));
+  const level = rule.MinimumLevel === rule.MaximumLevel && +rule.MinimumLevel > 0
+    ? rule.MinimumLevel : /(?:Level|_L|Human)(\d+)/.exec(model.Id)?.[1];
+  let label = translate(model.DisplayNameKey) || ({
+    'werewolf.vendor.stall': '狼形 · 摆摊', 'werewolf.trebuchet.assembled': '组装完成',
+    'weapon:werewolf-fine-weapons': '人形 · 精良武器', 'blake.away': '狼形 · 独行',
+    'status:knighthood': '授勋',
+  })[rule.RequiredAttributeSourceId];
+  if (!label && rule.OwnerAbilityState === 'Wolf') label = '狼形';
+  if (!label && model.UnitId.startsWith('Werewolf_')) {
+    label = model.UnitId.endsWith('_Trebuchet') ? '运输形态' : model.UnitId.endsWith('_Pigeon') ? '信鸽' : '人形';
+  }
+  if (rule.RequiredStatusSkillId === 'robinhood-aim') label = '瞄准';
+  if (!label && rule.Upgrade === 'WILL-CARAVAN') label = '大篷车';
+  if (!label && rule.Technology === 'republic-tower-shield') label = '塔盾';
+  return [label || (level ? '' : model.Priority === '0' ? '默认' : model.Id), level && level + ' 级'].filter(Boolean).join(' · ');
+}
+
+function buildUnit(id, includeActions = true, model = requireEntry(defaultModels, id)) {
   const unit = requireEntry(units, id);
-  const model = requireEntry(defaultModels, id);
+  const activeSkills = parts(unit.SkillIds).map(key => requireEntry(skills, key))
+    .filter(skill => !skill.ModelIds || parts(skill.ModelIds).includes(model.Id));
+  const attackIds = parts(model.AttackIdsOverride || unit.AttackIds);
   const layout = requireEntry(layouts, model.VisualId);
   const visual = model.VisualId;
   const actionGroups = new Map(parts(model.ActionGroups).map(entry => entry.split('=')));
+  const skillAttacks = activeSkills.filter(skill => skill.AttackId &&
+    actionGroups.has(requireEntry(attacks, skill.AttackId).AnimationGroupId));
   const hit = weight => {
     const condition = 'CrownAnimation' + weight + 'Hit';
     const configured = clipEntries(model.HitGroup, visual).find(entry => entry.condition === condition);
@@ -258,12 +290,12 @@ function buildUnit(id, includeActions = true) {
     return readClip(candidates[0]);
   };
   const result = {
-    id, name: translate(unit.DisplayName), description: translate(unit.DescriptionKey), tier: +unit.Tier,
+    id, modelId: model.Id, form: formLabel(model), name: translate(unit.DisplayName), description: translate(unit.DescriptionKey), tier: +unit.Tier,
     portrait: image(unit.AvatarKey), size: +scalar(layout, 'MapSize'),
     offset: point(scalar(layout, 'MapOffset')), facingCenter: +scalar(layout, 'FacingCenterX'),
     canTurn: scalar(layout, 'CanTurn') === '1', footprint: [+unit.FootprintWidth || 1, +unit.FootprintHeight || 1],
-    stats: Object.fromEntries(['Hp', 'Shield', 'Armor', 'Move', 'Supply', 'SpMax', 'SpRecovery'].map(key => [key, +unit[key]])),
-    movement: unit.Movement, tags: unit.Tags,
+    stats: Object.fromEntries(['Hp', 'Shield', 'Armor', 'Move', 'Supply', 'SpMax', 'SpRecovery'].map(key => [key, +(model[key + 'Override'] || unit[key])])),
+    movement: model.MovementOverride || unit.Movement, tags: [unit.Tags, model.AddedTags].filter(Boolean).join(';'),
     idle: clip(model.IdleGroup, visual), light: hit('Light'), heavy: hit('Heavy'),
     death: model.DeathGroup ? clip(model.DeathGroup, visual) : hit('Heavy'),
     dedicatedDeath: Boolean(model.DeathGroup),
@@ -273,8 +305,7 @@ function buildUnit(id, includeActions = true) {
   Object.assign(result, {
     move: model.MoveGroup ? clip(model.MoveGroup, model.MoveVisualId || visual) : null,
     fatigue: actionGroups.has('Fatigue') ? clip(actionGroups.get('Fatigue'), visual) : null,
-    skills: parts(unit.SkillIds).map(key => {
-      const skill = requireEntry(skills, key);
+    skills: activeSkills.map(skill => {
       const effect = params(skill.PassiveBlackboard);
       const splash = effect.EffectTask === 'CrownDamageSplash' && effect.ChainBlast ? {
         radius: effect.Radius, multiplier: effect.Multiplier,
@@ -289,10 +320,10 @@ function buildUnit(id, includeActions = true) {
         .replace('{Radius}', String(splash.radius)).replace('{Multiplier:0%}', Math.round(splash.multiplier * 100) + '%') : description,
         splash, firstAdvantage };
     }),
-    attacks: parts(unit.AttackIds).flatMap(key => {
+    attacks: [...new Set([...attackIds, ...skillAttacks.map(skill => skill.AttackId)])].flatMap(key => {
       const row = requireEntry(attacks, key);
       const weapon = row.AnimationGroupId === '@melee'
-        ? parts(unit.AttackIds).map(id => requireEntry(attacks, id))
+        ? attackIds.map(id => requireEntry(attacks, id))
           .find(attack => attack.SkillOnly !== '1' && attack.DamageType !== 'Healing' && parts(attack.Tags).includes('Melee'))
         : row;
       if (!weapon) throw new Error('找不到用于动作的近战武器 ' + unit.Id + '/' + key);
@@ -345,8 +376,10 @@ function buildUnit(id, includeActions = true) {
       }
       const ranged = parts(row.Tags).includes('Ranged');
       const healing = row.DamageType === 'Healing';
-      const label = unit.IsSummon === '1' ? (ranged ? '远程攻击' : '近战攻击') :
-        (translate(row.DisplayName) || (healing ? '治疗' : ranged ? '远程攻击' : '近战攻击'));
+      const skill = skillAttacks.find(item => item.AttackId === row.Id);
+      const title = translate(skill?.NameKey || row.DisplayName);
+      const label = unit.IsSummon !== '1' && title && title !== result.name
+        ? title : healing ? '治疗' : ranged ? '远程攻击' : '近战攻击';
       return { ...row, clip: id, previewKey: index ? row.Id + '@' + id : row.Id, ranged, healing,
         name: count > 1 ? label + ' · ' + (index + 1) : label, projectile, groundImpact, cannon, impactSeconds,
         muzzle: muzzleOverlay(entry, row, result.size),
@@ -356,9 +389,34 @@ function buildUnit(id, includeActions = true) {
         rollFactors: row.BuildTask === 'CrownAttackRangedPhysical' ? rangedFactors : [] };
     }),
   });
+  result.extraActions = [];
+  if (unit.IsSummon === '1') return result;
+  // Some poses are selected by a skill or a state change rather than a normal attack.
+  const used = new Set([result.idle, result.move, result.light, result.heavy, result.death, result.fatigue,
+    ...result.attacks.map(attack => attack.clip)]);
+  for (const [request, group] of actionGroups) {
+    if (/Impact$/.test(request)) continue;
+    const entries = groups.get(group + '/' + visual) ?? [];
+    const skill = activeSkills.find(item => item.AnimationGroup === request);
+    const label = translate(skill?.NameKey) || poseNames[request] || request;
+    for (const entry of entries) {
+      if (used.has(entry.id)) continue;
+      used.add(entry.id);
+      result.extraActions.push({ key: 'pose@' + entry.id, label, clip: readClip(entry) });
+    }
+  }
   return result;
 }
 
+const poseNames = {
+  Primary: '主攻击', Melee: '近战攻击', Charge: '冲锋', ChargePush: '冲锋击退', Pounce: '扑击',
+  SecondWind: '重整旗鼓', ActionSurge: '动作如潮', MorganCast: '施法', LifeDrain: '生命汲取',
+  MorganFireball: '火球', MorganLightning: '闪电', MorganThunder: '雷击', PowerStrikeFlash: '强击闪光',
+  FlyingHammer: '飞锤', Tracer: '标记', Preach: '布道', Summon: '召唤', GeoriCast: '施法',
+  CrushingCharge: '碾压冲锋', WardCast: '施放结界', Ward: '结界',
+  Potion: '投药', SweepUp: '上挑', SweepDown: '下劈', TossLanding: '落地', Throw: '抛投',
+  Spawn: '入场', Bite: '撕咬', Reload: '装填', Construction: '建造', Shoot: '射击',
+};
 const summonCatalog = [...recipes.values()].map(recipe => {
   const summonSkill = requireEntry(skills, recipe.SkillId);
   const summon = requireEntry(summons, summonSkill.SummonId);
@@ -406,8 +464,8 @@ const birthSounds = {
 };
 const target = buildUnit('Empire_Spearman', false);
 const factionRosters = Object.fromEntries([...factionRows.values()].map(faction => [faction.Id, parts(faction.UnitIds)]));
-const factionCatalog = [...new Set(Object.values(factionRosters).flat())].map(id => {
-  const unit = buildUnit(id);
+function factionUnit(id, model) {
+  const unit = buildUnit(id, true, model);
   // Calibrate the workbench view without changing the exported game values.
   // Scale around the shared support line so the scorpion's feet stay planted.
   const scale = id === 'DesertNomads_Scorpion' ? .60 : 1;
@@ -417,8 +475,16 @@ const factionCatalog = [...new Set(Object.values(factionRosters).flat())].map(id
     offset: { x: atPrecision(unit.offset.x * scale), y: atPrecision(-19 + (unit.offset.y + 19) * scale) },
   };
   return { ...unit, teamDye: clips[unit.idle].frames[0].key.startsWith('Crown_DNM_'), previewLayout };
+}
+const factionCatalog = [...new Set(Object.values(factionRosters).flat())].map(id => {
+  const unit = factionUnit(id, requireEntry(defaultModels, id));
+  unit.forms = [...models.values()].filter(model => model.UnitId === id && model.Priority !== '0')
+    .sort((a, b) => +a.Priority - +b.Priority)
+    .map(model => factionUnit(id, model));
+  return unit;
 });
 const catalog = [...summonCatalog, ...factionCatalog];
+const appearances = catalog.flatMap(unit => [unit, ...(unit.forms ?? [])]);
 const factions = { summons: '铁冠王召唤物',
   ...Object.fromEntries([...factionRows.values()].map(faction => [faction.Id, translate(faction.DisplayName)])) };
 const colorsSource = readFileSync(join(resources, '../Scripts/HighLevelWar/Gameplay/CrownPlayerColors.cs'), 'utf8');
@@ -466,8 +532,8 @@ for (const [id, label, extension] of [
   copyFileSync(join(folder, 'audio', name), join(output, name));
   anchorSounds[id] = { label, url: 'media/' + name };
 }
-const unitClips = [...new Set(catalog.flatMap(unit =>
-  [unit.idle, unit.move, unit.fatigue, unit.light, unit.heavy, unit.death, ...unit.attacks.map(row => row.clip),
+const unitClips = [...new Set(appearances.flatMap(unit =>
+  [unit.idle, unit.move, unit.fatigue, unit.light, unit.heavy, unit.death, ...unit.attacks.map(row => row.clip), ...unit.extraActions.map(row => row.clip),
     ...(unit.birth ? [unit.birth] : [])].filter(Boolean)))];
 const targetFrames = [...new Set([target.idle, target.light, target.heavy, target.death])]
   .flatMap(id => clips[id]?.frames ?? []);
@@ -487,7 +553,7 @@ const manifest = {
     w: image('Crown_Terrain_Water_Calm'), h: image('Crown_Terrain_Hill'),
     s: image('Crown_Terrain_Shoal'),
   },
-  totals: { units: catalog.length, clips: unitClips.length, frames: frameCount(unitClips), attacks: catalog.reduce((n, unit) => n + unit.attacks.length, 0) },
+  totals: { units: catalog.length, appearances: appearances.length, clips: unitClips.length, frames: frameCount(unitClips), attacks: appearances.reduce((n, unit) => n + unit.attacks.length, 0) },
 };
 for (const file of ['index.html', 'style.css', 'app.js', 'board.js', 'combat.js', 'effect-shader.js', 'magic-effects.js', 'chain-blast.js', 'cannon-effects.js', 'birth-smoke.js', 'preview.js', 'sound.js']) copyFileSync(join(folder, file), join(dist, file));
 writeFileSync(join(dist, 'attack-timeline.js'), attackTimeline);

@@ -271,12 +271,18 @@ namespace HighLevelWar
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var hit=component.PresentationEvents[index];
+            if(hit.AreaFlightSeconds>0)RenderTossLandingDust(hit,ref count);
             RenderHuntEvent(hit,map,ref count);
             RenderBlessings(hit,map,ref count);
             if(hit.Delivery!=CrownDelivery.None){RenderDelivery(hit,map,ref count);return;}
             if(!string.IsNullOrEmpty(hit.DewHealingStyleId))
             {
-                RenderDewHealing(hit,observer,ref count);
+                RenderDewHealing(hit,ref count);
+                for(int i=index+1,end=CrownPresentation.AreaBatchEnd(component,hit);i<end;i++)
+                {
+                    var drink=component.PresentationEvents[i];
+                    if(!string.IsNullOrEmpty(drink.DewHealingStyleId))RenderDewHealing(drink,ref count);
+                }
                 return;
             }
             if(hit.Kind==CrownMythicRitualRules.InterruptedKind)
@@ -299,7 +305,7 @@ namespace HighLevelWar
             RenderFireblastCells(hit,component.PresentationTime-CrownPresentation.ImpactAt(component,hit),state,map,observer,ref count);
         }
 
-        private void RenderDewHealing(CrownBattleEvent hit,int observer,ref int count)
+        private void RenderDewHealing(CrownBattleEvent hit,ref int count)
         {
             var drawing=UnitDrawing(hit.Target);
             if(drawing==null || !drawing.DewAnchors(out var head,out var foot))return;

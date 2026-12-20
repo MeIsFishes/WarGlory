@@ -561,7 +561,7 @@ namespace HighLevelWar
         {
             if(IsFoodRecovery(e))return .65f;
             if(e.Delivery!=CrownDelivery.None)return CrownDeliveryEffects.Duration(e.Delivery);
-            if(!string.IsNullOrEmpty(e.DewHealingStyleId))return DewContactSeconds+ReactionSeconds(component,e);
+            if(!string.IsNullOrEmpty(e.DewHealingStyleId))return DewContactSeconds+SharedReactionSeconds(component,e);
             if(e.Kind==CrownMythicRitualRules.StartedKind)return 0;
             if(e.Kind==CrownMythicRitualRules.InterruptedKind)return CrownMythicRitualRules.InterruptSeconds;
             if(e.Kind==ChargeContactKind)

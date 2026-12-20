@@ -34,9 +34,9 @@ MonoBehaviour:
       Foot: {x: 0.447, y: 0.0813, z: 0.045, w: 0.849}
       FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: blacksmith-human-primary-b
-      Offset: {x: 0.07, y: -0.1519}
+      Offset: {x: 6.978269, y: -0.279976}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.012
+      Scale: 1.149254
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.467, y: 0.775, z: 0.085}
-      Foot: {x: 0.451, y: 0.0263, z: 0.108, w: 0.794}
-      FootEdgeYOffsets: {x: 0, y: 0.022}
+      Head: {x: 0.604, y: 0.72, z: 0.086}
+      Foot: {x: 0.3845, y: 0.081, z: 0.06, w: 0.709}
+      FootEdgeYOffsets: {x: 0, y: 0.021}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

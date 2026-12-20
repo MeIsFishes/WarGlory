@@ -2584,7 +2584,7 @@ CROWN_WOLF_DISASSEMBLE_DESC,用{DelayOwnTurns}回合拆卸投石机，恢复行�
 CROWN_WOLF_STONE_NAME,抛射石弹
 CROWN_WOLF_STONE_DESC,瞄准{Cast.MinRange}～{Cast.Range}格外的地点。石弹随机落在距该处{Cast.AreaRadius}格内的一格，对命中的单位造成{Attack.DamageMin}～{Attack.DamageMax}点物理伤害。
 CROWN_WOLF_THROW_NAME,狼人投射
-CROWN_WOLF_THROW_DESC,将相邻的友方狼人抛到距投石机{RelocationMinimumRange}～{RelocationRange}格的空地。落地时，狼人和周围{Radius}格内的敌我单位各受到{Damage}点物理伤害。
+CROWN_WOLF_THROW_DESC,将相邻的友方狼人抛到距投石机{RelocationMinimumRange}～{RelocationRange}格的空地。狼人落地时，落点上下左右四格内的敌我单位各受到{Damage}点真实伤害。
 CROWN_WOLF_TRADE_PRICE_NAME,行当竞争
 CROWN_WOLF_TRADE_PRICE_DESC,每有一名铁匠、市场摊主、厨师或酒馆老板在场，招募这四种单位的费用都增加{Gold}黄金。
 CROWN_WOLF_FINE_WEAPONS_NAME,精良武器
@@ -2629,7 +2629,7 @@ CROWN_WEREWOLF_PIGEON_NAME,信鸽
 CROWN_WEREWOLF_PIGEON_DESC,边境两头的家书，常靠白鸽传递。\n飞行单位攻击信鸽时处于劣势，所有远程攻击也有此限制。变成恐蝠后失去这项保护，近战伤害提高。
 CROWN_WEREWOLF_TERROR_BAT,恐蝠
 CROWN_WEREWOLF_TREBUCHET_NAME,牵引式投石机
-CROWN_WEREWOLF_TREBUCHET_DESC,吊兜还没挂好，狼人就排起了队。\n组装后，投石机可抛射落点不定的石弹，或将狼人投向指定空地。落地时狼人和周围敌我单位都会受伤。
+CROWN_WEREWOLF_TREBUCHET_DESC,吊兜还没挂好，狼人就排起了队。\n组装后，投石机可抛射落点不定的石弹，或将狼人投向指定空地。狼人落地时，落点上下左右四格内的敌我单位都会受到真实伤害。
 CROWN_WEREWOLF_BLACKSMITH_NAME,铁匠
 CROWN_WEREWOLF_BLACKSMITH_DESC,铁铺里，补锅的乡亲常让军士先来。\n铁匠能为人形军士换上狼形武器。化狼后，他用铁锤击杀敌人时会击飞尸体，伤及沿途单位。
 CROWN_WEREWOLF_MARKETVENDOR_NAME,市场摊主

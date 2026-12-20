@@ -523,17 +523,6 @@ namespace HighLevelWar
                 for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
                 return EOnceState.Succeeded;
             }
-            if (c.GetBlackBoardLongValue("RequireWoundedAllyInArea") != 0)
-            {
-                for (int i = c.Cells.Count - 1; i >= 0; --i)
-                {
-                    bool found = false;
-                    foreach (var unit in c.State.Units)
-                        if (CrownSharedRecovery.Wounded(c.State, c.Unit, unit, c.Cells[i], AreaRadius))
-                        { found = true; break; }
-                    if (!found) c.Cells.RemoveAt(i);
-                }
-            }
             if (c.GetBlackBoardLongValue("RequireSpentOrder") != 0)
                 for (int i = c.Cells.Count - 1; i >= 0; --i)
                     if (!CrownSharedRecovery.CanRefresh(c.State, c.Unit, CrownBoardRules.UnitAt(c.State, c.Cells[i])))

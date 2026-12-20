@@ -34,10 +34,18 @@ ID 为 Werewolf_Innkeeper。狼人阵营兵种。
 - Werewolf_Innkeeper · Werewolf_Innkeeper_Idle（CrownAnimationNotMoving）、Werewolf_Innkeeper_Move（CrownAnimationMoving）、Werewolf_Innkeeper_Hit_Light（CrownAnimationLightHit）、Werewolf_Innkeeper_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Innkeeper_Primary（CrownAnimationNotMoving）、Werewolf_Innkeeper_Fatigue（CrownAnimationNotMoving）、Werewolf_Innkeeper_Spirits（CrownAnimationNotMoving）。
 - Werewolf_Innkeeper_Wolf · Werewolf_Innkeeper_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_Innkeeper_Wolf_Move（CrownAnimationMoving）、Werewolf_Innkeeper_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_Innkeeper_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_Innkeeper_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_Innkeeper_Wolf_Fatigue（CrownAnimationNotMoving）。
 
+- [Werewolf_Innkeeper_Wolf_TossLanding](../../../../Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Innkeeper_Wolf_TossLanding.asset)（CrownAnimationNotMoving），狼形落地单帧。
+
 ## 8. 动画剧本
 
+人形双手抓紧桶箍，弓步向前撞桶，或俯身把桶砸向前下方。短风痕贴着前推的桶沿，弧形风痕随下砸的桶沿落下。狼形用断桌腿前刺时，短风痕收向断口，上挑时弧线从下方扬起。
+
 待机的两张姿态按配置间隔交替。移动使用四张姿态，每帧 0.3 秒。 轻伤与重伤使用各自姿态，致死沿用重受击姿态。行动选择当前外观的姿态，近战按接触时间结算，使用投射物的动作在发射后由投射流程处理命中。
+
+狼形被投石机抛出后，双脚重踏，屈膝架盾，断木横在膝前。落地姿态保持 0.32 秒，随后恢复待机。致死时沿用重受击。
 
 ## 9. 配置与资源索引
 
 单位、攻击、模型及技能表位于 Assets/Resources/Crown/Data/。显示名称及描述键为 CROWN_WEREWOLF_INNKEEPER_NAME 与 CROWN_WEREWOLF_INNKEEPER_DESC。征募头像键为 Crown_Avatar_Werewolf_Innkeeper_Transparent。动作使用 CrownAnimationData 资产，地图与全身预览共用 CrownPresentationData 中的外观布局。
+
+[狼形落地帧](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_Innkeeper/innkeeper-wolf-toss-landing.png) 由模型动作组 `TossLanding` 引用。

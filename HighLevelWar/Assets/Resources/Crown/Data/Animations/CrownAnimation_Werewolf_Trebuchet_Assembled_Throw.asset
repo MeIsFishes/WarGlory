@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Werewolf_Trebuchet_Assembled_Throw
-  Script: "\u884C\u52A8\u5F00\u59CB\u65F6\u663E\u793A\u59FF\u6001\uFF0C\u63A5\u89E6\u6216\u53D1\u5C04\u540E\u56DE\u5230\u884C\u52A8\u6D41\u7A0B\u3002"
+  Script: "\u76F4\u6728\u81C2\u7AD6\u8D77\uFF0C\u5927\u76AE\u515C\u5411\u524D\u7529\u5F00\u3002\u6728\u51FB\u548C\u7834\u7A7A\u58F0\u54CD\u8D77\uFF0C\u88AB\u6295\u72FC\u4EBA\u6309\u81EA\u8EAB\u6BDB\u8272\u8737\u6210\u6BDB\u7403\u65CB\u8F6C\u98DE\u884C\uFF0C\u843D\u5730\u6062\u590D\u539F\u8C8C\u3002"
   Sequence:
     Frames:
     - SpriteKey: traction-trebuchet-assembled-throw
-      Offset: {x: -1.16, y: 1.932176}
+      Offset: {x: 1.12, y: 3.03}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.186
+      Scale: 1.1
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,11 +30,26 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.42, y: 0.602, z: 0.055}
-      Foot: {x: 0.467, y: 0.0781, z: 0.106, w: 0.785}
-      FootEdgeYOffsets: {x: 0.045, y: 0}
+      Head: {x: 0.447, y: 0.589, z: 0.055}
+      Foot: {x: 0.423, y: 0.02313, z: 0.133, w: 0.714}
+      FootEdgeYOffsets: {x: 0.04545, y: 0}
     DefaultFrameSeconds: 0.48
-    Events: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_heavy_000;Audio.Volume,float,0.6
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - impactWood_heavy_000
+        - impactWood_heavy_001
+        - impactWood_heavy_002
+        - impactWood_heavy_003
+        - impactWood_heavy_004
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_Arrow;Audio.Volume,float,0.5
+      RandomStrings: []
     Dependencies: []
   GroupId: Werewolf_Trebuchet_Assembled_Throw
   VisualId: Werewolf_Trebuchet_Assembled
@@ -48,7 +63,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: 
+    ProjectileId: Projectile_Werewolf_FurBall
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}

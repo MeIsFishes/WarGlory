@@ -31,7 +31,7 @@ public static class BlakeRig
     static P Offset(P a,P v,float s)=>V(a.X+s*v.X,a.Y+s*v.Y);
     static P Unit(float deg)=>V((float)Math.Cos(deg*Math.PI/180),(float)Math.Sin(deg*Math.PI/180));
     static void Bow(Graphics g,int n,P hand,float angle,float half,float depth,float scale,
-        P? release=null, float gap=0, bool strike=false)
+        P? release=null, float gap=0, bool strike=false, bool command=false)
     {
         int lv=n%5;
         bool wolf=n>=5, drawn=release.HasValue;
@@ -42,7 +42,8 @@ public static class BlakeRig
             float u=Math.Abs(t);
             float arc=wolf ? .80f*u*u+.2f*u*u*u :
                 u*u*(1.1f+.42f*u)-.52f*(float)Math.Pow(u,9);
-            if(!wolf&&!drawn)arc-=.17f*(float)Math.Exp(-Sq((u-.47f)/.21f));
+            if(!wolf&&!drawn)arc-=command?.56f*(float)Math.Exp(-Sq((u-.5f)/.245f)):.17f*(float)Math.Exp(-Sq((u-.47f)/.21f));
+            if(command && !wolf && lv==3 && u>.93f)arc-=.19f*Sq((u-.93f)/.07f);
             if(drawn)arc=u*u*(1.02f+.23f*u)-.25f*(float)Math.Pow(u,10);
             if(strike && t<0) {
                 float v=Math.Clamp((u-.12f)/.70f,0,1);
@@ -67,20 +68,25 @@ public static class BlakeRig
         if(gap>0)Mask(hand,gap);
         float tip=lv==2?(wolf?.913f:.792f):lv==4?.856f:lv==3?.912f:.929f;
         float thick=(wolf?6.25f:lv==0?4.3f:5.75f)*scale;
+        float wrap=command && wolf?.19f:.369f;
+        if(command && wolf)thick=5.5f*scale;
         for(int s=-1;s<=1;s+=2){
             for(int layer=0;layer<5;layer++){
                 for(int j=0;j<96;j++){
                     float u=j/96f;
-                    bool end=u>=tip,leather=u<(lv==4?.369f:.161f);
+                    bool end=u>=tip,leather=u<(lv==4?wrap:.161f);
                     int mid=Timber[lv],lit=Light[lv];
                     if(leather || end && (lv==4 || lv==0)){mid=0x754631;lit=0xc5885d;}
                     else if(end && lv>=2){mid=lv==2?0xecc99c:0xa69388;lit=0xffeed1;}
                     else if(end){mid=0xeeb05d;lit=0xffe6a4;}
                     if(wolf&&lv==0&&!end&&!leather){mid=0xd19d6f;lit=0xf6d5a5;}
+                    if(command && lv==4 && (leather || end)){mid=0x57342c;lit=0x95664d;}
+                    if(command && lv==3 && !leather && !end){mid=0x392c2b;lit=0x6d5552;}
+                    if(command && lv==1 && !leather && !end){mid=0xca7939;lit=0xffbf72;}
                     float w=thick*(1-.345f*u+.09f*(float)Math.Sin(u*3.14f));
                     if(leather)w=thick*1.08f;
                     if(end)w*=lv==2?Math.Min(1.18f,(1-u)*18+.17f):1.12f;
-                    if(end&&lv==3)w*=1.24f;
+                    if(end&&lv==3)w*=command&&!wolf?Math.Min(1.42f,(1-u)*21f):1.24f;
                     float width=layer==0?w+1.45f*scale:layer==1?w:layer==2?w*.77f:layer==3?w*.38f:w*.075f;
                     int color=layer==0?edge:layer==1?0x61382a:layer==2?mid:layer==3?lit:0xf1d09f;
                     if(layer==4 && (lv==3||leather || u>.86f || u<.25f))continue;
@@ -98,7 +104,7 @@ public static class BlakeRig
             for(int k=0;k<5;k++)Bind(.051f+k*.023f,thick*.485f,k==4);
             Bind(tip,thick*.37f,false);
             if(lv==2 || lv==4)Bind(tip-.024f,thick*.37f,false);
-            if(lv==4)Bind(.363f,thick*.47f,true);
+            if(lv==4)Bind(wrap-.006f,thick*.47f,true);
             if(lv!=2)Bind(.958f,thick*.34f,true);
         }
         g.Restore(state);
@@ -685,6 +691,32 @@ public static class BlakeRig
             g.DrawImage(src,new RectangleF(rect[0],rect[1],rect[2],rect[3]));
         }
         frame.Save(Output+id+".png",ImageFormat.Png);
+    }
+    // Command plates use the idle registration. Pin coordinates and the hand
+    // silhouette are measured on each individual unarmed painting.
+    public static void Command(string id,int n,float[] fit,float[] grip,float[] silhouette){
+        using var body=new Bitmap(Root+"Command/"+id+".png");
+        using var frame=new Bitmap(1728,1536,PixelFormat.Format32bppArgb);
+        using var weapon=new Bitmap(frame.Width,frame.Height,PixelFormat.Format32bppArgb);
+        float scale=fit[2]/body.Width;
+        P Place(float x,float y)=>V(fit[0]+x*scale,fit[1]+y*scale);
+        using(var g=Graphics.FromImage(weapon)){
+            g.SmoothingMode=SmoothingMode.AntiAlias;
+            // Outer spans include both rounded end caps. The horn tips taper to points.
+            float rim=n%5==2?1.2f:n==3?1.4f:n==0?2.4f:2.9f;
+            Bow(g,n,Place(grip[0],grip[1]),grip[2],(HalfSpan[n]-rim)*Pixels,(n>=5?23:15)*Pixels,Pixels,command:true);
+            var mask=new P[silhouette.Length/2];
+            for(int j=0;j<mask.Length;j++)mask[j]=Place(silhouette[2*j],silhouette[2*j+1]);
+            g.CompositingMode=CompositingMode.SourceCopy;
+            g.FillPolygon(Brushes.Transparent,mask);
+        }
+        using(var g=Graphics.FromImage(frame)){
+            g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+            g.DrawImage(body,new RectangleF(fit[0],fit[1],fit[2],scale*body.Height));
+            g.DrawImageUnscaled(weapon,0,0);
+        }
+        frame.Save(Output+id+"-command.png",ImageFormat.Png);
     }
     public static void Bake(bool references){
         Directory.CreateDirectory(Output);

@@ -2097,6 +2097,18 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GreyWolf_Bite_A.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GreyWolf_Bite_B.asset
         - Assets/Resources/Crown/Data/Animations/Musa_StaffTrail.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Farmer_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Hunter_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Carpenter_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Nun_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_SwordSergeant_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_SpearSergeant_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_GunnerSergeant_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Blacksmith_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_MarketVendor_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Cook_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_Innkeeper_Wolf_TossLanding.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_MarketVendor_Stall_TossLanding.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

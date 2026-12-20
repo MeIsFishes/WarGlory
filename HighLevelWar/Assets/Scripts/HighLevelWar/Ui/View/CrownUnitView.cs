@@ -9,6 +9,7 @@ namespace HighLevelWar
         public RectTransform UnitLayer,OverlayLayer,OcclusionLayer,GroundLayer,UnitFooter,UnitBounds;
         public RectTransform StatusTextLayer,StatusTextFooter,AltValuesRoot,TemporaryShieldTextBadge;
         public CrownSpriteVisual Unit,HitFlash,Effect,PoseEcho;
+        public UiList Modules;
         public CrownSpriteVisual GroundShadow;
         public CrownSpriteVisual ReloadIcon;
         public UnityEngine.Rendering.SortingGroup DrawingGroup,OcclusionGroup;

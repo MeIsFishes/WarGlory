@@ -1,6 +1,6 @@
 # Run with PowerShell 7 from the repository root. Only prepares authoring
 # PNGs. Unity's scoped resolution exporter owns all runtime assets.
-param([switch]$ReferencesOnly)
+param([switch]$ReferencesOnly,[switch]$CommandOnly)
 $ErrorActionPreference = 'Stop'
 $p='ArtSources/Animations/FrameBakeSources/blake'
 $r="$p/Rig"
@@ -10,6 +10,17 @@ New-Item -ItemType Directory -Force $out,$stage | Out-Null
 Add-Type -AssemblyName System.Drawing
 $refs=@('System.Drawing.Common','System.Drawing.Primitives','System.Linq','System.Private.Windows.Core','System.Private.Windows.GdiPlus','System.Collections','System.Runtime.InteropServices','System.Memory','System.Numerics.Vectors')
 Add-Type -Path "$r/BlakeRig.cs" -ReferencedAssemblies $refs
+if($CommandOnly){
+    $pins=Get-Content "$r/CommandPins.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+    foreach($id in $pins.Keys){
+        $v=$pins[$id]
+        $grade=[int]::Parse($id[1].ToString())-1
+        if($id[0] -eq 'W'){$grade+=5}
+        [BlakeRig]::Command($id,$grade,$v.fit,$v.grip,$v.silhouette)
+        Copy-Item -LiteralPath "$out/$id-command.png" -Destination "$p/Layers/$id-command.png" -Force
+    }
+    return
+}
 $redraw=Get-Content "$r/RedrawPins.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
 $poses=Get-Content "$r/BodyPins.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
 if($ReferencesOnly){

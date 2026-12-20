@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: nun-human-primary-a
-      Offset: {x: 0, y: 0}
+      Offset: {x: 2.564328, y: -1.631793}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.238806
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,8 +30,8 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.53, y: 0.832, z: 0.075}
-      Foot: {x: 0.45915842, y: 0.039603952, z: 0.15594059, w: 0.75495046}
+      Head: {x: 0.576, y: 0.753, z: 0.063}
+      Foot: {x: 0.45, y: 0.147, z: 0.05, w: 0.85}
       FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: nun-human-primary-b
       Offset: {x: 0, y: 0}

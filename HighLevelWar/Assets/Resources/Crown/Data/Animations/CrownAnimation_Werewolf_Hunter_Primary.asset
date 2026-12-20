@@ -49,7 +49,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_GOB_JAV_Projectile
-    LaunchOffset: {x: 48.99, y: 29.9}
+    LaunchOffset: {x: 43.137096, y: 24.063904}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins: []

@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: market-vendor-wolf-primary-a
-      Offset: {x: -0.4, y: -1.753553}
+      Offset: {x: 4.325373, y: -2.237631}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.023
+      Scale: 1.119403
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.682, y: 0.792, z: 0.116}
-      Foot: {x: 0.484, y: 0.0558, z: 0.083, w: 0.864}
-      FootEdgeYOffsets: {x: 0, y: 0.005}
+      Head: {x: 0.637, y: 0.572, z: 0.096}
+      Foot: {x: 0.414, y: 0.099, z: 0.045, w: 0.783}
+      FootEdgeYOffsets: {x: 0, y: 0.014}
     - SpriteKey: market-vendor-wolf-primary-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 2.924776, y: -0.316616}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.059701
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.563, y: 0.779, z: 0.111}
-      Foot: {x: 0.46534652, y: 0.032178216, z: 0.038168307, w: 0.8613861}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.507, y: 0.837, z: 0.098}
+      Foot: {x: 0.43, y: 0.037, z: 0.056, w: 0.804}
+      FootEdgeYOffsets: {x: 0, y: 0.008}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: hunter-human-melee-a
-      Offset: {x: 0.74, y: -3.106755}
+      Offset: {x: 16.47497, y: -1.662505}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.066
+      Scale: 1.606061
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.463, y: 0.772, z: 0.081}
-      Foot: {x: 0.38, y: 0.1228, z: 0.07, w: 0.68}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.423, y: 0.709, z: 0.049}
+      Foot: {x: 0.272, y: 0.088, z: 0.043, w: 0.501}
+      FootEdgeYOffsets: {x: 0, y: 0.004}
     - SpriteKey: hunter-human-melee-b
-      Offset: {x: 0.65, y: -2.920694}
+      Offset: {x: 17.400545, y: 3.894666}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.05
+      Scale: 1.727273
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.459, y: 0.77, z: 0.082}
-      Foot: {x: 0.38, y: 0.1132, z: 0.065, w: 0.699}
-      FootEdgeYOffsets: {x: 0, y: 0.022}
+      Head: {x: 0.292, y: 0.73, z: 0.051}
+      Foot: {x: 0.2605, y: 0.012, z: 0.029, w: 0.492}
+      FootEdgeYOffsets: {x: 0, y: 0.019}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

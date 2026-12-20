@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: blacksmith-wolf-primary-a
-      Offset: {x: -0.25, y: 0.480036}
+      Offset: {x: 1.433552, y: -2.539252}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.075
+      Scale: 1.074627
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.644, y: 0.66, z: 0.12}
-      Foot: {x: 0.452, y: 0.0367, z: 0.113, w: 0.817}
-      FootEdgeYOffsets: {x: 0, y: 0.026}
+      Head: {x: 0.552, y: 0.688, z: 0.101}
+      Foot: {x: 0.4675, y: 0.093, z: 0.04, w: 0.895}
+      FootEdgeYOffsets: {x: 0.003, y: 0}
     - SpriteKey: blacksmith-wolf-primary-b
-      Offset: {x: 0, y: 0.091451}
+      Offset: {x: 8.019104, y: -1.676924}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.19403
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.54, y: 0.827, z: 0.14}
-      Foot: {x: 0.49, y: 0.0104, z: 0.077, w: 0.88}
-      FootEdgeYOffsets: {x: 0, y: 0.005}
+      Head: {x: 0.642, y: 0.666, z: 0.09}
+      Foot: {x: 0.357, y: 0.118, z: 0.039, w: 0.675}
+      FootEdgeYOffsets: {x: 0, y: 0.002}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

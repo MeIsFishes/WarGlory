@@ -77,7 +77,9 @@ namespace HighLevelWar
                 }
                 if(animation.Kind==CrownAnimationKind.Hit && CrownPresentation.IsMultiStrike(e))
                 {CrownPresentation.ReactionWindow(battle,e,out float first,out float last);span=last-first;}
-                style=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,
+                // Module attacks share the authored forward motion, including shots. Weapon tags remain unchanged.
+                bool forward=meleeAttack || ordinary && !string.IsNullOrEmpty(e.ActorModuleId);
+                style=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,forward,
                     animation.PresentationTaskKey,animation.PresentationInjection,previous,hold,span);
                 if(actor?.Id==e.Actor && CrownProjectileSystem.IsAttack(e) && e.ChainIndex<=1 &&
                     animation.Kind is CrownAnimationKind.Action or CrownAnimationKind.SkillAction)
@@ -147,6 +149,13 @@ namespace HighLevelWar
             return animation;
         }
 
+        internal CrownAnimationData TossLanding(CrownBattleComponent battle,CrownBattleEvent flight,CrownUnitState unit)
+        {
+            var model=CrownBoardRules.UnitData(unit).Model;
+            return model!=null && model.ActionGroups.ContainsKey("TossLanding")
+                ?Event(battle,"TossLanding",model.VisualId,flight):null;
+        }
+
         // Prepare the existing event's selected resources before advancing its business clock.
         public bool PrepareCurrent(CrownBattleComponent battle,CrownBattleEvent e)
         {
@@ -178,6 +187,12 @@ namespace HighLevelWar
             for(int i=battle.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(battle,e);i<end;i++)
             {
                 var result=battle.PresentationEvents[i];
+                if(e.AreaFlightSeconds>0 && result.Kind==CrownSkillTossRules.FlightKind && result.HasDisplacement)
+                {
+                    var passenger=battle.VisualUnits.Find(u=>u.Id==result.Target);
+                    if(passenger!=null)TossLanding(battle,result,passenger);
+                    continue;
+                }
                 if(result.Kind!=CrownEventKind.AreaDamage && result.Kind!=CrownEventKind.AreaHeal && result.Kind!=CrownEventKind.Heal &&
                     !(e.Kind==CrownPresentation.ChargeContactKind && CrownPresentation.IsDamage(result)))continue;
                 var victim=battle.VisualUnits.Find(u=>u.Id==result.Target);
@@ -246,6 +261,8 @@ namespace HighLevelWar
             }
             if(actor!=null && CrownProjectileSystem.IsAttack(e))
             {
+                if(!string.IsNullOrEmpty(e.ActorModuleId))
+                    _=Event(battle,CrownAnimationRules.IdleGroup(actor,e.ActorModelId),e.ActorModelId,e);
                 var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor));
                 Prepare(CrownPresentation.Style(battle,CrownAnimationRules.Action(battle,e,actor),e,actor,target).Overlay.Animation);
                 if(!string.IsNullOrEmpty(attack.ImpactAnimationGroupId))
@@ -413,6 +430,8 @@ namespace HighLevelWar
         public static CrownAnimationData Action(CrownBattleComponent battle,CrownBattleEvent e,CrownUnitState actor)
         {
             var stats=CrownBoardRules.UnitData(actor);
+            if(!string.IsNullOrEmpty(e.ActorModuleId))
+                return battle.Animations.Event(battle,CrownAttackCsvData.Find(e.AttackId).AnimationGroupId,e.ActorModelId,e);
             if(e.Pose.Enabled)return battle.Animations.Event(battle,e.Pose.AnimationGroup,stats.VisualId,e);
             if(!string.IsNullOrWhiteSpace(e.AttackPoseGroup))
             {

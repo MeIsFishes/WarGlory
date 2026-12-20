@@ -57,6 +57,94 @@ Shader "Crown/Effects/MusaBlessings"
                 float2 q=abs(turn(p,.785398));
                 return ink(max(q.x,q.y)-.53,.017,aa);
             }
+            // The lit fold, side veins and edge all move in the leaf's own curved coordinates.
+            float4 leaf(float2 p,float side,float growth,float aa)
+            {
+                p.x*=side;
+                float open=smoothstep(.10,.95,growth);
+                float2 q=turn(p,lerp(-1.32,-.23-.22*side,open));
+                float span=(.07+.74*growth)*(1+.10*side);
+                float u=saturate(q.x/span);
+                float arch=4*u*(1-u);
+                float rib=arch*(.10-.052*side+.026*sin(5*u))*growth;
+                float v=q.y-rib;
+                float veinPos=4.6*u-abs(v)*(5.4+3.1*u);
+                float width=arch*growth*(.145+.068*open)*(.87+.24*u);
+                float lip=width*(1+.18*side*sign(v)+.038*sin(6.283*veinPos));
+                float d=max(abs(v)-lip,max(-q.x,q.x-span));
+                float feather=.022+.65*aa;
+                float edge=1-smoothstep(-.022-feather,feather,d);
+                float fold=smoothstep(-.014,.014,v);
+                float across=saturate(abs(v)/max(.004,lip));
+                float sun=saturate(.16+.46*fold+.23*sin(3.14*across)+.18*u
+                    -.16*across+.061*sin(6.283*veinPos)+.018*sin(66*u+23*v));
+                float3 paint=lerp(float3(.13,.235,.14),float3(.49,.62,.23),sun);
+                paint=lerp(paint,float3(.84,.81,.37),smoothstep(.64,1,sun)*.76);
+                float ribs=ink(frac(veinPos+.5)-.5,.035,aa*5)*arch*(1-across);
+                float midrib=ink(v,.012*(1-.65*u),aa);
+                float rim=ink(d+.023,.009,aa)*fold;
+                paint=lerp(paint,float3(.96,.84,.45),saturate(.65*midrib+.37*ribs+.62*rim));
+                paint=lerp(float3(.39,.50,.26),paint,edge);
+                float alpha=1-smoothstep(-feather,feather,d);
+                float veil=1-smoothstep(-feather,feather*2.6,d);
+                paint=lerp(float3(.85,.95,.65),paint,alpha);
+                alpha=(.76*alpha+.24*veil)*smoothstep(.0,.15,growth);
+                return float4(paint*alpha,alpha);
+            }
+
+            float vaporNoise(float2 p)
+            {
+                float2 cell=floor(p),f=frac(p);
+                f=f*f*(3-2*f);
+                float n=cell.x+37*cell.y;
+                return lerp(lerp(rnd(n),rnd(n+1),f.x),lerp(rnd(n+37),rnd(n+38),f.x),f.y);
+            }
+
+            float4 sprout(float2 p,float t,float aa)
+            {
+                // The crown stays still. Only the leaf blades unfold and the air shimmers.
+                float2 basePoint=float2(0,-.51);
+                float2 tip=float2(-.056,.215);
+                float h=saturate((p.y-basePoint.y)/(tip.y-basePoint.y));
+                float mist=1-smoothstep(.10,.81,h);
+                float ripple=sin(p.y*28+4*t+1.1*sin(15*p.y-6*t))+.35*sin(61*p.y-7*t);
+                float distortion=.004*smoothstep(.02,.48,abs(p.x))+.021*mist*mist;
+                float2 refracted=p+float2(ripple*distortion,0);
+                float2 spine=lerp(basePoint,tip,h);
+                spine.x+=h*(1-h)*(.36-.58*h);
+                float radius=.026+.014*(1-h);
+                float x=refracted.x-spine.x;
+                float stem=length(refracted-spine)-radius;
+                float light=saturate(1-abs(x/radius+.29));
+                float3 sap=lerp(float3(.24,.34,.135),float3(.76,.78,.34),light);
+                sap=lerp(sap,float3(.77,.96,.73),mist);
+                float blur=.016+.56*aa+.115*mist*mist;
+                float solid=(1-smoothstep(-blur,blur,stem))*smoothstep(.12,.65,h);
+                solid*=1-smoothstep(-.016,.033,p.y-tip.y);
+                float4 result=float4(sap*solid,solid)*smoothstep(.035,.245,t);
+                float2 local=refracted-tip;
+                float4 leftLeaf=leaf(local,-1,smoothstep(.08,.64,t),aa);
+                float4 rightLeaf=leaf(local,1,smoothstep(.02,.57,t),aa);
+                result=leftLeaf+result*(1-leftLeaf.a);
+                result=rightLeaf+result*(1-rightLeaf.a);
+
+                // A broad, translucent bank of mist and finer wisps mask the end of the stem.
+                float2 air=p+float2(0,.30);
+                float2 flow=air*float2(3.6,5.2)+float2(.66*t,-.94*t);
+                float drift=vaporNoise(flow+8)-.5;
+                float billow=vaporNoise(flow*2.2+float2(-1.3*t,drift*2.6));
+                float fine=vaporNoise(flow*4.7+float2(drift*3,billow*2));
+                air.y+=.15*drift+.072*(billow-.5)+.028*(fine-.5);
+                float bank=exp(-dot(air*air,float2(5.6,13)));
+                float wisps=exp(-dot(air*air,float2(3.4,32)))*smoothstep(.3,.98,billow+.25*fine);
+                float ribbon=air.y+.075*sin(air.x*8+2*t)+.12*(fine-.5);
+                float eddy=exp(-4.6*air.x*air.x-145*ribbon*ribbon);
+                float fog=saturate(bank*(.53+.38*drift+.22*fine)+.33*wisps+.20*eddy);
+                fog*=1-smoothstep(.72,.97,max(abs(p.x),abs(p.y)));
+                float3 tint=lerp(float3(.61,.87,.79),float3(.98,1,.86),billow);
+                result=lerp(result,float4(tint,1),fog);
+                return result*smoothstep(0,.17,t)*(1-smoothstep(.80,1,t))*_Effect.w;
+            }
             // Analytic layers match CrownBoardController.Blessing. All clocks are event-local.
             float4 frag(Varyings i):SV_Target
             {
@@ -75,15 +163,7 @@ Shader "Crown/Effects/MusaBlessings"
                     body=exp(-r*r*9)*.85+ink(r-.22-.49*t,.019,aa)*.53;
                     shine=star(turn(p,.34*t),.96)+star(turn(p,.78),.60)+exp(-r*r*80);
                 }
-                else if(mode==1) // dew spreading from the selected cell
-                {
-                    hue=jade;
-                    float dist=abs(p.x)+abs(p.y);
-                    float path=min(abs(p.x),abs(p.y));
-                    float wave=dist-.92*(1-pow(1-t,2));
-                    body=exp(-path*17-wave*wave*18)*.72;
-                    shine=ink(wave,.012,aa)*exp(-path*9)+star(abs(p)-float2(.8,0),.14)*t+star(abs(p)-float2(0,.8),.14)*t;
-                }
+                else if(mode==1)return sprout(p,t,aa);
                 else if(mode==2) // reverse orrery
                 {
                     float2 q=turn(p,2.7*t);

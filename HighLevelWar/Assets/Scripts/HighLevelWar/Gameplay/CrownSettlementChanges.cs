@@ -77,6 +77,8 @@ namespace HighLevelWar
             building.Defense-=loss;
             building.DefenseDamagedSinceTurnStart=true;
             hit.IsSettlementDefenseAttack=true;hit.Target=-1;hit.Player=building.Owner;hit.SubjectId=building.Id;
+            if(hit.Actor>=0 && hit.Kind==CrownEventKind.Attack && state.UnitById(hit.Actor) is { } actor)
+                CrownUnitModelRules.CaptureModule(ref hit,CrownBoardRules.UnitData(actor));
             hit.HpLoss=loss;hit.HpAfter=building.Defense;
             CrownBattleLog.Add(state,hit);
         }

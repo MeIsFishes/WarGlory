@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: carpenter-wolf-primary-a
-      Offset: {x: -0.15, y: -1.268361}
+      Offset: {x: 9.666866, y: 2.566021}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.08
+      Scale: 1.313433
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.539, y: 0.755, z: 0.122}
-      Foot: {x: 0.418, y: 0.1061, z: 0.063, w: 0.774}
-      FootEdgeYOffsets: {x: 0, y: 0.012}
+      Head: {x: 0.578, y: 0.567, z: 0.078}
+      Foot: {x: 0.3355, y: 0.107, z: 0.033, w: 0.638}
+      FootEdgeYOffsets: {x: 0.022, y: 0}
     - SpriteKey: carpenter-wolf-primary-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 3.556418, y: 2.54817}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.104478
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.40625, y: 0.76875, z: 0.09375}
-      Foot: {x: 0.43935645, y: 0.032178216, z: 0.039603952, w: 0.8069307}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.42, y: 0.719, z: 0.086}
+      Foot: {x: 0.437, y: 0.033, z: 0.058, w: 0.816}
+      FootEdgeYOffsets: {x: 0, y: 0.012}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

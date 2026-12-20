@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: gunner-sergeant-human-melee-a
-      Offset: {x: -0.13, y: -1.341415}
+      Offset: {x: 5.665552, y: -0.609383}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       RasterPadding: 0
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.447, y: 0.828, z: 0.089}
-      Foot: {x: 0.402, y: 0.0614, z: 0.099, w: 0.71}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.476, y: 0.842, z: 0.08}
+      Foot: {x: 0.354, y: 0.038, z: 0.024, w: 0.684}
+      FootEdgeYOffsets: {x: 0, y: 0.004}
     - SpriteKey: gunner-sergeant-human-melee-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 8.242925, y: -1.868547}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.432836
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4375, y: 0.8, z: 0.06875}
-      Foot: {x: 0.39480197, y: 0.034653462, z: 0.09158416, w: 0.6980198}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.616, y: 0.703, z: 0.059}
+      Foot: {x: 0.359, y: 0.045, z: 0.043, w: 0.675}
+      FootEdgeYOffsets: {x: 0, y: 0.016}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

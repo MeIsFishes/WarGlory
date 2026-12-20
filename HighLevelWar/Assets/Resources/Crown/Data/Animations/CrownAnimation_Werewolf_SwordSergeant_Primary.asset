@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: sword-sergeant-human-primary-a
-      Offset: {x: 0, y: -3.6682615}
+      Offset: {x: 10.824, y: -3.194808}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.434783
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,9 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.4141827, y: 0.790625, z: 0.069}
-      Foot: {x: 0.40504807, y: 0.10336538, z: 0.040865377, w: 0.7692308}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.403, y: 0.716, z: 0.061}
+      Foot: {x: 0.336, y: 0.215, z: 0.042, w: 0.63}
+      FootEdgeYOffsets: {x: 0, y: 0.005}
     - SpriteKey: sword-sergeant-human-primary-b
       Offset: {x: 0, y: -0.110048175}
       GroundMotion: {x: 0, y: 0}

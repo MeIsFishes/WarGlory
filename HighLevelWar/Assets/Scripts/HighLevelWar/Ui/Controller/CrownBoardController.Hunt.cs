@@ -109,11 +109,12 @@ namespace HighLevelWar
                 var axis=chest-start;
                 float angle=Mathf.Atan2(axis.y,axis.x)*Mathf.Rad2Deg;
                 float progress=Mathf.Clamp01(time/CrownFollowUpRules.PounceSeconds);
-                // Feather out the upper body when sampling the companion from the combined bite pose.
+                // Only legacy combined frames need the upper-body mask.
                 if(progress>.05f && elapsed<.035f && actor.SpellBodySurface(out var bite,out var bounds,out bool flipped))
                 {
                     var echo=bounds.center-axis.normalized*(3+progress*6);
-                    Hunt(ref count,HuntLayer.Echo,echo,bounds.size/1.6f,progress,flipped?-2:2,
+                    float mask=string.IsNullOrEmpty(hit.ActorModuleId)?2:1;
+                    Hunt(ref count,HuntLayer.Echo,echo,bounds.size/1.6f,progress,flipped?-mask:mask,
                         opacity:.44f*Mathf.Clamp01(1-elapsed/.035f),frame:bite,order:CrownSpriteOrder.Ghost);
                 }
                 if(elapsed<.045f)

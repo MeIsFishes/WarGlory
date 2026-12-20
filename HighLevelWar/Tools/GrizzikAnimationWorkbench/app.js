@@ -64,6 +64,7 @@ function actionsFor(unit) {
   return [
     ...unit.attacks.map(attack => ({ key: attack.previewKey ?? attack.Id, label: attack.name, clip: attack.clip,
       attack })),
+    ...(unit.extraActions ?? []),
     { key: 'move', label: '移动', clip: unit.move },
     { key: 'idle', label: '待机', clip: unit.idle },
     { key: 'fatigue', label: '疲劳', clip: unit.fatigue },
@@ -78,7 +79,12 @@ function actionsFor(unit) {
 }
 
 const unitById = new Map(catalog.map(unit => [unit.id, unit]));
-const actionById = new Map(catalog.flatMap(unit => actionsFor(unit).map(action => [unit.id + '/' + action.key, action])));
+const formsOf = unit => [unit, ...(unit.forms ?? [])];
+// Keep the existing preset keys for default models.
+const presetKey = unit => unitById.get(unit.id) === unit ? unit.id : unit.id + '@' + unit.modelId;
+const byPresetKey = new Map(catalog.flatMap(formsOf).map(unit => [presetKey(unit), unit]));
+const actionById = new Map([...byPresetKey].flatMap(([key, unit]) =>
+  actionsFor(unit).map(action => [key + '/' + action.key, action])));
 const thumbnailWidth = 172;
 const thumbnailHeight = 88;
 const allowedFields = new Map([...fields, ...modelFields, ...motionFields, ...echoFields, ...contactFields, ...projectileFields, ...sceneFields, ...blastFields, ...cannonFields]
@@ -99,8 +105,8 @@ let renderedFrame = -1;
 let renderedThumbnails = '';
 let holdFrame = false;
 let audioCues = [];
-const baseAction = () => actionById.get(state.unit.id + '/' + state.actionKey);
-const fieldKey = (group, key) => state.unit.id + '/' + group + '/' + key;
+const baseAction = () => actionById.get(presetKey(state.unit) + '/' + state.actionKey);
+const fieldKey = (group, key) => presetKey(state.unit) + '/' + group + '/' + key;
 const heading = (text, className = 'section-title') => element('h3', { textContent: text, className });
 const unitTier = unit => unit.components?.length ?? unit.tier;
 const unitSubtitle = unit => unit.components?.map(key => component[key]).join(' + ') ??
@@ -135,13 +141,13 @@ function sanitize(json) {
   for (const [key, value] of Object.entries(json.edits)) {
     const [unitId, group, field, extra] = key.split('/');
     const def = allowedFields.get(field);
-    if (extra !== undefined || !unitById.has(unitId) || !def || !validValue(def, value)) continue;
+    if (extra !== undefined || !byPresetKey.has(unitId) || !def || !validValue(def, value)) continue;
     if (group === 'model' && modelFields.includes(def)) filtered[key] = value;
     const [action, index, rest] = group.split(':');
     const reference = actionById.get(unitId + '/' + action);
     if (rest !== undefined || !reference) continue;
     if (cannonFields.includes(def) && !reference.attack?.cannon) continue;
-    if (blastFields.includes(def) && !Combat.splashForAttack(unitById.get(unitId), reference.attack)) continue;
+    if (blastFields.includes(def) && !Combat.splashForAttack(byPresetKey.get(unitId), reference.attack)) continue;
     if (index === undefined && !fields.includes(def) && !modelFields.includes(def)) filtered[key] = value;
     if (index !== undefined && /^\d+$/.test(index) && +index < clips[reference.clip].frames.length && fields.includes(def)) filtered[key] = value;
   }
@@ -253,7 +259,7 @@ const placementLabels = { origin: '单位', enemy: '目标', goal: '移动落点
 const placementCell = mode => mode === 'enemy' ? state.board.enemies[state.enemyIndex] : state.board[mode];
 
 function renderPlacement() {
-  $('placement').replaceChildren(...Object.entries(placementLabels).map(([mode, label]) =>
+  $('placement').replaceChildren(...Object.entries(placementLabels).filter(([mode]) => mode !== 'goal' || state.unit.move).map(([mode, label]) =>
     button((mode === 'origin' && state.unit.summon ? '召唤物' : label) + ' ' + coordinates(placementCell(mode)), () => {
       state.placement = mode;
       state.hover = null;
@@ -371,16 +377,22 @@ function recalculate() {
 
 function renderUnits() {
   const group = unitsIn(state.category);
+  const hasRanged = unit => formsOf(unit).some(form => form.attacks.some(attack => attack.ranged));
   const shown = group.filter(unit => (!state.tier || unitTier(unit) === state.tier) &&
-    (!state.rangedOnly || unit.attacks.some(attack => attack.ranged)) &&
-    [unit.name, unit.id, unitSubtitle(unit)].some(value => value.toLowerCase().includes(state.search)));
+    (!state.rangedOnly || hasRanged(unit)) &&
+    [unit.name, unit.id, unitSubtitle(unit), ...formsOf(unit).map(form => form.modelId)].some(value => value.toLowerCase().includes(state.search)));
   $('count').textContent = shown.length + ' / ' + group.length;
   const rows = shown.map(unit => {
-    const b = button('', () => chooseUnit(unit), state.unit === unit);
+    const b = button('', () => {
+      const forms = formsOf(unit);
+      const match = state.search && forms.find(form => form.modelId.toLowerCase() === state.search);
+      const ranged = state.rangedOnly && forms.find(form => form.attacks.some(attack => attack.ranged));
+      chooseUnit(match || ranged || (unit.id === state.unit.id ? state.unit : unit));
+    }, state.unit.id === unit.id);
     b.className = 'unit-row';
     const names = element('span');
     names.append(element('strong', { textContent: unit.name }), element('small', {
-      textContent: unitSubtitle(unit) + (unit.attacks.some(attack => attack.ranged) ? ' · 远程' : ''),
+      textContent: unitSubtitle(unit) + (hasRanged(unit) ? ' · 远程' : ''),
     }));
     b.append(element('img', { src: unit.portrait, alt: '', loading: 'lazy' }), names);
     return b;
@@ -389,11 +401,20 @@ function renderUnits() {
 }
 
 function chooseUnit(unit) {
+  const switching = unit.id === state.unit.id && unit.modelId !== state.unit.modelId;
   state.unit = unit;
+  if (!unit.move) {
+    state.afterMove = false;
+    if (state.placement === 'goal') state.placement = 'origin';
+  }
   const actions = actionsFor(unit);
   const previousLabel = scene.action.label;
   const ranged = actions.find(action => action.attack?.ranged);
-  selectAction((state.rangedOnly ? ranged : actions.find(action => action.label === previousLabel)) ?? ranged ?? actions[0], true);
+  const sameAction = actions.find(action => action.key === state.actionKey);
+  const sameLabel = actions.find(action => action.label === previousLabel);
+  const next = switching ? sameAction ?? sameLabel ?? actions.find(action => action.key === 'idle')
+    : (state.rangedOnly ? ranged : sameLabel) ?? ranged;
+  selectAction(next ?? actions[0], true);
   renderUnits();
 }
 
@@ -415,6 +436,14 @@ function selectAction(action, unitChanged = false) {
 }
 
 function renderUnitHeader() {
+  const forms = formsOf(unitById.get(state.unit.id));
+  const selector = $('unit-form');
+  $('form-control').hidden = forms.length < 2;
+  selector.replaceChildren(...forms.map(form => element('option', {
+    value: form.modelId, textContent: form.form, title: form.modelId,
+  })));
+  selector.value = state.unit.modelId;
+  selector.onchange = () => chooseUnit(forms[selector.selectedIndex]);
   $('recipe').textContent = state.unit.summon
     ? summonTiers[unitTier(state.unit)] + ' / ' + unitSubtitle(state.unit)
     : factions[state.category] + ' / ' + unitSubtitle(state.unit);
@@ -431,7 +460,7 @@ function renderActions() {
 
 function renderFrames() {
   const { clip, action, unit, left } = scene;
-  const signature = JSON.stringify([unit.id, unit.size, unit.offset, unit.facingCenter, action.key, left, unit.teamColor,
+  const signature = JSON.stringify([unit.modelId, unit.size, unit.offset, unit.facingCenter, action.key, left, unit.teamColor,
     clip.frames.map(frame => [frame.key, frame.scale, frame.rasterPadding, frame.x, frame.y, frame.uv])]);
   if (signature === renderedThumbnails) return;
   renderedThumbnails = signature;
@@ -448,13 +477,14 @@ function renderFrames() {
     }
     return height;
   }, 46) * 1.05;
-  $('frame-heading').textContent = action.attack ? '候选姿态' : action.spawn === 'smoke' ? '待机引用' : '动作帧';
+  const candidates = action.attack && !clip.playSequence;
+  $('frame-heading').textContent = candidates ? '候选姿态' : action.spawn === 'smoke' ? '待机引用' : '动作帧';
   $('frame-count').textContent = clip.frames.length + ' 帧';
   $('frames').replaceChildren(...clip.frames.map((frame, index) => {
     const b = button('', () => jumpToFrame(index), state.frame === index);
     b.className = 'frame';
     b.title = frame.key;
-    b.setAttribute('aria-label', (action.attack ? '候选姿态 ' : '帧 ') + (index + 1));
+    b.setAttribute('aria-label', (candidates ? '候选姿态 ' : '帧 ') + (index + 1));
     const thumbnail = element('canvas', { width: thumbnailWidth, height: thumbnailHeight });
     thumbnail.setAttribute('aria-hidden', 'true');
     b.append(thumbnail, element('span', { textContent: action.spawn === 'smoke' ? '待机 A' : '帧 ' + (index + 1) }));
@@ -469,8 +499,9 @@ function jumpToFrame(index) {
   const selected = (index + scene.clip.frames.length) % scene.clip.frames.length;
   setPlaying(false);
   state.frame = selected;
-  if (scene.action.attack) { state.candidate = selected; recalculate(); }
-  state.time = Math.min(scene.duration, scene.preparation + scene.starts[scene.action.attack ? 0 : selected]);
+  const candidates = scene.action.attack && !scene.clip.playSequence;
+  if (candidates) { state.candidate = selected; recalculate(); }
+  state.time = Math.min(scene.duration, scene.preparation + scene.starts[candidates ? 0 : selected]);
   holdFrame = true;
   refreshCurrentFrame();
   updateTimeline();
@@ -623,14 +654,16 @@ function renderInspector() {
       type.append(select);
       const grid = element('div', { className: 'field-grid' });
       grid.append(type);
-      pane.append(grid, localToggle('移动后攻击', state.afterMove, value => {
+      pane.append(grid);
+      if (unit.move) pane.append(localToggle('移动后攻击', state.afterMove, value => {
         setPlaying(false);
         state.time = 0;
         holdFrame = false;
         state.afterMove = value;
         recalculate();
         renderInspector();
-      }), dataList([['正式射程', action.attack.MinRange + '–' + action.attack.MaxRange + ' 格'],
+      }));
+      pane.append(dataList([['正式射程', action.attack.MinRange + '–' + action.attack.MaxRange + ' 格'],
         ['占地距离', scene.range + ' 格'],
         [action.attack.healing ? '治疗量' : '攻击伤害', action.attack.DamageMin + '–' + action.attack.DamageMax], ['攻击次数', action.attack.Strikes],
         ['装填', action.attack.ReloadTurns + ' 回合']]),
@@ -696,6 +729,7 @@ function renderInspector() {
     pane.append(element('strong', { textContent: skill.name }), element('p', { textContent: skill.description }));
   }
   pane.append(heading('单位 ID'), element('p', { className: 'meta-line', textContent: unit.id }));
+  pane.append(heading('模型 ID'), element('p', { className: 'meta-line', textContent: unit.modelId }));
 }
 
 function renderCombat(pane) {
@@ -890,7 +924,7 @@ function renderFilters() {
 }
 
 function start() {
-  $('coverage').textContent = totals.units + ' 个单位 · ' + totals.clips + ' 个动画配置 · ' + totals.frames + ' 个帧条目';
+  $('coverage').textContent = totals.units + ' 个单位 · ' + totals.appearances + ' 种形态 · ' + totals.clips + ' 个动画配置 · ' + totals.frames + ' 个帧条目';
   const group = $('unit-category');
   group.replaceChildren(...Object.entries(factions).map(([value, name]) => element('option', { value, textContent: name })));
   group.value = state.category;

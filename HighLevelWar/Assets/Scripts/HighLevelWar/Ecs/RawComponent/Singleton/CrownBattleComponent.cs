@@ -556,6 +556,8 @@ namespace HighLevelWar
         public string AttackPoseGroup;
         public bool AttackPoseMirror;
         public string SubjectId,AttackId;
+        // Optional committed source. Empty on ordinary units and pre-module journals.
+        public string ActorModelId,ActorModuleId;
         public string DewHealingStyleId,DewHealingAudioKey;
         public string RecruitmentSiteName;
         public int ChainIndex;

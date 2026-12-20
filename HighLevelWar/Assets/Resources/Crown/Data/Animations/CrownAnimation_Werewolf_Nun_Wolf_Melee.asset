@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: nun-wolf-melee-a
-      Offset: {x: 0, y: 0.88813}
+      Offset: {x: 5.252239, y: 2.207381}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.03
+      Scale: 1.119403
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,9 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.651, y: 0.64, z: 0.109}
-      Foot: {x: 0.409, y: 0.0319, z: 0.026, w: 0.778}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.683, y: 0.578, z: 0.091}
+      Foot: {x: 0.3925, y: 0.037, z: 0.028, w: 0.757}
+      FootEdgeYOffsets: {x: 0.003, y: 0}
     - SpriteKey: nun-wolf-melee-b
       Offset: {x: 0.26, y: 0.749187}
       GroundMotion: {x: 0, y: 0}

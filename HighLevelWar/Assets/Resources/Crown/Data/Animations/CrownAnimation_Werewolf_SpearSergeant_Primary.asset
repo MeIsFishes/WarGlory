@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: spear-sergeant-human-primary-a
-      Offset: {x: 0.22, y: -4.551645}
+      Offset: {x: 15.274746, y: -2.640251}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.037
+      Scale: 1.537313
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.46, y: 0.741, z: 0.084}
-      Foot: {x: 0.371, y: 0.1419, z: 0.036, w: 0.708}
-      FootEdgeYOffsets: {x: 0, y: 0.015}
+      Head: {x: 0.407, y: 0.748, z: 0.056}
+      Foot: {x: 0.2805, y: 0.1, z: 0.03, w: 0.531}
+      FootEdgeYOffsets: {x: 0, y: 0.005}
     - SpriteKey: spear-sergeant-human-primary-b
-      Offset: {x: 0.45, y: -1.294776}
+      Offset: {x: 15.793791, y: 2.328665}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.048
+      Scale: 1.61194
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.371, y: 0.804, z: 0.081}
-      Foot: {x: 0.35, y: 0.0781, z: 0.073, w: 0.626}
-      FootEdgeYOffsets: {x: 0, y: 0.015}
+      Head: {x: 0.249, y: 0.744, z: 0.051}
+      Foot: {x: 0.3105, y: 0.018, z: 0.04, w: 0.581}
+      FootEdgeYOffsets: {x: 0, y: 0.009}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

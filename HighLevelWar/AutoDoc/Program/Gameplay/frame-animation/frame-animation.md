@@ -78,7 +78,7 @@ Fan 模式复用光束表现与当前轨道空闲的散射槽。霰弹射击的�
 
 `CrownBoardController.DrawEventTarget` 对无专属命中组或使用 `Shared_Effects_HealingImpact` 的治疗、区域治疗统一提交 `HealingLight`。保留动画事件与声音，跳过原命中帧绘制。没有单独配置时采用反馈时长和模型受疗透明度。共享材质的 `_HealingWave` 默认为零，`HealingLeaves` 在当前姿态上复用轻火焰亮度场，独立绘制上浮叶片。哥布林萨满的治疗波由攻击配置显式开启专属分支。
 
-穆萨施法由战斗事件的 `HitPresentation` 区分。甘露的 `AimCell` 保留所选中心，预知使用目标当前帧的轮廓与脚底锚点。`CrownBoardController.RenderBlessings` 复用区域表现控制器与 `Crown_MusaBlessingSurface`，通过 `_Effect` 传入图形、进度、变体和强度。砂砾连跳按 `ScatterProjectiles` 和 `ScatterImpactAt` 分别采样。声音由当前表现游标的 `SpellReleaseCues` 记录已播节点。
+穆萨施法由战斗事件的 `HitPresentation` 区分。甘露赐福只在 `AimCell` 绘制一株嫩芽。`Blessing.Sprout` 固定茎基与叶心位置，按施法进度驱动双叶展开和分层雾气。着色器用距离渐变柔化叶缘，在植株局部坐标中模拟空气折射，茎下端随雾气渐隐。十字治疗范围仍由技能规则确定。`RenderEventSurfaces` 按同一表现时钟为本批各受疗者绘制甘露，水珠和涟漪分别对齐各自头部与脚底。落地时统一更新生命条，每名受疗者独立显示治疗量，接触音只播放一次。预知使用目标当前帧的轮廓与脚底锚点。`CrownBoardController.RenderBlessings` 复用区域表现控制器与 `Crown_MusaBlessingSurface`，通过 `_Effect` 传入图形、进度、变体和强度。砂砾连跳按 `ScatterProjectiles` 和 `ScatterImpactAt` 分别采样。声音由当前表现游标的 `SpellReleaseCues` 记录已播节点。
 
 正教牧师使用共享圣光的弧形弹体、中心命中层和圣轻受击 Task。祷告用 `ChannelStartAudioKey` 和 `ChannelStartAudioVolume` 配置衣袖声，在开始持续施法的零时长事件完成时播放。祷告实际治疗时走帝国牧师的治疗 Shader，治疗事件用 `ReactionAudioKey` 和 `ReactionAudioVolume` 播放竖琴。
 

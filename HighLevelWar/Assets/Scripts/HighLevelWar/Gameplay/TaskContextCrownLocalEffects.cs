@@ -33,6 +33,8 @@ namespace HighLevelWar
             var center=useLanding?context.RelocationCell.Value:context.Cell;
             int radius=checked((int)context.GetBlackBoardLongValue(useLanding?"Radius":"AreaRadius"));
             bool square=!useLanding && context.GetBlackBoardLongValue("Shape")== (int)ECrownSkillAreaShape.HoverDistance;
+            bool excludeCenter=context.GetBlackBoardLongValue("ExcludeCenter")!=0;
+            bool trueDamage=context.GetBlackBoardLongValue("TrueDamage")!=0;
             var origin=new CrownUnitFootprint(center,1,1);
             int damage=checked((int)context.GetBlackBoardLongValue("Damage"));
             int min=checked((int)context.GetBlackBoardLongValue("HealingMin"));
@@ -48,13 +50,20 @@ namespace HighLevelWar
             {
                 if(target.Hp<=0)continue;
                 var body=CrownBoardRules.Footprint(target);
-                if(body.Contains(center) || CrownSkillAreaRules.IsNeighbor(origin,body,square,radius))
+                if(body.Contains(center)?!excludeCenter:CrownSkillAreaRules.IsNeighbor(origin,body,square,radius))
                     recipients.Add(target);
             }
             foreach(var target in recipients)
             {
-                if(damage>0)CrownCombatRules.ApplyEffectDamage(state,caster.Id,caster.Owner,target,damage,
-                    context.Skill.Id,ECrownAttackTag.Physical);
+                if(damage>0)
+                {
+                    if(trueDamage)
+                        CrownCombatRules.ApplyEffectDamage(state,caster.Id,caster.Owner,target,damage,
+                            context.Skill.Id,ECrownAttackTag.None,armor:0,prepareDamage:false);
+                    else
+                        CrownCombatRules.ApplyEffectDamage(state,caster.Id,caster.Owner,target,damage,
+                            context.Skill.Id,ECrownAttackTag.Physical);
+                }
                 if(max>0 && target.Hp<CrownBoardRules.UnitData(target).Hp)
                     CrownHealingRules.ApplyArea(state,caster.Id,target,CrownCombatRules.RollDamage(state,min,max));
                 if(fatigue)CrownBuffRules.ApplyFatigue(target,bypassFatigueImmunity);

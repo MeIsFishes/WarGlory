@@ -88,7 +88,6 @@ namespace HighLevelWar
             {
                 foreach (var unit in c.State.Units)
                     if (CrownSharedRecovery.Wounded(c.State, c.Unit, unit, c.Cell, radius)) targets.Add(unit);
-                if (targets.Count == 0) return EOnceState.Failed;
 
                 CrownSkillUtility.RequestAnimation(c, presentation: CrownHitPresentationOptions.DewBlessing);
                 string recovery = CrownTaskInputs.Text(c, "RecoverySkillId");
@@ -96,6 +95,9 @@ namespace HighLevelWar
                 int refund = CrownHeroRules.ModifierAmount(c.Unit, CrownTaskInputs.Text(c, "ShareModifier"));
                 bool protect = CrownHeroRules.ModifierAmount(c.Unit, CrownTaskInputs.Text(c, "ProtectionModifier"), out var protectionSource) > 0;
                 int healed = 0;
+                // Only the free drinks share an impact. The cast and the caster's refund keep their own clocks.
+                int firstDrink = c.State.Events.Count;
+                int pendingDrink = c.State.PendingLog?.Entries.Count ?? -1;
                 foreach (var unit in targets)
                 {
                     bool ward = protect && CrownBoardRules.Footprint(unit).Contains(c.Cell);
@@ -115,13 +117,15 @@ namespace HighLevelWar
                     if (ward)
                         CrownSharedRecovery.Mark(c, unit, CrownBuffKind.DeathWard, protectionSource);
                 }
+                if (healed > 1)
+                    CrownBattleLog.CompleteAreaBurst(c.State, firstDrink, pendingDrink);
                 if (refund > 0 && healed >= c.GetBlackBoardLongValue("ShareMinimum"))
                 {
                     CrownSkillRules.Restore(c.Unit, refund);
                     CrownHealingRules.ApplySingle(c.State, c.Unit, c.Unit, checked((int)c.GetBlackBoardLongValue("ShareHp")), regeneration: true,
                         presentation: CrownHitPresentationOptions.SharedDew);
                 }
-                c.Resolved = healed > 0;
+                c.Resolved = targets.Count == 0 || healed > 0;
                 return c.Resolved ? EOnceState.Succeeded : EOnceState.Failed;
             }
             finally { targets.Clear(); targets.CollectToPool(); }

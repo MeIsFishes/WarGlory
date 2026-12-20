@@ -57,7 +57,35 @@ namespace HighLevelWar
         public bool EaseMovementEndpoints;
         [SerializeReference] public CrownSettlementBodyTrack SettlementBody;
         public override Type EventContextType=>typeof(TaskContextCrownAnimationEvent);
+        public System.Collections.Generic.IEnumerable<(string Key,FrameAnimationFrame Frame)> ModuleSprites()
+        {
+            var model=string.IsNullOrEmpty(VisualId)?null:DataApi.GetData<CrownUnitModelCsvData>(VisualId);
+            if(model==null)yield break;
+            foreach(var module in model.Modules)
+            {
+                if(Kind==CrownAnimationKind.Action)
+                {
+                    bool owns=false;
+                    foreach(var id in module.AttackIds)
+                        if(model.Group(CrownAttackCsvData.Find(id).AnimationGroupId)==GroupId){owns=true;break;}
+                    if(!owns)continue;
+                    foreach(var other in model.Modules)
+                        if(other.RespondTo==module.Id)
+                            foreach(var frame in Sequence.Frames)yield return (other.ResponseSprite,frame);
+                }
+                foreach(var frame in Sequence.Frames)yield return (module.SpriteKey(frame.SpriteKey),frame);
+            }
+        }
         public override System.Collections.Generic.IEnumerable<FrameAnimationDependency> AdditionalDependencies
+        {
+            get
+            {
+                foreach(var part in ModuleSprites())
+                    yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Sprite,Key=part.Key};
+                foreach(var dependency in EffectDependencies)yield return dependency;
+            }
+        }
+        public System.Collections.Generic.IEnumerable<FrameAnimationDependency> EffectDependencies
         {
             get
             {

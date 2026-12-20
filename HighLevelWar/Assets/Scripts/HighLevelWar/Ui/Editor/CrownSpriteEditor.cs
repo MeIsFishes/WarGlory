@@ -243,7 +243,7 @@ namespace HighLevelWar
         }
         public static void ConfigureWorldGraphics(UiViewBase view)
         {
-            if(view is CrownUnitView || view is CrownTileView || view is CrownCellHintView || view is CrownAreaEffectView || view is CrownCombatEffectsView || view is CrownSettlementPartView)
+            if(view is CrownUnitView || view is CrownUnitModuleView || view is CrownTileView || view is CrownCellHintView || view is CrownAreaEffectView || view is CrownCombatEffectsView || view is CrownSettlementPartView)
                 ConfigureWorldGraphics(view.transform,CrownBattleSpriteViewport.Layer);
             else if(view is CrownVillageView)ConfigureWorldGraphics(view.transform,CrownBattleSpriteViewport.ForegroundLayer);
         }

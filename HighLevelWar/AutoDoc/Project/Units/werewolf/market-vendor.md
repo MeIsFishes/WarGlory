@@ -38,7 +38,13 @@ ID 为 Werewolf_MarketVendor。狼人阵营兵种。
 - Werewolf_MarketVendor_Wolf · Werewolf_MarketVendor_Wolf_Idle（CrownAnimationNotMoving）、Werewolf_MarketVendor_Wolf_Move（CrownAnimationMoving）、Werewolf_MarketVendor_Wolf_Hit_Light（CrownAnimationLightHit）、Werewolf_MarketVendor_Wolf_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_MarketVendor_Wolf_Primary（CrownAnimationNotMoving）、Werewolf_MarketVendor_Wolf_Fatigue（CrownAnimationNotMoving）、Werewolf_MarketVendor_Wolf_Stall（CrownAnimationNotMoving）。
 - Werewolf_MarketVendor_Stall · Werewolf_MarketVendor_Stall_Idle（CrownAnimationNotMoving）、Werewolf_MarketVendor_Stall_Hit_Light（CrownAnimationLightHit）、Werewolf_MarketVendor_Stall_Hit_Heavy（CrownAnimationHeavyHit）、Werewolf_MarketVendor_Stall_Primary（CrownAnimationNotMoving）、Werewolf_MarketVendor_Stall_Fatigue（CrownAnimationNotMoving）、Werewolf_MarketVendor_Stall_Potion（CrownAnimationNotMoving）。
 
+- [Werewolf_MarketVendor_Wolf_TossLanding](../../../../Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_MarketVendor_Wolf_TossLanding.asset)（CrownAnimationNotMoving），狼形落地单帧。
+
+- [Werewolf_MarketVendor_Stall_TossLanding](../../../../Assets/Resources/Crown/Data/Animations/CrownAnimation_Werewolf_MarketVendor_Stall_TossLanding.asset)（CrownAnimationNotMoving），摆摊形态落地单帧。
+
 ## 8. 动画剧本
+
+人形弓步前击时，后手从上压柄，前手从下托杆，把帚头送到前脚之外。另一招斜向上挑，风痕沿帚梢的轨迹扬起。狼形随身挂着三色药瓶，挥爪下抓或上撩。摆摊时一爪撑桌，另一爪越过桌沿，三道爪风跟随爪尖。投药动作和飞出的药瓶均无爪风。
 
 待机的两张姿态按配置间隔交替。移动使用四张姿态，每帧 0.3 秒。 轻伤与重伤使用各自姿态，致死沿用重受击姿态。行动选择当前外观的姿态，近战按接触时间结算，使用投射物的动作在发射后由投射流程处理命中。
 
@@ -48,8 +54,16 @@ ID 为 Werewolf_MarketVendor。狼人阵营兵种。
 
 三种药水共用 Werewolf_MarketVendor_Stall_Potion。摊主近侧爪撑住桌角，远侧肘抬到眼侧，前臂越过鼻尖上方，手腕前扣。三种药水均从同一爪尖位置旋转飞向目标格。脱手时响起与投出水果相同的破风声。力量、治疗和疲劳药瓶分占红、绿、蓝三个位置，投出时对应瓶位留空，冷却结束后在摆摊状态下恢复显示。0.54 秒时玻璃破碎，角色收手，地面药液铺开。中心先于四邻升起符号，治疗、力量、疲劳依次用绿加号、红加号、蓝减号。加减号的笔画末端略微外展，玻璃切面与瓶身同色，深棕色细边勾出轮廓，上升时大小不变。符号和药液在本次演出结束前淡出。
 
+狼形被投石机抛出后，双脚重踏，单爪撑地，腰间挂着三瓶药剂。落地姿态保持 0.32 秒，随后恢复待机。致死时沿用重受击。
+
+摆摊形态被投石机抛出后，双脚分开重踏，屈膝用双爪压住摊桌。落地姿态保持 0.32 秒，随后恢复待机。致死时沿用重受击。
+
 ## 9. 配置与资源索引
 
 单位、攻击、模型及技能表位于 Assets/Resources/Crown/Data/。显示名称及描述键为 CROWN_WEREWOLF_MARKETVENDOR_NAME 与 CROWN_WEREWOLF_MARKETVENDOR_DESC。征募头像键为 Crown_Avatar_Werewolf_MarketVendor_Transparent。动作使用 CrownAnimationData 资产，地图与全身预览共用 CrownPresentationData 中的外观布局。
 
 投掷帧使用 market-vendor-stall-potion，出手点由动画的 SpellFocusPoint 指定。桌上不绘制固定药瓶。特效使用 Crown/Art/Effects/Market 下的 Crown_MarketSurface 和 Crown_MarketDelivery，木桌、苹果、香蕉和瓶身分别使用 Crown_Market_Table、Crown_Market_Apple、Crown_Market_Banana 和 Crown_Market_Bottle。摆摊与碎瓶音效使用 Crown_Market_StallDrop 和 Crown_Market_Glass。苹果、香蕉和三种药瓶投出时均沿用哥布林炸弹兵的 Crown_Sfx_BombRelease，音量为 0.65。苹果和香蕉命中分别使用 Crown_Market_AppleHit 和 Crown_Market_BananaHit。
+
+[狼形落地帧](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_MarketVendor/market-vendor-wolf-toss-landing.png) 由模型动作组 `TossLanding` 引用。
+
+[摆摊形态落地帧](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_MarketVendor/market-vendor-stall-toss-landing.png) 由模型动作组 `TossLanding` 引用。

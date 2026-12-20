@@ -85,18 +85,28 @@ namespace HighLevelWar.Editor
                 Turn(2);
                 Check(CrownFactionAbilityRules.Problem(army,other.Id)==null && CrownFactionAbilityRules.Problem(army,moon.Id)!=null,"independent cooldown");
                 var release=DataApi.GetData<CrownSkillCsvData>("blake-release");
+                var prey=CrownEconomyRules.AddUnit(state,"Empire_PeasantLevy",0,new CrownCell(4,7),false);
+                prey.Hp=1;
+                hunter.HeroUpgrades.Add("BLAKE-POUNCE");
+                CrownCombatRules.Resolve(state,hunter,prey,prey.Cell,false,"Blake_GreatBow");
+                Check(state.Events.Exists(e=>e.Actor==hunter.Id && e.ActorModuleId=="Hunter" && e.AttackId=="Blake_GreatBow") &&
+                    !state.Events.Exists(e=>e.Actor==hunter.Id && e.ActorModuleId=="Companion"),"lethal opening skips the bite");
                 var definition=DataApi.GetData<CrownSummonCsvData>(release.SummonId);
                 var releaseError=CrownSkillRules.Execute(state,new CrownAction{SkillId=release.Id,Unit=hunter.Id,Target=-1,Destination=new CrownCell(3,7)});
                 Check(releaseError==null,"release companion during transformation: "+releaseError);
                 var companion=state.Units.Find(u=>u.Summon?.SummonerId==hunter.Id);
                 Check(companion!=null && companion.HeroLevel==hunter.HeroLevel &&
+                    companion.Acted && companion.Moved &&
+                    CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(hunter).VisualId).Modules.Length==0 &&
+                    CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(companion).VisualId).Modules.Length==0 &&
                     hunter.AttributeSources.Exists(x=>x.Id==definition.SeparationSource) &&
                     Array.TrueForAll(definition.SeparatedAttacks,id=>Array.IndexOf(CrownBoardRules.UnitData(hunter).AttackIds,id)>=0),
                     "companion inherits level and replaces owner weapons");
                 var wolfModel=CrownBoardRules.UnitData(wolf).VisualId;
                 var batModel=CrownBoardRules.UnitData(pigeon).VisualId;
                 Turn(1+moon.Duration);
-                Check(!state.Units.Contains(companion) && !hunter.AttributeSources.Exists(x=>x.Id==definition.SeparationSource),
+                Check(!state.Units.Contains(companion) && !hunter.AttributeSources.Exists(x=>x.Id==definition.SeparationSource) &&
+                    CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(hunter).VisualId).Modules.Length==2,
                     "companion recalled and original loadout restored");
                 foreach(var (unit,source) in new[]{(wolf,wolfModel),(pigeon,batModel)})
                 {

@@ -42,6 +42,8 @@
 
 ### 1.2 Csv和ScriptableObject配置项
 
+`CrownBoardController.DrawTossBatch` 在抛投动作配置了投射物时隐藏被投单位的主体，复用当前战斗表现轨道的投射物图层。狼人毛球用目标模型的 `TossTint` 调色，按表现时钟和投掷方向旋转。飞行结束后，棋盘隐藏毛球并按被投模型显示 `TossLanding`，持续 0.32 秒。投出的狼人不受自身落地冲击伤害。`DrawEventTarget` 对相邻四格内的受击单位显示伤害反馈，致死时沿用死亡表现。`DrawTossBatch` 以被投单位、打击序号和落地动画 ID 在当前表现轨道内去重，触地时派发一次落地帧事件。`RenderTossLandingDust` 通过 `SpellFootPoint()` 定位脚底，复用区域效果池和 `Crown_HuntSurface` 的扬尘变体，按落地动作进度向两侧扩散。跳过或中断时清理临时图像并恢复主体。未配置投射物的抛投仍沿弧线移动单位本体。
+
 全局技能条目按 CrownFactionCsvData.GlobalSkillIds 的顺序读取 CrownFactionSkillCsvData 的名称、描述、图标及回合参数。生效和冷却读自玩家的 GlobalSkills 记录。月圆之夜切换时，CrownBoardController 传入当前战场或表现快照中的单位列表。所有己方存活单位的占格与本方疆域一起决定传播范围，投石机等不换形的单位也计入。地形、据点和单位共用本次传播半径。单位按占格中最早的到达时刻启动换形，操作锁持续到最后一格渐变与单位换形均完成。月落时，CrownUnitController.ScheduleForm 先按当前显示模型切换疲劳待机，另行预取还原后的疲劳动画。收缩到达前沿用当前模型的疲劳帧。HoldReturnPose 在回合横幅期间也检查准备状态，等源帧和目标动画就绪后再采集剪影。CrownUnitController 保留当前帧和目标帧的显示引用，按各自的配准、图集区域和朝向在共享矩形上绘制虚影。Crown_UnitDye 在固定的采样位置混合两帧的透明度，过渡中段用较低分辨率的 mip 层平滑轮廓，首尾保留原帧边缘。过渡结束恢复目标帧，隐藏或回池时释放引用。单位操作锁不占用地图导航的阻塞计数。
 
 月落回缩首次出现时，CrownBoardController 根据 StartedWaves 播放一次 Crown_MoonFall，包含远去的狼嚎、回卷风声、低频余震和呼气。单位首次绑定目标姿态时分别触发 Crown_MoonFur 或 Crown_MoonShed。两条毛发声各约三秒，独立于 1.5 秒的轮廓变化。每个单位的基础音量为 0.42，保持独立，不随同时换形的单位数量变化。UpdateMoonAudio 根据音效偏好和视口位置更新音量、声像及离屏衰减。移除单位时停止对应声音，跳过表现、隐藏战场或切换战斗时清理回卷声和单位声音。

@@ -137,3 +137,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownProductionEntryController
       Value:
         UiViewPrefabPath: Crown/UI/CrownProductionEntry
+    - Key: HighLevelWar.CrownUnitModuleController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitModule

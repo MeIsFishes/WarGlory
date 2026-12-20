@@ -463,16 +463,18 @@ namespace HighLevelWar.Editor
                 if(requested!=null && !requested.Contains(clip.VisualId))continue;
                 bool unit=(int)clip.Kind<=(int)CrownAnimationKind.Move || clip.Kind is CrownAnimationKind.SkillAction or CrownAnimationKind.Death;
                 layouts.TryGetValue(clip.VisualId,out var layout);
-                foreach(var frame in clip.Frames)
+                void RequireFrame(string key,FrameAnimationFrame frame)
                 {
                     float edge=unit&&layout!=null?layout.MapSize*frame.Scale*CrownMapZoom.Maximum:0;
                     // Presentation frames may be sampled by RawImage or settlement shaders. Their UV and display contracts differ.
                     string preserve=!unit?"Non-unit presentation/effect: preserve source precision":layout==null?"Unregistered unit layout":frame.SourceUv!=new Rect(0,0,1,1)?"Cropped source UV: preserve atlas precision":null;
-                    Require(frame.SpriteKey,edge,preserve);
+                    Require(key,edge,preserve);
                 }
+                foreach(var frame in clip.Frames)RequireFrame(frame.SpriteKey,frame);
+                foreach(var part in clip.ModuleSprites())RequireFrame(part.Key,part.Frame);
                 // Dependencies and projectiles may be rendered independently of the body frame registration.
                 if(!string.IsNullOrEmpty(clip.ActionSettings?.ProjectileKey))projectileKeys.Add(clip.ActionSettings.ProjectileKey);
-                foreach(var dependency in clip.Sequence.Dependencies.Concat(clip.AdditionalDependencies))
+                foreach(var dependency in clip.Sequence.Dependencies.Concat(clip.EffectDependencies))
                     if(dependency.Kind==FrameAnimationDependencyKind.Sprite)Require(dependency.Key,0,"Explicit sprite dependency: preserve independent display precision");
             }
             foreach(string key in projectileKeys)if(entries.TryGetValue(key,out var projectile))projectile.PreserveReason="Shared projectile";

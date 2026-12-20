@@ -1324,6 +1324,28 @@ namespace HighLevelWar.Editor
             Check(true,"configured phase graphs and hero tag sources validate");
             Scenario(state=>
             {
+                state.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                state.Armies[0].Progression.GlobalSkills.Add(new CrownFactionSkillState{ModelState="Wolf"});
+                var launcher=CrownEconomyRules.AddUnit(state,"Werewolf_Trebuchet",0,new CrownCell(2,5),false);
+                CrownAttributeRules.SetTemporary(launcher,new CrownAttributeSource{Id="werewolf.trebuchet.assembled"});
+                var wolf=CrownEconomyRules.AddUnit(state,"Werewolf_Farmer",0,new CrownCell(4,5),false);
+                int before=wolf.Hp;
+                CrownUnitState Guard(int x,int y,int owner=1)=>CrownEconomyRules.AddUnit(state,"Empire_Swordsman",owner,new CrownCell(x,y),false,hp:30,shield:0);
+                var neighbors=new[]{Guard(6,5),Guard(8,5),Guard(7,4,0),Guard(7,6)};
+                CrownTemporaryShieldRules.Add(state,neighbors[0],10,type:CrownDamageType.Physical);
+                CrownTemporaryShieldRules.Add(state,neighbors[1],10,type:CrownDamageType.Magical);
+                var diagonal=Guard(6,4);
+                var action=new CrownAction{Kind=CrownActionKind.Skill,Unit=launcher.Id,Target=wolf.Id,SkillId="werewolf-throw",Destination=new CrownCell(7,5)};
+                string error=CrownSkillRules.Execute(state,action);
+                Check(error==null && launcher.Acted && wolf.Cell.Equals(action.Destination),"werewolf throw relocates and spends the attack action "+error);
+                Check(wolf.Hp==before && diagonal.Hp==30,"landing spares the passenger and diagonals");
+                Check(neighbors.All(u=>u.Hp==23) && state.Events.Count(e=>e.Kind==CrownEventKind.AreaDamage)==4,
+                    "landing deals seven damage once to each orthogonal ally or enemy");
+                Check(neighbors[0].PhysicalBarrier==10 && neighbors[1].MagicalBarrier==10,
+                    "type-specific barriers do not absorb landing true damage");
+            });
+            Scenario(state=>
+            {
                 var will=CrownEconomyRules.AddUnit(state,"Republic_Will",0,new CrownCell(3,5),false);
                 var elliott=CrownEconomyRules.AddUnit(state,"Republic_Elliott",0,new CrownCell(4,5),false);
                 var w=CrownBoardRules.UnitData(will);var e=CrownBoardRules.UnitData(elliott);
@@ -1710,11 +1732,52 @@ namespace HighLevelWar.Editor
                 actor.Acted=false;
                 actor.HeroUpgrades.Add("BLAKE-POUNCE");
                 var forecast=CrownCombatRules.Preview(state,actor,actor.Cell,target,new List<CrownCell>());
-                Check(forecast.Error==null && forecast.Hits.Exists(e=>e.AttackId=="Blake_Hound") &&
+                Check(forecast.Error==null && forecast.Hits.Exists(e=>e.AttackId=="Blake_Bow" && e.ActorModuleId=="Hunter") &&
+                    forecast.Hits.Exists(e=>e.AttackId=="Blake_Hound" && e.ActorModuleId=="Companion") &&
                     target.Buffs.Exists(b=>b.MarkSkillId==mark.Id && b.EffectAmount==5),"follow-up preview leaves live mark intact");
                 CrownCombatRules.Resolve(state,actor,target,target.Cell,false,"Blake_Bow");
-                Check(state.Events.Exists(e=>e.AttackId=="Blake_Hound" && (e.HitPresentation&CrownHitPresentationOptions.Pounce)!=0) &&
+                Check(state.Events.Exists(e=>e.AttackId=="Blake_Whistle" && e.ActorModuleId=="Hunter") &&
+                    state.Events.Exists(e=>e.AttackId=="Blake_Hound" && e.ActorModuleId=="Companion" && (e.HitPresentation&CrownHitPresentationOptions.Pounce)!=0) &&
                     target.Buffs.Exists(b=>b.MarkSkillId==mark.Id && b.EffectAmount==0),"follow-up consumes the matching mark");
+            });
+            foreach(int shield in new[]{1,99})
+            Scenario(state=>
+            {
+                state.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                var owner=CrownEconomyRules.AddUnit(state,"Werewolf_Blake",0,new CrownCell(2,2),false);
+                var target=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(4,2),false);
+                owner.HeroUpgrades.Add("BLAKE-POUNCE");
+                target.Shield=shield;
+                int hp=target.Hp;
+                CrownCombatRules.Resolve(state,owner,target,target.Cell,false,"Blake_Bow");
+                var hits=state.Events.Where(e=>e.Actor==owner.Id && e.Kind==CrownEventKind.Attack).ToArray();
+                Check(hits.Length==2 && hits[0].ActorModuleId=="Hunter" && hits[1].ActorModuleId=="Companion" &&
+                    hits[0].ShieldLoss>0 && hits[1].ShieldAfter==shield-hits[0].ShieldLoss-hits[1].ShieldLoss &&
+                    hits[1].HpAfter==hp-hits[0].HpLoss-hits[1].HpLoss &&
+                    (shield==1?hits[1].HpLoss>0 && hits[1].ShieldLoss==0:
+                        hits[0].HpLoss==0 && hits[1].HpLoss==0 && hits[1].ShieldLoss>0),"module shield "+shield);
+                var saved=UnityEngine.JsonUtility.FromJson<CrownBattleEvent>(UnityEngine.JsonUtility.ToJson(hits[1]));
+                Check(saved.ActorModuleId=="Companion" && saved.ActorModelId==hits[1].ActorModelId &&
+                    saved.HpAfter==hits[1].HpAfter,"module event round trip");
+            });
+            foreach(bool pounce in new[]{false,true})
+            foreach(int distance in new[]{1,2,3})
+            Scenario(state=>
+            {
+                state.Armies[0].Info.Faction=CrownFaction.Werewolf;
+                var owner=CrownEconomyRules.AddUnit(state,"Werewolf_Blake",0,new CrownCell(2,2),false);
+                var target=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(2+distance,2),false);
+                if(pounce)owner.HeroUpgrades.Add("BLAKE-POUNCE");
+                var forecast=CrownCombatRules.Preview(state,owner,owner.Cell,target,new List<CrownCell>());
+                string first=distance==1 && !pounce?"Companion":"Hunter";
+                var expected=pounce && distance<=2?new[]{first,"Companion"}:new[]{first};
+                Check(forecast.Error==null && !owner.Acted && forecast.Hits.Where(e=>e.Actor==owner.Id)
+                    .Select(e=>e.ActorModuleId).SequenceEqual(expected),"module forecast "+distance+"/"+pounce);
+                CrownCombatRules.Resolve(state,owner,target,target.Cell,false,distance==1?"Blake_Hound":"Blake_Bow");
+                var hits=state.Events.Where(e=>e.Kind==CrownEventKind.Attack && e.Actor==owner.Id).ToArray();
+                Check(owner.Acted && hits.Select(e=>e.ActorModuleId).SequenceEqual(expected) &&
+                    hits.All(e=>e.ActorModelId=="Werewolf_Blake_Human1" && e.HasDamageRoll) &&
+                    state.Events.Count(e=>e.Kind==CrownEventKind.Counter)<=1,"module strikes "+distance+"/"+pounce);
             });
             Scenario(state=>
             {

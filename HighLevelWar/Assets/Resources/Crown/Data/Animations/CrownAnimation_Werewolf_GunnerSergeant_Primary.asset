@@ -53,11 +53,11 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: 
-    LaunchOffset: {x: 0, y: 0}
+    LaunchOffset: {x: 25.960363, y: 24.615305}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
     FrameEffectOrigins:
-    - {x: 31, y: 29.5}
+    - {x: 25.960363, y: 24.615305}
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0

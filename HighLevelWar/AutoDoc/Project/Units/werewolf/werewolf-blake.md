@@ -2,7 +2,7 @@
 
 ## 1. 基本信息与一句话描述
 
-狼人阵营英雄，英雄 ID `BLAKE`，单位 ID `Werewolf_Blake`。猎人给猎物做标记，伙伴负责近身扑咬，满月时二者可以分开行动。
+狼人阵营英雄，英文名 Black，英雄 ID `BLAKE`，单位 ID `Werewolf_Blake`。猎人给猎物做标记，伙伴负责近身扑咬，满月时二者可以分开行动。
 
 ## 2. 英雄定位
 
@@ -63,9 +63,10 @@
 - Idle 在停止时交替播放两张呼吸图，默认帧时长 2.4 秒，待机间隔在 2～3 秒间变化。Fatigue 用两张低头喘息姿势，解除后恢复待机。
 - Move 在移动期间按每帧 0.3 秒循环。人形和狼形以低位步幅交替承重、提踵、过步，猎弓随握弓手转动，四步保持同一弓长。随行伙伴独立迈步，停止后回待机。镜像时脚底与朝向一同变化。
 - Hit_Light 和 Hit_Heavy 按受击强度选择，单姿 0.3 秒，接触时播放对应轻重受击声，回声层在 0.6 秒内缩回至原比例并显现。随后恢复状态或进入退场流程。
+- 随行伙伴普通撕咬、飞扑追咬或反击时，布莱克在原地放低弓，抬手指向目标。人形和狼形各五级，每级有一张独立指挥帧。指挥时单手握住弓柄中央，弓弦从前臂后方穿过。咬击结束或中断后恢复待机，放出的灰狼独自攻击时不触发指挥。
 - Bite 两种姿势为腾起和低扑，单次只播放一张，普通撕咬在开头接触，飞扑追咬在第 0.16 秒接触并显示獠牙，姿势 0.48 秒。攻击回声层放大至 1.2 倍并在 0.6 秒内淡出，动作结束后回到原位。
 
-- Primary 对应普通射击与哨箭，首帧响弓并发射，箭矢独立飞行。人形以每秒 4.2 格抛射，狼形以每秒 7 格直射。Melee 只使用 bash 一帧。双手分握弓的后段，后手正握、前手反握，前腿屈膝承重，转肩将远端弓梢挥向前下方。随行伙伴在本体后方让出挥击位置。两组均为 0.48 秒单姿，攻击回声与 Bite 相同。独行模型没有 Bite，随行时同伴与本体合成一帧。
+- Primary 对应普通射击与哨箭，首帧响弓并发射，箭矢独立飞行。人形以每秒 4.2 格抛射，狼形以每秒 7 格直射。Melee 只使用 bash 一帧。双手分握弓的后段，后手正握、前手反握，前腿屈膝承重，转肩将远端弓梢挥向前下方。随行伙伴在原处继续待机，挥弓的本体绘制在伙伴之前。两组均为 0.48 秒单姿，攻击回声与 Bite 相同。独行模型没有 Bite。随行时本体和伙伴各用独立帧，只有出手者前移和产生攻击回声，收招后回位。移动时两者步相错开半个周期，一起到达目的地。
 
 - 哨箭在离弦时鸣响，淡金波纹跟着箭矢。猎物头顶的獠牙在撕咬消耗后转灰，围猎生效时闪光。巨弓重箭有银白风痕，贯穿时后排受击者出现冲击。伙伴咬杀触发寻回猎犬后，实际受到治疗者身上会升起绿光。
 - 放狼在灰狼起跳时切到独行模型，落点与残影见[灰狼动画剧本](werewolf-grey-wolf.md)。
@@ -75,7 +76,7 @@
 - [猎手特效](../../../../Assets/Resources/Crown/Art/Effects/Blake/)与[哨箭声音](../../../../Assets/Resources/Crown/Audio/Crown_Blake_WhistleFlight.wav)。
 
 - [单位](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)、[模型](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv)、[攻击](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)、[技能](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)、[召唤](../../../../Assets/Resources/Crown/Data/CrownSummonCsvData.csv)。
-- [独立原画](../../../../ArtSources/Animations/FrameBakeSources/blake/Layers/)与[逐帧校对](../../../../ArtSources/Animations/FrameBakeSources/blake/Index.html)。[运行图](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/)按模型 ID 分目录。
+- [独立原画](../../../../ArtSources/Animations/FrameBakeSources/blake/Layers/)与[逐帧校对](../../../../ArtSources/Animations/FrameBakeSources/blake/Index.html)。[随行分层帧](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Werewolf_Blake_Modules/)包括猎人、猎犬、灰狼和十张指挥帧。狼人本体的其他姿态复用同级独行帧。原有合成帧保留给形态过渡和旧战斗记录。
 
 - [英雄](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv)、[升级](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)、[胸像及图标](../../../../Assets/Resources/Crown/Art/Heroes/Blake/)。
 

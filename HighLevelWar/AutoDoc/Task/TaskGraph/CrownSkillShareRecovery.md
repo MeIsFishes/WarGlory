@@ -4,7 +4,7 @@
 
 入口图：CrownSkillShareRecovery
 
-`Assets/Resources/Crown/Task/CrownSkillShareRecovery.json` 绑定 TaskContextCrownSkill。按范围筛选受伤友军，每名受益者独立结算免费恢复。以受伤名单为准，先应用本场尚未获得的上限加成，再按各自科技恢复并刷新持有的普通甘露冷却。可保护中心受疗者，并按实际受疗人数返还施法者资源。无人受疗时失败。
+`Assets/Resources/Crown/Task/CrownSkillShareRecovery.json` 绑定 TaskContextCrownSkill。按范围筛选受伤友军，每名受益者独立结算免费恢复。施法动作结束后，所有受益者的甘露在同一批次播放，分甘返还单独播放。以受伤名单为准，先应用本场尚未获得的上限加成，再按各自科技恢复并刷新持有的普通甘露冷却。可保护中心受疗者，并按实际受疗人数返还施法者资源。范围内无伤员时，施法成功并正常消耗，跳过恢复、保护和返还。有伤员时，至少一人恢复成功才算成功。
 
 ## 2. 入口图与关联图
 

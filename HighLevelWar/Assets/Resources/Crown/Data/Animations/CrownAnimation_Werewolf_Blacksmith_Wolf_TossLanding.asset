@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Werewolf_Blacksmith_Wolf_TossLanding
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Werewolf_Blacksmith_Wolf_TossLanding
+  Script: "\u88AB\u6295\u77F3\u673A\u629B\u51FA\u540E\uFF0C\u53CC\u811A\u91CD\u8E0F\uFF0C\u538B\u4F4E\u94C1\u9524\uFF0C\u53E6\u4E00\u722A\u6491\u5730\u3002\u4FDD\u6301
+    0.32 \u79D2\u540E\u6062\u590D\u5F53\u524D\u5F85\u673A\u59FF\u6001\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: blacksmith-wolf-toss-landing
+      Offset: {x: -1.0698975, y: -4.8005867}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.01
+      RasterPadding: 0
+      Seconds: 0.32
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.756, y: 0.68, z: 0.106}
+      Foot: {x: 0.512, y: 0.11563, z: 0.056, w: 0.974}
+      FootEdgeYOffsets: {x: 0, y: 0.020734}
+    DefaultFrameSeconds: 0.32
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_heavy_003;Audio.Volume,float,0.74
+      RandomStrings: []
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_snow_002;Audio.Volume,float,0.36
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Werewolf_Blacksmith_Wolf_TossLanding
+  VisualId: Werewolf_Blacksmith_Wolf
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

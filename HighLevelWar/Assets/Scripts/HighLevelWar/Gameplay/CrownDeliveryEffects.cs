@@ -52,16 +52,17 @@ namespace HighLevelWar
             return stock;
         }
 
-        private const float BottleSize=10;
+        private const float BottleSize=9.014f;
+        private const float BottleSpacing=6.658f, BottleCenterY=5.84f;
 
         // All stall poses register the board and the feet at the same local heights.
         public static void AddStock(List<Layer> layers,Vector2 origin,bool left,CrownPotionStock stock)
         {
             float side=left?-1:1;
             var size=Vector2.one*BottleSize;
-            if((stock&CrownPotionStock.Power)!=0)layers.Add(new Layer(origin+new Vector2(0,6.1f),size,2,CrownDelivery.PowerPotion,0));
-            if((stock&CrownPotionStock.Heal)!=0)layers.Add(new Layer(origin+new Vector2(7.4f*side,6.1f),size,2,CrownDelivery.HealPotion,0));
-            if((stock&CrownPotionStock.Fatigue)!=0)layers.Add(new Layer(origin+new Vector2(14.8f*side,6.1f),size,2,CrownDelivery.FatiguePotion,0));
+            if((stock&CrownPotionStock.Power)!=0)layers.Add(new Layer(origin+new Vector2(0,BottleCenterY),size,2,CrownDelivery.PowerPotion,0));
+            if((stock&CrownPotionStock.Heal)!=0)layers.Add(new Layer(origin+new Vector2(BottleSpacing*side,BottleCenterY),size,2,CrownDelivery.HealPotion,0));
+            if((stock&CrownPotionStock.Fatigue)!=0)layers.Add(new Layer(origin+new Vector2(2*BottleSpacing*side,BottleCenterY),size,2,CrownDelivery.FatiguePotion,0));
         }
 
         // Board coordinates, 48 units per cell. The caller owns and reuses the layer buffer.
@@ -75,8 +76,10 @@ namespace HighLevelWar
             if(item==CrownDelivery.Stall)
             {
                 float fall=age<0?134*(1-t*t):3.2f*Mathf.Sin(Mathf.PI*Mathf.Clamp01(age/.13f));
-                layers.Add(new Layer(end+new Vector2(5*side,12.8f+fall),new Vector2(49.5f,24),0,item,time,side));
-                AddStock(layers,end+Vector2.up*(20+fall),left,stock);
+                // The falling table and the settled bottles share the idle pose origin.
+                var origin=start+Vector2.up*fall;
+                layers.Add(new Layer(origin+new Vector2(4.507f*side,-5.428f),new Vector2(44.558f,21.613f),0,item,time,side));
+                AddStock(layers,origin,left,stock);
                 if(age>=0)layers.Add(new Layer(end, new Vector2(104,58),1,item,age));
                 return;
             }

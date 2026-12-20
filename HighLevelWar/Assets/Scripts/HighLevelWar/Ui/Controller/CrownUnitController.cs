@@ -85,9 +85,9 @@ namespace HighLevelWar
         public RectTransform OcclusionRoot=>m_View.OcclusionLayer;
         public bool HasDrawnUnit=>m_View.Unit.enabled && m_View.Unit.sprite!=null;
         public bool HasHeroDrawing=>m_Hero;
-        internal string DrawModelId=>m_IdleModelId;
+        internal CrownUnitPoses DrawLayout=>breathingPoses;
         internal bool DrawFacingLeft=>facingLeft;
-        public Vector2 DrawPosition=>m_View.UnitLayer.anchoredPosition+motion;
+        public Vector2 DrawPosition=>m_View.UnitLayer.anchoredPosition+SharedMotion;
         protected override void OnCrownInit()
         {m_View.Status.enabled=m_View.Feedback.enabled=false;m_ReloadStatusSprite=m_View.ReloadIcon.sprite;}
 
@@ -170,7 +170,7 @@ namespace HighLevelWar
             m_View.HeroRing.enabled=m_View.HeroHalo.enabled;UpdateHeroHalo();
         }
         private static readonly int FootEllipse=Shader.PropertyToID("_FootEllipse");
-        private Vector2 FootBaseline=>motion+statusFooterOffset+Vector2.down*19;
+        private Vector2 FootBaseline=>SharedMotion+statusFooterOffset+Vector2.down*19;
         private void UpdateHeroHalo()
         {
             var data=m_HaloPresentation;
@@ -187,7 +187,7 @@ namespace HighLevelWar
             halo.rectTransform.sizeDelta=size;
             var sole=m_HaloIdleSole.Value;
             if(breathingPoses.ResolveFacing(facingLeft))sole.x=2*breathingPoses.FacingCenterX-sole.x;
-            halo.rectTransform.anchoredPosition=motion+sole+data.HeroHaloOffset+canvasOffset;
+            halo.rectTransform.anchoredPosition=SharedMotion+sole+data.HeroHaloOffset+canvasOffset;
             m_View.HeroRing.color=color;
             m_View.HeroRing.rectTransform.sizeDelta=halo.rectTransform.sizeDelta;
             m_View.HeroRing.rectTransform.anchoredPosition=halo.rectTransform.anchoredPosition;
@@ -309,7 +309,7 @@ namespace HighLevelWar
         private Vector2 statusFooterOffset;
         private void SyncStatusFooterPosition()
         {
-            var offset=motion+statusFooterOffset;
+            var offset=SharedMotion+statusFooterOffset;
             if(m_View.UnitFooter.anchoredPosition!=offset)m_View.UnitFooter.anchoredPosition=offset;
             if(m_View.StatusTextFooter.anchoredPosition!=offset)m_View.StatusTextFooter.anchoredPosition=offset;
         }
@@ -331,6 +331,7 @@ namespace HighLevelWar
         }
         private void SyncUnitParts()
         {
+            SyncModules();
             SyncGroundShadow();
             RefreshHeroHaloEligibility();NotifyDepthChanged();
             if(!HasDrawnUnit){occlusionDirty=true;SyncOcclusion();return;}
@@ -393,10 +394,11 @@ namespace HighLevelWar
 #endif
             bool active=HasDrawnUnit && !foreground && buildingOcclusion;
             if(m_View.OcclusionLayer.gameObject.activeSelf!=active)m_View.OcclusionLayer.gameObject.SetActive(active);
-            if(!active){m_View.OcclusionBody.enabled=false;return;}
+            if(!active){m_View.OcclusionBody.enabled=false;SyncModules();return;}
             var front=BbxCommon.EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>();
             var material=HasDrawnUnit && front!=null?front.DyeMaterial(m_View.Unit.sprite.name,playerColor,false,CrownDyePass.OccludedUnit):null;
             SyncOcclusion(material);
+            SyncModules();
         }
 #if UNITY_EDITOR
         internal int OcclusionSyncCount;
@@ -426,6 +428,8 @@ namespace HighLevelWar
         {
             var min=new Vector2(float.PositiveInfinity,float.PositiveInfinity);var max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
             Include(m_View.Unit.rectTransform);
+            if(m_DrawingModules && m_AttackingModule>=0 && m_ModuleModel.Modules.Length>1)
+                Include(m_View.Modules.GetItem<CrownUnitModuleController>(0).BodyRect);
             m_View.UnitBounds.anchoredPosition=(min+max)*.5f;m_View.UnitBounds.sizeDelta=max-min;
             void Include(RectTransform rect)
             {
@@ -435,6 +439,7 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
+            ClearModules();
             ReleaseForm(false);
             SetActiveStatusRows(0);statusBarBoard=null;
             m_FeedbackWorld=null;
@@ -552,6 +557,7 @@ namespace HighLevelWar
 
         internal void CaptureForm()
         {
+            CombinedFormFrame();
             formProperties??=new MaterialPropertyBlock();
             sourceLease=ResourceApi.RetainAnimationSprite(m_View.Unit.sprite);
             SetFormFrame(false);
@@ -559,6 +565,7 @@ namespace HighLevelWar
 
         internal void BindTargetForm()
         {
+            CombinedFormFrame();
             m_View.Unit.Refresh();
             targetPose=m_View.Unit.sprite;
             targetLease=ResourceApi.RetainAnimationSprite(targetPose);
@@ -642,6 +649,7 @@ namespace HighLevelWar
             string modelId=data?.VisualId;
             if(unitChanged || modelId!=m_IdleModelId || !m_Hero)ResetHeroHaloAnchor();
             SetIdleModel(unit,modelId);
+            BindModules(modelId,unitChanged);
             var layout=unit==null?null:BbxCommon.DataApi.GetData<CrownPresentationData>()?.Find(modelId);
             if(layout!=breathingPoses)
             {
@@ -1042,8 +1050,29 @@ namespace HighLevelWar
             ApplyRegistration(facingLeft,poseScale,poseOffset);
         }
         public void Pose(Sprite sprite,FrameAnimationFrame frame,bool left)
+            =>Pose(sprite,frame,left,-1);
+
+        private void Pose(Sprite sprite,FrameAnimationFrame frame,bool left,int attacking,CrownAnimationData walk=null,float seconds=0)
         {
             if(sprite==null || frame==null)return;
+            m_AttackingModule=-1;
+            if(m_ModuleModel!=null)
+            {
+                m_DrawingModules=(breathingRuntime!=null || ChooseBreathing()) &&
+                    frame.SpriteKey.StartsWith(m_ModuleModel.VisualId,StringComparison.Ordinal) &&
+                    frame.SpriteKey.Length>m_ModuleModel.VisualId.Length && frame.SpriteKey[m_ModuleModel.VisualId.Length]=='-';
+                if(attacking==LegacyCombinedPose)m_DrawingModules=false;
+                if(m_DrawingModules)
+                {
+                    m_AttackingModule=attacking;
+                    bool idle=false;
+                    foreach(var candidate in breathingRuntime.Sequence.Frames)
+                        if(candidate.SpriteKey==frame.SpriteKey){idle=true;break;}
+                    if(idle)frame=ModuleIdleFrame(0);
+                    sprite=ModuleSprite(Math.Max(0,m_AttackingModule),frame);
+                    DrawOtherModules(idle || m_AttackingModule>=0?null:frame,walk,seconds);
+                }
+            }
             m_View.Unit.rectTransform.localRotation=Quaternion.identity;
             poseHead=frame.Head;
             SetPoseFoot(sprite,frame.Foot,frame.FootEdgeYOffsets,frame.Scale*frame.RasterExtent);
@@ -1064,6 +1093,15 @@ namespace HighLevelWar
         }
         public void Breathe(float deltaTime,bool presenting,CrownUnitState actor=null,IFrameAnimationAudioOutput audioOutput=null)
         {
+            if(TickModuleIdles(deltaTime))
+            {
+                if(presenting && m_AttackingModule>=0 && m_DrawingModules)
+                {
+                    DrawOtherModules(null);
+                    SyncModules();
+                }
+                idlePoseDirty=true;
+            }
             if(presenting || DrawnUnitId<0 || !HasDrawnUnit || breathingPoses==null)
             {breathingActive=false;return;}
             bool changed=false;
@@ -1088,7 +1126,12 @@ namespace HighLevelWar
                 }
             }
             // Each pose is an independently drawn sprite; registration does not scale with breathing.
-            if(changed || idlePoseDirty){Pose(breathingRuntime.SpriteAt(breathingFrame),breathingRuntime.Sequence.Frames[breathingFrame],facingLeft);idlePoseDirty=false;}
+            if(changed || idlePoseDirty || m_AttackingModule>=0)
+            {
+                if(m_ModuleModel!=null && m_AttackingModule>=0){motion=Vector2.zero;ClearPoseEcho();}
+                Pose(breathingRuntime.SpriteAt(breathingFrame),breathingRuntime.Sequence.Frames[breathingFrame],facingLeft);
+                idlePoseDirty=false;
+            }
         }
         private void EnterBreathingFrame(CrownUnitState actor,IFrameAnimationAudioOutput audioOutput)
         {

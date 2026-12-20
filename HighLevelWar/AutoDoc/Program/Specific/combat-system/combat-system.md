@@ -120,6 +120,8 @@ MP-PRn` 定义，猎鹰只有 `Shared_Falcon` 定义，两阵营分别在自己�
 
 战锚手的远程攻击在命中首帧通过 CrownAnimationSound 播放 Crown_Sfx_AnchorImpact。攻击行启用 MuteHitSound，以该落地声替代目标普通受击声。
 
+牵引式投石机的狼人投射动作通过 `ActionSettings.ProjectileId` 引用 `Projectile_Werewolf_FurBall`。动画依赖随动作准备，投射物表提供灰度图、显示尺寸和自转速度，目标当前模型的 `CrownUnitModelCsvData.TossTint` 提供毛色。飞行时间和落点来自抛投事件。`CrownSkillPullAndLand` 先移动狼人，再以落点为中心匹配正交距离为 1 的敌我单位，每个单位结算一次 7 点真实伤害。`ExcludeCenter` 排除占据落点的单位。`TrueDamage` 使用无物理或魔法标签、零护甲且跳过伤害准备修正的效果伤害，保留通用护盾吸收及死亡结算。`CrownAnimationChoices.PrepareCurrent` 按位移事件的目标模型预加载 `TossLanding` 单帧动作，与抛投动作共用表现时钟和资源生命周期。落地首帧的两条 `CrownAnimationSound` 事件分别播放 `impactSoft_heavy_003`（音量 0.74）和 `footstep_snow_002`（音量 0.36），均为 `CrownEffects` 组的一次性声音。
+
 投射物以 VisualMode 选择 Frames 或 Shader。Frames 从 SpriteKey 或 AnimationId 取得显示资源。Shader 依照配置字符串键通过 Task 解析材质和参数。CSV 黑板存为 TaskBlackboardInjection，Shader JSON 解析后的材质和属性表按原字符串缓存。帧与 Shader 共用 CrownProjectileStyle 的弹道计算、资源准备及抵达时钟。
 
 返回型工具的`RotationAt`按完整往返时长取整圈自转，并用同一表现时钟平滑起收，不因速度切线在返程处反向而翻转图片。MirrorSprite来自施法者布局朝向，连同自转方向一起镜像，回收时清空；绘制显式恢复图像缩放。飞锤各等级只有一张锤子已脱手的正式姿态，首帧发射；CrownPresentation.SampleActionPose在实际往返期间保持该姿态，返回后恢复当前Idle，总演出覆盖往返与命中反馈。无独立接取帧或旧序列回退。
@@ -240,7 +242,7 @@ CrownAiPlanner.Next通过TaskApi.Runnmmediate执行角色GrandStrategyTask，总
 
 市场摊主的主动效果通过 CrownSkillUnitSourceWithTimedAttributes 和 CrownSkillLocalAreaEffects 读取 TaskContextCrownSkill 的 Delivery。清理库存通过 CrownPassiveRandomPairedEffects 在 TaskContextCrownBuff 中按前缀读取 PrimaryDelivery 和 SecondaryDelivery，沿用各次随机选中的单位。技能动画事件保留施放格或友军格，CrownDeliveryEffects.Sample 依表现时间采样投掷物、命中和地表层，CrownBoardController.RenderDelivery 复用范围特效控件。水果和药瓶共用哥布林炸弹兵的 Crown_Sfx_BombRelease，飞行阶段首次绘制时播放，由当前表现事件的 SpellReleaseCues 去重。命中音由同一事件的 SoundedRevision 和 SoundedEvent 去重，与视觉切换共用 ImpactAt。十字标记按地图边界裁剪，空格也可显示。
 
-摆摊姿态使用空桌画面。CrownDeliveryEffects.Stock 根据摊主拥有的药水技能、ReadyOwnTurn 和己方回合推导瓶位。CrownBoardController 优先读取结算后的单位状态，避免施放前的表现快照把已投出的药瓶画回桌面。AddStock 为可用的药水各生成一层，落桌时随桌移动，摆摊后跟随单位位置和朝向。三种药水共用一张投掷帧，SpellFramePoint 按实际画幅换算出手点。Crown_MarketSurface 共用手绘瓶身贴图，按药水类型染色。Crown_MarketDelivery 的 fruitHit 根据投送物类型绘制治疗叶光或强化金弧。emblem 共用横向笔画轮廓绘制加减号，以像素覆盖范围控制切面过渡和纹理细节。位置与上升进度由采样层提供，符号在着色器内淡入淡出。
+摆摊姿态使用空桌画面。CrownDeliveryEffects.Stock 根据摊主拥有的药水技能、ReadyOwnTurn 和己方回合推导瓶位。CrownBoardController 优先读取结算后的单位状态，避免施放前的表现快照把已投出的药瓶画回桌面。AddStock 为可用的药水各生成一层，落桌时与木桌共用角色原点和下落位移，摆摊后跟随单位位置和朝向。水果发射点通过当前绘制模型的 RegisteredCenter 换算到待机身前。三种药水共用一张投掷帧，SpellFramePoint 按实际画幅换算出手点。Crown_MarketSurface 共用手绘瓶身贴图，按药水类型染色。Crown_MarketDelivery 的 fruitHit 根据投送物类型绘制治疗叶光或强化金弧。emblem 共用横向笔画轮廓绘制加减号，以像素覆盖范围控制切面过渡和纹理细节。位置与上升进度由采样层提供，符号在着色器内淡入淡出。
 
 CrownBattleSystem 仅在 FactionAbility 命令成功后将 CastSoundTask 交给 CrownAudio.PlayTask，通过 TaskContextCrownAnimationEvent 输出。月圆的 CrownSoundFullMoon 播放一次 Crown_MoonRise，其中包含完整长啸、低鸣和寒风。只读选格、规则推演、重复刷新和到期图不触发该声音。月落回卷与单位换形的声音由战场界面按地形传播进度触发。
 
@@ -334,6 +336,10 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 升级时播放建筑图集，Upgrade-Mallet与Upgrade-Smoke循环，完成后播放Upgrade-Fireworks；村庄庆典复用同一礼花资产。静态Rawnmage读取通用帧的图集区域和配准；木槌柄端配准保存在各帧Offset中。图集保持原尺寸，以归一化SourceUv保留非整数像素边界。独立的帧间隔常量、硬编码握点和直接播放锤击/烟花的分支已移除。
 
 ### 3.3 伤害与治疗结算
+
+随行单位在同一攻击组中逐击结算，沿用整队的生命、护盾、行动与反击窗口。`CrownUnitModelCsvData.Modules` 按绘制顺序声明成员，分号分隔，每项由成员 ID、帧名前缀与攻击 ID 列表组成，字段间用冒号，攻击之间用竖线。可选第四段指定其他成员出手时的固定姿态。例如猎人条目末尾的 `Companion=command` 让伙伴出手时的本体使用同级 `-command` 帧，随攻击动画一起预加载。出手者由当前模型和实际攻击确定。行军由 `PoseMovement` 按整条路线的累计时间取帧，成员依次错开一个步行周期的等分时长，跨格不重置。预览及正式战斗通过 `CrownUnitModelRules.CaptureModule` 记录 ActorModelId 与 ActorModuleId。飞扑在起手前记录使用，首击致死不执行追咬，同回合放狼仍受行动限制。
+
+`CrownAnimationData.AdditionalDependencies` 按原动作帧名的末段匹配同画布成员帧，随动画租约准备。战场由 `CrownUnitController.PresentAction` 将前移和残影应用到出手者，额外成员用池化条目绘制。响应出手的成员停在原位并暂停待机计时，收招或中断后恢复。其余成员照常待机。移动与受击共享单位位移。旧攻击事件缺少来源时使用合成帧。放狼后独行模型与独立灰狼沿用单体路径。
 
 反击预览从武器可用性取得装填状态。技能失败提示按原因键分流，显示文字由本地化提供。英雄恢复修正使用实际贡献升级的标识和展示信息。单位的 ImpactStyle 选择默认命中特效，升级的 HitAttackId、HitVisual 和 BlockedMagicVisual 控制附加反馈。投射物的 LaunchClearance、TrailOffset 和 MistTail 控制发射与拖尾。
 

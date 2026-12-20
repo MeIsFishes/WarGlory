@@ -901,9 +901,9 @@ namespace HighLevelWar
                 return;
             }
             int areaEnd=CrownPresentation.AreaBatchEnd(component,e);
-            if(e.Kind==CrownEventKind.AreaDamage && areaEnd>component.PresentationIndex)
+            if(areaEnd>component.PresentationIndex && (e.Kind==CrownEventKind.AreaDamage || !string.IsNullOrEmpty(e.DewHealingStyleId)))
             {
-                DrawSharedDamageBatch(component.PresentationIndex,areaEnd,0,observer,map,includeSource:true);
+                DrawSharedDamageBatch(component.PresentationIndex,areaEnd,impact,observer,map,includeSource:true);
                 return;
             }
             CrownAnimationPresentationStyle skillStyle=default;
@@ -967,7 +967,8 @@ namespace HighLevelWar
                     var movingSprite=Sprite(frame.SpriteKey);
                     if(movingSprite==null)throw new System.InvalidOperationException("Missing movement sprite: "+frame.SpriteKey);
                     UnitDrawing(animatedActor).SetPoseLayout(poses);
-                    UnitDrawing(animatedActor).Pose(movingSprite,frame,charging && travel.x!=0?travel.x<0:CrownPresentation.FacesLeft(component,actor.Id));
+                    UnitDrawing(animatedActor).PoseMovement(movingSprite,frame,charging && travel.x!=0?travel.x<0:CrownPresentation.FacesLeft(component,actor.Id),
+                        clip,completedSeconds+component.PresentationTime);
                     if(charging && travel!=Vector2.zero)
                     {
                         int index=component.PresentationIndex;
@@ -1222,9 +1223,12 @@ namespace HighLevelWar
                     else if(e.Kind==CrownEventKind.TerritoryDamage)feedback=LocApi.GetLocText(e.SubjectId)+" −"+e.HpLoss;
                     else if(CrownEventKind.IsCombatDamage(e.Kind))feedback=(e.Kind==CrownEventKind.Counter?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0543"):"")+((e.ShieldLoss+e.TemporaryShieldLoss)>0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0544")+(e.ShieldLoss+e.TemporaryShieldLoss)+" ":"")+(e.HpLoss>0?"−"+e.HpLoss:(e.ShieldLoss+e.TemporaryShieldLoss)==0?"0":"");
                 }
+                CrownAnimationData landing=null;
                 if(component.PresentationIndex>=0 && component.PresentationIndex<component.PresentationEvents.Count)
                 {
                     var current=component.PresentationEvents[component.PresentationIndex];
+                    if(current.AreaFlightSeconds>0 && !CrownPresentation.IsFatalImpact(e))
+                        landing=LandingDuringHit(current,target);
                     if(current.Kind==CrownPresentation.ChargeContactKind && current.Actor==target.Id && !CrownPresentation.IsFatalImpact(e))
                     {
                         // The contact actor already drew the frozen stride. Keep damage feedback independent of body pose.
@@ -1283,8 +1287,7 @@ namespace HighLevelWar
                     else
                     {
                         float flight=Mathf.Clamp01(seconds/CrownPresentation.Duration(component,movement));
-                        var position=Vector2.Lerp(new Vector2(movement.DisplacementOrigin.X,-movement.DisplacementOrigin.Y),new Vector2(movement.Cell.X,-movement.Cell.Y),flight);
-                        strikeMotion=(position-new Vector2(target.Cell.X,-target.Cell.Y))*48+Vector2.up*(Mathf.Sin(flight*Mathf.PI)*80);
+                        strikeMotion=DisplacementPosition(movement,flight)-new Vector2(target.Cell.X,-target.Cell.Y)*48;
                     }
                 }
                 bool flash=!elemental && !reaction.DedicatedDeath && (reacting || e.Kind==CrownEventKind.TerritoryDamage) &&
@@ -1295,6 +1298,7 @@ namespace HighLevelWar
                     return;
                 }
                 UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01(feedbackAge/CrownPresentation.FeedbackSeconds),flash,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0,blueFlash:e.Kind==CrownEventKind.TerritoryDamage,holdIdle:burningTick || reaction.KeepIdle,elemental:showElement,shake:(e.HitPresentation&CrownHitPresentationOptions.KeepPosition)==0);
+                if(landing!=null)DrawLandingPose(animatedTarget,landing,reactionTime);
                 if(target==actor && CrownProjectileSystem.IsAttack(e) && art!=null && e.ChainIndex<=1 &&
                     (e.HitPresentation&CrownHitPresentationOptions.Simultaneous)==0)
                     ApplyActionPose(UnitDrawing(animatedTarget),actor,e,seconds);
@@ -1306,16 +1310,20 @@ namespace HighLevelWar
                     if(reacting && reactionTime>=0 && !reaction.KeepIdle && (!elemental || reaction.Fatal || reactionTime<reaction.Duration))
                     {
                         var reactionClip=reaction.Animation;
-                        var frame=!reaction.Fatal && reactionTime>=reaction.Duration
-                            ?component.Animations.Event(component,CrownAnimationRules.IdleGroup(target),poses.UnitId,e).Frames[0]:reactionClip.Frames[reaction.DedicatedDeath || centeredFireblast?reactionClip.FrameAt(reactionTime):0];
-                        UnitDrawing(animatedTarget).Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,target.Id));
-                        float motionTime=reactionTime;
-                        if(!elemental && CrownPresentation.IsMultiStrike(e))
+                        // A landing replaces recoil, preserving the hit sound, flash and damage number.
+                        if(landing==null)
                         {
-                            CrownPresentation.ReactionWindow(component,e,out float firstImpact,out _);
-                            motionTime=seconds-firstImpact;
+                            var frame=!reaction.Fatal && reactionTime>=reaction.Duration
+                                ?component.Animations.Event(component,CrownAnimationRules.IdleGroup(target),poses.UnitId,e).Frames[0]:reactionClip.Frames[reaction.DedicatedDeath || centeredFireblast?reactionClip.FrameAt(reactionTime):0];
+                            UnitDrawing(animatedTarget).Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,target.Id));
+                            float motionTime=reactionTime;
+                            if(!elemental && CrownPresentation.IsMultiStrike(e))
+                            {
+                                CrownPresentation.ReactionWindow(component,e,out float firstImpact,out _);
+                                motionTime=seconds-firstImpact;
+                            }
+                            UnitDrawing(animatedTarget).Present(reaction.Style,reactionTime,target,actor,motionTime,strikeMotion,reaction.EchoOnly);
                         }
-                        UnitDrawing(animatedTarget).Present(reaction.Style,reactionTime,target,actor,motionTime,strikeMotion,reaction.EchoOnly);
                         if(!component.PresentationBlocked)
                             CrownPresentation.PlayDeathAudio(reaction,target.Id,reactionTime,CombatCursor.DeathSoundUnits,impactAudio);
                         int soundFrame=reaction.DedicatedDeath?reactionClip.FrameAt(reactionTime):0;
@@ -1330,8 +1338,10 @@ namespace HighLevelWar
                     UnitDrawing(animatedTarget).ShowElementalHit(healingLayer?CrownHitType.HealingLight:e.HitType,
                         reactionTime,effectSpanSeconds,alpha,reactionShader,
                         centeredFireBurst:centeredFireblast);
+                // All drops in a shared recovery land on one beat, with a single contact sound.
+                int soundTarget=dewStyle==null ? target.Id : -1;
                 if((showElement || (customAudio || burningTick) && reactionTime>=0) && useElementalSound && !muteAllHit && (!muteHit || customAudio || !string.IsNullOrEmpty(impactAttack?.ReactionAudioTask)) &&
-                    !component.PresentationBlocked && CombatCursor.ElementalSoundHits.Add((target.Id,e.StrikeIndex)))
+                    !component.PresentationBlocked && CombatCursor.ElementalSoundHits.Add((soundTarget,e.StrikeIndex)))
                 {
                     var audioTask=string.IsNullOrEmpty(dewAudioKey)?impactAttack?.ReactionAudioTask:null;
                     if(!string.IsNullOrEmpty(audioTask))CrownAudio.PlayTask(audioTask,this);
@@ -1417,11 +1427,7 @@ namespace HighLevelWar
                 DrawProjectileSurface(image,flight,seconds,map);
                 return;
             }
-            if(image.material!=null){image.material=null;image.sprite=null;}
-            string key=CrownProjectileSystem.SpriteKey(flight,seconds);animationImages.Bind(image,Sprite(key));
-            image.preserveAspect=true;
-            if(image.sprite==null)throw new System.InvalidOperationException("Missing projectile sprite: "+key);
-            image.enabled=true;image.rectTransform.sizeDelta=Vector2.one*flight.Size;
+            BindProjectileSprite(image,CrownProjectileSystem.SpriteKey(flight,seconds));
             if(flight.Beam)
             {
                 var delta=(flight.Position-flight.Start)*48;
@@ -1435,10 +1441,24 @@ namespace HighLevelWar
                 image.color=new Color(1,1,1,fade*Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash));
                 return;
             }
-            image.rectTransform.anchoredPosition=MapPoint(new CrownCell(0,0),map)+flight.Position*48;
-            image.rectTransform.localScale=new Vector3(flight.MirrorSprite?-1:1,1,1);
-            image.rectTransform.localRotation=Quaternion.Euler(0,0,flight.RotationAt(seconds));
-            image.color=new Color(1,1,1,Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash));
+            PlaceFlyingSprite(image,flight.Size,MapPoint(default,map)+flight.Position*48,
+                flight.MirrorSprite,flight.RotationAt(seconds),new Color(1,1,1,Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash)));
+        }
+        private void BindProjectileSprite(CrownSpriteVisual image,string key)
+        {
+            if(image.material!=null){image.material=null;image.sprite=null;}
+            animationImages.Bind(image,Sprite(key));
+            if(image.sprite==null)throw new System.InvalidOperationException("Missing projectile sprite: "+key);
+            image.enabled=true;
+        }
+        private static void PlaceFlyingSprite(CrownSpriteVisual image,float size,Vector2 position,bool mirror,float angle,Color tint)
+        {
+            image.preserveAspect=true;
+            image.rectTransform.sizeDelta=Vector2.one*size;
+            image.rectTransform.anchoredPosition=position;
+            image.rectTransform.localScale=new Vector3(mirror?-1:1,1,1);
+            image.rectTransform.localRotation=Quaternion.Euler(0,0,angle);
+            image.color=tint;
         }
         private MaterialPropertyBlock projectileProperties;
         private static readonly int projectilePlayback=Shader.PropertyToID("_Playback"), projectileImpact=Shader.PropertyToID("_Impact");
@@ -1526,8 +1546,7 @@ namespace HighLevelWar
             var frame=sample.Clip.Frames[sample.Frame];
             bool attackFacing=sample.Clip.Kind==CrownAnimationKind.Action && !string.IsNullOrEmpty(sample.Event.AttackPoseGroup)
                 ?sample.Event.AttackPoseMirror:CrownPresentation.FacesLeft(component,actor.Id);
-            tile.Pose(Sprite(frame.SpriteKey),frame,attackFacing);
-            tile.Present(sample.Style,sample.Seconds,actor,target,sample.MotionTime);
+            tile.PresentAction(Sprite(frame.SpriteKey),frame,attackFacing,sample,actor,target);
             DrawActorOverlay(tile,sample.Style,sample.Seconds,actor,target,sample.Event);
         }
         private void DrawContinuingPose()
@@ -1550,8 +1569,7 @@ namespace HighLevelWar
             var frame=sample.Clip.Frames[sample.Frame];
             bool attackFacing=sample.Clip.Kind==CrownAnimationKind.Action && !string.IsNullOrEmpty(sample.Event.AttackPoseGroup)
                 ?sample.Event.AttackPoseMirror:CrownPresentation.FacesLeft(component,actor.Id);
-            tile.Pose(Sprite(frame.SpriteKey),frame,attackFacing);
-            tile.Present(sample.Style,sample.Seconds,actor,target,sample.MotionTime);
+            tile.PresentAction(Sprite(frame.SpriteKey),frame,attackFacing,sample,actor,target);
             DrawActorOverlay(tile,sample.Style,sample.Seconds,actor,target,e,true);
             animatedTargets.Add(actor.Id);
         }

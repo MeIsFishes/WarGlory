@@ -34,9 +34,9 @@ MonoBehaviour:
       Foot: {x: 0.421, y: 0.1659, z: 0.034, w: 0.789}
       FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: cook-wolf-primary-b
-      Offset: {x: 0, y: 0.784179}
+      Offset: {x: 1.546493, y: -1.351949}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.06
+      Scale: 1.41791
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.45, y: 0.769, z: 0.112}
-      Foot: {x: 0.42, y: 0.0263, z: 0.08, w: 0.785}
-      FootEdgeYOffsets: {x: 0, y: 0.021}
+      Head: {x: 0.511, y: 0.831, z: 0.079}
+      Foot: {x: 0.4645, y: 0.01, z: 0.079, w: 0.85}
+      FootEdgeYOffsets: {x: 0, y: 0.018}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

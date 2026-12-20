@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Werewolf_GunnerSergeant_Forged_PrimaryA
-      Offset: {x: 0.834371, y: -0.583007}
+      Offset: {x: 0.96806, y: 0.727761}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.973
+      Scale: 1.044776
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.45, y: 0.83, z: 0.08}
-      Foot: {x: 0.42, y: 0.0375, z: 0.04, w: 0.8}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.534, y: 0.826, z: 0.078}
+      Foot: {x: 0.458, y: 0.042, z: 0.079, w: 0.837}
+      FootEdgeYOffsets: {x: 0, y: 0.014}
     - SpriteKey: Crown_Werewolf_GunnerSergeant_Forged_PrimaryB
-      Offset: {x: -0.279139, y: -0.181634}
+      Offset: {x: 4.664194, y: -1.319582}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.057
+      Scale: 1.38806
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.685, y: 0.78, z: 0.08}
-      Foot: {x: 0.4775, y: 0.066, z: 0.07, w: 0.885}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.656, y: 0.745, z: 0.062}
+      Foot: {x: 0.4105, y: 0.031, z: 0.086, w: 0.735}
+      FootEdgeYOffsets: {x: 0, y: 0.002}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

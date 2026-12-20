@@ -34,9 +34,9 @@ MonoBehaviour:
       Foot: {x: 0.406, y: 0.1762, z: 0.04, w: 0.69}
       FootEdgeYOffsets: {x: 0, y: 0.025}
     - SpriteKey: sword-sergeant-wolf-sweep-up
-      Offset: {x: 0, y: -0.100809}
+      Offset: {x: 8.046, y: 4.030921}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.173913
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,13 +45,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.451, y: 0.79, z: 0.119}
-      Foot: {x: 0.445, y: 0.0359, z: 0.122, w: 0.791}
-      FootEdgeYOffsets: {x: 0, y: 0.062}
+      Head: {x: 0.377, y: 0.706, z: 0.08}
+      Foot: {x: 0.339, y: 0.024, z: 0.081, w: 0.597}
+      FootEdgeYOffsets: {x: 0, y: 0.067}
     - SpriteKey: sword-sergeant-wolf-sweep-down
-      Offset: {x: 0, y: -1.9074935}
+      Offset: {x: 8.366, y: 0.220921}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.289855
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -60,9 +60,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.547, y: 0.778, z: 0.083}
-      Foot: {x: 0.44471154, y: 0.06971153, z: 0.04509616, w: 0.9615385}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.54, y: 0.607, z: 0.086}
+      Foot: {x: 0.3635, y: 0.131, z: 0.048, w: 0.679}
+      FootEdgeYOffsets: {x: 0, y: 0.001}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

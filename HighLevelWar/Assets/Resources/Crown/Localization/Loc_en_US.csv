@@ -2584,7 +2584,7 @@ CROWN_WOLF_DISASSEMBLE_DESC,Dismantle the trebuchet in {DelayOwnTurns} turn to r
 CROWN_WOLF_STONE_NAME,Lob Stone
 CROWN_WOLF_STONE_DESC,Aim {Cast.MinRange}–{Cast.Range} tiles away. The stone lands on a random tile within {Cast.AreaRadius} tiles of the target and deals {Attack.DamageMin}–{Attack.DamageMax} physical damage to any unit it hits.
 CROWN_WOLF_THROW_NAME,Pitch Werewolf
-CROWN_WOLF_THROW_DESC,Launch an adjacent allied werewolf onto an empty tile {RelocationMinimumRange}–{RelocationRange} tiles from the trebuchet. The werewolf and all units within {Radius} tile of the landing take {Damage} physical damage.
+CROWN_WOLF_THROW_DESC,Launch an adjacent allied werewolf onto an empty tile {RelocationMinimumRange}–{RelocationRange} tiles from the trebuchet. Allies and enemies on the four tiles sharing an edge with the landing tile each take {Damage} true damage on impact.
 CROWN_WOLF_TRADE_PRICE_NAME,Trade Competition
 CROWN_WOLF_TRADE_PRICE_DESC,"Each Blacksmith, Market Vendor, Cook or Innkeeper in your army adds {Gold} gold to the recruitment cost of all four professions."
 CROWN_WOLF_FINE_WEAPONS_NAME,Fine Weapons
@@ -2629,7 +2629,7 @@ CROWN_WEREWOLF_PIGEON_NAME,Carrier Pigeon
 CROWN_WEREWOLF_PIGEON_DESC,"A white pigeon carries letters across the border.\nFlying units have disadvantage when attacking it, as do all ranged attacks. As a Terror Bat, it loses this protection but deals more melee damage."
 CROWN_WEREWOLF_TERROR_BAT,Terror Bat
 CROWN_WEREWOLF_TREBUCHET_NAME,Traction Trebuchet
-CROWN_WEREWOLF_TREBUCHET_DESC,"Werewolves queue up before the sling is even in place.\nOnce assembled, the trebuchet hurls stones that can stray off target or launches a werewolf onto a chosen empty tile. The landing damages the wolf and all nearby units."
+CROWN_WEREWOLF_TREBUCHET_DESC,"Werewolves queue up before the sling is even in place.\nOnce assembled, the trebuchet hurls stones that can stray off target or launches a werewolf onto a chosen empty tile. The impact deals true damage to allies and enemies on the four tiles sharing an edge with the landing tile."
 CROWN_WEREWOLF_BLACKSMITH_NAME,Blacksmith
 CROWN_WEREWOLF_BLACKSMITH_DESC,"At the forge, villagers with pots to mend let Sergeants go first.\nOnly the Blacksmith can equip human Sergeants with their wolf weapons. In wolf form his killing blows send bodies flying, damaging units in their path."
 CROWN_WEREWOLF_MARKETVENDOR_NAME,Market Vendor
@@ -2823,14 +2823,14 @@ CROWN_BLAKE_UP_GUARD_DESC,Maximum shield +{Changes.Shield.Flat} while accompanie
 CROWN_BLAKE_UP_POUNCE,Pounce
 CROWN_BLAKE_UP_POUNCE_DESC,"With a companion, strike with the bow at one tile or shoot at {Amount} tiles, then bite. A wolf released that turn cannot move or initiate attacks."
 CROWN_BLAKE_UP_FETCH,Retriever
-CROWN_BLAKE_UP_FETCH_DESC,"Bite kills restore {Amount} HP to Blake and his companion, once while sharing a body."
+CROWN_BLAKE_UP_FETCH_DESC,"Bite kills restore {Amount} HP to Black and his companion, once while sharing a body."
 CROWN_BLAKE_UP_RUN,Forest Runner
 CROWN_BLAKE_UP_RUN_DESC,Released wolf gains +{SummonChanges.Move.Flat} movement and ignores extra forest costs.
 CROWN_BLAKE_UP_FUR,Thick Fur
 CROWN_BLAKE_UP_FUR_DESC,Released wolf gains +{SummonChanges.Hp.Flat} HP and +{SummonChanges.Armor.Flat} armor.
 CROWN_BLAKE_UP_FANG,Maul
 CROWN_BLAKE_UP_FANG_DESC,Released wolf bite damage +{SummonChanges.DamageMin.Flat} to +{SummonChanges.DamageMax.Flat}.
-CROWN_BLAKE_NAME,Blake
+CROWN_BLAKE_NAME,Black
 CROWN_BLAKE_DESC,"A hunter who calls his hound to marked prey with a whistling arrow. Under the full moon both transform, and the wolf can hunt alone."
 CROWN_BLAKE_TITLE,The Hunter
 CROWN_BLAKE_ATTACK_BOW,Hunting Bow
@@ -2844,7 +2844,7 @@ CROWN_BLAKE_WHISTLE_DESC,"Spend {SpCost} SP to deal bow damage at range {Cast.Mi
 CROWN_BLAKE_RELEASE,Release Wolf
 CROWN_BLAKE_RELEASE_DESC,"Once per full moon, release a controllable wolf onto an adjacent empty tile until moonset. Keeps the attack action."
 CROWN_BLAKE_GREY,Grey Wolf
-CROWN_BLAKE_GREY_DESC,Under moonlight Blake’s hound becomes a grey wolf that can pursue prey alone.
+CROWN_BLAKE_GREY_DESC,Under moonlight Black’s hound becomes a grey wolf that can pursue prey alone.
 CROWN_BLAKE_PREY,First bite damage +{0}.
 CROWN_BLAKE_SPENT,First bite spent. The prey remains marked.
 CROWN_MUSA_NAME,Musa

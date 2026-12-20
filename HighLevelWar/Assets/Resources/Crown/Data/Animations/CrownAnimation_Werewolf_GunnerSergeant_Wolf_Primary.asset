@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: gunner-sergeant-wolf-primary-a
-      Offset: {x: 0.16, y: -1.496973}
+      Offset: {x: 8.477388, y: -1.638103}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.013
+      Scale: 1.358209
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.588, y: 0.756, z: 0.105}
-      Foot: {x: 0.473, y: 0.063, z: 0.081, w: 0.858}
-      FootEdgeYOffsets: {x: 0, y: 0.014}
+      Head: {x: 0.586, y: 0.758, z: 0.072}
+      Foot: {x: 0.3475, y: 0.009, z: 0.045, w: 0.65}
+      FootEdgeYOffsets: {x: 0, y: 0.007}
     - SpriteKey: gunner-sergeant-wolf-primary-b
-      Offset: {x: 0, y: -0.521952}
+      Offset: {x: 6.624, y: -1.623914}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.963
+      Scale: 1.373134
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.552, y: 0.8, z: 0.111}
-      Foot: {x: 0.462, y: 0.0183, z: 0.101, w: 0.817}
-      FootEdgeYOffsets: {x: 0, y: 0.015}
+      Head: {x: 0.531, y: 0.835, z: 0.075}
+      Foot: {x: 0.3785, y: 0.014, z: 0.04, w: 0.717}
+      FootEdgeYOffsets: {x: 0, y: 0.01}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

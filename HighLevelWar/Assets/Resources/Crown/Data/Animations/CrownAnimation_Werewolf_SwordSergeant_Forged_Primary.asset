@@ -34,9 +34,9 @@ MonoBehaviour:
       Foot: {x: 0.3475, y: 0.1795, z: 0.02, w: 0.675}
       FootEdgeYOffsets: {x: 0, y: 0.008}
     - SpriteKey: Crown_Werewolf_SwordSergeant_Forged_PrimaryB
-      Offset: {x: 0, y: -0.1100482}
+      Offset: {x: 8.216, y: -0.989471}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.130435
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.340625, y: 0.6997596, z: 0.07}
-      Foot: {x: 0.4122596, y: 0.02403847, z: 0.1105769, w: 0.7139423}
-      FootEdgeYOffsets: {x: 0, y: 0.0032}
+      Head: {x: 0.395, y: 0.805, z: 0.078}
+      Foot: {x: 0.3335, y: 0.1, z: 0.032, w: 0.635}
+      FootEdgeYOffsets: {x: 0, y: 0.004}
     - SpriteKey: Crown_Werewolf_SwordSergeant_Forged_SweepDown
       Offset: {x: 4.185125, y: -4.588118}
       GroundMotion: {x: 0, y: 0}

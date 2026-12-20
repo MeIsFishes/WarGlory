@@ -38,7 +38,9 @@ namespace HighLevelWar
                 var receiver=UnitDrawing(hit.Target);
                 if(receiver==null || !receiver.DewAnchors(out var head,out var foot))return;
                 end=Vector2.Lerp(foot,head,.64f);
-                start+=new Vector2(end.x<start.x?-14:14,12);
+                if(source.DrawLayout is not { } vendor)return;
+                // Fruit leaves the forward side of the idle pose, at the height of the hands.
+                start=source.DrawPosition+vendor.RegisteredCenter(new Vector2(9.61f,0),end.x<start.x);
             }
             var stock=hit.Delivery==CrownDelivery.Stall?CurrentStock(actor):CrownPotionStock.None;
             CrownDeliveryEffects.Sample(deliveryLayers,hit.Delivery,component.PresentationTime,start,end,left,map,hit.Cell,stock);
@@ -57,7 +59,7 @@ namespace HighLevelWar
             foreach(var pair in unitDrawings)
             {
                 var source=pair.Value;
-                if(source.DrawModelId!="Werewolf_MarketVendor_Stall")continue;
+                if(source.DrawLayout?.UnitId!="Werewolf_MarketVendor_Stall")continue;
                 if(!drawnUnits.TryGetValue(pair.Key,out var actor))continue;
                 if(current.HasValue && current.Value.Actor==actor.Id && current.Value.Delivery==CrownDelivery.Stall)continue;
                 deliveryLayers.Clear();

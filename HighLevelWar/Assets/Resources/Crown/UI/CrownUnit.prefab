@@ -4004,6 +4004,7 @@ RectTransform:
   - {fileID: 6728742157342383055}
   - {fileID: 8553596744980737162}
   - {fileID: 3922620031316103065}
+  - {fileID: 4263344872630376264}
   m_Father: {fileID: 7345860156704370917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -6514,6 +6515,68 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 48, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &8443444591983127255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 7
+  m_Component:
+  - component: {fileID: 4263344872630376264}
+  - component: {fileID: 5515815016391297436}
+  m_Layer: 0
+  m_HasEditorInfo: 1
+  m_Name: Modules
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4263344872630376264
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8443444591983127255}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3275084464551124839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 48, y: 48}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5515815016391297436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8443444591983127255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74801765b7f17744b27a0c31216fa1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ArragementType: 2
+  ConstantSlotDirection: 0
+  ConstantSlotSize: {x: 0, y: 0}
+  AreaDirection: 0
+  AreaSlotSize: {x: 0, y: 0}
+  UseTranslation: 0
+  TranslationCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  TranslationTime: 0
 --- !u!1 &8669487183921271796
 GameObject:
   m_ObjectHideFlags: 0
@@ -6820,6 +6883,7 @@ MonoBehaviour:
   - {fileID: 2692227355074137783}
   - {fileID: 4591587437520189749}
   - {fileID: 5359582765649205482}
+  - {fileID: 5515815016391297436}
   UnitLayer: {fileID: 3275084464551124839}
   OverlayLayer: {fileID: 938341389790347785}
   OcclusionLayer: {fileID: 4099482346683023729}
@@ -6834,6 +6898,7 @@ MonoBehaviour:
   HitFlash: {fileID: 7202874152400597651}
   Effect: {fileID: 7937753225317549971}
   PoseEcho: {fileID: 8818956826223078967}
+  Modules: {fileID: 5515815016391297436}
   GroundShadow: {fileID: 5359582765649205482}
   ReloadIcon: {fileID: 1357540684227138696}
   DrawingGroup: {fileID: 8094168480394101967}

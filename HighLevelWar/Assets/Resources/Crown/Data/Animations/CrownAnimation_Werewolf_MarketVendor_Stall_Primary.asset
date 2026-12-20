@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: market-vendor-stall-primary-a
-      Offset: {x: 3.749, y: -0.53}
+      Offset: {x: 3.809075, y: -0.167256}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0451
+      Scale: 1.134328
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.611, y: 0.826, z: 0.132}
-      Foot: {x: 0.411, y: 0.017, z: 0.054, w: 0.761}
-      FootEdgeYOffsets: {x: 0, y: 0.017}
+      Head: {x: 0.637, y: 0.604, z: 0.111}
+      Foot: {x: 0.396, y: 0.062, z: 0.076, w: 0.716}
+      FootEdgeYOffsets: {x: 0, y: 0.011}
     - SpriteKey: market-vendor-stall-primary-b
-      Offset: {x: 0.05632, y: -0.35657}
+      Offset: {x: 3.384776, y: 0.273521}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.00051
+      Scale: 1.08209
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.62919, y: 0.84928, z: 0.13716}
-      Foot: {x: 0.49641, y: 0.01116, z: 0.1244, w: 0.86842}
-      FootEdgeYOffsets: {x: 0, y: 0.01276}
+      Head: {x: 0.552, y: 0.816, z: 0.112}
+      Foot: {x: 0.405, y: 0.032, z: 0.077, w: 0.733}
+      FootEdgeYOffsets: {x: 0, y: 0.005}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

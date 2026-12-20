@@ -19,7 +19,7 @@
 
 在项目根目录用 PowerShell 7 执行 `./ArtSources/Animations/FrameBakeSources/blake/Rig/Bake.ps1`，生成 73 张本体层以及 `ArtSources/Animations/Work/Blake/BowFrames/` 下的 113 张待导入合成原图和帧键清单。导入与缩图使用项目的 CrownAnimationResolutionAssets。脚本不写入游戏运行目录或动画配置。
 
-同级 Wolf 与 Solo 的对应帧共用 W 图层及其定位。伙伴扑咬时，本体沿用 idleA 或 idleB。合成画布固定为 1728 × 1536，伙伴是否在场不参与本体缩放。
+同级 Wolf 与 Solo 的对应帧共用 W 图层及其定位。旧合成图中的伙伴扑咬沿用 idleA 或 idleB。当前随行模组由 H1 至 H5、W1 至 W5 的 `-command.png` 单独呈现指挥动作。十张指挥帧以[独立人物层](Rig/Command/)为底稿。[指挥握点表](Rig/CommandPins.json)的 fit 记录同级 idleA 配准后的左上角和宽度，grip 记录人物层中的握点与持弓角度，silhouette 记录遮住弓柄和弓弦的手部与前臂轮廓。运行 `pwsh -File ArtSources/Animations/FrameBakeSources/blake/Rig/Bake.ps1 -CommandOnly` 会按同级猎弓尺寸重绘并输出十张 1728 × 1536 的 `Layers/*-command.png`，不改动旧合成帧。导入后的完整画布保存在 [随行模组原图](../../Originals/Crown/Art/Units/FlatFrames/Werewolf_Blake_Modules/)。合成画布固定为 1728 × 1536，伙伴是否在场不参与本体缩放。
 
 ## 手部参考与整帧原画
 

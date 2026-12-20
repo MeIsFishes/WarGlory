@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: sword-sergeant-wolf-sweep-down
-      Offset: {x: 0, y: -1.907493}
+      Offset: {x: 8.366, y: 0.220921}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.289855
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,9 +30,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.547, y: 0.778, z: 0.083}
-      Foot: {x: 0.44471154, y: 0.06971153, z: 0.04509616, w: 0.9615385}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.54, y: 0.607, z: 0.086}
+      Foot: {x: 0.3635, y: 0.131, z: 0.048, w: 0.679}
+      FootEdgeYOffsets: {x: 0, y: 0.001}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

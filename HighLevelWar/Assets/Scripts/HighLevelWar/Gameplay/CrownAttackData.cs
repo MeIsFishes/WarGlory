@@ -400,6 +400,7 @@ namespace HighLevelWar
                     AttackPoseGroup=group,AttackPoseMirror=mirror,
                     FixedImpactTime=context.PoseTime,Pose=context.Pose,HasAimCell=true,AimCell=context.Scatter?context.Center:target.Cell,
                     AimOrigin=CrownBoardRules.Footprint(attacker).Center};
+                CrownUnitModelRules.CaptureModule(ref hit,Profile.Unit);
                 if(pounce)hit.HitPresentation|=CrownHitPresentationOptions.Pounce;
                 if(PackHunt)hit.HitPresentation|=CrownHitPresentationOptions.PackHunt;
                 hit.HitPresentation|=CrownHeroRules.HitVisual(attacker,hit.AttackId);

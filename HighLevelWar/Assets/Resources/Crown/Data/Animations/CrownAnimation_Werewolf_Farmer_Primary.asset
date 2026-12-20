@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: farmer-human-primary-a
-      Offset: {x: 0, y: 0}
+      Offset: {x: 8.196993, y: -5.365093}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.1548872
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.55625, y: 0.8125, z: 0.06875}
-      Foot: {x: 0.38636366, y: 0.047979813, z: 0.10858587, w: 0.89898986}
+      Head: {x: 0.56184894, y: 0.7626953, z: 0.0625}
+      Foot: {x: 0.34570312, y: 0.034179688, z: 0.044921875, w: 0.6640625}
       FootEdgeYOffsets: {x: 0, y: 0}
     - SpriteKey: farmer-human-primary-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 11.443903, y: -3.0514562}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.2487805
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.39375, y: 0.81875, z: 0.075}
-      Foot: {x: 0.40530303, y: 0.01767678, z: 0.098484874, w: 0.7121212}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.46158853, y: 0.7753906, z: 0.056640625}
+      Foot: {x: 0.30078125, y: 0.0087890625, z: 0.055989582, w: 0.5572917}
+      FootEdgeYOffsets: {x: 0, y: 0.009765625}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

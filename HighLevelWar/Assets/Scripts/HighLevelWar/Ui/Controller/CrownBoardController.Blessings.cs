@@ -7,7 +7,7 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
-        private enum Blessing { Focus, Cross, Dial, Echo, Spring, Return, Shield, Seal, Gather, Trail, Scatter }
+        private enum Blessing { Focus, Sprout, Dial, Echo, Spring, Return, Shield, Seal, Gather, Trail, Scatter }
         private const Cues BlessingHits = Cues.Spring | Cues.SharedDew | Cues.GrantWard |
             Cues.WardSaved | Cues.FatiguingHit | Cues.MagicSealed;
         private Material blessingSurface;
@@ -46,7 +46,9 @@ namespace HighLevelWar
                 DrawBlessing(ref count, Blessing.Focus, point, Vector2.one * 31, t / .82f, foresight ? 1 : 0);
                 if (!foresight)
                 {
-                    DrawBlessing(ref count, Blessing.Cross, MapPoint(hit.AimCell, map), Vector2.one * 120, (t - .15f) / .85f);
+                    // Keep the stem rooted just below the center of the selected tile.
+                    DrawBlessing(ref count, Blessing.Sprout, MapPoint(hit.AimCell, map) + Vector2.up * 14,
+                        Vector2.one * 108, t);
                     return;
                 }
                 var ally = UnitDrawing(hit.Target);

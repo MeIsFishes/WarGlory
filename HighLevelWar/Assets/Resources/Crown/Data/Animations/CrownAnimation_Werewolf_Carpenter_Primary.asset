@@ -34,9 +34,9 @@ MonoBehaviour:
       Foot: {x: 0.4, y: 0.0933, z: 0.061, w: 0.751}
       FootEdgeYOffsets: {x: 0, y: 0.009}
     - SpriteKey: carpenter-human-primary-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 3.899701, y: 0.984246}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.059701
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.43125, y: 0.7875, z: 0.075}
-      Foot: {x: 0.4566832, y: 0.029702973, z: 0.13861388, w: 0.7747525}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.488, y: 0.822, z: 0.081}
+      Foot: {x: 0.426, y: 0.029, z: 0.129, w: 0.723}
+      FootEdgeYOffsets: {x: 0, y: 0.024}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

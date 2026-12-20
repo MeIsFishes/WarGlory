@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: cook-human-primary-a
-      Offset: {x: 0.65, y: -2.218451}
+      Offset: {x: 6.114567, y: -1.517279}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.974
+      Scale: 1.089552
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -30,13 +30,13 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.413, y: 0.842, z: 0.091}
-      Foot: {x: 0.367, y: 0.059, z: 0.054, w: 0.734}
-      FootEdgeYOffsets: {x: 0, y: 0.021}
+      Head: {x: 0.452, y: 0.781, z: 0.081}
+      Foot: {x: 0.374, y: 0.085, z: 0.041, w: 0.707}
+      FootEdgeYOffsets: {x: 0, y: 0.001}
     - SpriteKey: cook-human-primary-b
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0.913134, y: 0.463468}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.044776
       RasterPadding: 0
       Seconds: 0.48
       SourceUv:
@@ -45,9 +45,9 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.425, y: 0.79375, z: 0.075}
-      Foot: {x: 0.36633664, y: 0.027227726, z: 0.08168318, w: 0.6509901}
-      FootEdgeYOffsets: {x: 0, y: 0}
+      Head: {x: 0.416, y: 0.827, z: 0.083}
+      Foot: {x: 0.4375, y: 0.026, z: 0.091, w: 0.784}
+      FootEdgeYOffsets: {x: 0, y: 0.007}
     DefaultFrameSeconds: 0.48
     Events: []
     Dependencies: []

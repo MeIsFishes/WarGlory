@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BbxCommon;
+using UnityEngine;
 
 namespace HighLevelWar
 {
@@ -9,6 +10,7 @@ namespace HighLevelWar
     {
         public string Id, UnitId, VisualId, PortraitKey, ConditionTask, MoveVisualId;
         public string IdleGroup, MoveGroup, HitGroup, DeathGroup, DisplayNameKey;
+        public Color TossTint=Color.white;
         public string[] DeathSoundKeys=Array.Empty<string>();
         public int Priority;
         public string MovementOverride;
@@ -17,6 +19,45 @@ namespace HighLevelWar
         public ECrownUnitTag AddedTags;
         public TaskBlackboardInjection Blackboard;
         public readonly Dictionary<string, string> ActionGroups = new(StringComparer.Ordinal);
+        public sealed class Module
+        {
+            public readonly string Id, SpritePrefix;
+            public readonly string[] AttackIds;
+            public readonly string RespondTo, ResponseSprite;
+            private readonly Dictionary<string,string> m_Frames=new(StringComparer.Ordinal);
+
+            internal Module(string spec)
+            {
+                var fields=spec.Split(':');
+                if(fields.Length is <3 or >4 || string.IsNullOrWhiteSpace(fields[0]) || string.IsNullOrWhiteSpace(fields[1]))
+                    throw new ArgumentException("Invalid model module: "+spec);
+                Id=fields[0];SpritePrefix=fields[1];AttackIds=fields[2].Split('|');
+                if(fields.Length==4)
+                {
+                    var response=fields[3].Split('=');
+                    if(response.Length!=2 || string.IsNullOrWhiteSpace(response[0]) || string.IsNullOrWhiteSpace(response[1]))
+                        throw new ArgumentException("Invalid module response: "+spec);
+                    RespondTo=response[0];
+                    ResponseSprite=SpritePrefix+"-"+response[1];
+                }
+            }
+
+            // Module frames use the same registered canvas and pose suffix as the source clip.
+            internal string SpriteKey(string frame)
+            {
+                if(m_Frames.TryGetValue(frame,out var key))return key;
+                int split=frame.LastIndexOf('-');
+                if(split<1)throw new ArgumentException("Missing module pose suffix: "+frame);
+                return m_Frames[frame]=SpritePrefix+frame.Substring(split);
+            }
+        }
+        public Module[] Modules {get;private set;}=Array.Empty<Module>();
+        internal int ModuleIndex(string attackId)
+        {
+            for(int i=0;i<Modules.Length;i++)
+                if(Array.IndexOf(Modules[i].AttackIds,attackId)>=0)return i;
+            return -1;
+        }
         public override string GetDataGroup() => "Crown";
         public override string[] GetTableNames() => new[] { "CrownUnitModelCsvData" };
         public override EDataLoad GetDataLoadType() => EDataLoad.Override;
@@ -24,6 +65,11 @@ namespace HighLevelWar
         {
             Id=GetStringFromKey(nameof(Id)); UnitId=GetStringFromKey(nameof(UnitId));
             VisualId=GetStringFromKey(nameof(VisualId)); PortraitKey=GetStringFromKey(nameof(PortraitKey));
+            if(!string.IsNullOrEmpty(GetStringFromKey(nameof(TossTint),"")))
+                TossTint=ParseColorFromKey(nameof(TossTint),Color.white);
+            var modules=GetStringFromKey(nameof(Modules),"");
+            if(!string.IsNullOrWhiteSpace(modules))
+                Modules=Array.ConvertAll(modules.Split(';'),spec=>new Module(spec));
             ConditionTask=GetStringFromKey(nameof(ConditionTask)); Priority=ParseIntFromKey(nameof(Priority));
             Blackboard=ParseTaskBlackboardInjectionFromKey(nameof(Blackboard));
             MoveVisualId=GetStringFromKey(nameof(MoveVisualId));
