@@ -1,6 +1,6 @@
 # 上等佳肴的原画与提示词
 
-使用内置 ImageGen 工具生成透明原画，以项目人形厨师为造型参照。单位四帧经 CrownAnimationResolutionAssets 导出，烤肉贴图在团结 Editor 中按比例缩小。旧单帧存于本目录的 previous-cook-human-meal.png。
+使用内置 ImageGen 工具生成透明原画，以项目人形厨师为造型参照。单位四帧经 CrownAnimationResolutionAssets 导出，烤肉贴图在团结 Editor 中按比例缩小。
 
 ## 收锅
 

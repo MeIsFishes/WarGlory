@@ -42,7 +42,7 @@
 
 普通冰霜流与命中沿Northern_FrostBreath_Stream、Northern_FrostBreath_Impact保留原序列；冰女巫继续使用独立冰矛投射物和共享命中层。主动龙息的Northern_FrostDragon_IceWind为十二张独立1254²完整透明喷流，每帧0.15秒；固定窄喷口、向前推进的前沿、扩张的风带与下游冰晶共同表达吐出及席卷，禁止中心绽放。序列GroundAnchor与帧Offset只用于喷口配准，帧Scale控制覆盖留边；右向原图、左向镜像，始终按成长时间正序播放。喷流序列1.8秒后保持最终视觉帧额外1秒渐隐，巨龙本体仍在2.4秒恢复待机。原图与运行图保留相同1254²像素，启用Kaiser Mipmap、Trilinear及透明边缘，无CPU读副本。
 
-当前完整源帧和最终提示词位于ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/；单帧原图经ImportSprite归档到Originals中对应Effects/Northern_IceWind目录，运行帧在对应Resources目录。音效继续使用原创合成寒风及冰晶碎响。旧中心绽放试稿仅留在离线制作来源，不被正式动画引用。
+当前完整源帧和最终提示词位于 `ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/`。单帧原图经 ImportSprite 归档到 Originals 中对应的 `Effects/Northern_IceWind` 目录，运行帧在对应的 Resources 目录。音效继续使用原创合成寒风及冰晶碎响。
 
 巨角抛物落地为中性灰褐尘土/碎石六帧，完整源图与运行派生分离；不使用冰霜或魔法光效替代物理落地。其他主体源表沿`ArtSources/Animations/ProductionSheets/NorthernTierThree/source-index.md`追溯。
 
