@@ -120,7 +120,7 @@ namespace HighLevelWar
             return true;
         }
 
-        internal static int ConfiguredMaximum(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building)
+        public static int ConfiguredMaximum(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building)
         {
             if(definition.Headquarters)
                 return building.Owner<0?0:CrownHeadquartersCsvData.Get(state.Armies[building.Owner].Info.Faction,building.Tier).MaxDefense;

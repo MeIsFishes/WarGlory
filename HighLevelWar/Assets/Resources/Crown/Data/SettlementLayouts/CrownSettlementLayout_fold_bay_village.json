@@ -1,0 +1,410 @@
+{
+  "Version": 2,
+  "LayoutId": "fold-bay-village",
+  "Placeholder": false,
+  "SharedGrassEdges": false,
+  "UseSharedTransitions": true,
+  "RoadWidth": 0.24,
+  "DrawSize": {
+    "x": 2.2,
+    "y": 2.2
+  },
+  "DrawOffset": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "PierMouths": [
+    { "x": 0.205, "y": 0.145 }
+  ],
+  "Models": [
+    {
+      "Faction": 0,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Empire_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Empire_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Republic_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Republic_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Goblin_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Goblin_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Northern_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Northern_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_DesertNomads_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_DesertNomads_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 5,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Werewolf_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 5,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Werewolf_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 5,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "TerrainState": "FullMoon",
+      "ModelSpriteKey": "Crown_FoldBay_Village_WerewolfMoon_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 5,
+      "TemplateId": "fold-bay-village-4",
+      "State": "bay-port",
+      "TerrainState": "FullMoon",
+      "ModelSpriteKey": "Crown_FoldBay_Village_WerewolfMoon_1",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "UnoccupiedModels": [
+    {
+      "Faction": 0,
+      "TemplateId": "fold-bay-village-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_FoldBay_Village_Neutral_0",
+      "AnnotatedGround": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "RoadNodes": [
+    {
+      "NodeId": "west",
+      "Position": {
+        "x": -0.5,
+        "y": 1
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "street",
+      "Position": {
+        "x": 0.51,
+        "y": 0.93
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "east",
+      "Position": {
+        "x": 1.5,
+        "y": 1
+      },
+      "ConnectExternal": true
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "west-street",
+      "FromNodeId": "west",
+      "ToNodeId": "street"
+    },
+    {
+      "Id": "street-east",
+      "FromNodeId": "street",
+      "ToNodeId": "east"
+    }
+  ],
+  "RoadPaths": [],
+  "FactionRoads": []
+}

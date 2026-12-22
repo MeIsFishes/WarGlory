@@ -427,6 +427,9 @@ namespace HighLevelWar
             v.Technology=CrownUiEditor.Button("Technology",resourcePanel.transform,"",-634,0,64);
             v.Headquarters=CrownUiEditor.Button("Headquarters",resourcePanel.transform,"",-714,0,64);
             v.UnitOverview=CrownUiEditor.Button("UnitOverview",resourcePanel.transform,"",-474,0,64);
+            v.HeadquartersHover=v.Headquarters.gameObject.AddComponent<UiEventListener>();
+            v.TechnologyHover=v.Technology.gameObject.AddComponent<UiEventListener>();
+            v.UnitOverviewHover=v.UnitOverview.gameObject.AddComponent<UiEventListener>();
             ((RectTransform)v.UnitOverview.transform).sizeDelta=new Vector2(64,56);
             var unitInfo=CrownUiEditor.Image("UnitInfoIcon",v.UnitOverview.transform,0,0,40,44,new Color(.96f,.77f,.4f));
             unitInfo.rectTransform.localScale=Vector3.one*.78f;

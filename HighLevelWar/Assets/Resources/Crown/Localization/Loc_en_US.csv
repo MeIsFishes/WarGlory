@@ -2883,3 +2883,22 @@ CROWN_REPORT_WIN,Victory
 CROWN_REPORT_LOSS,Defeat
 CROWN_REPORT_REASON,Team {0} wins · {1}
 CROWN_REPORT_COUNT,Players {0} / Teams {1}
+CROWN_BAY_MAP,Foldbay Harbor
+CROWN_BAY_DESC,The southwest defends and acts first. The northwest and east attack together across a three-tile central bridge and two narrow flanks. Upgraded ports earn gold for each other port on connected waters.
+CROWN_BAY_TOWN,Foldbay Port Town
+CROWN_BAY_VILLAGE,Coastal Fishing Village
+CROWN_BAY_PORT,Lighthouse Harbor
+CROWN_BAY_PORT_DESC,Gain 20 food each turn and 10 gold per other connected port. Local prosperity increases the port bonus.
+CROWN_BAY_LEVEL_1,Gain 15 defense and improve town fire. Earn 10 gold per other connected port.
+CROWN_BAY_LEVEL_2,Gain 30 total defense and improve town fire again. Earn 20 gold per other connected port.
+CROWN_BAY_WEST,Reed Village
+CROWN_BAY_PINE,Pine Village
+CROWN_BAY_STONE,Stone Village
+CROWN_BAY_FARM,Crossroads Farm
+CROWN_BAY_SPAWN1,Southwest Fort
+CROWN_BAY_SPAWN2,Northwest Fort
+CROWN_BAY_SPAWN3,East Bank Fort
+CROWN_BAY_HEAL,Infirmary
+CROWN_BAY_RECRUIT,Recruitment Post
+CROWN_PORT_LINKS,{0} ports × {1} gold · +{2} with prosperity
+CROWN_PORT_RATE,Earn {0} gold per other connected port before local prosperity

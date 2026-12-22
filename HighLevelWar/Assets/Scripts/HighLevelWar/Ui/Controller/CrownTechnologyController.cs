@@ -177,17 +177,16 @@ namespace HighLevelWar
         public bool ContainsPointer()
         {
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            return IsShown() && (RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,Input.mousePosition,camera) &&
-                RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
+            return IsShown() && (RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,UiApi.PointerScreenPosition,camera) &&
+                RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,UiApi.PointerScreenPosition,camera) ||
                 UiApi.GetUiController<CrownAttributeTooltipController>()?.ContainsPointerFor(m_View.Panel)==true);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
             if(!IsShown() || component==null)return;
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            bool inside=ContainsPointer() || trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera);
             if(component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel))Dismiss();
-            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
+            Dropdown.TrackPointer(trigger,camera,ContainsPointer(),deltaTime);
             if(Dropdown.Update(deltaTime))Hide();else Layout();
         }
         protected override void OnDropdownHide()

@@ -524,7 +524,7 @@ namespace HighLevelWar
         {
             var canvas = transform.GetComponentInParent<Canvas>();
             var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            return RectTransformUtility.RectangleContainsScreenPoint(rect, Input.mousePosition, camera);
+            return RectTransformUtility.RectangleContainsScreenPoint(rect, UiApi.PointerScreenPosition, camera);
         }
 
         protected override void OnUiHide()

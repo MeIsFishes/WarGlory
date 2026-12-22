@@ -280,7 +280,26 @@ namespace HighLevelWar
             while(Road(x,top-1))top--;while(Road(x,bottom+1))bottom++;
             int horizontal=right-left+1,vertical=bottom-top+1;
             bool acrossX=horizontal<vertical || horizontal==vertical && Mathf.Abs(target.x-start.x)>Mathf.Abs(target.y-start.y);
-            width=acrossX?horizontal:vertical;
+            // At a crossing the through road is not the width of the side street.
+            // As in wideRoadAmount, adjacent lanes need a shared 2x2 road block.
+            if(acrossX)
+            {
+                int lo=x,hi=x;
+                while(lo>left && Adjacent(lo-1,lo))lo--;
+                while(hi<right && Adjacent(hi,hi+1))hi++;
+                left=lo;right=hi;
+            }
+            else
+            {
+                int lo=y,hi=y;
+                while(lo>top && Adjacent(lo-1,lo))lo--;
+                while(hi<bottom && Adjacent(hi,hi+1))hi++;
+                top=lo;bottom=hi;
+            }
+            width=acrossX?right-left+1:bottom-top+1;
+            bool Adjacent(int a,int b)=>acrossX
+                ? (Road(a,y-1) && Road(b,y-1)) || (Road(a,y+1) && Road(b,y+1))
+                : (Road(x-1,a) && Road(x-1,b)) || (Road(x+1,a) && Road(x+1,b));
             if(width<=1)return target;
             // Project the entrance onto the road's centreline. Both shoulders then
             // converge on the gate instead of skewing toward the first nearby tile.

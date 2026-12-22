@@ -605,7 +605,7 @@ namespace HighLevelWar
             if(player>=0 && CrownFactionAbilityRules.SuppressesSettlementIncome(state.Armies[player]))return default;
             bool tribute=player>=0 && CrownFactionCsvData.Get(state.Armies[player].Info.Faction).UsesTribute;
             var income=ProjectBuildingIncome(building,tier,prosperity,building.Headquarters || player<0?null:Technologies(state.Armies[player]),state,player,preview,tribute);
-            var extra=CrownSettlementEffectRules.Income(player,building,completed,preview);
+            var extra=CrownSettlementEffectRules.Income(player,building,completed,preview,state,prosperity);
             var total=ApplyVillageIncomeSources(state,player,building,prosperity,
                 new BuildingYield(checked(income.Food+extra.Food),checked(income.Gold+extra.Gold)),preview);
             return WithTribute(state,player,prosperity,total,!building.Headquarters);
@@ -620,7 +620,7 @@ namespace HighLevelWar
             int tier=Math.Max(1,site.Tier),prosperity=Math.Max(0,projectedProsperity??site.Prosperity);
             bool tribute=owner>=0 && CrownFactionCsvData.Get(state.Armies[owner].Info.Faction).UsesTribute;
             var income=ProjectBuildingIncome(building,tier,prosperity,owner==observer?Technologies(state.Armies[observer]):null,state,owner,true,tribute);
-            var extra=CrownSettlementEffectRules.Income(owner,building,clearConstruction?null:site.CompletedConstruction);
+            var extra=CrownSettlementEffectRules.Income(owner,building,clearConstruction?null:site.CompletedConstruction,true,state,prosperity);
             var total=new BuildingYield(checked(income.Food+extra.Food),checked(income.Gold+extra.Gold));
             total=owner==observer?ApplyVillageIncomeSources(state,owner,building,prosperity,total,true):total;
             return WithTribute(state,owner,prosperity,total,!building.Headquarters && owner==observer);

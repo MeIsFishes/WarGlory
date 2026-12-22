@@ -1,3 +1,4 @@
+using BbxCommon.Ui;
 using UnityEngine;
 
 namespace HighLevelWar
@@ -8,6 +9,8 @@ namespace HighLevelWar
     {
         private float progress;
         private bool closing;
+        private bool followingPointer;
+        private float away;
         private int openFrame;
         public float Reveal=>Mathf.SmoothStep(0,1,progress);
         public bool IsClosing=>closing;
@@ -17,10 +20,30 @@ namespace HighLevelWar
         public void Open(bool restart=false)
         {
             if(restart)progress=CrownPreferences.Current.ReduceUiMotion?1:0;
-            closing=false;openFrame=Time.frameCount;
+            closing=false;away=0;openFrame=Time.frameCount;
         }
         public void Dismiss(){closing=true;}
-        public void Reset(){progress=0;closing=false;openFrame=-1;Frame=Panel=null;}
+        public void Reset(){progress=away=0;followingPointer=closing=false;openFrame=-1;Frame=Panel=null;}
+
+        // Only hover-opened menus follow the mouse. Keep the short path below the icon usable.
+        internal void TrackPointer(RectTransform trigger,Camera camera,bool inside,float deltaTime)
+        {
+            if(closing || trigger==null)return;
+            var pointer=UiApi.PointerScreenPosition;
+            bool over=RectTransformUtility.RectangleContainsScreenPoint(trigger,pointer,camera);
+            if(over)followingPointer=true;
+            if(!inside && !over && !OpenedThisFrame && Input.GetMouseButtonDown(0)){Dismiss();return;}
+            if(!followingPointer)return;
+            if(!over && !inside && Frame!=null &&
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(trigger,pointer,camera,out var point))
+            {
+                var bridge=trigger.rect;
+                bridge.yMin=Mathf.Min(bridge.yMin,trigger.InverseTransformPoint(Frame.TransformPoint(Frame.rect.max)).y);
+                inside=bridge.Contains(point);
+            }
+            away=over || inside?0:away+deltaTime;
+            if(away>=.20f)Dismiss();
+        }
         // Returns true when the close transition has reached its end; the owner then hides/resets it.
         public bool Update(float deltaTime)
         {

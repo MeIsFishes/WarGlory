@@ -8,6 +8,7 @@ namespace HighLevelWar
         private static void AddHeroRecruitment(CrownBoardView view,RectTransform root)
         {
             view.Hero=CrownUiEditor.Button("Hero",view.ResourcePanel,"",0,0,64);((RectTransform)view.Hero.transform).sizeDelta=new Vector2(64,56);
+            view.HeroHover=view.Hero.gameObject.AddComponent<UiEventListener>();
             DrawHeroToolbarIcon(view.Hero.transform);
             view.HeroClip=CrownUiEditor.DropClip(root,"HeroClip",464,392);
             view.HeroMenu=CrownUiEditor.Image("HeroMenu",view.HeroClip,0,0,464,392,Color.white,true).rectTransform;view.HeroMenu.GetComponent<Image>().raycastTarget=true;

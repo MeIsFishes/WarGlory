@@ -36,9 +36,15 @@ namespace HighLevelWar
                 for(int i=0;i<map.Buildings.Count;i++)if(map.Buildings[i].Headquarters && s.Buildings[i].Owner==observer)headquartersTier=System.Math.Max(headquartersTier,s.Buildings[i].Tier);
                 text+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0643")+(headquartersTier>0?headquartersTier.ToString():BbxCommon.LocApi.GetLocText("CROWN_TEXT_0244"))+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0646")+order;
             }
-            return text+DescribeConstruction(def,site);
+            return text+DescribeConstruction(s,def,site);
         }
-        private static string DescribeConstruction(CrownBuildingDefinition definition,CrownBuildingState site)
+        internal static string PortIncome(CrownBattleState state,CrownBuildingDefinition definition,int rate,int prosperity)
+        {
+            int count=CrownPortRules.Connections(state,definition);
+            return LocApi.GetLocText("CROWN_PORT_LINKS",count,rate,CrownPortRules.Bonus(rate,count,prosperity));
+        }
+
+        private static string DescribeConstruction(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState site)
         {
             if(definition.Headquarters || definition.SettlementMenu==null)return "";
             var result=SimplePool<StringBuilder>.Alloc();
@@ -54,6 +60,8 @@ namespace HighLevelWar
                     var stage=CrownSettlementConstructionRules.Stage(definition,built.StageId,out var route);
                     if(stage==null || route.Id!=built.RouteId)continue;
                     result.Append("\n\n").Append(LocApi.GetLocText("CROWN_BUILD_DETAILS_Source",LocApi.GetLocText(definition.Name),stage.DisplayName,stage.Level));
+                    int rate=CrownPortRules.Rate(stage);
+                    if(rate>0)result.Append('\n').Append(PortIncome(state,definition,rate,site.Prosperity));
                     if(stage.Effects.Count==0)result.Append('\n').Append(LocApi.GetLocText("CROWN_BUILD_OPTION_NoEffects"));
                     else foreach(var effect in stage.Effects)result.Append('\n').Append(CrownSettlementEffectText.Description(effect));
                 }

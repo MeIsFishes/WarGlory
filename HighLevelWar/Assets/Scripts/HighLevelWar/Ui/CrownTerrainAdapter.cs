@@ -27,26 +27,38 @@ namespace HighLevelWar
         private int factionRevision=-1;
         private RenderTexture transitionSource;
         public bool HasAuthoredDecoration {get;}
+        private CrownMountainSurface mountains;
+        private Texture2D shoreline, bankDetails;
+        private int bankTileSize;
+        private readonly CrownMapDefinition map;
+        public bool IsRangeCell(CrownCell cell)=>(uint)cell.X<Width && (uint)cell.Y<Height && At(cell).Terrain==CrownTerrain.Mountain;
         public int BakeCount {get;private set;}
-        internal CrownTerrainLayout(int width,int height,CrownTerrainDrawing[] drawings,Color32[] pixels)
+        internal CrownTerrainLayout(CrownMapDefinition source,CrownTerrainDrawing[] drawings,Color32[] pixels)
         {
-            Width=width;Height=height;cells=drawings;
+            map=source;Width=source.Width;Height=source.Height;cells=drawings;
+            int width=Width,height=Height;
             foreach(var drawing in drawings)if(drawing.SpriteKey!="Crown_Terrain_Plain_Quiet"){HasAuthoredDecoration=true;break;}
             Topology=new Texture2D(width,height,TextureFormat.RGBA32,false,true)
             {name="Crown adapted terrain",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
             Topology.SetPixels32(pixels);Topology.Apply(false,false);
         }
         public CrownTerrainDrawing At(CrownCell cell)=>cells[cell.Y*Width+cell.X];
-        public void Bind(Material material)
+        public void Bind(Material material)=>Bind(material,mountains??=new CrownMountainSurface());
+        internal void Bind(Material material,CrownMountainSurface range)
         {
             if(Topology==null)throw new ObjectDisposedException(nameof(CrownTerrainLayout));
             CrownTerrainAdapter.ValidateMaterial(material);
             material.SetTexture("_BuildingRoads",BuildingRoads?.Texture??Texture2D.blackTexture);
             material.SetTexture("_BuildingRoadFrame",BuildingRoads?.FrameTexture??Texture2D.blackTexture);
+            range.Bind(material,cells,Width,Height);
             material.SetTexture("_WetCells",Topology);material.SetVector("_MapSize",new Vector4(Width,Height,0,0));
             material.SetFloat("_UseBakedSurface",0);
             Factions?.Bind(material);
             Forests?.Prepare(material);
+            if(shoreline==null)shoreline=CrownRiverField.Build(map,cells,Forests.Drawings,out bankDetails,out bankTileSize);
+            material.SetTexture("_RiverField",shoreline);
+            material.SetTexture("_BankDetails",bankDetails);
+            material.SetFloat("_BankTileSize",bankTileSize);
             Meadows?.Prepare(material);
         }
         public void BindRocks(Material material,Material terrain)
@@ -127,6 +139,19 @@ namespace HighLevelWar
             if(Topology!=null){if(Application.isPlaying)UnityEngine.Object.Destroy(Topology);else UnityEngine.Object.DestroyImmediate(Topology);}
             Topology=null;BuildingRoads?.Dispose();BuildingRoads=null;Forests?.Dispose();Forests=null;Meadows?.Dispose();Meadows=null;Factions?.Dispose();Factions=null;
             if(Surface!=null){Surface.Release();if(Application.isPlaying)UnityEngine.Object.Destroy(Surface);else UnityEngine.Object.DestroyImmediate(Surface);}
+            mountains?.Dispose();mountains=null;
+            if(shoreline!=null && shoreline!=Texture2D.blackTexture)
+            {
+                if(Application.isPlaying)UnityEngine.Object.Destroy(shoreline);
+                else UnityEngine.Object.DestroyImmediate(shoreline);
+            }
+            shoreline=null;
+            if(bankDetails!=null)
+            {
+                if(Application.isPlaying)UnityEngine.Object.Destroy(bankDetails);
+                else UnityEngine.Object.DestroyImmediate(bankDetails);
+                bankDetails=null;
+            }
             Surface=null;surfaceRevision=-1;
             if(transitionSource!=null)RenderTexture.ReleaseTemporary(transitionSource);
             transitionSource=null;
@@ -145,6 +170,8 @@ namespace HighLevelWar
                 if(!material.HasProperty(property) || material.GetTexture(property)==null)
                     throw new ArgumentException("Missing terrain texture: "+property);
         }
+
+
         public static CrownTerrainLayout Build(CrownMapDefinition map,CrownMapCatalogData catalog)
         {
             if(map==null || map.Width<1 || map.Height<1)throw new ArgumentException("Invalid terrain map");
@@ -178,6 +205,7 @@ namespace HighLevelWar
                 occupied[index]=true;
                 yards[index]=enabled && (types[index]==CrownTerrain.Plain || types[index]==CrownTerrain.Road);
             }
+
             var roadShape=RoadShapeTags(types,occupied,map.Width,map.Height,out var extraCurves);
             var drawings=new CrownTerrainDrawing[count];var pixels=new Color32[count];
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
@@ -200,8 +228,8 @@ namespace HighLevelWar
                 {
                     g=224;
                 }
-                if(type==CrownTerrain.Hill || type==CrownTerrain.Mountain)
-                    g=(byte)((type==CrownTerrain.Hill?128:64)+(Hash(x,y,(uint)(map.Width+map.Height*257+809))>.5f?2:1)*8);
+                if(type==CrownTerrain.Hill)
+                    g=(byte)(128+(Hash(x,y,(uint)(map.Width+map.Height*257+809))>.5f?2:1)*8);
                 if(type==CrownTerrain.Road)
                 {
                     b=(byte)(8+connections*8);
@@ -216,7 +244,7 @@ namespace HighLevelWar
                 drawings[index]=new CrownTerrainDrawing(type,art?.SpriteKey??"Crown_Terrain_Plain_Quiet",art?.QuarterTurns??0,connections);
                 pixels[(map.Height-1-y)*map.Width+x]=new Color32(r,g,b,a);
             }
-            var layout=new CrownTerrainLayout(map.Width,map.Height,drawings,pixels);
+            var layout=new CrownTerrainLayout(map,drawings,pixels);
             try{layout.Factions=new CrownFactionTerrainLayout(map,catalog);layout.BuildingRoads=new CrownBuildingRoadLayout(map,catalog,layout.Factions);layout.Forests=new CrownForestLayout(map,layout.Factions);layout.Meadows=new CrownForestLayout(map,layout.Factions,true);return layout;}
             catch{layout.Dispose();throw;}
         }
@@ -361,7 +389,7 @@ namespace HighLevelWar
                 return mate;
             }
         }
-        private static bool Wet(CrownTerrain type)=>type==CrownTerrain.Water || type==CrownTerrain.Shoal || type==CrownTerrain.Bridge;
+        internal static bool Wet(CrownTerrain type)=>type==CrownTerrain.Water || type==CrownTerrain.Shoal || type==CrownTerrain.Bridge;
         internal static float Hash(int x,int y,uint salt)
         {
             unchecked{uint value=(uint)x*374761393u+(uint)y*668265263u+salt*2246822519u;value=(value^(value>>13))*1274126177u;value^=value>>16;return (value&0x00ffffffu)/16777216f;}

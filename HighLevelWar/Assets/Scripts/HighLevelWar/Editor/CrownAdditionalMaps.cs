@@ -12,7 +12,7 @@ namespace HighLevelWar.Editor
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
             Undo.RecordObject(catalog,"Keep forest-ridges map");
             if(catalog.Find("forest-ridges")==null)Add(catalog,ForestRidges());
-            catalog.Maps.RemoveAll(map=>map.Id!="forest-ridges" && map.Id!="anse-islands");
+            catalog.Maps.RemoveAll(map=>map.Id!="forest-ridges" && map.Id!="anse-islands" && map.Id!="fold-bay");
             foreach(var map in catalog.Maps)map.Validate(false);EditorUtility.SetDirty(catalog);AssetDatabase.SaveAssets();return "地图目录共 "+catalog.Maps.Count+" 张";
         }
         private static void Add(CrownMapCatalogData catalog,CrownMapDefinition map)

@@ -247,6 +247,10 @@ namespace HighLevelWar
             string witness = "";
             try
             {
+                // Bound every destination even if later edits connect isolated coastlines.
+                int ports = 0;
+                foreach (var site in buildings) if (CrownPortRules.IsPort(site)) ports++;
+                int destinations = Math.Max(0, ports - 1);
                 foreach (var building in buildings)
                 {
                     witness = building.Id;
@@ -255,12 +259,16 @@ namespace HighLevelWar
                     {
                         long food = 0, gold = 0;
                         foreach (var stage in selection)
+                        {
+                            int rate = CrownPortRules.Rate(stage);
+                            gold = checked(gold + CrownPortRules.Bonus(rate, destinations, 3));
                             foreach (var effect in stage.Effects)
                             {
                                 if (effect.Kind != ECrownSettlementEffectKind.Resource) continue;
                                 if (effect.Resource == ECrownSettlementResource.Food) food = checked(food + (int)effect.Amount);
                                 else gold = checked(gold + (int)effect.Amount);
                             }
+                        }
                         maximumFood = Math.Max(maximumFood, food);
                         maximumGold = Math.Max(maximumGold, gold);
                     });

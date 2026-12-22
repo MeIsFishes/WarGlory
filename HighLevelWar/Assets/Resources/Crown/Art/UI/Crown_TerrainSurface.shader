@@ -13,6 +13,11 @@ Shader "Crown/TerrainSurface"
         _RoadDirtTex ("Road earth", 2D) = "white" {}
         _RoadGravelTex ("Road gravel", 2D) = "white" {}
         _RoadCobbleTex ("Road paving", 2D) = "white" {}
+        _RangeTex ("Mountain range", 2D) = "black" {}
+        _RiverField ("River distances", 2D) = "black" {}
+        _BankDetails ("Generated bank foliage and stones", 2D) = "black" {}
+        _BankTileSize ("Generated bank cell pixels", Float) = 0
+        _RangeBounds ("Mountain range rect", Vector) = (0,0,0,0)
         _RockTex ("Mountain and hill atlas (2 by 2)", 2D) = "black" {}
         _WetCells ("Derived water topology", 2D) = "black" {}
         _ForestSurface ("Cached individual forest", 2D) = "black" {}
@@ -68,6 +73,12 @@ Shader "Crown/TerrainSurface"
             struct v2f { float4 vertex:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float2 local:TEXCOORD1; float2 map:TEXCOORD2; float4 shadowScreen:TEXCOORD3; UNITY_VERTEX_OUTPUT_STEREO };
             sampler2D _MainTex,_GroundTex,_WaterTex,_RockTex,_WetCells;
             sampler2D _BuildingRoads;
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_RangeTex);
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_RiverField);
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_BankDetails);
+            float4 _RiverField_TexelSize,_BankDetails_TexelSize;
+            float _BankTileSize;
+            float4 _RangeBounds;
             UNITY_DECLARE_TEX2D_NOSAMPLER(_BuildingRoadFrame);
             UNITY_DECLARE_TEX2D(_BakedSurface);
             UNITY_DECLARE_TEX2D_NOSAMPLER(_FactionSourceSurface);
@@ -545,6 +556,53 @@ Shader "Crown/TerrainSurface"
             {
                 return UNITY_SAMPLE_TEX2D_SAMPLER_LOD(_TerrainTint,_FactionTextures,clamp(q,.5,_MapSize.xy-.5)/_MapSize.xy,0).rgb;
             }
+            // Workbench controls in board cells. The CPU stores distances, not final colors.
+            float3 paintRiver(float3 ground,float3 dirt,float3 chips,float3 water,float3 shoal,
+                float shallow,float2 p,float4 field,float footprint,out float cover,out float bank)
+            {
+                const float ripple=.81, shelf=.43, thickness=1.00, bend=.50;
+                float d=field.r*2-1, r=max(.5,2*field.g);
+                float fine=(ground.g*255-100)*.00052+(chips.r*255-173)*.00064;
+                d+=bend*field.b*(fine+.014*(noise(p*33)-.5));
+                float aa=max(.009,.55*footprint);
+                cover=smoothstep(-aa,aa,d);
+                float z=-d/(thickness*r);
+                float soil=(1-smoothstep(.068,.16,z))*field.b;
+                bank=soil*(1-cover);
+                float lip=smoothstep(.064,.093,z)*(1-smoothstep(.095,.158,z));
+                float face=(.42+.32*smoothstep(.002,.072,z)+.1*r)*(.6375*chips.r+.5+.11*r);
+                float crest=lip*(.06+.18*saturate(2.6*r-2))*field.b;
+                float3 land=lerp(ground,dirt*face,soil)+chips*crest*float3(1,1,.67);
+
+                float phase=p.y+.052*(noise(p*float2(1.9,2.2))-.5);
+                float grain=2*noise(float2(p.x*8,phase*52))-1;
+                float tone=8*(noise(p*float2(1.5,2))-.5)+5.4*(noise(p*float2(3.5,8))-.5)
+                    +1.3*grain+(dirt.r*255-150)*.105;
+                float glint=smoothstep(.31,.78,2*noise(p*float2(1.56,2.38)+float2(1,0))-1)
+                    *(smoothstep(.5,.91,2*noise(float2(4.1*p.x,phase*51))-1)+.19*smoothstep(.36,.96,grain));
+                float shallows=1-smoothstep(0,shelf*r,d);
+                float glimmer=glint*ripple*(1-shallows*.61)*(1-smoothstep(.02,.07,footprint));
+                float bedLight=(chips.r*255-178)*.48+(dirt.r*255-149)*.26+(ground.g*255-103)*.17;
+                float sand=shallows*shallows*shallows;
+                float3 river=(float3(27,66,81)+tone+glimmer*float3(62,76,81)+shallows*float3(30,36,24)
+                    +sand*(float3(42,4,-26)+bedLight))/255;
+                river+=.055*(water-float3(.13,.29,.38));
+                river=lerp(river,shoal,smoothstep(0,1,shallow));
+                river*=(.54+.46*field.b)*(.69+.31*smoothstep(.003,.102,d));
+                return lerp(land,river,cover);
+            }
+
+            float4 riverProps(float2 p)
+            {
+                if(_BankTileSize<1)return 0;
+                float2 uv=(floor(p)+.5)*_BankDetails_TexelSize.xy;
+                float4 slot=UNITY_SAMPLE_TEX2D_SAMPLER_LOD(_BankDetails,_BakedSurface,uv,0);
+                if(slot.a<.5)return 0;
+                float2 pixel=round(slot.rg*255)*_BankTileSize+float2(0,_MapSize.y);
+                pixel+=clamp(frac(p)*_BankTileSize,.5,_BankTileSize-.5);
+                return UNITY_SAMPLE_TEX2D_SAMPLER_LOD(_BankDetails,_BakedSurface,pixel*_BankDetails_TexelSize.xy,0);
+            }
+
             fixed4 frag(v2f i):SV_Target
             {
                 float2 q=i.map+_MapSize.xy*.5;
@@ -639,28 +697,27 @@ Shader "Crown/TerrainSurface"
                     ground*=1+duneWeight*windPaint;
                 }
                 fixed4 source=fixed4(ground,1);
-                // All receiving cells evaluate one continuous wetness field. Deep/shallow
-                // water, banks and dry land cannot choose unrelated textures at a grid edge.
-                float wetness=0,shallow=0;
-                [unroll] for(int wy=-1;wy<=1;wy++)
-                [unroll] for(int wx=-1;wx<=1;wx++)
+                float2 riverPosition=float2(q.x,_MapSize.y-q.y);
+                float2 riverUv=(riverPosition/_MapSize.xy)* (1-_RiverField_TexelSize.xy)+.5*_RiverField_TexelSize.xy;
+                float4 channel=UNITY_SAMPLE_TEX2D_SAMPLER_LOD(_RiverField,_BakedSurface,riverUv,0);
+                float waterCover=0,bankCover=0;
+                [branch] if(channel.r>.27)
                 {
-                    float2 origin=cell+float2(wx,wy);
-                    float2 weight=smoothstep(-.28,.28,q-origin)-smoothstep(-.28,.28,q-origin-1);
-                    float4 tag=tagAt(origin);float w=weight.x*weight.y;
-                    wetness+=w*step(.5,tag.r);shallow+=w*step(.5,tag.r)*(1-step(.9,tag.r));
+                    float shallow=0;
+                    [unroll] for(int wy=-1;wy<=1;wy++)
+                    [unroll] for(int wx=-1;wx<=1;wx++)
+                    {
+                        float2 origin=cell+float2(wx,wy);
+                        float2 weight=smoothstep(-.28,.28,q-origin)-smoothstep(-.28,.28,q-origin-1);
+                        float tag=tagAt(origin).r;
+                        shallow+=weight.x*weight.y*step(.5,tag)*(1-step(.9,tag));
+                    }
+                    float3 river=factionField(paintedField(_WaterTex,i.map*3),i.map*3,6,factionBlend);
+                    float3 shoal=factionField(paintedField(_ShoalTex,i.map*3),i.map*3,5,factionBlend);
+                    float3 dirt=paintedField(_RoadDirtTex,i.map*2.8);
+                    float3 chips=paintedField(_RoadGravelTex,i.map*2.5);
+                    source.rgb=paintRiver(ground,dirt,chips,river,shoal,shallow,riverPosition,channel,pixelFootprint,waterCover,bankCover);
                 }
-                float boundary=wetness+(noise(q*8.1)-.5)*.075;
-                float waterCover=smoothstep(.38,.62,boundary);
-                float bankCover=smoothstep(.20,.38,boundary)*(1-smoothstep(.56,.74,boundary));
-                fixed3 river=paintedField(_WaterTex,i.map*3);
-                fixed3 shoal=paintedField(_ShoalTex,i.map*3);
-                river=factionField(river,i.map*3,6,factionBlend);
-                shoal=factionField(shoal,i.map*3,5,factionBlend);
-                river=lerp(river,shoal,smoothstep(0,1,shallow));
-                source.rgb=lerp(ground,river,waterCover);
-                fixed3 bank=paintedField(_RoadGravelTex,i.map*2.2)*.77;
-                source.rgb=lerp(source.rgb,bank,bankCover*.8);
                 // The ground template cache shares meadow and road sprites. Their cell type sets the layer.
                 fixed4 groundProps=UNITY_SAMPLE_TEX2D_SAMPLER(_MeadowSurface,_FactionTextures,q/_MapSize.xy);
                 bool roadTile=topology.b>.02 && topology.b<.55;
@@ -943,6 +1000,8 @@ Shader "Crown/TerrainSurface"
                     source.rgb=lerp(source.rgb,ground*fixed3(1.07,1.12,1.02),verge);
                 }
                 float bankAccess=vergeClearance*(1-bankCover)*(1-bridgeBlend)*(1-step(.9,topology.b));
+                // Keep the base road grain where a single lane fans out onto a much wider deck.
+                bankAccess*=1-smoothstep(.43,.72,pathMeasures.x)*pathMix*smoothstep(0,.04,bridgeBlend);
                 // Use the smooth route normal for lighting. Derivatives of the
                 // eroded silhouette would light each small chip independently.
                 float laneNormalWeight=centerDistance>=0?shapeStrength*(1-smoothstep(.06,.55,wide)):0;
@@ -1152,7 +1211,12 @@ Shader "Crown/TerrainSurface"
                 {
                     fixed4 decoration=tex2D(_MainTex,i.uv);source.rgb=lerp(source.rgb,decoration.rgb,decoration.a);
                 }
-                // Preview composition; the battlefield draws rocks and groves at cell depth.
+                [branch] if(_BankTileSize>0 && deck<.01)
+                {
+                    float4 props=riverProps(riverPosition);
+                    source.rgb=props.rgb+source.rgb*(1-props.a);
+                }
+                // Preview composition; the battlefield draws hills and groves at cell depth.
                 // Every receiving cell samples the same neighbouring silhouettes.
                 [unroll] for(int ry=1;ry>=-1;ry--)
                 [unroll] for(int rx=-1;rx<=1;rx++)
@@ -1173,6 +1237,15 @@ Shader "Crown/TerrainSurface"
                         rock=factionObject(rock,(quadrant+clamp(uv,.002,.998))*.5,highRock?4:3,foliageFactionWeights(origin),rockGradientX,rockGradientY);
                         source.rgb=lerp(source.rgb,rock.rgb,rock.a*inside);
                     }
+                }
+                if(_RangeBounds.z>0)
+                {
+                    float2 ridgeUv=(q-_RangeBounds.xy)/_RangeBounds.zw;
+                    float2 shadeUv=ridgeUv-float2(.11,-.084)/_RangeBounds.zw;
+                    fixed shade=UNITY_SAMPLE_TEX2D_SAMPLER_LOD(_RangeTex,_BakedSurface,saturate(shadeUv),3.6).a;
+                    if(all(shadeUv>=0) && all(shadeUv<=1))source.rgb=lerp(source.rgb,fixed3(.14,.11,.10),shade*.47);
+                    fixed4 ridge=UNITY_SAMPLE_TEX2D_SAMPLER(_RangeTex,_BakedSurface,saturate(ridgeUv));
+                    if(all(ridgeUv>=0) && all(ridgeUv<=1))source.rgb=lerp(source.rgb,ridge.rgb,ridge.a);
                 }
                 // Individual trees are assembled once and shared by every receiving cell.
                 fixed4 forest=tex2D(_ForestSurface,q/_MapSize.xy)*_ForestOpacity;

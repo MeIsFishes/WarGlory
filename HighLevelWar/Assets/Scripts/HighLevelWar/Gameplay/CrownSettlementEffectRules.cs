@@ -315,7 +315,7 @@ namespace HighLevelWar
 
         // Both live settlement and last-observed projections supply their own explicit stage list.
         public static CrownEconomyRules.BuildingYield Income(int owner,CrownBuildingDefinition definition,
-            IReadOnlyList<CrownSettlementBuiltStage> completed,bool preview=true)
+            IReadOnlyList<CrownSettlementBuiltStage> completed,bool preview=true,CrownBattleState state=null,int prosperity=0)
         {
             if(owner<0 || definition.Headquarters || completed==null || completed.Count==0)
                 return new CrownEconomyRules.BuildingYield(0,0);
@@ -324,6 +324,9 @@ namespace HighLevelWar
             {
                 var stage=CrownSettlementConstructionRules.Stage(definition,built.StageId,out var route);
                 if(stage==null || route.Id!=built.RouteId)throw Error("CROWN_CONSTRUCTION_ConstructionState",definition.Id);
+                int rate=CrownPortRules.Rate(stage);
+                if(rate>0 && state!=null)
+                    gold=checked(gold+CrownPortRules.Bonus(rate,CrownPortRules.Connections(state,definition),prosperity));
                 foreach(var effect in stage.Effects)
                 {
                     if(effect.Kind!=ECrownSettlementEffectKind.Resource)continue;

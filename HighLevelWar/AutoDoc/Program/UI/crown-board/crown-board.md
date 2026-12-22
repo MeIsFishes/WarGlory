@@ -133,7 +133,7 @@ CrownBoardView 的 CellInfo 为地图预览的定位锚点，跟随左上资源�
 
 单位一览在战局变更时刷新名单、解锁状态、招募价格及全军加成栏。CrownUnitOverviewController 按当前面板所属玩家筛选已完成建设的加成据点，每座据点向 UiList 提供一个按类别排序的图标。空栏折叠，图标超过行宽时换行，兵种分组随栏高度下移。征召行的名称与费用位置由条目预制体配置，锁定提示在名称下方。名单头像读取兵种的像素头像键，食物和黄金取当前阵营修正后的价格，贡品制阵营显示大本营的基准贡品费用。招募页与单位一览都进入 `CrownBoardController.BeginRecruitPlacement`，前者限制在当前据点，后者在成功提交后继续跨据点点选。地图按单位几何中心换算占地锚点，通过既有地图提示显示白色据点格和落点外框。外框按当前候选落点表决定颜色，无效落点显示红色且不会提交命令。落点命令由 `CrownActionRules.Execute` 统一执行，`CrownEconomyRules.Recruit` 在扣费前重新校验选中的占地和据点。
 
-点击顶栏入口打开对应菜单，再次点击、点击外部或取消时收起。左侧四个面板通过固定裁剪区揭开，原有图文和纸面保持等比。英雄、科技及单位行由指针进入和 UiPreviewFocus 触发右侧详情。CrownDetailFade 负责原位淡入、移出缓冲和淡出，换项直接从透明重新显示。
+左上四个入口由 BindToolbarMenu 监听指针进入和按钮提交。重复触发不会反向收起。CrownDropdownController.TrackPointer 识别图标、图标下方间隙、菜单与对应详情，移开后延迟收起。点击外部或取消也会收起。齿轮仍通过点击打开。左侧四个面板通过固定裁剪区揭开，原有图文和纸面保持等比。英雄、科技及单位行由指针进入和 UiPreviewFocus 触发右侧详情。CrownDetailFade 负责原位淡入、移出缓冲和淡出，换项直接从透明重新显示。
 
 据点加成建筑通过 CrownBoardController.SubmitVillageConstruction 提交据点与阶段，完工后由建设规则更新拥有者的全军属性。
 
@@ -313,7 +313,7 @@ ConstructionInfo由Board Prefab保存完整结构。行常显名称与状态，�
 
 据点模板的 RecruitmentEnabled 关闭时，村庄操作隐藏征召按钮；没有建设路线时同时清空空菜单提示。OpenVillageProduction 与 CrownProductionController.OpenBuilding 检查同一玩法配置，不打开禁止生产的据点页面；安塞列岛全部据点模板开放生产，中央营地和加成据点均可进入生产页。
 
-左上角城堡图标打开同一 Board Prefab 内的 `HeadquartersMenu`，由 `CrownBoardController.ShowVillageActions` 沿顶栏路径定位及控制显隐，窄视口按可用宽高缩放。三级外观和本地化名称从 `CrownHeadquartersCsvData` 读取，状态由己方大本营的实时等级和订单决定。当前等级卡保留高亮，等级小于或等于当前等级的卡片显示勾选，费用来自 `CrownRulesData`。单个操作按钮继续使用 `SubmitVillageConstruction` 做资格复核、命令入队及取消确认。地图和建筑详情“建造与升级”入口打开 `VillageActions`，带建筑路线的普通据点也提供该详情入口。点击科技尺规图标打开科技矩阵，传入当前战斗 Component 和入口 RectTransform，详情随科技卡悬停显示在面板右侧。
+左上角城堡图标打开同一 Board Prefab 内的 `HeadquartersMenu`，由 `CrownBoardController.ShowVillageActions` 沿顶栏路径定位及控制显隐，窄视口按可用宽高缩放。三级外观和本地化名称从 `CrownHeadquartersCsvData` 读取，状态由己方大本营的实时等级和订单决定。当前等级卡保留高亮，等级小于或等于当前等级的卡片显示勾选，费用来自 `CrownRulesData`。单个操作按钮继续使用 `SubmitVillageConstruction` 做资格复核、命令入队及取消确认。地图和建筑详情“建造与升级”入口打开 `VillageActions`，带建筑路线的普通据点也提供该详情入口。悬停科技尺规图标打开科技矩阵，传入当前战斗 Component 和入口 RectTransform，详情随科技卡悬停显示在面板右侧。
 
 Board通过现有UiApi入口打开详情、生产、齿轮工具和结果页面；模态页通过阻挡计数约束输入与演出。Tile点击和悬停回传Board。方式切换复用当前战场按钮，不打开新页面。
 

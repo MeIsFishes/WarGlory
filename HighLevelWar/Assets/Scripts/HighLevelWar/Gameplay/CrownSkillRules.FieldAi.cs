@@ -112,6 +112,7 @@ namespace HighLevelWar
                         try
                         {
                             if(TargetError(query,target)!=null)return;
+                            if(skill.AiPolicy==ECrownSkillAiPolicy.Charge && !ChargeLandingAllowed(query))return;
                             var destination=cell;
                             double score=skill.AiPolicy==ECrownSkillAiPolicy.ThrowAlly ? ThrowValue(planner,unit,skill,target,out destination)
                                 :skill.AiPolicy==ECrownSkillAiPolicy.ContactCharge && row?.CoordinateAttacks==true ? ContactValue(planner,unit,query)
@@ -1291,6 +1292,7 @@ namespace HighLevelWar
                         try
                         {
                             if(query.Problem!=null)continue;
+                            if(!contact && !ChargeLandingAllowed(query))continue;
                             double score=(contact?ContactValue(planner,actor,query):ChargeValue(query))-pair.Value;
                             if(score<=best)continue;
                             best=score;destination=actor.Cell;
@@ -1305,6 +1307,14 @@ namespace HighLevelWar
                     Unit=unit.Id,Destination=destination,Path=path};
             }
             finally{snapshot.CollectToPool();}
+        }
+
+        // A straight terrain scan can end inside a fort whose defenses have recovered.
+        // Match the displacement task's restriction before scoring either a cast or its approach.
+        private static bool ChargeLandingAllowed(TaskContextCrownSkill query)
+        {
+            var end=new CrownCell((int)query.GetBlackBoardDoubleValue("Charge.EndX"),(int)query.GetBlackBoardDoubleValue("Charge.EndY"));
+            return CrownBoardRules.SettlementEntryProblem(query.State,query.Unit.Owner,CrownBoardRules.Footprint(query.Unit,end))==null;
         }
 
         private static double ChargeValue(TaskContextCrownSkill query)

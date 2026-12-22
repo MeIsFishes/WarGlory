@@ -43,6 +43,7 @@ namespace HighLevelWar
         public CrownCellRuntimeInfo[] Cells=Array.Empty<CrownCellRuntimeInfo>();
         public readonly List<CrownCellNavigationLayer> MovementLayers=new();
         public readonly List<CrownSettlementNavigationInfo> Settlements=new();
+        internal Dictionary<string,int> PortConnections;
         public void PrepareDrawing()
         {
             var candidates=SimplePool<List<int>>.Alloc();

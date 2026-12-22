@@ -56,7 +56,7 @@ CrownUiText.BaseName按所属阵营显示各等级基地名称；帝国为营垒
 
 ### 2.3 不同Controller之间的跳转关系
 
-CrownUnitOverviewController 和 CrownBoardController 的英雄名单按 CrownObserver.PanelPlayer 打开右侧详情。窗口按菜单顶边定位，给下方战场消息留出空间。更换目标时停止滚动、收起旧提示并将正文置顶。取消键先关闭当前提示，再关闭预览，最后收起所属菜单。
+CrownUnitOverviewController 和 CrownBoardController 的英雄名单按 CrownObserver.PanelPlayer 打开右侧详情。窗口按菜单顶边定位，给下方战场消息留出空间。单位一览从 CrownUnitBonusRowController 传递实际接收指针事件的行矩形，悬停范围随可见行滚动，不使用 UiList 的控制器包装节点。更换目标时停止滚动、收起旧提示并将正文置顶。取消键先关闭当前提示，再关闭预览，最后收起所属菜单。
 
 OpenBuilding 设置建筑 ID 并显示页面。普通兵种和英雄的招募按钮、普通兵种卡双击操作转入棋盘的单据点点选，关闭生产页。棋盘提交带落点的招募命令，经济规则在扣费前校验整批所需占地，成功后立即部署并保留已有总部升级进度。旧订单仍会重试可用空位，重开生产页优先显示当前订单的兵种。
 

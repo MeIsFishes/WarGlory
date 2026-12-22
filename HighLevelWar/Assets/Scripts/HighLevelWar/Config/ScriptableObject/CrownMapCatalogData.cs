@@ -155,6 +155,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownMapDefinition
     {
         public int MaxPlayers=2;
+        public int[] DefaultTeams=Array.Empty<int>();
         public string DescriptionKey;
         public string Description;
         public bool IsCustom;

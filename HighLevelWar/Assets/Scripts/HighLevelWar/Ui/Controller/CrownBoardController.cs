@@ -265,9 +265,10 @@ namespace HighLevelWar
             m_View.UnitTagHover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform));
             m_View.HeroExperienceHover.AddCallback(EUiEvent.Hover,_=>ShowHeroExperienceTooltip());
             m_View.VillageProduction.onClick.AddListener(OpenVillageProduction);
-            m_View.Technology.onClick.AddListener(()=>OpenHeadquarters(false));
-            m_View.UnitOverview.onClick.AddListener(OpenUnitOverview);
-            m_View.Headquarters.onClick.AddListener(()=>OpenHeadquarters(true));
+            BindToolbarMenu(m_View.Headquarters,m_View.HeadquartersHover,()=>OpenHeadquarters(true));
+            BindToolbarMenu(m_View.Hero,m_View.HeroHover,OpenHeroMenu);
+            BindToolbarMenu(m_View.Technology,m_View.TechnologyHover,()=>OpenHeadquarters(false));
+            BindToolbarMenu(m_View.UnitOverview,m_View.UnitOverviewHover,OpenUnitOverview);
             m_View.HeadquartersUpgradeAction.onClick.AddListener(SubmitHeadquartersUpgrade);
             var headquartersAction=(RectTransform)m_View.HeadquartersUpgradeAction.transform;
             m_View.HeadquartersUpgradeHover.AddCallback(EUiEvent.Hover,_=>
@@ -369,17 +370,18 @@ namespace HighLevelWar
                     if(m_View.ConstructionInfo.gameObject.activeSelf)PositionConstructionInfo();
                 }
                 UpdateConstructionInfo(camera);
-                bool outsideClick=Time.frameCount>villageActionFrame && Input.GetMouseButtonDown(0) &&
-                    !RectTransformUtility.RectangleContainsScreenPoint(villagePopup,Input.mousePosition,camera) &&
-                    !(m_View.ConstructionInfo.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(m_View.ConstructionInfo,Input.mousePosition,camera));
+                var pointer=UiApi.PointerScreenPosition;
+                bool inside=RectTransformUtility.RectangleContainsScreenPoint(villagePopup,pointer,camera) ||
+                    m_View.ConstructionInfo.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(m_View.ConstructionInfo,pointer,camera);
                 if(!villageFromToolbar && !CanAct())CloseVillageActions();
                 else if(villageFromToolbar && villagePopup.gameObject.activeSelf)
                 {
-                    if(outsideClick && !RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m_View.Headquarters.transform,Input.mousePosition,camera))Dismiss();
+                    inside|=UiApi.GetUiController<CrownAttributeTooltipController>()?.ContainsPointerFor(villagePopup)==true;
+                    headquartersDropdown.TrackPointer((RectTransform)m_View.Headquarters.transform,camera,inside,deltaTime);
                     if(headquartersDropdown.Update(deltaTime))CloseVillageActions();
                     else PositionHeadquartersDropdown();
                 }
-                else if(outsideClick)
+                else if(!inside && Time.frameCount>villageActionFrame && Input.GetMouseButtonDown(0))
                     CloseVillageActions();
             }
             m_View.EndTurn.gameObject.SetActive(component.State.Phase!=CrownPhase.Presenting);
@@ -482,11 +484,10 @@ namespace HighLevelWar
             if(!upgrade && !CrownTechnologyRules.HasCatalog(state.Armies[player].Info.Faction))return;
             var home=CrownTechnologyRules.Headquarters(state,player);
             var tech=UiApi.GetUiController<CrownTechnologyController>();
-            if(upgrade && villageFromToolbar){headquartersDropdown.Dismiss();return;}
-            if(!upgrade && tech.IsShown()){tech.Dismiss();return;}
+            if(upgrade && villageFromToolbar){headquartersDropdown.Open();return;}
             if(upgrade)tech.Hide();else CloseVillageActions();
             if(upgrade){if(home!=null)ShowVillageActions(home.Id,true);}
-            else {UiApi.GetUiController<CrownTechnologyController>().Open((RectTransform)m_View.Technology.transform,component);}
+            else tech.Open((RectTransform)m_View.Technology.transform,component);
         }
         private static void ScaleHudPart(RectTransform rect,float scale,Vector2 position)
         {rect.localScale=Vector3.one*scale;rect.anchoredPosition=position;}
@@ -1935,7 +1936,7 @@ namespace HighLevelWar
             if(rockSurface==null)rockSurface=new Material(terrainSurface);
             component.Terrain.BindRocks(rockSurface,terrainSurface);
             foreach(var terrain in map.Terrain)
-                if(terrain.Terrain==CrownTerrain.Hill || terrain.Terrain==CrownTerrain.Mountain)
+                if(terrain.Terrain==CrownTerrain.Hill)
                     m_View.Tiles.AddItem<CrownTileController>().BindRock(terrain.Cell,map,rockSurface);
             terrainTileCount=m_View.Tiles.ItemWrapper.Count;forestBake=-1;
             m_View.MapForest.enabled=false;
@@ -2311,12 +2312,35 @@ namespace HighLevelWar
             m_View.ResourceFlows[2].text=preview.Supply>0?"<color=#FF5555>+"+CrownEconomyRules.SupplyText(preview.Supply)+"</color>":LocApi.GetLocText("CROWN_SUPPLY");
             LayoutHud();
         }
+        private string PortIncomeBreakdown(CrownBattleState state)
+        {
+            if(CrownFactionAbilityRules.SuppressesSettlementIncome(resourceArmy))return string.Empty;
+            int player=state.ResourceObserver.Value;
+            var sites=CrownBoardRules.Map(state).Buildings;
+            System.Text.StringBuilder result=null;
+            for(int i=0;i<sites.Count;i++)
+            {
+                var site=state.Buildings[i];
+                if(site.Owner!=player || site.CompletedConstruction.Count==0)continue;
+                int rate=0;
+                foreach(var built in site.CompletedConstruction)
+                    rate+=CrownPortRules.Rate(CrownSettlementConstructionRules.Stage(sites[i],built.StageId,out _));
+                if(rate==0)continue;
+                var projected=CrownActionRules.NextHolding(state,sites[i],player);
+                if(projected.Owner!=player || projected.ClearConstruction)continue;
+                result??=new System.Text.StringBuilder();
+                result.Append('\n').Append(LocApi.GetLocText(sites[i].Name)).Append(" · ")
+                    .Append(CrownBuildingController.PortIncome(state,sites[i],rate,projected.Prosperity));
+            }
+            return result?.ToString()??string.Empty;
+        }
+
         private string ResourceDescription(int index)
         {
             var state=component?.State;if(state==null || resourceArmy==null)return null;
             var totals=resourceArmy.Economy.Resources.Value;
             if(index==1)return LocApi.GetLocText("CROWN_GOLD_UPKEEP_FLOW",totals.Forecast.IncomeGold,totals.Forecast.UpkeepGold,
-                totals.Forecast.RepairGold,totals.NetGold)+(totals.Forecast.PaidUpkeepGold<totals.Forecast.UpkeepGold?"\n"+LocApi.GetLocText("CROWN_UPKEEP_WARNING"):string.Empty);
+                totals.Forecast.RepairGold,totals.NetGold)+PortIncomeBreakdown(state)+(totals.Forecast.PaidUpkeepGold<totals.Forecast.UpkeepGold?"\n"+LocApi.GetLocText("CROWN_UPKEEP_WARNING"):string.Empty);
             if(index!=3)return index==0?LocApi.GetLocText("CROWN_RESOURCE_NET",totals.NetFood.ToString("+0;-0;0")):LocApi.GetLocText("CROWN_SUPPLY");
             var text=new System.Text.StringBuilder(LocApi.GetLocText("CROWN_TRIBUTE_BREAKDOWN"));
             int player=state.ResourceObserver.Value;

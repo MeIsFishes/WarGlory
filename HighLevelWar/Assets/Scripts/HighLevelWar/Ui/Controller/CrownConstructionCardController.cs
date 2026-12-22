@@ -56,13 +56,13 @@ namespace HighLevelWar
             var text=SimplePool<StringBuilder>.Alloc();
             try
             {
-                if(current!=null){text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_CurrentEffects"));AppendEffects(text,current,next==null);}
+                if(current!=null){text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_CurrentEffects"));AppendEffects(text,current,next==null,state);}
                 if(next!=null)
                 {
                     if(route.Stages.Count>1)text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_TargetLevel",next.Level));
                     text.AppendLine(next.DescriptionText);
                     if(current!=null)text.AppendLine(LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_BuildingTarget":"CROWN_BUILD_OPTION_UpgradeTarget",next.DisplayName));
-                    AppendEffects(text,next,true);
+                    AppendEffects(text,next,true,state);
                 }
                 EffectText=text.ToString().TrimEnd();
             }
@@ -130,8 +130,16 @@ namespace HighLevelWar
                 LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":!next?"CROWN_BUILD_OPTION_Completed":"CROWN_BUILD_OPTION_Unavailable");
             return Layout(top);
         }
-        private void AppendEffects(StringBuilder text,CrownSettlementStageDefinition stage,bool showIncomeAsIcons)
+        private void AppendEffects(StringBuilder text,CrownSettlementStageDefinition stage,bool showIncomeAsIcons,CrownBattleState state)
         {
+            int rate=CrownPortRules.Rate(stage);
+            if(rate>0)
+            {
+                int count=CrownPortRules.Connections(state,m_Definition);
+                int bonus=CrownPortRules.Bonus(rate,count,m_Known?.Prosperity??0);
+                text.AppendLine(LocApi.GetLocText("CROWN_PORT_LINKS",count,rate,bonus));
+                if(showIncomeAsIcons)GoldIncome+=bonus;
+            }
             if(stage.Effects.Count==0)text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_NoEffects"));
             foreach(var effect in stage.Effects)
             {

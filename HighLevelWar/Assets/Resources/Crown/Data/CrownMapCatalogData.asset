@@ -16,6 +16,7 @@ MonoBehaviour:
   GroupName: Crown
   Maps:
   - MaxPlayers: 2
+    DefaultTeams: 
     DescriptionKey: CROWN_MAP_FOREST_DESCRIPTION
     Description: 
     IsCustom: 0
@@ -1527,6 +1528,7 @@ MonoBehaviour:
       Hp: -1
       Shield: -1
   - MaxPlayers: 4
+    DefaultTeams: 
     DescriptionKey: CROWN_ANSE_BONUS_MapDescription
     Description: 
     IsCustom: 0
@@ -13139,6 +13141,1822 @@ MonoBehaviour:
         Y: 39
       Hp: -1
       Shield: -1
+  - MaxPlayers: 3
+    DefaultTeams: 010000000200000002000000
+    DescriptionKey: CROWN_BAY_DESC
+    Description: 
+    IsCustom: 0
+    Id: fold-bay
+    Name: CROWN_BAY_MAP
+    Width: 24
+    Height: 22
+    InitialFood: 200
+    InitialGold: 50
+    BattleLayoutRevision: 0
+    Objective: 
+    Terrain:
+    - Cell:
+        X: 1
+        Y: 0
+      Terrain: 2
+    - Cell:
+        X: 2
+        Y: 0
+      Terrain: 2
+    - Cell:
+        X: 6
+        Y: 0
+      Terrain: 2
+    - Cell:
+        X: 14
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 15
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 16
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 17
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 18
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 19
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 0
+      Terrain: 4
+    - Cell:
+        X: 0
+        Y: 1
+      Terrain: 2
+    - Cell:
+        X: 1
+        Y: 1
+      Terrain: 2
+    - Cell:
+        X: 5
+        Y: 1
+      Terrain: 2
+    - Cell:
+        X: 6
+        Y: 1
+      Terrain: 2
+    - Cell:
+        X: 15
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 16
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 17
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 18
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 19
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 1
+      Terrain: 4
+    - Cell:
+        X: 0
+        Y: 2
+      Terrain: 2
+    - Cell:
+        X: 7
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 8
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 11
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 12
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 13
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 14
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 15
+        Y: 2
+      Terrain: 1
+    - Cell:
+        X: 16
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 17
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 18
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 19
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 2
+      Terrain: 4
+    - Cell:
+        X: 7
+        Y: 3
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 3
+      Terrain: 2
+    - Cell:
+        X: 11
+        Y: 3
+      Terrain: 2
+    - Cell:
+        X: 15
+        Y: 3
+      Terrain: 1
+    - Cell:
+        X: 16
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 17
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 18
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 19
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 3
+      Terrain: 4
+    - Cell:
+        X: 5
+        Y: 4
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 4
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 4
+      Terrain: 1
+    - Cell:
+        X: 11
+        Y: 4
+      Terrain: 2
+    - Cell:
+        X: 12
+        Y: 4
+      Terrain: 2
+    - Cell:
+        X: 15
+        Y: 4
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 19
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 4
+      Terrain: 4
+    - Cell:
+        X: 4
+        Y: 5
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 5
+      Terrain: 1
+    - Cell:
+        X: 12
+        Y: 5
+      Terrain: 2
+    - Cell:
+        X: 13
+        Y: 5
+      Terrain: 2
+    - Cell:
+        X: 19
+        Y: 5
+      Terrain: 4
+    - Cell:
+        X: 20
+        Y: 5
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 5
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 5
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 5
+      Terrain: 4
+    - Cell:
+        X: 4
+        Y: 6
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 6
+      Terrain: 2
+    - Cell:
+        X: 13
+        Y: 6
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 6
+      Terrain: 1
+    - Cell:
+        X: 20
+        Y: 6
+      Terrain: 4
+    - Cell:
+        X: 21
+        Y: 6
+      Terrain: 4
+    - Cell:
+        X: 22
+        Y: 6
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 6
+      Terrain: 4
+    - Cell:
+        X: 4
+        Y: 7
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 7
+      Terrain: 2
+    - Cell:
+        X: 7
+        Y: 7
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 7
+      Terrain: 1
+    - Cell:
+        X: 19
+        Y: 7
+      Terrain: 2
+    - Cell:
+        X: 22
+        Y: 7
+      Terrain: 4
+    - Cell:
+        X: 23
+        Y: 7
+      Terrain: 4
+    - Cell:
+        X: 0
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 1
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 2
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 3
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 4
+        Y: 8
+      Terrain: 7
+    - Cell:
+        X: 5
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 6
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 7
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 8
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 9
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 10
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 8
+      Terrain: 6
+    - Cell:
+        X: 13
+        Y: 8
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 8
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 8
+      Terrain: 2
+    - Cell:
+        X: 23
+        Y: 8
+      Terrain: 4
+    - Cell:
+        X: 0
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 1
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 2
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 3
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 4
+        Y: 9
+      Terrain: 7
+    - Cell:
+        X: 5
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 6
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 7
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 8
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 9
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 10
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 9
+      Terrain: 6
+    - Cell:
+        X: 14
+        Y: 9
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 9
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 9
+      Terrain: 2
+    - Cell:
+        X: 4
+        Y: 10
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 10
+      Terrain: 2
+    - Cell:
+        X: 7
+        Y: 10
+      Terrain: 2
+    - Cell:
+        X: 10
+        Y: 10
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 10
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 10
+      Terrain: 6
+    - Cell:
+        X: 16
+        Y: 10
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 10
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 10
+      Terrain: 1
+    - Cell:
+        X: 19
+        Y: 10
+      Terrain: 1
+    - Cell:
+        X: 4
+        Y: 11
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 11
+      Terrain: 2
+    - Cell:
+        X: 10
+        Y: 11
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 11
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 11
+      Terrain: 6
+    - Cell:
+        X: 16
+        Y: 11
+      Terrain: 2
+    - Cell:
+        X: 17
+        Y: 11
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 11
+      Terrain: 1
+    - Cell:
+        X: 3
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 4
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 5
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 8
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 12
+      Terrain: 7
+    - Cell:
+        X: 11
+        Y: 12
+      Terrain: 7
+    - Cell:
+        X: 12
+        Y: 12
+      Terrain: 7
+    - Cell:
+        X: 13
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 14
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 17
+        Y: 12
+      Terrain: 1
+    - Cell:
+        X: 4
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 8
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 13
+      Terrain: 7
+    - Cell:
+        X: 11
+        Y: 13
+      Terrain: 7
+    - Cell:
+        X: 12
+        Y: 13
+      Terrain: 7
+    - Cell:
+        X: 13
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 14
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 15
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 16
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 17
+        Y: 13
+      Terrain: 1
+    - Cell:
+        X: 4
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 8
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 14
+      Terrain: 7
+    - Cell:
+        X: 11
+        Y: 14
+      Terrain: 7
+    - Cell:
+        X: 12
+        Y: 14
+      Terrain: 7
+    - Cell:
+        X: 13
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 14
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 14
+      Terrain: 1
+    - Cell:
+        X: 22
+        Y: 14
+      Terrain: 2
+    - Cell:
+        X: 23
+        Y: 14
+      Terrain: 2
+    - Cell:
+        X: 0
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 1
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 4
+        Y: 15
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 15
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 15
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 15
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 15
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 15
+      Terrain: 6
+    - Cell:
+        X: 15
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 16
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 18
+        Y: 15
+      Terrain: 1
+    - Cell:
+        X: 22
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 23
+        Y: 15
+      Terrain: 2
+    - Cell:
+        X: 0
+        Y: 16
+      Terrain: 2
+    - Cell:
+        X: 5
+        Y: 16
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 16
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 16
+      Terrain: 1
+    - Cell:
+        X: 9
+        Y: 16
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 16
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 16
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 16
+      Terrain: 6
+    - Cell:
+        X: 13
+        Y: 16
+      Terrain: 2
+    - Cell:
+        X: 18
+        Y: 16
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 13
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 14
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 15
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 16
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 17
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 18
+        Y: 17
+      Terrain: 7
+    - Cell:
+        X: 19
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 20
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 21
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 22
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 23
+        Y: 17
+      Terrain: 6
+    - Cell:
+        X: 4
+        Y: 18
+      Terrain: 1
+    - Cell:
+        X: 10
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 11
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 12
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 13
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 14
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 15
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 16
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 17
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 18
+        Y: 18
+      Terrain: 7
+    - Cell:
+        X: 19
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 20
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 21
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 22
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 23
+        Y: 18
+      Terrain: 6
+    - Cell:
+        X: 4
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 5
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 6
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 7
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 12
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 13
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 19
+      Terrain: 1
+    - Cell:
+        X: 0
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 5
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 6
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 13
+        Y: 20
+      Terrain: 1
+    - Cell:
+        X: 14
+        Y: 20
+      Terrain: 1
+    - Cell:
+        X: 17
+        Y: 20
+      Terrain: 1
+    - Cell:
+        X: 18
+        Y: 20
+      Terrain: 1
+    - Cell:
+        X: 20
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 22
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 23
+        Y: 20
+      Terrain: 2
+    - Cell:
+        X: 0
+        Y: 21
+      Terrain: 2
+    - Cell:
+        X: 1
+        Y: 21
+      Terrain: 2
+    - Cell:
+        X: 19
+        Y: 21
+      Terrain: 2
+    - Cell:
+        X: 22
+        Y: 21
+      Terrain: 2
+    Buildings:
+    - Id: spawn1
+      Name: CROWN_BAY_SPAWN1
+      Headquarters: 0
+      Tier: 1
+      Owner: 0
+      Food: 50
+      Gold: 10
+      SupplyCapacity: 10
+      SpawnPoint: 1
+      TemplateId: village-spawn-4
+      SettlementTemplateId: village-spawn-4
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 0
+        Routes: []
+      Anchor:
+        X: 3
+        Y: 16
+      Members:
+      - X: 4
+        Y: 16
+      - X: 3
+        Y: 17
+      - X: 4
+        Y: 17
+      Guards: []
+      Decorations: []
+    - Id: spawn2
+      Name: CROWN_BAY_SPAWN2
+      Headquarters: 0
+      Tier: 1
+      Owner: 1
+      Food: 50
+      Gold: 10
+      SupplyCapacity: 10
+      SpawnPoint: 1
+      TemplateId: village-spawn-4
+      SettlementTemplateId: village-spawn-4
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 0
+        Routes: []
+      Anchor:
+        X: 3
+        Y: 3
+      Members:
+      - X: 4
+        Y: 3
+      - X: 3
+        Y: 4
+      - X: 4
+        Y: 4
+      Guards: []
+      Decorations: []
+    - Id: spawn3
+      Name: CROWN_BAY_SPAWN3
+      Headquarters: 0
+      Tier: 1
+      Owner: 2
+      Food: 50
+      Gold: 10
+      SupplyCapacity: 10
+      SpawnPoint: 1
+      TemplateId: village-spawn-4
+      SettlementTemplateId: village-spawn-4
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 0
+        Routes: []
+      Anchor:
+        X: 18
+        Y: 12
+      Members:
+      - X: 19
+        Y: 12
+      - X: 18
+        Y: 13
+      - X: 19
+        Y: 13
+      Guards: []
+      Decorations: []
+    - Id: town
+      Name: CROWN_BAY_TOWN
+      Headquarters: 0
+      Tier: 1
+      Owner: 0
+      Food: 40
+      Gold: 20
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: fold-bay-town-l-12
+      SettlementTemplateId: fold-bay-town
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: bay-town
+          MutexGroup: 
+          Stages:
+          - Id: bay-town-1
+            Name: CROWN_ANSE_TOWN_UPGRADE_1
+            Description: CROWN_BAY_LEVEL_1
+            PreviousStageId: 
+            NextStageId: bay-town-2
+            VisualId: bay-town-1
+            Level: 1
+            Food: 0
+            Gold: 0
+            Effects:
+            - Id: bay-town-1-Food
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 30
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+            - Id: bay-town-1-Gold
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 5
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+          - Id: bay-town-2
+            Name: CROWN_ANSE_TOWN_UPGRADE_2
+            Description: CROWN_BAY_LEVEL_2
+            PreviousStageId: bay-town-1
+            NextStageId: 
+            VisualId: bay-town-2
+            Level: 2
+            Food: 0
+            Gold: 0
+            Effects:
+            - Id: bay-town-2-Food
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 60
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+            - Id: bay-town-2-Gold
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 10
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 8
+        Y: 17
+      Members:
+      - X: 9
+        Y: 17
+      - X: 8
+        Y: 18
+      - X: 9
+        Y: 18
+      - X: 8
+        Y: 19
+      - X: 9
+        Y: 19
+      - X: 10
+        Y: 19
+      - X: 11
+        Y: 19
+      - X: 8
+        Y: 20
+      - X: 9
+        Y: 20
+      - X: 10
+        Y: 20
+      - X: 11
+        Y: 20
+      Guards: []
+      Decorations: []
+    - Id: heal
+      Name: CROWN_BAY_HEAL
+      Headquarters: 0
+      Tier: 1
+      Owner: -1
+      Food: 20
+      Gold: 10
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: anse-hospital-4
+      SettlementTemplateId: anse-hospital
+      SettlementMenu:
+        BonusKind: 3
+        MaxRoutes: 1
+        Routes:
+        - Id: anse-hospital
+          MutexGroup: 
+          Stages:
+          - Id: anse-hospital-1
+            Name: CROWN_ANSE_BONUS_hospital_1
+            Description: CROWN_ANSE_BONUS_hospital_Description_1
+            PreviousStageId: 
+            NextStageId: anse-hospital-2
+            VisualId: anse-hospital-1
+            Level: 1
+            Food: 60
+            Gold: 25
+            Effects:
+            - Id: bonus-hp
+              Kind: 1
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 3
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+          - Id: anse-hospital-2
+            Name: CROWN_ANSE_BONUS_hospital_2
+            Description: CROWN_ANSE_BONUS_hospital_Description_2
+            PreviousStageId: anse-hospital-1
+            NextStageId: 
+            VisualId: anse-hospital-2
+            Level: 2
+            Food: 100
+            Gold: 40
+            Effects:
+            - Id: bonus-hp
+              Kind: 1
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 5
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 8
+        Y: 10
+      Members:
+      - X: 9
+        Y: 10
+      - X: 8
+        Y: 11
+      - X: 9
+        Y: 11
+      Guards: []
+      Decorations: []
+    - Id: recruit
+      Name: CROWN_BAY_RECRUIT
+      Headquarters: 0
+      Tier: 1
+      Owner: -1
+      Food: 20
+      Gold: 10
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: anse-recruitment-4
+      SettlementTemplateId: anse-recruitment
+      SettlementMenu:
+        BonusKind: 1
+        MaxRoutes: 1
+        Routes:
+        - Id: anse-recruitment
+          MutexGroup: 
+          Stages:
+          - Id: anse-recruitment-1
+            Name: CROWN_ANSE_BONUS_recruitment_1
+            Description: CROWN_ANSE_BONUS_recruitment_Description_1
+            PreviousStageId: 
+            NextStageId: anse-recruitment-2
+            VisualId: anse-recruitment-1
+            Level: 1
+            Food: 60
+            Gold: 25
+            Effects:
+            - Id: bonus-food
+              Kind: 1
+              Resource: 0
+              Attribute: 10
+              Operation: 1
+              Amount: -8
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+            - Id: bonus-gold
+              Kind: 1
+              Resource: 0
+              Attribute: 11
+              Operation: 1
+              Amount: -8
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+          - Id: anse-recruitment-2
+            Name: CROWN_ANSE_BONUS_recruitment_2
+            Description: CROWN_ANSE_BONUS_recruitment_Description_2
+            PreviousStageId: anse-recruitment-1
+            NextStageId: 
+            VisualId: anse-recruitment-2
+            Level: 2
+            Food: 100
+            Gold: 40
+            Effects:
+            - Id: bonus-food
+              Kind: 1
+              Resource: 0
+              Attribute: 10
+              Operation: 1
+              Amount: -12
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+            - Id: bonus-gold
+              Kind: 1
+              Resource: 0
+              Attribute: 11
+              Operation: 1
+              Amount: -12
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 13
+        Y: 10
+      Members:
+      - X: 14
+        Y: 10
+      - X: 13
+        Y: 11
+      - X: 14
+        Y: 11
+      Guards: []
+      Decorations: []
+    - Id: west
+      Name: CROWN_BAY_WEST
+      Headquarters: 0
+      Tier: 1
+      Owner: 1
+      Food: 30
+      Gold: 15
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: anse-village-east-4
+      SettlementTemplateId: anse-village
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: anse-farm
+          MutexGroup: 
+          Stages:
+          - Id: anse-farm-1
+            Name: CROWN_ANSE_VISUAL_anse-farm
+            Description: CROWN_ANSE_DESC_anse-farm
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-farm
+            Level: 1
+            Food: 0
+            Gold: 30
+            Effects:
+            - Id: farm-income
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 20
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+        - Id: anse-trade
+          MutexGroup: 
+          Stages:
+          - Id: anse-trade-1
+            Name: CROWN_ANSE_VISUAL_anse-trade
+            Description: CROWN_ANSE_DESC_anse-trade
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-trade
+            Level: 1
+            Food: 60
+            Gold: 0
+            Effects:
+            - Id: trade-income
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 10
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 1
+        Y: 12
+      Members:
+      - X: 2
+        Y: 12
+      - X: 1
+        Y: 13
+      - X: 2
+        Y: 13
+      Guards: []
+      Decorations: []
+    - Id: pine
+      Name: CROWN_BAY_PINE
+      Headquarters: 0
+      Tier: 1
+      Owner: 1
+      Food: 30
+      Gold: 15
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: anse-village-west-4
+      SettlementTemplateId: anse-village
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: anse-farm
+          MutexGroup: 
+          Stages:
+          - Id: anse-farm-1
+            Name: CROWN_ANSE_VISUAL_anse-farm
+            Description: CROWN_ANSE_DESC_anse-farm
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-farm
+            Level: 1
+            Food: 0
+            Gold: 30
+            Effects:
+            - Id: farm-income
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 20
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+        - Id: anse-trade
+          MutexGroup: 
+          Stages:
+          - Id: anse-trade-1
+            Name: CROWN_ANSE_VISUAL_anse-trade
+            Description: CROWN_ANSE_DESC_anse-trade
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-trade
+            Level: 1
+            Food: 60
+            Gold: 0
+            Effects:
+            - Id: trade-income
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 10
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 8
+        Y: 5
+      Members:
+      - X: 9
+        Y: 5
+      - X: 8
+        Y: 6
+      - X: 9
+        Y: 6
+      Guards: []
+      Decorations: []
+    - Id: stone
+      Name: CROWN_BAY_STONE
+      Headquarters: 0
+      Tier: 1
+      Owner: 2
+      Food: 30
+      Gold: 15
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: anse-village-west-4
+      SettlementTemplateId: anse-village
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: anse-farm
+          MutexGroup: 
+          Stages:
+          - Id: anse-farm-1
+            Name: CROWN_ANSE_VISUAL_anse-farm
+            Description: CROWN_ANSE_DESC_anse-farm
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-farm
+            Level: 1
+            Food: 0
+            Gold: 30
+            Effects:
+            - Id: farm-income
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 20
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+        - Id: anse-trade
+          MutexGroup: 
+          Stages:
+          - Id: anse-trade-1
+            Name: CROWN_ANSE_VISUAL_anse-trade
+            Description: CROWN_ANSE_DESC_anse-trade
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: anse-trade
+            Level: 1
+            Food: 60
+            Gold: 0
+            Effects:
+            - Id: trade-income
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 10
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 20
+        Y: 10
+      Members:
+      - X: 21
+        Y: 10
+      - X: 20
+        Y: 11
+      - X: 21
+        Y: 11
+      Guards: []
+      Decorations: []
+    - Id: farm
+      Name: CROWN_BAY_FARM
+      Headquarters: 0
+      Tier: 1
+      Owner: -1
+      Food: 5
+      Gold: 5
+      SupplyCapacity: 5
+      SpawnPoint: 0
+      TemplateId: village-cross-farm-5
+      SettlementTemplateId: forest-farm
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: mill
+          MutexGroup: 
+          Stages:
+          - Id: mill-1
+            Name: CROWN_SETTLEMENT_VISUAL_mill
+            Description: CROWN_FOREST_UPGRADE_mill
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: mill
+            Level: 1
+            Food: 0
+            Gold: 60
+            Effects:
+            - Id: mill-income
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 40
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+        - Id: post
+          MutexGroup: 
+          Stages:
+          - Id: post-1
+            Name: CROWN_SETTLEMENT_VISUAL_post
+            Description: CROWN_FOREST_UPGRADE_post
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: post
+            Level: 1
+            Food: 120
+            Gold: 0
+            Effects:
+            - Id: post-income
+              Kind: 0
+              Resource: 1
+              Attribute: 0
+              Operation: 0
+              Amount: 20
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 15
+        Y: 6
+      Members:
+      - X: 14
+        Y: 6
+      - X: 16
+        Y: 6
+      - X: 15
+        Y: 5
+      - X: 15
+        Y: 7
+      Guards: []
+      Decorations: []
+    - Id: village
+      Name: CROWN_BAY_VILLAGE
+      Headquarters: 0
+      Tier: 1
+      Owner: 2
+      Food: 30
+      Gold: 15
+      SupplyCapacity: 10
+      SpawnPoint: 0
+      TemplateId: fold-bay-village-4
+      SettlementTemplateId: fold-bay-village
+      SettlementMenu:
+        BonusKind: 0
+        MaxRoutes: 1
+        Routes:
+        - Id: bay-port
+          MutexGroup: 
+          Stages:
+          - Id: bay-port-1
+            Name: CROWN_BAY_PORT
+            Description: CROWN_BAY_PORT_DESC
+            PreviousStageId: 
+            NextStageId: 
+            VisualId: bay-port
+            Level: 1
+            Food: 60
+            Gold: 30
+            Effects:
+            - Id: bay-port-Food
+              Kind: 0
+              Resource: 0
+              Attribute: 0
+              Operation: 0
+              Amount: 20
+              Filter:
+                AllTags: 0
+                AnyTags: 0
+                ExcludedTags: 0
+                IncludedUnitIds: []
+                ExcludedUnitIds: []
+      Anchor:
+        X: 15
+        Y: 19
+      Members:
+      - X: 16
+        Y: 19
+      - X: 15
+        Y: 20
+      - X: 16
+        Y: 20
+      Guards: []
+      Decorations: []
+    Units:
+    - UnitId: Empire_Spearman
+      Owner: 0
+      Cell:
+        X: 4
+        Y: 15
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Spearman
+      Owner: 0
+      Cell:
+        X: 8
+        Y: 13
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Spearman
+      Owner: 0
+      Cell:
+        X: 9
+        Y: 15
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Archer
+      Owner: 0
+      Cell:
+        X: 5
+        Y: 16
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Archer
+      Owner: 0
+      Cell:
+        X: 12
+        Y: 19
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Spearman
+      Owner: 1
+      Cell:
+        X: 4
+        Y: 5
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Archer
+      Owner: 1
+      Cell:
+        X: 5
+        Y: 4
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Spearman
+      Owner: 2
+      Cell:
+        X: 15
+        Y: 13
+      Hp: -1
+      Shield: -1
+    - UnitId: Empire_Archer
+      Owner: 2
+      Cell:
+        X: 19
+        Y: 14
+      Hp: -1
+      Shield: -1
   TerrainArt:
   - Id: plain-base
     Name: "\u5E73\u5730 \xB7 \u57FA\u7840"
@@ -14898,6 +16716,109 @@ MonoBehaviour:
       GroundCutouts: []
       Strokes: []
       Width: 0.3
+  - Id: fold-bay-town-l-12
+    Name: CROWN_BAY_TOWN
+    SpriteKey: Crown_FoldBay_Town_Empire_0
+    Headquarters: 0
+    Faction: 0
+    Tier: 1
+    UseMapGround: 1
+    UseChromaMatte: 0
+    Footprint:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    - X: 0
+      Y: 2
+    - X: 1
+      Y: 2
+    - X: 2
+      Y: 2
+    - X: 3
+      Y: 2
+    - X: 0
+      Y: 3
+    - X: 1
+      Y: 3
+    - X: 2
+      Y: 3
+    - X: 3
+      Y: 3
+    ModelSize: {x: 4.4, y: 4.4}
+    ModelOffset: {x: 1.5, y: 1.5}
+    Occluders:
+    - serializedVersion: 2
+      x: 0.05
+      y: 0.08
+      width: 0.4
+      height: 0.84
+    - serializedVersion: 2
+      x: 0.45
+      y: 0.08
+      width: 0.5
+      height: 0.36
+    OwnershipTintRegions:
+    - serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    OwnershipTintStraw: 0
+    ClothBrightness: 1
+    RoadGroundRegions: []
+    Roads:
+      Points: []
+      Links: []
+      Exits: 
+      GroundCutouts: []
+      Strokes: []
+      Width: 0.24
+  - Id: fold-bay-village-4
+    Name: CROWN_BAY_VILLAGE
+    SpriteKey: Crown_FoldBay_Village_Empire_0
+    Headquarters: 0
+    Faction: 0
+    Tier: 1
+    UseMapGround: 1
+    UseChromaMatte: 0
+    Footprint:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    ModelSize: {x: 2.2, y: 2.2}
+    ModelOffset: {x: 0.5, y: 0.5}
+    Occluders:
+    - serializedVersion: 2
+      x: 0.05
+      y: 0.08
+      width: 0.9
+      height: 0.84
+    OwnershipTintRegions:
+    - serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    OwnershipTintStraw: 0
+    ClothBrightness: 1
+    RoadGroundRegions: []
+    Roads:
+      Points: []
+      Links: []
+      Exits: 
+      GroundCutouts: []
+      Strokes: []
+      Width: 0.24
   SettlementShadows:
   - SpriteKey: Crown_HQ_1
     IncludeProjection: 0

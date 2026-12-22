@@ -219,6 +219,8 @@ namespace HighLevelWar
                         foreach(string id in preview.FinalStages)foreach(var route in m_Session.EditingMenu.Routes)
                         {
                             var stage=route.Stages.Find(s=>s.Id==id);if(stage?.Effects==null)continue;
+                            int rate=CrownPortRules.Rate(stage);
+                            if(rate>0)descriptions.Add(LocApi.GetLocText("CROWN_PORT_RATE",rate));
                             foreach(var effect in stage.Effects)descriptions.Add(CrownSettlementEffectText.Description(effect));
                         }
                         m_View.Simulation.text+="\n"+BbxCommon.LocApi.GetLocText("CROWN_MENU_FinalEffects",descriptions.Count==0?BbxCommon.LocApi.GetLocText("CROWN_MENU_None"):string.Join("\n",descriptions));

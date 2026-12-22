@@ -11,6 +11,8 @@ namespace HighLevelWar
         public bool Placeholder,SharedGrassEdges,UseSharedTransitions;
         public float RoadWidth=.24f;
         public Vector2 DrawSize,DrawOffset;
+        // Normalized from the top-left of the common draw rectangle. Visual shoreline only.
+        public Vector2[] PierMouths=Array.Empty<Vector2>();
         public CrownWholeSettlementAppearance[] Models=Array.Empty<CrownWholeSettlementAppearance>();
         public CrownWholeSettlementAppearance[] UnoccupiedModels=Array.Empty<CrownWholeSettlementAppearance>();
         public CrownSettlementRoadNode[] RoadNodes=Array.Empty<CrownSettlementRoadNode>();
@@ -54,6 +56,9 @@ namespace HighLevelWar
         public void Validate(string source)
         {
             if(Version!=2||string.IsNullOrWhiteSpace(LayoutId)||!float.IsFinite(RoadWidth)||RoadWidth<.08f||RoadWidth>.8f||Models==null||RoadNodes==null||RoadLinks==null||RoadPaths==null||!Finite(DrawSize)||!Finite(DrawOffset)||DrawSize.x<0||DrawSize.y<0||(DrawSize.x>0)!=(DrawSize.y>0))throw new ArgumentException("Invalid whole settlement JSON: "+source);
+            PierMouths??=Array.Empty<Vector2>();
+            foreach(var p in PierMouths)
+                if(!Finite(p)||p.x<0||p.x>1||p.y<0||p.y>1)throw new ArgumentException("Invalid pier mouth: "+source);
             var ids=new HashSet<string>(StringComparer.Ordinal);
             foreach(var model in Models)
             {

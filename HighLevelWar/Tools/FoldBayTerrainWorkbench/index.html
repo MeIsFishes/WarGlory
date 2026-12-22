@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折湾港 · 地形工作台</title><style>/*styles*/</style></head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M3 13h38M5 26V10h4v4m26 0v-4h4v16M6 25h6a10 10 0 0 1 20 0h7M2 30q5-4 10 0t10 0 10 0 10 0M5 36q4-3 8 0t9 0 9 0 8 0"/></svg>
+  <h1>折湾港</h1><span class="subtitle">地形工作台</span>
+  <div class="actions"><button id="reset" title="重置渲染参数"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>重置参数</button>
+  <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出全图</button></div>
+</header>
+<main>
+ <section class="workspace">
+  <nav aria-label="快速定位"><div class="group" id="spots">
+    <button data-pos="range" class="active">山地</button><button data-pos="river">沿河</button><button data-pos="all">全图</button><button data-pos="north">北湾</button><button data-pos="center">中桥</button><button data-pos="port">双港</button>
+  </div><span id="coords"></span></nav>
+  <div id="stage">
+   <canvas id="screen" aria-label="折湾港帝国地表，可拖动或滚轮缩放"></canvas>
+   <div id="wait">正在采样帝国地表…</div>
+   <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="percent" title="恢复原始比例"></button><button id="plus" aria-label="放大">＋</button></div>
+  </div>
+  <footer><span id="hint"></span><span id="dimensions"></span></footer>
+ </section>
+ <aside>
+  <div class="group" id="panels"><button data-panel="mountains" class="active">山体</button><button data-panel="water">河流与水岸</button></div>
+  <section id="mountains">
+    <div class="intro"><h2>山地塑形</h2><span id="mountCount" class="badge"></span></div>
+    <div class="group" id="shapes"><button data-shape="peak" class="active">单峰</button><button data-shape="spine">长脊</button><button data-shape="original">折湾港</button></div>
+    <p class="note">点击或划过格子增删山地，松开后重建山体。道路、水域和据点保留。</p>
+    <div class="group" id="tools"><button data-tool="brush" class="active">增删格</button><button data-tool="move">平移</button></div>
+    <div class="edits"><button id="undo">撤销</button><button id="empty">清空山地</button></div>
+    <h3><svg viewBox="0 0 24 24"><path d="M2 18l7-13 5 9 3-5 5 9zM6 11l3 2 3-2"/></svg>山体参数</h3>
+    <label>山峰高度<output for="relief"></output><input id="relief" type="range" min="40" max="145" value="97"></label>
+    <label>岩壁起伏<output for="crags"></output><input id="crags" type="range" min="0" max="180" value="100"></label>
+    <label>积雪线<output for="snow"></output><input id="snow" type="range" min="35" max="430" value="189"></label>
+    <button id="seed">换一组峰脊</button>
+  </section>
+  <section id="water" hidden>
+  <div class="intro"><h2>河流与水岸</h2><span class="badge">帝国地表</span></div>
+  <div class="group" id="mode"><button data-mode="river" class="active">合成</button><button data-mode="distance">岸距</button><button data-mode="ground">底材</button></div>
+  <p id="about"></p>
+  <section id="sliders">
+    <h3><svg viewBox="0 0 24 24"><path d="M2 8q3-4 7 0t7 0 6 0M2 13q3-4 7 0t7 0 6 0M2 18q3-4 7 0t7 0 6 0"/></svg>水面</h3>
+    <label>水纹强度<output for="ripple"></output><input id="ripple" type="range" max="180" value="81"></label>
+    <label>浅水宽度<output for="shelf"></output><input id="shelf" type="range" min="8" max="86" value="42"></label>
+    <h3><svg viewBox="0 0 24 24"><path d="M2 18l7-13 5 9 3-5 5 9zM6 11l3 2 3-2"/></svg>河岸</h3>
+    <label>岸线起伏<output for="bend"></output><input id="bend" type="range" max="150" value="108"></label>
+    <label>土岸厚度<output for="bank"></output><input id="bank" type="range" min="20" max="180" value="98"></label>
+    <label>草石密度<output for="props"></output><input id="props" type="range" max="100" value="61"></label>
+  </section>
+  </section>
+  <div class="options"><label><input type="checkbox" id="sites" checked>显示据点</label><label><input type="checkbox" id="grid">逻辑格网</label></div>
+ </aside>
+</main><script>'use strict';
+/*source*/
+</script></body></html>

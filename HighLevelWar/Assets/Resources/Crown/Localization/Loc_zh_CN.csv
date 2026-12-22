@@ -2883,3 +2883,22 @@ CROWN_REPORT_WIN,胜利
 CROWN_REPORT_LOSS,战败
 CROWN_REPORT_REASON,队伍 {0} 获胜　·　{1}
 CROWN_REPORT_COUNT,{0} 位参战者　/　{1} 支队伍
+CROWN_BAY_MAP,折湾港
+CROWN_BAY_DESC,西南守港方先手，西北和东岸联军分攻。中桥宽三格，两翼各一格。升级港口可从同一水域的其他港口获得黄金。
+CROWN_BAY_TOWN,折湾港城
+CROWN_BAY_VILLAGE,沿海渔村
+CROWN_BAY_PORT,灯塔渔港
+CROWN_BAY_PORT_DESC,每回合增加20食物，每个水路连通的其他港口另加10黄金，受本港繁荣加成。
+CROWN_BAY_LEVEL_1,城防提高15，升级城镇射击。每个连通港另加10黄金。
+CROWN_BAY_LEVEL_2,城防累计提高30，再次升级城镇射击。每个连通港共加20黄金。
+CROWN_BAY_WEST,苇村
+CROWN_BAY_PINE,松村
+CROWN_BAY_STONE,石村
+CROWN_BAY_FARM,十字农庄
+CROWN_BAY_SPAWN1,西南土堡
+CROWN_BAY_SPAWN2,西北土堡
+CROWN_BAY_SPAWN3,东岸土堡
+CROWN_BAY_HEAL,医馆
+CROWN_BAY_RECRUIT,征募所
+CROWN_PORT_LINKS,连通 {0} 港 × {1} 金，含繁荣共 +{2} 金
+CROWN_PORT_RATE,每连通一个其他港口 +{0} 黄金，受本港繁荣加成

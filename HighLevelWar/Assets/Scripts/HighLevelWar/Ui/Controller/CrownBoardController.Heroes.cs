@@ -8,13 +8,11 @@ namespace HighLevelWar
         private int m_HeroMenuPlayer=-1;
         private void InitHeroRecruitment()
         {
-            m_View.Hero.onClick.AddListener(OpenHeroMenu);
-
             m_View.VillageHeroRecruit.onClick.AddListener(()=>OpenHeroRecruitment(villageActionId,null));
         }
         private void OpenHeroMenu()
         {
-            if(m_View.HeroMenu.gameObject.activeSelf){Dropdown.Dismiss();return;}
+            if(m_View.HeroMenu.gameObject.activeSelf){Dropdown.Open();return;}
             var state=component?.State;
             if(state==null || state.Phase==CrownPhase.Finished || component.UiBlockers>component.NonPausingUiBlockers)return;
             int player=CrownObserver.PanelPlayer(state);
@@ -97,9 +95,8 @@ namespace HighLevelWar
             PositionHeroMenu();var canvas=m_View.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             var preview=UiApi.GetUiController<CrownHeroPreviewController>();
             var screenPoint=UiApi.PointerScreenPosition;
-            bool inside=RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m_View.Hero.transform,screenPoint,camera) ||
-                RectTransformUtility.RectangleContainsScreenPoint(m_View.HeroMenu,screenPoint,camera) || preview.ContainsPointerFor(m_View.HeroMenu,camera);
-            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
+            bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.HeroMenu,screenPoint,camera) || preview.ContainsPointerFor(m_View.HeroMenu,camera);
+            Dropdown.TrackPointer((RectTransform)m_View.Hero.transform,camera,inside,deltaTime);
             if(Dropdown.Update(deltaTime))CloseHeroMenu();else PositionHeroMenu();
         }
         private void CloseHeroMenu()

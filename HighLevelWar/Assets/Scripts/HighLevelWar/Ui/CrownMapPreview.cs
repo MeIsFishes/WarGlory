@@ -16,6 +16,7 @@ namespace HighLevelWar
     {
         private readonly Material terrain,village,matte,unit;
         private readonly Mesh quad;
+        private readonly CrownMountainSurface mountains=new();
         private readonly Vector2[] uv=new Vector2[4];
         private Texture2D pixels;
         private string portraitKey;
@@ -54,7 +55,7 @@ namespace HighLevelWar
             GL.PushMatrix();
             try
             {
-                layout=CrownTerrainAdapter.Build(map,catalog);layout.Bind(terrain);
+                layout=CrownTerrainAdapter.Build(map,catalog);layout.Bind(terrain,mountains);
                 terrain.SetMatrix("_WorldToMap",Matrix4x4.TRS(new Vector3(-(map.Width-1)*24,(map.Height-1)*24,0),Quaternion.identity,new Vector3(48,48,1)));
                 terrain.SetVector("_PreviewCell",Vector4.zero);
                 RenderTexture.active=target;GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
@@ -180,6 +181,7 @@ namespace HighLevelWar
         public void Dispose()
         {
             Destroy(Sprite);Sprite=null;Destroy(pixels);pixels=null;
+            mountains.Dispose();
             Destroy(quad);Destroy(terrain);Destroy(village);Destroy(matte);Destroy(unit);
         }
         private static void Destroy(UnityEngine.Object value)

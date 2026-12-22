@@ -48,6 +48,7 @@ namespace HighLevelWar
         public UnityEngine.EventSystems.EventTrigger MapInput;
         public Button Tools;
         public Button Technology,Headquarters,UnitOverview;
+        public UiEventListener HeadquartersHover,HeroHover,TechnologyHover,UnitOverviewHover;
         public RectTransform HeadquartersMenu,HeadquartersCost;
         public Button HeadquartersUpgradeAction;
         public UiEventListener HeadquartersUpgradeHover;

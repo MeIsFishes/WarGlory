@@ -158,6 +158,8 @@ namespace HighLevelWar
                         var skin=graphic.gameObject.AddComponent<UiCrownSurface>();
                         skin.Control=button;
                         skin.Label=label;
+                        if(button.TryGetComponent<UiChoiceButton>(out var choice) && choice.Arrow!=null)
+                            skin.HoverStyle=UiCrownSurface.HighlightStyle.TintOnly;
                         skin.Primary=button.name is "Start" or "Skirmish" or "Retry" or "EndTurn" or "Confirm" or "KeepDisplay";
                     }
                     else

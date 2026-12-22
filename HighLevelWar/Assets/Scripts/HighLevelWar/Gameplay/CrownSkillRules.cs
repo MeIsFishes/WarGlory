@@ -692,6 +692,7 @@ namespace HighLevelWar
                                 if(!enemyInArea)continue;
                             }
                             if(TargetError(area,target)!=null)continue;
+                            if(skill.AiPolicy==ECrownSkillAiPolicy.Charge && !ChargeLandingAllowed(area))continue;
                         }
                         finally{area.CollectToPool();}
                         if(skill.SkillType==ECrownSkillType.Heal && target!=null &&

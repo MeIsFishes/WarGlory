@@ -11,6 +11,16 @@ namespace HighLevelWar
         private string headquartersUpgradeProblem;
         protected override CrownDropdownController ActiveDropdown=>villageFromToolbar?headquartersDropdown:Dropdown;
 
+        private static void BindToolbarMenu(UnityEngine.UI.Button button,UiEventListener hover,UnityEngine.Events.UnityAction open)
+        {
+            hover.AddCallback(EUiEvent.PointerEnter,e=>
+            {
+                if(!e.dragging && button.IsInteractable())open();
+            });
+            // Submit and touch can enter without a preceding mouse hover.
+            button.onClick.AddListener(open);
+        }
+
         private void PositionHeadquartersDropdown()
         {
             var panel=m_View.HeadquartersMenu;

@@ -12,6 +12,8 @@ namespace HighLevelWar
         IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler,
         ISelectHandler, IDeselectHandler
     {
+        public enum HighlightStyle { EdgeMarks, TintOnly }
+        public HighlightStyle HoverStyle;
         public Button Control;
         public TextMeshProUGUI Label;
         public bool Primary;
@@ -117,7 +119,7 @@ namespace HighLevelWar
             Strip(hi-4,center,2,2,top,mid);
             Strip(center,lo+4,2,2,mid,bottom);
             Strip(lo+4,lo+2,2,4,bottom,Color.Lerp(bottom,Color.black,.35f));
-            if(t<=0)return;
+            if(t<=0 || HoverStyle==HighlightStyle.TintOnly)return;
             Color gold=new Color32(255,221,150,255);gold.a=t;
             for(int side=-1;side<=1;side+=2)
             {

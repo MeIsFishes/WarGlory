@@ -722,8 +722,22 @@ namespace HighLevelWar.Editor
                         state.Armies[0].Info.Faction=f<0?CrownFaction.Empire:(CrownFaction)f;
                         CrownTerritoryRules.Refresh(state);
                         using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
-                        layout.Factions.Update(state);layout.Bind(material);layout.BindRocks(rock,material);
-                        rock.SetMatrix("_WorldToMap",Matrix4x4.identity);camera.Render();RenderTexture.active=target;
+                        layout.Factions.Update(state);layout.Bind(material);
+                        if(type==CrownTerrain.Hill)
+                        {
+                            layout.BindRocks(rock,material);
+                            rock.SetMatrix("_WorldToMap",Matrix4x4.identity);camera.Render();
+                        }
+                        else
+                        {
+                            var mountain=material.GetTexture("_RangeTex") as Texture2D;
+                            Check(layout.IsRangeCell(placement.Cell) && mountain!=null && mountain.mipmapCount>1 && !mountain.isReadable,
+                                "isolated mountain generates a mipmapped surface");
+                            layout.Bind(material);
+                            Check(material.GetTexture("_RangeTex")==mountain,"unchanged mountain surface is reused");
+                            Graphics.Blit(mountain,target);
+                        }
+                        RenderTexture.active=target;
                         image.ReadPixels(new Rect(0,0,400,400),0,0);image.Apply();var pixels=image.GetPixels32();
                         string name=f<0?"Neutral":((CrownFaction)f).ToString();int visible=0;long error=0;
                         for(int i=0;i<pixels.Length;i++)
@@ -731,9 +745,9 @@ namespace HighLevelWar.Editor
                             if(pixels[i].r>10 && pixels[i].g>10)visible++;
                             if(reference!=null)error+=Math.Abs(pixels[i].r-reference[i].r)+Math.Abs(pixels[i].g-reference[i].g)+Math.Abs(pixels[i].b-reference[i].b);
                         }
-                        Check(visible>1000,"native SpriteRenderer draws visible rock "+type+"/"+name);
+                        Check(visible>1000,"visible terrain relief "+type+"/"+name);
                         if(reference==null)reference=pixels;
-                        else Check(error/(pixels.Length*3f*255)<.01f,"native rock matches neutral fallback "+type+"/"+name);
+                        else Check(error/(pixels.Length*3f*255)<.01f,"relief matches neutral fallback "+type+"/"+name);
                         File.WriteAllBytes(Output+"fallback-"+type+"-"+name+".png",image.EncodeToPNG());
                     }
                 }

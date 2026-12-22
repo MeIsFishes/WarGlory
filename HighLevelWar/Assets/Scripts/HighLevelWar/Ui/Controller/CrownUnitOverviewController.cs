@@ -68,10 +68,10 @@ namespace HighLevelWar
                 list.GetItem<CrownGlobalBonusIconController>(i).Bind(m_Bonuses[i]);
             return m_Bonuses.Count>0?height+12:0;
         }
-        internal void Preview(string unitId,CrownUnitBonusRowController row)
+        internal void Preview(string unitId,CrownUnitBonusRowController row,RectTransform source)
         {
             if(!IsShown() || Dropdown.IsClosing || unitId==null)return;
-            UiApi.GetUiController<CrownHeroPreviewController>().Open(m_Battle,m_View.Panel,unitId,m_Player,(RectTransform)row.transform,row);
+            UiApi.GetUiController<CrownHeroPreviewController>().Open(m_Battle,m_View.Panel,unitId,m_Player,source,row);
         }
         private void Layout()
         {
@@ -89,14 +89,13 @@ namespace HighLevelWar
             var preview=UiApi.GetUiController<CrownHeroPreviewController>();
             var point=UiApi.PointerScreenPosition;
             bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,point,camera) ||
-                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,point,camera) ||
                 preview.ContainsPointerFor(m_View.Panel,camera);
             if(CrownPreferences.Pressed(CrownHotkey.Cancel))
             {
                 if(preview.CancelFor(m_View.Panel))return;
                 Dismiss();
             }
-            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
+            Dropdown.TrackPointer(m_Trigger,camera,inside,deltaTime);
             if(Dropdown.Update(deltaTime))Hide();
             else Layout();
         }

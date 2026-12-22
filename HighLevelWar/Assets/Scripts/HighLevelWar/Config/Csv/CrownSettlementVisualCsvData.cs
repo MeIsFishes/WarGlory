@@ -9,7 +9,7 @@ namespace HighLevelWar
     {
         public string Id, DisplayName, ModelSpriteKey, DemolitionAnimationId, UpgradeFromVisualId;
         public string RouteId, MutexGroup, SettlementAttackId, IconKey;
-        public int Level, DefenseBonus;
+        public int Level, DefenseBonus, ConnectedPortGold;
         public Vector2 DrawSize;
         public override string GetDataGroup() => "Crown";
         public override string[] GetTableNames() => new[] { "CrownSettlementVisualCsvData" };
@@ -26,9 +26,11 @@ namespace HighLevelWar
             SettlementAttackId=GetStringFromKey(nameof(SettlementAttackId),"");
             if(!string.IsNullOrEmpty(GetStringFromKey(nameof(DefenseBonus),"")))
                 DefenseBonus=ParseIntFromKey(nameof(DefenseBonus));
+            if(!string.IsNullOrEmpty(GetStringFromKey(nameof(ConnectedPortGold),"")))
+                ConnectedPortGold=ParseIntFromKey(nameof(ConnectedPortGold));
             DrawSize = ParseVector2FromKey(nameof(DrawSize));
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(RouteId) || Level < 1 ||
-                DefenseBonus<0 || !float.IsFinite(DrawSize.x) || !float.IsFinite(DrawSize.y) || DrawSize.x <= 0 || DrawSize.y <= 0)
+                DefenseBonus<0 || ConnectedPortGold<0 || !float.IsFinite(DrawSize.x) || !float.IsFinite(DrawSize.y) || DrawSize.x <= 0 || DrawSize.y <= 0)
                 throw new ArgumentException("Invalid settlement visual: " + Id);
             DataApi.SetData(Id, this);
         }

@@ -20,3 +20,5 @@ anse-armorer,CROWN_ANSE_BONUS_armorer,anse-armorer-4,20,10,2,true,Square,anse-ar
 hq-desert-nomads-1,CROWN_HEADQUARTERS_DNM_1_DISPLAYNAME,hq-desert-nomads-1,50,10,0,false,Square,,,0,true,,0,,,
 hq-desert-nomads-2,CROWN_HEADQUARTERS_DNM_2_DISPLAYNAME,hq-desert-nomads-2,50,10,0,false,Square,,,0,true,,0,,,
 hq-desert-nomads-3,CROWN_HEADQUARTERS_DNM_3_DISPLAYNAME,hq-desert-nomads-3,50,10,0,false,Square,,,0,true,,0,,,
+fold-bay-town,CROWN_BAY_TOWN,fold-bay-town-l-12,40,20,2,true,Corner,bay-town-1;bay-town-2,1;2,1,true,,30,Anse_Town_Shot,true,CROWN_SETTLEMENT_TOWN_TYPE
+fold-bay-village,CROWN_BAY_VILLAGE,fold-bay-village-4,30,15,1,true,Square,bay-port,0;0,1,true,,0,,,

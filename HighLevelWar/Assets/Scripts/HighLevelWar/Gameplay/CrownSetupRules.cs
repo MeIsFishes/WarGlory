@@ -193,7 +193,22 @@ namespace HighLevelWar
             NormalizeInput(input);
             var rows=new CrownPlayerSetup[map.MaxPlayers];
             for(int i=0;i<rows.Length;i++)rows[i]=i<input.Players.Length?input.Players[i]:DefaultPlayer(i);
+            bool changing=input.MapId!=map.Id || input.Players.Length!=rows.Length;
             input.Players=rows;input.MapId=map.Id;
+            if(changing && map.DefaultTeams?.Length==rows.Length)
+            {
+                input.FirstPlayer=0;
+                var roles=SelectableRoles().OrderBy(role=>!string.IsNullOrWhiteSpace(role.CheatTask)).ToArray();
+                for(int i=0;i<rows.Length;i++)
+                {
+                    var row=rows[i];
+                    row.Team=map.DefaultTeams[i];
+                    if(row.Enabled)continue;
+                    var role=i==0 || roles.Length==0?null:roles[(i-1)%roles.Length];
+                    SetControl(input,i,role==null?CrownPlayerControl.Local:CrownPlayerControl.RoleAi);
+                    if(role!=null){row.RoleId=role.Id;row.Faction=role.Faction;}
+                }
+            }
             if(input.FirstPlayer>=0 && input.FirstPlayer<rows.Length && rows[input.FirstPlayer]?.Enabled==true)return null;
             for(int i=0;i<rows.Length;i++)if(rows[i]?.Enabled==true)
             {

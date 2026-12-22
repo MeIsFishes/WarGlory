@@ -19,7 +19,7 @@ namespace HighLevelWar
         }
         private void Preview()
         {
-            if(m_Id!=null)UiApi.GetUiController<CrownUnitOverviewController>()?.Preview(m_Id,this);
+            if(m_Id!=null)UiApi.GetUiController<CrownUnitOverviewController>()?.Preview(m_Id,this,(RectTransform)m_View.Hover.transform);
         }
         internal void SetPreviewed(bool selected)
         {

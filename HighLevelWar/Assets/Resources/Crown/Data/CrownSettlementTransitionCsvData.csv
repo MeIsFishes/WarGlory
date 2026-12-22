@@ -73,3 +73,15 @@ anse-mercenary:empty|Demolish|anse-mercenary:empty|anse-town-1,anse-mercenary:em
 anse-mercenary:anse-town-1|Demolish|anse-mercenary:empty|anse-town-2,anse-mercenary:anse-town-1,anse-mercenary:empty,anse-town-2,Demolish,0.5;0.48,2.2;2.2,,,true
 anse-mercenary:anse-town-1|Demolish|anse-mercenary:empty|,anse-mercenary:anse-town-1,anse-mercenary:empty,,Demolish,0.5;0.48,2.2;2.2,,,true
 anse-mercenary:anse-town-2|Demolish|anse-mercenary:empty|,anse-mercenary:anse-town-2,anse-mercenary:empty,,Demolish,0.5;0.48,2.2;2.2,,,true
+fold-bay-town:bay-town-1|Demolish|fold-bay-town:empty|,fold-bay-town:bay-town-1,fold-bay-town:empty,,Demolish,0.26;0.36,1.2;1.2,,,true
+fold-bay-town:bay-town-2|Demolish|fold-bay-town:empty|,fold-bay-town:bay-town-2,fold-bay-town:empty,,Demolish,0.26;0.36,1.2;1.2,,,true
+fold-bay-town:empty|Build|fold-bay-town:bay-town-1|bay-town-1,fold-bay-town:empty,fold-bay-town:bay-town-1,bay-town-1,Build,0.26;0.36,1.2;1.2,,,
+fold-bay-town:empty|Cancel|fold-bay-town:empty|bay-town-1,fold-bay-town:empty,fold-bay-town:empty,bay-town-1,Cancel,0.26;0.36,1.2;1.2,,,true
+fold-bay-town:empty|Demolish|fold-bay-town:empty|bay-town-1,fold-bay-town:empty,fold-bay-town:empty,bay-town-1,Demolish,0.26;0.36,1.2;1.2,,,true
+fold-bay-town:bay-town-1|Build|fold-bay-town:bay-town-2|bay-town-2,fold-bay-town:bay-town-1,fold-bay-town:bay-town-2,bay-town-2,Build,0.26;0.36,1.2;1.2,,,
+fold-bay-town:bay-town-1|Cancel|fold-bay-town:bay-town-1|bay-town-2,fold-bay-town:bay-town-1,fold-bay-town:bay-town-1,bay-town-2,Cancel,0.26;0.36,1.2;1.2,,,true
+fold-bay-town:bay-town-1|Demolish|fold-bay-town:empty|bay-town-2,fold-bay-town:bay-town-1,fold-bay-town:empty,bay-town-2,Demolish,0.26;0.36,1.2;1.2,,,true
+fold-bay-village:bay-port|Demolish|fold-bay-village:empty|,fold-bay-village:bay-port,fold-bay-village:empty,,Demolish,0.23;0.78,1.2;1.2,,,true
+fold-bay-village:empty|Build|fold-bay-village:bay-port|bay-port,fold-bay-village:empty,fold-bay-village:bay-port,bay-port,Build,0.23;0.78,1.2;1.2,,,
+fold-bay-village:empty|Cancel|fold-bay-village:empty|bay-port,fold-bay-village:empty,fold-bay-village:empty,bay-port,Cancel,0.23;0.78,1.2;1.2,,,true
+fold-bay-village:empty|Demolish|fold-bay-village:empty|bay-port,fold-bay-village:empty,fold-bay-village:empty,bay-port,Demolish,0.23;0.78,1.2;1.2,,,true
