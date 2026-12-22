@@ -69,9 +69,9 @@
 
 无阵营边界同样读取`CrownFactionTerrain_Neutral`；阵营省略边界纹理时使用中立边界及其样式。`CrownFactionTerrainLayout.BuildPalette/Bind`仅为阵营 `Textures` 显式列出的地形绑定覆盖图层。省略项保留原地形颜色，交界处仅按已配置阵营的权重混合。中立材质和边界仍使用既有纹理数组，并显式绑定阵营映射、采样密度、玩家阵营及中立图层数组。森林由完整树群模板提供UV和对应阵营Atlas；中立树群Atlas读取中立地形表，阵营省略Forest模板时使用该中立模板。配置中的阵营Forest纹理若与自身模板不符则校验失败，避免只替换图集却丢失模板UV。中立取全部阵营外观权重的余量。
 
-`CrownTerrainLayout.BindRocks`在复制地形材质后显式调用原`Factions.Bind`上传数组，再启用独立地貌分支；战场初次绘制、数据刷新和疆域渐变均使用此入口。SpriteRenderer路径不依赖材质复制隐式传递数组。`factionObject`先按地形读取中立图层，再应用对应阵营图层，山丘与山地保留各自图集UV。
+`CrownTerrainLayout.BindRocks`在复制地形材质后显式调用原`Factions.Bind`上传数组，再启用独立地貌分支；战场初次绘制、数据刷新和疆域渐变均使用此入口。SpriteRenderer路径不依赖材质复制隐式传递数组。`factionObject`先按地形读取中立图层，再应用对应阵营图层，战场中的独立岩体仅用于山丘。
 
-当前完整对照如下；相同资源键表示共享中立版本，北境道路继续显式引用原浅土路资源键。山丘、山地分别取岩体图集下排、上排，森林使用完整模板图集。
+表中列出地形配置的资源键。相同键表示共享中立版本，北境道路显式引用原浅土路资源键。山丘取岩体图集下排，森林使用完整模板图集。`Mountain` 保留配置中的图集键，地图上的山形由 `CrownMountainSurface` 生成。
 
 | 地形 | Neutral | Empire | Republic | Goblin | Northern | DesertNomads | Werewolf |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -268,7 +268,7 @@ CrownForestCompositionVerification.Run覆盖模型数量、固定尺寸与根部
 
 `CrownEconomyRules` 的回合、显示和电脑预测路径均将相应的已建阶段送入 `CrownSettlementEffectRules.Income`。连通奖励乘本港繁荣系数后合入建设收益。城镇二级替换一级。农田与商站共用互斥组，渔港单独占一路。
 
-`CrownTerrainAdapter` 按山地轮廓选择整片山脉。覆盖区不生成独立岩石标签，`CrownBoardController` 跳过对应岩石绘制。地图编辑器和战场共用地形材质的山脉采样，通行成本仍由每格地形决定。
+`CrownTerrainAdapter` 将山地格交给地表布局。`CrownMountainSurface` 按共边连通的山地分组，用边界距离确定山脚与峰脊，再从高度场投影岩壁、积雪与阴影。战场和编辑器预览通过 `_RangeTex`、`_RangeBounds` 读取生成结果。预览复用相同山地格的结果，格子变化后重新生成。布局和预览各自释放持有的缓存。通行成本由每格地形决定。
 
 ## 3. 所属GameStage
 
